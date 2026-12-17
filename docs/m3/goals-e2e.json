@@ -1,0 +1,292 @@
+{
+  "startedAt": "2026-12-17T04:28:17.635Z",
+  "viewers": 4,
+  "perViewer": 15,
+  "setupMs": 2,
+  "A": {
+    "pledges": 60,
+    "sum": "1050000000",
+    "allHeldMs": 882,
+    "closeToAllChargedMs": 610,
+    "pledgeToChargedMs": {
+      "n": 60,
+      "p50": 1049,
+      "p95": 1233,
+      "max": 1233
+    }
+  },
+  "B": {
+    "pledges": 60,
+    "sum": "900000000",
+    "closeToAllReleasedMs": 759
+  },
+  "F": {
+    "restartToGoalBackMs": 46
+  },
+  "agentGoals": {
+    "open": 0,
+    "requested": 0,
+    "issued": 0,
+    "refused": 0,
+    "held": 0,
+    "late": 0,
+    "settled": 12,
+    "released": 0,
+    "goals": 0
+  },
+  "heldInEndedViews": 156,
+  "checks": [
+    {
+      "name": "4 viewers each have a ready channel to the hub",
+      "ok": true
+    },
+    {
+      "name": "nothing is held on the hub's channel to the streamer before the goals",
+      "ok": true,
+      "detail": "{\"held\":0}"
+    },
+    {
+      "name": "every one of the 60 pledges was taken (none refused by the relay's limits)",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "name": "the goal shows all 60 pledges, and the hub holds 60 payments to the streamer",
+      "ok": true
+    },
+    {
+      "name": "the goal's total is the sum of the pledges",
+      "ok": true,
+      "detail": "{\"total\":\"1050000000\",\"sum\":\"1050000000\"}"
+    },
+    {
+      "name": "the streamer closes it",
+      "ok": true
+    },
+    {
+      "name": "all 60 pledges ended charged",
+      "ok": true,
+      "detail": "{\"charged\":60}"
+    },
+    {
+      "name": "every pledge has a valid receipt",
+      "ok": true
+    },
+    {
+      "name": "the reward fired once (VTube Studio ran Wave once)",
+      "ok": true,
+      "detail": "{\"ran\":[\"Wave\"]}"
+    },
+    {
+      "name": "each viewer paid their pledges plus the 5% fee, to the shannon",
+      "ok": true,
+      "detail": "[{\"viewer\":\"viewer\",\"paid\":\"1.575 CKB\",\"owed\":\"1.575 CKB\"},{\"viewer\":\"crowd1\",\"paid\":\"2.3625 CKB\",\"owed\":\"2.3625 CKB\"},{\"viewer\":\"crowd2\",\"paid\":\"3.15 CKB\",\"owed\":\"3.15 CKB\"},{\"viewer\":\"crowd3\",\"paid\":\"3.9375 CKB\",\"owed\":\"3.9375 CKB\"}]"
+    },
+    {
+      "name": "the streamer received the sum of the pledges",
+      "ok": true,
+      "detail": "{\"received\":\"10.5 CKB\",\"expected\":\"10.5 CKB\"}"
+    },
+    {
+      "name": "the goal shows hit, charged the full sum",
+      "ok": true,
+      "detail": "{\"phase\":\"ended\",\"result\":\"hit\",\"charged\":\"1050000000\"}"
+    },
+    {
+      "name": "A: the signed record checks out for every viewer, and the hub's count (60) matches",
+      "ok": true,
+      "detail": "{\"count\":60,\"pledges\":60}"
+    },
+    {
+      "name": "every one of the 60 pledges was taken",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "name": "the hub holds 60 payments to the streamer",
+      "ok": true
+    },
+    {
+      "name": "the streamer closes it",
+      "ok": true
+    },
+    {
+      "name": "all 60 pledges ended released, reason \"missed\"",
+      "ok": true,
+      "detail": "{\"released:missed\":60}"
+    },
+    {
+      "name": "no pledge has a receipt",
+      "ok": true
+    },
+    {
+      "name": "the reward didn't fire",
+      "ok": true
+    },
+    {
+      "name": "every viewer's balance is unchanged, to the shannon",
+      "ok": true,
+      "detail": "[{\"viewer\":\"viewer\",\"delta\":\"0 CKB\"},{\"viewer\":\"crowd1\",\"delta\":\"0 CKB\"},{\"viewer\":\"crowd2\",\"delta\":\"0 CKB\"},{\"viewer\":\"crowd3\",\"delta\":\"0 CKB\"}]"
+    },
+    {
+      "name": "the streamer received nothing",
+      "ok": true,
+      "detail": "{\"delta\":\"0 CKB\"}"
+    },
+    {
+      "name": "B: the signed record checks out for every viewer, and the hub's count (60) matches",
+      "ok": true,
+      "detail": "{\"count\":60,\"pledges\":60}"
+    },
+    {
+      "name": "the picked option's pledges were charged",
+      "ok": true,
+      "detail": "{\"charged\":6}"
+    },
+    {
+      "name": "every other pledge was released, reason \"lost\"",
+      "ok": true,
+      "detail": "{\"released:lost\":6}"
+    },
+    {
+      "name": "the picked option's effect fired (Cheer, on the overlay)",
+      "ok": true
+    },
+    {
+      "name": "each viewer paid only for their Cozy pledges, to the shannon",
+      "ok": true,
+      "detail": "[{\"viewer\":\"viewer\",\"paid\":\"0.525 CKB\",\"owed\":\"0.525 CKB\"},{\"viewer\":\"crowd1\",\"paid\":\"0.525 CKB\",\"owed\":\"0.525 CKB\"},{\"viewer\":\"crowd2\",\"paid\":\"0.2625 CKB\",\"owed\":\"0.2625 CKB\"},{\"viewer\":\"crowd3\",\"paid\":\"0.2625 CKB\",\"owed\":\"0.2625 CKB\"}]"
+    },
+    {
+      "name": "the streamer received only the Cozy pledges",
+      "ok": true
+    },
+    {
+      "name": "the vote shows Cozy farm picked",
+      "ok": true,
+      "detail": "{\"result\":\"hit\",\"winner\":\"cozy\"}"
+    },
+    {
+      "name": "C: the signed record checks out for every viewer, and the hub's count (12) matches",
+      "ok": true,
+      "detail": "{\"count\":12,\"pledges\":12}"
+    },
+    {
+      "name": "the streamer cancels it",
+      "ok": true
+    },
+    {
+      "name": "every pledge was released, reason \"cancelled\"",
+      "ok": true,
+      "detail": "{\"released:cancelled\":8}"
+    },
+    {
+      "name": "every viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "the goal shows cancelled",
+      "ok": true
+    },
+    {
+      "name": "D: the signed record checks out for every viewer, and the hub's count (8) matches",
+      "ok": true,
+      "detail": "{\"count\":8,\"pledges\":8}"
+    },
+    {
+      "name": "every pledge was charged though the goal missed",
+      "ok": true,
+      "detail": "{\"charged\":4}"
+    },
+    {
+      "name": "the streamer received the pledges",
+      "ok": true
+    },
+    {
+      "name": "the goal shows missed, charged in full",
+      "ok": true,
+      "detail": "{\"result\":\"missed\",\"charged\":\"40000000\"}"
+    },
+    {
+      "name": "E: the signed record checks out for every viewer, and the hub's count (4) matches",
+      "ok": true,
+      "detail": "{\"count\":4,\"pledges\":4}"
+    },
+    {
+      "name": "with the agent down, the hub still holds every pledge",
+      "ok": true
+    },
+    {
+      "name": "after the restart the goal is open again, holding all 12 pledges",
+      "ok": true
+    },
+    {
+      "name": "the streamer closes it",
+      "ok": true
+    },
+    {
+      "name": "every pledge was charged",
+      "ok": true,
+      "detail": "{\"charged\":12}"
+    },
+    {
+      "name": "each viewer paid exactly their pledges and fees",
+      "ok": true
+    },
+    {
+      "name": "the streamer received the sum",
+      "ok": true
+    },
+    {
+      "name": "F: the signed record checks out for every viewer, and the hub's count (12) matches",
+      "ok": true,
+      "detail": "{\"count\":12,\"pledges\":12}"
+    },
+    {
+      "name": "0 stuck pledges: no payment is left in flight on any channel",
+      "ok": true,
+      "detail": "{\"viewers\":0,\"hubToStreamer\":0,\"streamer\":0}"
+    },
+    {
+      "name": "no viewer has a pledge left pending",
+      "ok": true
+    },
+    {
+      "name": "the agent has no goal left open",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no anomaly was logged (no count mismatch, no charge without the reward, no rejected record)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "the activity record has each of the six goals once, every line readable",
+      "ok": true,
+      "detail": "[\"hit60\",\"miss60\",\"vote1\",\"cancel1\",\"allpay1\",\"crash1\"]"
+    },
+    {
+      "name": "in it, no pledge is left out of any goal's record, and the hub's count agrees with each",
+      "ok": true,
+      "detail": "[[\"hit60\",60,60,0],[\"miss60\",60,60,0],[\"vote1\",12,12,0],[\"cancel1\",8,8,0],[\"allpay1\",4,4,0],[\"crash1\",12,12,0]]"
+    },
+    {
+      "name": "it has the hit (60 pledges from 4 viewers, all charged) and the miss (none charged)",
+      "ok": true,
+      "detail": "{\"hit\":{\"t\":1797481701815,\"e\":\"goal\",\"slug\":\"demo\",\"goal\":\"hit60\",\"kind\":\"goal\",\"mode\":\"refundable\",\"result\":\"hit\",\"target\":\"525000000\",\"pledges\":60,\"pledgers\":4,\"total\":\"1050000000\",\"charged\":\"1050000000\",\"unrecorded\":0,\"hubCount\":60},\"miss\":{\"t\":1797481704313,\"e\":\"goal\",\"slug\":\"demo\",\"goal\":\"miss60\",\"kind\":\"goal\",\"mode\":\"refundable\",\"result\":\"missed\",\"target\":\"1800000000\",\"pledges\":60,\"pledgers\":4,\"total\":\"900000000\",\"charged\":\"0\",\"unrecorded\":0,\"hubCount\":60}}"
+    },
+    {
+      "name": "it has the vote, the cancelled goal (nothing charged) and the all-pay miss (charged in full) as they ended",
+      "ok": true,
+      "detail": "{\"vote\":{\"t\":1797481706105,\"e\":\"goal\",\"slug\":\"demo\",\"goal\":\"vote1\",\"kind\":\"vote\",\"mode\":\"refundable\",\"result\":\"hit\",\"pledges\":12,\"pledgers\":4,\"total\":\"250000000\",\"charged\":\"150000000\",\"unrecorded\":0,\"hubCount\":12},\"cancel\":{\"t\":1797481707369,\"e\":\"goal\",\"slug\":\"demo\",\"goal\":\"cancel1\",\"kind\":\"goal\",\"mode\":\"refundable\",\"result\":\"cancelled\",\"target\":\"100000000\",\"pledges\":8,\"pledgers\":4,\"total\":\"160000000\",\"charged\":\"0\",\"unrecorded\":0,\"hubCount\":8},\"allpay\":{\"t\":1797481708197,\"e\":\"goal\",\"slug\":\"demo\",\"goal\":\"allpay1\",\"kind\":\"goal\",\"mode\":\"all_pay\",\"result\":\"missed\",\"target\":\"400000000\",\"pledges\":4,\"pledgers\":4,\"total\":\"40000000\",\"charged\":\"40000000\",\"unrecorded\":0,\"hubCount\":4}}"
+    },
+    {
+      "name": "the pilot report reads it: 5 goals decided (the cancelled one isn't), 0 stuck pledges, and refundable and all-pay apart",
+      "ok": true,
+      "detail": "{\"targets\":[[\"streamers\",\"0\"],[\"opened\",\"1\"],[\"tapped\",\"0\"],[\"funded\",\"0\"],[\"returned\",\"no second sessions yet\"],[\"goals\",\"5\"],[\"completion\",\"3 of 5\"],[\"stuck\",\"0\"],[\"letters\",\"0\"]],\"modes\":[{\"mode\":\"refundable\",\"goals\":4,\"hit\":2,\"missed\":1,\"cancelled\":1,\"completion\":{\"x\":2,\"y\":3},\"pledgers\":16,\"pledges\":140},{\"mode\":\"all_pay\",\"goals\":1,\"hit\":0,\"missed\":1,\"cancelled\":0,\"completion\":{\"x\":0,\"y\":1},\"pledgers\":4,\"pledges\":4}]}"
+    }
+  ],
+  "pass": true,
+  "durationMs": 13183
+}

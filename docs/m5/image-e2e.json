@@ -1,0 +1,192 @@
+{
+  "startedAt": "2026-12-15T18:52:44.039Z",
+  "image": "crowdcue-streamer:e2e",
+  "buildMs": 35646,
+  "imageBytes": 422801382,
+  "container": {
+    "name": "crowdcue-e2e-eee5d3",
+    "volume": "crowdcue-e2e-eee5d3-data",
+    "agentUrl": "http://127.0.0.1:53608"
+  },
+  "startMs": 2527,
+  "streamerNode": "023ef5d85ce59773eeaa284e8284eb5dbefeaf522c267ea8bb827c85d97d84c9ab",
+  "grantMs": 2527,
+  "grantFromStartMs": 5307,
+  "grant": {
+    "amount": "27000000000",
+    "txHash": "0xf9c69a5b8d9c869ed845d3389bd6f891ec6540030a306ba206080d139312ff8d",
+    "state": "done",
+    "link": null
+  },
+  "channelReadyMs": 11065,
+  "channelFromStartMs": 13845,
+  "firstTapMs": 69,
+  "stopAndStartMs": 271,
+  "restartToHealthMs": 2828,
+  "restartToLiveMs": 4098,
+  "wallet": {
+    "afterCashout": "27199999216",
+    "takings": "200000000"
+  },
+  "tookMs": 72024,
+  "checks": [
+    {
+      "name": "built crowdcue-streamer:e2e (423 MB) in 36 s",
+      "ok": true
+    },
+    {
+      "name": "fnn and the agent are up 2.5 s after docker run",
+      "ok": true,
+      "detail": "{\"ok\":true,\"slug\":\"nova\",\"nodePubkey\":\"023ef5d85ce59773eeaa284e8284eb5dbefeaf522c267ea8bb827c85d97d84c9ab\",\"uptimeS\":0,\"relay\":{\"connected\":true},\"hub\":{\"pubkey\":\"0227e7ebcdf22934fd770fe079b05dd49cda86248dfa8ee5e58608852e95fad5b0\",\"connected\":false,\"ready\":0,\"opening\":0,\"accepted\":0},\"overlay\":{\"connected\":false,\"onAir\":null,\"vts\":null,\"obs\":null,\"speech\":null,\"music\":null,\"game\":null},\"status\":{\"paused\":\"no_overlay\",\"unavailable\":[]},\"stream\":\"live\",\"engine\":{\"queued\":0,\"firing\":0,\"settling\":0,\"draining\":false,\"reviewing\":0,\"toRead\":0,\"speaking\":false,\"toPlay\":0,\"playing\":false},\"watcher\":{\"push\":true,\"pushEvents\":0,\"sweeps\":2,\"foundBySweep\":0,\"subscribes\":1,\"sweepErrors\":0},\"taps\":{\"pooled\":24},\"goals\":{\"open\":0,\"requested\":0,\"issued\":0,\"refused\":0,\"held\":0,\"late\":0,\"settled\":0,\"released\":0,\"goals\":0},\"chat\":{\"listening\":false,\"twitch\":\"off\",\"youtube\":\"off\",\"kick\":\"unavailable\"}}"
+    },
+    {
+      "name": "it made its node's CKB key on first boot",
+      "ok": true
+    },
+    {
+      "name": "fnn encrypted that key on the volume",
+      "ok": true
+    },
+    {
+      "name": "the agent can't see fnn's key password",
+      "ok": true
+    },
+    {
+      "name": "fnn can't see the agent's seed, tokens or the YouTube client secret",
+      "ok": true
+    },
+    {
+      "name": "the agent offers the chat bot on Twitch and YouTube from the variables, not connected yet (Kick is the relay's, and this one has no Kick app)",
+      "ok": true,
+      "detail": "{\"listening\":false,\"twitch\":\"off\",\"youtube\":\"off\",\"kick\":\"unavailable\"}"
+    },
+    {
+      "name": "it serves the studio and the overlay page",
+      "ok": true
+    },
+    {
+      "name": "its agent reached the relay at host.docker.internal",
+      "ok": true
+    },
+    {
+      "name": "the studio signs in with the setup code",
+      "ok": true,
+      "detail": "{\"status\":200,\"body\":{\"token\":\"INF54IKS92Jjemob.code-ZkqFwsSg5mmxNDAEANAV4ZUp.myvxfbep.u01EOsgvjB1idQ8oM0yVDHjh\",\"expiresAt\":1799952802945}}"
+    },
+    {
+      "name": "the overlay's token isn't a setup code once CROWDCUE_CONTROL_TOKEN is set",
+      "ok": true,
+      "detail": "{\"status\":401,\"body\":{\"error\":\"bad_code\"}}"
+    },
+    {
+      "name": "with no effects set up, it offers the starter alerts",
+      "ok": true,
+      "detail": "[\"cheer:overlay.alert\",\"gg:overlay.alert\",\"hype:overlay.alert\"]"
+    },
+    {
+      "name": "the empty wallet got the whole grant, 270 CKB, and the studio says so",
+      "ok": true,
+      "detail": "{\"address\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqgnr3mnch3un6xnnua7e4kt8mwshvgndwqfdnjvj\",\"spendable\":\"27000000000\",\"needed\":\"16200000000\",\"grant\":{\"amount\":\"27000000000\",\"txHash\":\"0xf9c69a5b8d9c869ed845d3389bd6f891ec6540030a306ba206080d139312ff8d\",\"state\":\"done\",\"link\":null}}"
+    },
+    {
+      "name": "the studio shows the node's address",
+      "ok": true,
+      "detail": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqgnr3mnch3un6xnnua7e4kt8mwshvgndwqfdnjvj"
+    },
+    {
+      "name": "the hub opened only once the node's wallet could pay its side (the grant was on chain before the node reached the hub)",
+      "ok": true,
+      "detail": "{\"waited\":false,\"firstOpenAt\":1797360805924,\"grantBlockAt\":1797360804106}"
+    },
+    {
+      "name": "the node dialled the hub at the address the relay named (/dns4/host.docker.internal)",
+      "ok": true
+    },
+    {
+      "name": "the hub's channel is private, one-way and charges 5%",
+      "ok": true
+    },
+    {
+      "name": "the pay page pins the container's node and shows the starter effects",
+      "ok": true
+    },
+    {
+      "name": "the tap fired",
+      "ok": true,
+      "detail": "{\"id\":\"tmxp2805j-1\",\"slug\":\"nova\",\"streamerKey\":\"023ef5d85ce59773eeaa284e8284eb5dbefeaf522c267ea8bb827c85d97d84c9ab\",\"effectId\":\"cheer\",\"effectName\":\"Cheer\",\"phase\":\"fired\",\"startedAt\":1797360814279,\"symbol\":\"CKB\",\"decimals\":8,\"hash\":\"0x94a72b40544a43d87b15d7f0af6be20e259580c4134204ada710b0f88320b9c2\",\"amount\":\"100000000\",\"fee\":\"5000000\",\"attempts\":1,\"endedAt\":1797360814348,\"preimage\":\"0x416aa7dc4cd47c9bfcc9bfd3dd7ddd90a51de955325d0e6a3aa37bca950c1e31\"}"
+    },
+    {
+      "name": "the overlay connected to the container showed it",
+      "ok": true
+    },
+    {
+      "name": "the receipt is the invoice's preimage",
+      "ok": true
+    },
+    {
+      "name": "the viewer paid the price plus the hub's 5%, to the shannon",
+      "ok": true,
+      "detail": "{\"paid\":\"1.05 CKB\",\"expected\":\"1.05 CKB\"}"
+    },
+    {
+      "name": "the container's node received exactly the price",
+      "ok": true,
+      "detail": "[{\"state\":\"ChannelReady\",\"received\":\"100000000\",\"inFlight\":0}]"
+    },
+    {
+      "name": "it stopped cleanly: the agent drained, then fnn stopped",
+      "ok": true,
+      "detail": "  2026-12-15T18:53:33.633628Z  INFO fnn::fiber::network: Channel (Hash256(0xe38cb4a86ff49d2be873702b3eab75a767fac2d7a7c2d6132ab5b7cf503a8377)) to peer Pubkey(0227e7ebcdf22934fd770fe079b05dd49cda86248dfa8ee5e58608852e95fad5b0) is now ready\n    at crates/fiber-lib/src/fiber/network.rs:1929\n    in ractor::actor::Actor with id: \"0.12\"\n\n  2026-12-15T18:53:33.694028Z  INFO fnn::watchtower::actor: PeriodicCheck started\n    at crates/fiber-lib/src/watchtower/actor.rs:249\n\n  2026-12-15T18:53:33.720825Z  INFO fnn::watchtower::actor: PeriodicCheck finished elapsed: 26ms\n    at crates/fiber-lib/src/watcht"
+    },
+    {
+      "name": "the same node came back",
+      "ok": true,
+      "detail": "{\"before\":\"023ef5d85ce59773eeaa284e8284eb5dbefeaf522c267ea8bb827c85d97d84c9ab\",\"after\":\"023ef5d85ce59773eeaa284e8284eb5dbefeaf522c267ea8bb827c85d97d84c9ab\"}"
+    },
+    {
+      "name": "no new key was made",
+      "ok": true
+    },
+    {
+      "name": "the hub's channel is the same one, still ready",
+      "ok": true
+    },
+    {
+      "name": "the studio is still signed in",
+      "ok": true
+    },
+    {
+      "name": "the tap journal survived",
+      "ok": true
+    },
+    {
+      "name": "a tap fires again, 4.1 s after the restart began",
+      "ok": true,
+      "detail": "{\"id\":\"tmxp283j8-2\",\"slug\":\"nova\",\"streamerKey\":\"023ef5d85ce59773eeaa284e8284eb5dbefeaf522c267ea8bb827c85d97d84c9ab\",\"effectId\":\"cheer\",\"effectName\":\"Cheer\",\"phase\":\"fired\",\"startedAt\":1797360818660,\"symbol\":\"CKB\",\"decimals\":8,\"hash\":\"0x9845cba03d144a40198c2fa3f89563f434908df322c880840014c072a20a41bf\",\"amount\":\"100000000\",\"fee\":\"5000000\",\"attempts\":1,\"endedAt\":1797360818727,\"preimage\":\"0x1c7b5e8abc5a835ee3ab2bbfe65aaf982c11063df4b1aeb7aab863e2ae681b01\"}"
+    },
+    {
+      "name": "the fired log has both taps",
+      "ok": true
+    },
+    {
+      "name": "the stream ended",
+      "ok": true,
+      "detail": "{\"phase\":\"ended\",\"startedAt\":1797360800316,\"endedAt\":1797360818729,\"fired\":2,\"notCharged\":0,\"earned\":\"200000000\",\"viewers\":1}"
+    },
+    {
+      "name": "cash-out started",
+      "ok": true,
+      "detail": "{\"network\":\"dev\",\"unit\":{\"symbol\":\"CKB\",\"decimals\":8},\"ownAddress\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqgnr3mnch3un6xnnua7e4kt8mwshvgndwqfdnjvj\",\"open\":{\"channels\":0,\"amount\":\"0\",\"inFlight\":0},\"last\":{\"at\":1797360818735,\"to\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqgnr3mnch3un6xnnua7e4kt8mwshvgndwqfdnjvj\",\"own\":true,\"channels\":[{\"id\":\"0xe38cb4a86ff49d2be873702b3eab75a767fac2d7a7c2d6132ab5b7cf503a8377\",\"amount\":\"200000000\",\"state\":\"closing\",\"tx\":null,\"link\":null}]}}"
+    },
+    {
+      "name": "the studio shows the close, with its transaction",
+      "ok": true,
+      "detail": "{\"at\":1797360818735,\"to\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqgnr3mnch3un6xnnua7e4kt8mwshvgndwqfdnjvj\",\"own\":true,\"channels\":[{\"id\":\"0xe38cb4a86ff49d2be873702b3eab75a767fac2d7a7c2d6132ab5b7cf503a8377\",\"amount\":\"200000000\",\"state\":\"closed\",\"tx\":\"0x743f7b7acf5a78028249f057ce90660ac427879276734bdd9cdcf1dc0a2a67f4\",\"link\":null}]}"
+    },
+    {
+      "name": "the node's wallet holds the grant and the takings, less fees: 271.99999216 CKB",
+      "ok": true,
+      "detail": "{\"wallet\":\"27199999216\",\"grantPlusTakings\":\"27200000000\"}"
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "startedAt": "2026-12-17T03:11:27.051Z",
+  "chain": "devnet",
+  "effectsVisibleMs": 67,
+  "walletStartedMs": 587,
+  "channelOpenMs": 9168,
+  "tapToFiredMs": 145,
+  "quickTaps": {
+    "fired": 5,
+    "refused": 0
+  },
+  "goal": {
+    "pledgeToHeldMs": 86,
+    "closeToChargedMs": 203
+  },
+  "protectionBackMs": 4201,
+  "tabMoveMs": 1011,
+  "tabBackMs": 815,
+  "returningViewerReadyMs": 429,
+  "withdrawMs": 127,
+  "withdrawOnChainMs": 30150,
+  "session": {
+    "opened": "20000000000",
+    "returned": "29779499462"
+  },
+  "checks": [
+    {
+      "name": "off air, the overlay page shows the streamer its setup state",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "and names the effect the avatar has no hotkey for",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "and that it has a voice to read viewers' messages with",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "and that it can play the streamer's songs",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "and that it signed in to the streamer's game with the key from its URL's fragment",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "the overlay page signed in to OBS with the password from its URL's fragment",
+      "ok": true,
+      "detail": "{\"ok\":1,\"failed\":0}"
+    },
+    {
+      "name": "on air, the setup text is hidden from the stream",
+      "ok": true
+    },
+    {
+      "name": "the effects and prices show before the wallet has started",
+      "ok": true,
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB"
+    },
+    {
+      "name": "the key from the link is taken out of the address bar",
+      "ok": true,
+      "detail": "http://127.0.0.1:8797/s/demo"
+    },
+    {
+      "name": "the page is cross-origin isolated (the wallet needs it)",
+      "ok": true
+    },
+    {
+      "name": "the wallet started in the page",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "it is a new wallet, with no channel yet",
+      "ok": true,
+      "detail": "setup"
+    },
+    {
+      "name": "without a wallet the effects can't be tapped",
+      "ok": true
+    },
+    {
+      "name": "the wallet shows what its address holds on the chain",
+      "ok": true,
+      "detail": "{\"l1\":\"10021511950566\"}"
+    },
+    {
+      "name": "after 40 s of reading the page, the wallet is still connected to the hub",
+      "ok": true,
+      "detail": "[\"0227e7ebcdf22934fd770fe079b05dd49cda86248dfa8ee5e58608852e95fad5b0\"]"
+    },
+    {
+      "name": "the balance is what was brought minus the 100 CKB deposit",
+      "ok": true,
+      "detail": "{\"balance\":\"20000000000\"}"
+    },
+    {
+      "name": "the hub accepted a private channel from this wallet",
+      "ok": true,
+      "detail": "{\"is_public\":false}"
+    },
+    {
+      "name": "the wallet registered its channel with the watchtower W, through the watch proxy",
+      "ok": true,
+      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":3,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":26}"
+    },
+    {
+      "name": "the card and the list say Fired",
+      "ok": true
+    },
+    {
+      "name": "VTube Studio ran the Wave hotkey",
+      "ok": true
+    },
+    {
+      "name": "the overlay shows the alert, without naming the viewer",
+      "ok": true,
+      "detail": "👋\nWave\nfrom a viewer\n👋\n👋\n👋\n👋\n👋\n👋"
+    },
+    {
+      "name": "the wallet was charged the price plus 5%, to the shannon",
+      "ok": true,
+      "detail": "{\"before\":\"20000000000\",\"after\":\"19989500000\"}"
+    },
+    {
+      "name": "the streamer's node received exactly the price",
+      "ok": true
+    },
+    {
+      "name": "the receipt is checked in the browser against the payment hash",
+      "ok": true
+    },
+    {
+      "name": "the tap ended not charged, with the reason",
+      "ok": true,
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"why\":{\"kind\":\"released\",\"reason\":\"vts_queue_full\"},\"hash\":\"0x6d8f3a036435eaa2103e3b6ea56218045b0c3f23dc29e0f8e6a19fd6aba82dfa\",\"attempts\":1,\"goalId\":null}"
+    },
+    {
+      "name": "the page says \"Didn't fire, not charged\" and why",
+      "ok": true,
+      "detail": "👋\nWave\nnot charged\nDidn't fire, not charged: Too many effects at once\njust now"
+    },
+    {
+      "name": "the balance is unchanged and nothing ran in VTube Studio",
+      "ok": true,
+      "detail": "{\"before\":\"19989500000\",\"after\":\"19989500000\"}"
+    },
+    {
+      "name": "an effect on cooldown counts down and can't be tapped",
+      "ok": true,
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\nReady in 2s\nFired"
+    },
+    {
+      "name": "an effect the avatar has no hotkey for is shown as unavailable",
+      "ok": true
+    },
+    {
+      "name": "an OBS effect fires from the page: OBS turned the webcam's Shake filter on",
+      "ok": true
+    },
+    {
+      "name": "off air: the page says so and every effect is off",
+      "ok": true,
+      "detail": "The overlay isn't on air. Effects are off until it is back; nothing can be charged meanwhile."
+    },
+    {
+      "name": "back on air, effects can be tapped again",
+      "ok": true
+    },
+    {
+      "name": "each tap ended fired or not charged",
+      "ok": true,
+      "detail": "[{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0xaa5e17f6a67b0dd07f83ed1d483d5aed89ad355320778c92a51c74333007788a\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"cheer\",\"why\":null,\"hash\":\"0xa79bdba054090c2a70308e90c7c01dfd913ed35d3b596c4f0e7888471862130d\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"spin\",\"why\":null,\"hash\":\"0x203452f55f3a63fae44665b1e8ac48037bce387083d663e9bf9bb537cfa500b6\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"blush\",\"why\":null,\"hash\":\"0xda8c9d22dc4d2dd0602583d63ad44b9ddd43a066e2765534bd27e658829ee637\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0x76ec18d5d709fd88c63fc74e3932997c3a9ce6a41e31881040ec3f2d0618fb9e\",\"attempts\":1,\"goalId\":null}]"
+    },
+    {
+      "name": "the wallet paid for exactly the taps that fired",
+      "ok": true,
+      "detail": "{\"fired\":5,\"owed\":\"63000000\"}"
+    },
+    {
+      "name": "VTube Studio ran one hotkey per fired hotkey tap",
+      "ok": true
+    },
+    {
+      "name": "a message effect opens a box to write in, with its terms, instead of tapping",
+      "ok": true,
+      "detail": "📣 Shout-out: your message\n0/150\n\nThe streamer approves each message first (within 2 minutes), and they are read out one at a time. You're charged only if yours is read on stream. No links.\n\nCancel\nSend · 0.21 CKB"
+    },
+    {
+      "name": "a link is caught as it is typed, and Send is off",
+      "ok": true,
+      "detail": "Messages can't contain links"
+    },
+    {
+      "name": "Send shows the price with the hub's fee",
+      "ok": true,
+      "detail": "Send · 0.21 CKB"
+    },
+    {
+      "name": "the card and the activity list say it waits for the streamer's approval, with the time left",
+      "ok": true,
+      "detail": "{\"waiting\":\"📣\\nShout-out\\nYour message, read out on stream\\n0.2 CKB\\nAwaiting approval · 1:59\",\"row\":\"📣\\nShout-out\\nHello from the browser!\\nWaiting for the streamer to approve · 1:59 left\\njust now\"}"
+    },
+    {
+      "name": "the activity list quotes the message",
+      "ok": true
+    },
+    {
+      "name": "nothing has been read yet",
+      "ok": true
+    },
+    {
+      "name": "the streamer approves it",
+      "ok": true
+    },
+    {
+      "name": "the overlay reads it aloud and shows it as a caption",
+      "ok": true,
+      "detail": "[\"Hello from the browser!\"]"
+    },
+    {
+      "name": "the page says it was read on stream",
+      "ok": true,
+      "detail": "📣\nShout-out\n−0.21 CKB\nHello from the browser!\nRead on stream\njust now\nReceipt"
+    },
+    {
+      "name": "charged the price plus 5% once reading began, to the shannon",
+      "ok": true,
+      "detail": "{\"before\":\"19889750000\",\"after\":\"19868750000\"}"
+    },
+    {
+      "name": "the caption leaves when the reading ends",
+      "ok": true
+    },
+    {
+      "name": "the overlay page says it can play songs",
+      "ok": true
+    },
+    {
+      "name": "a song request opens the streamer's list, with its terms, instead of tapping",
+      "ok": true,
+      "detail": "🎵 Song request: pick a song\n\nSunrise\nCrowdcue test tones\n0:02\nNight drive\nCrowdcue test tones\n0:04\nTiny loop\nCrowdcue test tones\n0:02\n\nSongs play one at a time, in the order they were requested. You're charged only if yours starts playing on stream.\n\nCancel\nRequest · 0.21 CKB"
+    },
+    {
+      "name": "Request stays off until a song is picked",
+      "ok": true
+    },
+    {
+      "name": "the list scrolls fully into view, Request included",
+      "ok": true,
+      "detail": "{\"top\":554,\"bottom\":860,\"height\":860,\"scrollY\":768}"
+    },
+    {
+      "name": "picked: the song is marked, and Request shows the price with the hub's fee",
+      "ok": true,
+      "detail": "Request · 0.21 CKB"
+    },
+    {
+      "name": "the list closes once the request is sent",
+      "ok": true
+    },
+    {
+      "name": "the overlay page fetched the song from the agent, with its token, and is playing it",
+      "ok": true,
+      "detail": "[{\"url\":\"http://127.0.0.1:51932/overlay/music/song/night-drive?token=…\",\"status\":206}]"
+    },
+    {
+      "name": "the activity list names the song and says it played on stream",
+      "ok": true,
+      "detail": "🎵\nSong request\n−0.21 CKB\n♪ Night drive — Crowdcue test tones\nPlayed on stream\njust now\nReceipt"
+    },
+    {
+      "name": "charged the price plus 5% once the song was playing, to the shannon",
+      "ok": true,
+      "detail": "{\"before\":\"19868750000\",\"after\":\"19847750000\"}"
+    },
+    {
+      "name": "the now-playing card leaves when the song ends",
+      "ok": true
+    },
+    {
+      "name": "the game dropped three slimes before the tap fired",
+      "ok": true,
+      "detail": "{\"slimes\":3,\"rains\":0,\"nights\":0,\"gifts\":0}"
+    },
+    {
+      "name": "the game's own page shows the slimes and who sent them",
+      "ok": true
+    },
+    {
+      "name": "charged the price plus 5% once the game said so, to the shannon",
+      "ok": true,
+      "detail": "{\"before\":\"19847750000\",\"after\":\"19837250000\"}"
+    },
+    {
+      "name": "the streamer starts a goal",
+      "ok": true
+    },
+    {
+      "name": "an open goal is listed above any that have ended",
+      "ok": true,
+      "detail": "[\"hatrain-mxqzg4sr:open\"]"
+    },
+    {
+      "name": "the pay page shows the goal and what it's for",
+      "ok": true,
+      "detail": "GOAL\nHat rain\n10m left\n\n0 of 0.3 CKB · 0 pledges\n\nIf it reaches 0.3 CKB in time, Wave fires and the pledges are charged. If not, every pledge is released and nobody pays.\n\n0.1\n0.25\nPledge 0.1 CKB\n\nPlus the hub's 5% (0.005), also only if it's charged. Until then it stays in your wallet, held."
+    },
+    {
+      "name": "the pledge shows as \"Held\"",
+      "ok": true,
+      "detail": "You: 0.1 CKB\nHeld"
+    },
+    {
+      "name": "the wallet says how much is held in goals",
+      "ok": true,
+      "detail": "10500000"
+    },
+    {
+      "name": "within 1.5 s the goal's total on the page counts the pledge",
+      "ok": true,
+      "detail": "{\"ms\":267}"
+    },
+    {
+      "name": "the overlay's goal bar shows 0.1 of 0.3",
+      "ok": true,
+      "detail": "0.1 / 0.3 CKB"
+    },
+    {
+      "name": "on the overlay, the open goal's card is fully shown, at the top of the screen",
+      "ok": true,
+      "detail": "{\"opacity\":\"1\",\"running\":0,\"top\":28}"
+    },
+    {
+      "name": "the streamer closes it",
+      "ok": true
+    },
+    {
+      "name": "both pledges say \"Charged\"",
+      "ok": true,
+      "detail": "[\"You: 0.25 CKB\\nCharged 0.2625 CKB\",\"You: 0.1 CKB\\nCharged 0.105 CKB\"]"
+    },
+    {
+      "name": "Wave, the reward, ran once in VTube Studio",
+      "ok": true,
+      "detail": "[\"Wave\"]"
+    },
+    {
+      "name": "the wallet paid both pledges plus 5%, to the shannon",
+      "ok": true,
+      "detail": "{\"before\":\"19837250000\",\"after\":\"19800500000\",\"owed\":\"36750000\"}"
+    },
+    {
+      "name": "the overlay says it was reached and the reward fired",
+      "ok": true
+    },
+    {
+      "name": "the page checked the signed record: S signed it, H's count matches, both pledges are in it",
+      "ok": true,
+      "detail": " Signed by the streamer's node, counted by the hub; your 2 pledges are in it, as your wallet saw. The record"
+    },
+    {
+      "name": "the streamer starts a vote",
+      "ok": true
+    },
+    {
+      "name": "until an option is chosen, the vote's button asks for one",
+      "ok": true
+    },
+    {
+      "name": "the button names the option",
+      "ok": true,
+      "detail": "Pledge 0.1 CKB to Horror"
+    },
+    {
+      "name": "the streamer closes it",
+      "ok": true
+    },
+    {
+      "name": "the pledge was released because no option reached the minimum",
+      "ok": true,
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"nextgame-mxqzg4sr\",\"why\":{\"kind\":\"pledge_released\",\"reason\":\"missed\"},\"hash\":\"0x4ac947d2823f5044bfb01b74797619cc8c439c9ffbeaa040d7796cbc214a762b\",\"attempts\":1,\"goalId\":\"nextgame-mxqzg4sr\"}"
+    },
+    {
+      "name": "the page says \"Released, not charged\" and why",
+      "ok": true,
+      "detail": "You: 0.1 CKB to Horror\nReleased, not charged: It didn't reach its target in time"
+    },
+    {
+      "name": "the balance is unchanged and no effect ran",
+      "ok": true,
+      "detail": "{\"before\":\"19800500000\",\"after\":\"19800500000\"}"
+    },
+    {
+      "name": "the overlay says no option reached the minimum and every pledge was released",
+      "ok": true
+    },
+    {
+      "name": "the ended vote's card is fully shown, and so is every other card on screen",
+      "ok": true,
+      "detail": "[{\"opacity\":\"1\",\"title\":\"Next game\"},{\"opacity\":\"1\",\"title\":\"Hat rain\"}]"
+    },
+    {
+      "name": "the vote's signed record checks out too",
+      "ok": true,
+      "detail": " Signed by the streamer's node, counted by the hub; your pledge is in it, as your wallet saw. The record"
+    },
+    {
+      "name": "nothing is left held in goals",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "with the proxy gone, the page pauses paid taps and says why",
+      "ok": true,
+      "detail": "Your wallet's protection can't be reached, so paid taps and pledges are paused. Your money is safe in your channel. Trying again…"
+    },
+    {
+      "name": "when it is back, the page restarts its node on a new socket, and taps resume",
+      "ok": true,
+      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":8,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":26,\"ms\":4201}"
+    },
+    {
+      "name": "and W hears about the channel's new state again",
+      "ok": true,
+      "detail": "{\"before\":119,\"after\":{\"upstream\":\"up\",\"queued\":0,\"forwarded\":12,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":26}}"
+    },
+    {
+      "name": "a second tab doesn't start a second wallet on the same data",
+      "ok": true,
+      "detail": "{\"kind\":\"other_tab\",\"message\":\"Crowdcue is already open in another tab of this browser.\"}"
+    },
+    {
+      "name": "it says what to do",
+      "ok": true
+    },
+    {
+      "name": "the second tab offers to use the wallet there instead",
+      "ok": true,
+      "detail": "Crowdcue is open in another tab\n\nYour wallet runs in one tab at a time. Use it here, and the other tab lets go of it.\n\nUse it in this tab"
+    },
+    {
+      "name": "one click moves the wallet to the second tab, with the same balance",
+      "ok": true,
+      "detail": "{\"kept\":\"19795250000\",\"there\":\"19795250000\",\"ms\":1011}"
+    },
+    {
+      "name": "the first tab says where the wallet went and offers it back",
+      "ok": true,
+      "detail": "Your wallet moved to another tab\n\nYou opened your wallet in another tab of this browser, so it runs there now: your balance, taps and goals are all there.\n\nUse it in this tab"
+    },
+    {
+      "name": "taps fire from the second tab",
+      "ok": true
+    },
+    {
+      "name": "and one click brings it back, with the balance the second tab left",
+      "ok": true,
+      "detail": "{\"left\":\"19784750000\",\"back\":\"19784750000\",\"ms\":815}"
+    },
+    {
+      "name": "after a reload the wallet is back with the same balance",
+      "ok": true,
+      "detail": "{\"before\":\"19784750000\",\"after\":\"19784750000\"}"
+    },
+    {
+      "name": "and taps fire again",
+      "ok": true
+    },
+    {
+      "name": "the receipts from before the reload are still in this browser",
+      "ok": true,
+      "detail": "Receipts and details\nClose\nRECEIPTS\n\n16 fired taps kept in this browser. Each row has the payment hash and its receipt, which anyone can check.\n\nDownload CSV\nDownload JSON\nHOW A TAP IS PAID\n\nYou\n→\nCro"
+    },
+    {
+      "name": "the details show the channel and the transaction that opened it, how long a payment can stay locked, and who holds the money",
+      "ok": true,
+      "detail": "YOUR CHANNEL WITH THE HUB\nChannel\n0x1c2fd164…73fd7779\nCOPY\nOpened by\n0x1212553d…2ba563d7\nCOPY\nYours in it\n197.8475 CKB\nLocked in taps and pledges\n0.0525 CKB\n\nA tap's payment is settled or released within seconds: as soon as the overlay says whether the effect fired, or after 10 seconds without an answer. A pledge stays locked until its goal ends. If the streamer's node stopped answering altogether"
+    },
+    {
+      "name": "nothing runs off the side",
+      "ok": true,
+      "detail": "{\"overflow\":0}"
+    },
+    {
+      "name": "the balance and the deposit came back to the wallet's address",
+      "ok": true,
+      "detail": "{\"back\":\"29779499462\",\"expectedAbout\":\"29779500000\"}"
+    },
+    {
+      "name": "the hub has no channel left with this wallet",
+      "ok": true
+    },
+    {
+      "name": "the browser blocked nothing and no page threw",
+      "ok": true,
+      "detail": "{\"consoleProblems\":[],\"refusedWhileProxyDown\":1}"
+    },
+    {
+      "name": "the agent logged no charged-without-fire and no fire-without-charge",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": true,
+  "durationMs": 131064
+}

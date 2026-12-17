@@ -1,0 +1,70 @@
+{
+  "startedAt": "2026-12-17T01:14:23.310Z",
+  "chain": "devnet",
+  "checks": [
+    {
+      "name": "before: the hub can route to the streamer over its own channel (a dry run)",
+      "ok": true
+    },
+    {
+      "name": "the streamer refused a payment of half what its invoice asks",
+      "ok": true,
+      "detail": {
+        "status": "Failed",
+        "error": "FinalIncorrectTlcAmount"
+      }
+    },
+    {
+      "name": "after it, the hub's dry run to the streamer finds no route, though its channel is ready and funded",
+      "ok": true,
+      "detail": {
+        "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+        "hubSide": [
+          "34300000000"
+        ]
+      }
+    },
+    {
+      "name": "the relay's check found it twice and dropped the streamer's node",
+      "ok": true,
+      "detail": {
+        "first": "failing",
+        "second": "reset",
+        "stats": {
+          "routeFailures": 2,
+          "routeResets": 1
+        }
+      }
+    },
+    {
+      "name": "the streamer's node dialled back and the channel is ready again (507 ms)",
+      "ok": true
+    },
+    {
+      "name": "the hub can route to the streamer again: fnn forgot the channel's history when it came back up",
+      "ok": true,
+      "detail": {
+        "after": "ok"
+      }
+    },
+    {
+      "name": "and a real payment from the hub to the streamer went through",
+      "ok": true,
+      "detail": {
+        "status": "Success",
+        "error": null,
+        "ms": 259
+      }
+    }
+  ],
+  "timings": {
+    "backMs": 507,
+    "paymentMs": 259
+  },
+  "errors": {
+    "refused": "FinalIncorrectTlcAmount",
+    "dryRunAfter": "send_payment: Send payment error: Failed to build route, PathFind error: no path found"
+  },
+  "durationMs": 1062,
+  "pass": true
+}

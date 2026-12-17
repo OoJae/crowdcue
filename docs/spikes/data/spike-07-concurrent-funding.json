@@ -1,0 +1,369 @@
+{
+  "spike": 7,
+  "date": "2026-12-13T19:33:36.412Z",
+  "network": "local devnet (tools/devnet), fnn 0.10.1 hub, fiber-js 0.10.1 viewers in headless Chromium",
+  "fundingCkb": 500,
+  "hubFloat": {
+    "requestedSplit": 40,
+    "hubCellsBefore": 2,
+    "hubCellsAtStart": 42
+  },
+  "hubFundFailuresDuringRun": 0,
+  "slots": {
+    "mode": "slots",
+    "viewers": 10,
+    "ready": 10,
+    "wallMs": 12165.913375,
+    "sharedInputCells": 0,
+    "openMs": {
+      "n": 10,
+      "p50": 1481.0764159999999,
+      "p95": 2015.7785000000022,
+      "max": 2015.7785000000022,
+      "min": 1293.3649999999998
+    },
+    "submitToReadyMs": {
+      "n": 10,
+      "p50": 9559.865083,
+      "p95": 10660.850833,
+      "max": 10660.850833,
+      "min": 8152.646917000002
+    },
+    "totalMs": {
+      "n": 10,
+      "p50": 11105.840959,
+      "p95": 12123.50175,
+      "max": 12123.50175,
+      "min": 10042.353000000001
+    },
+    "errors": [],
+    "results": [
+      {
+        "viewer": 0,
+        "openMs": 1481.0764159999999,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x0",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x1"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 9618.033040999999,
+        "totalMs": 11152.881958,
+        "ready": true
+      },
+      {
+        "viewer": 1,
+        "openMs": 1594.402916000001,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x1",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x8"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 8489.607499999998,
+        "totalMs": 10102.060000000001,
+        "ready": true
+      },
+      {
+        "viewer": 2,
+        "openMs": 1530.8790000000008,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x2",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x7"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 9559.865083,
+        "totalMs": 11119.967625000001,
+        "ready": true
+      },
+      {
+        "viewer": 3,
+        "openMs": 1444.2835419999992,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x3",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x6"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 10660.850833,
+        "totalMs": 12123.50175,
+        "ready": true
+      },
+      {
+        "viewer": 4,
+        "openMs": 1293.3649999999998,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x4",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x4"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 8717.236875,
+        "totalMs": 10061.67325,
+        "ready": true
+      },
+      {
+        "viewer": 5,
+        "openMs": 1378.6563750000005,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x5",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x2"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 8642.663542000002,
+        "totalMs": 10042.353000000001,
+        "ready": true
+      },
+      {
+        "viewer": 6,
+        "openMs": 1553.661791999999,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x6",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x5"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 8482.8405,
+        "totalMs": 10057.459667,
+        "ready": true
+      },
+      {
+        "viewer": 7,
+        "openMs": 1347.2087090000005,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x7",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x0"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 9731.694375000001,
+        "totalMs": 11105.840959,
+        "ready": true
+      },
+      {
+        "viewer": 8,
+        "openMs": 1398.9747499999994,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x8",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x3"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 9700.809709,
+        "totalMs": 11107.968291000001,
+        "ready": true
+      },
+      {
+        "viewer": 9,
+        "openMs": 2015.7785000000022,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0x9",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x9"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 8152.646917000002,
+        "totalMs": 10175.923625000001,
+        "ready": true
+      }
+    ]
+  },
+  "shared": {
+    "mode": "shared",
+    "viewers": 10,
+    "ready": 2,
+    "wallMs": 125542.24395900001,
+    "sharedInputCells": 1,
+    "openMs": {
+      "n": 10,
+      "p50": 3934.2611249999973,
+      "p95": 4537.198958000001,
+      "max": 4537.198958000001,
+      "min": 2843.5920839999962
+    },
+    "submitToReadyMs": {
+      "n": 2,
+      "p50": 12053.236499999999,
+      "p95": 12053.236499999999,
+      "max": 12053.236499999999,
+      "min": 10225.368875
+    },
+    "totalMs": {
+      "n": 2,
+      "p50": 15236.542041,
+      "p95": 15236.542041,
+      "max": 15236.542041,
+      "min": 14782.133042000001
+    },
+    "errors": [
+      "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+    ],
+    "results": [
+      {
+        "viewer": 0,
+        "openMs": 3943.5085000000036,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0xe"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "ready": false,
+        "error": "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+      },
+      {
+        "viewer": 1,
+        "openMs": 4075.6218329999974,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x11"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "ready": false,
+        "error": "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+      },
+      {
+        "viewer": 2,
+        "openMs": 4534.039666999997,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xb",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x13"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 10225.368875,
+        "totalMs": 14782.133042000001,
+        "ready": true
+      },
+      {
+        "viewer": 3,
+        "openMs": 2843.5920839999962,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0xd"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "ready": false,
+        "error": "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+      },
+      {
+        "viewer": 4,
+        "openMs": 4537.198958000001,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x12"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "ready": false,
+        "error": "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+      },
+      {
+        "viewer": 5,
+        "openMs": 3380.4882910000015,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0xc"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "ready": false,
+        "error": "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+      },
+      {
+        "viewer": 6,
+        "openMs": 3889.6529999999984,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0xf"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "ready": false,
+        "error": "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+      },
+      {
+        "viewer": 7,
+        "openMs": 3934.2611249999973,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0x10"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "ready": false,
+        "error": "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+      },
+      {
+        "viewer": 8,
+        "openMs": 3523.708915999996,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0xa"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "ready": false,
+        "error": "timed out waiting for channel ready with 028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d"
+      },
+      {
+        "viewer": 9,
+        "openMs": 3151.9922499999957,
+        "inputs": [
+          "0x75feedbba644e26c4cd8ae45904321cc02dcd4b9351524749287b7f615aa1587:0xa",
+          "0x1e398b4c91ba092754a637d459b7bdfbc1ec8ad5062061559685b6207ef12981:0xb"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 12053.236499999999,
+        "totalMs": 15236.542041,
+        "ready": true
+      }
+    ]
+  },
+  "hubPendingChannelsAfter": 26
+}

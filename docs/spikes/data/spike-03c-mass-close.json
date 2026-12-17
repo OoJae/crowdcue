@@ -1,0 +1,49 @@
+{
+  "spike": "3c",
+  "date": "2026-12-13T19:49:39Z",
+  "network": "local devnet (1 block/s; commitment_delay_epoch = 1 epoch = 10 blocks)",
+  "orphanedViewerChannels": 14,
+  "note": "Channels left open on H by spike 7 (viewer contexts closed, IndexedDB gone). Data rebuilt from .devnet/logs/run-spike3c.out: the script crashed at the final sweep, after both batches.",
+  "batchA_oneFeeCell": {
+    "channels": 7,
+    "wCellsAtStart": 1,
+    "expectedCkb": 3500,
+    "settledCkb": 3499.99992335,
+    "settled": 7,
+    "msToFirst": 20687.595999999998,
+    "msToAll": 41895.456834,
+    "settleMs": {
+      "n": 7,
+      "p50": 31810.804083999996,
+      "p95": 41895.456834,
+      "max": 41895.456834,
+      "min": 20687.595999999998
+    },
+    "blocksToAll": 39,
+    "notEnoughCapacityLines": 112
+  },
+  "batchB_splitFloat": {
+    "channels": 7,
+    "wCellsAtStart": 21,
+    "expectedCkb": 3500,
+    "settledCkb": 3499.99994505,
+    "settled": 7,
+    "msToFirst": 16732.982583999998,
+    "msToAll": 16732.984459,
+    "settleMs": {
+      "n": 7,
+      "p50": 16732.98425000001,
+      "p95": 16732.984459,
+      "max": 16732.984459,
+      "min": 16732.982583999998
+    },
+    "blocksToAll": 16,
+    "notEnoughCapacityLines": 0,
+    "float": 20
+  },
+  "finalSweep": {
+    "status": "failed",
+    "error": "CCC TransactionFailedToResolve: Resolve failed Unknown(OutPoint(0xc300299b\u2026:0)). The sweep picked a W cell that W's own settlement txs had just spent as a fee input; the indexer still listed it as live.",
+    "lesson": "the sweep job must spend only settlement outputs, never W's fee cells, and must re-check liveness"
+  }
+}

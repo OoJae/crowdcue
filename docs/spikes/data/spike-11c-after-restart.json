@@ -1,0 +1,267 @@
+{
+  "spike": "11c (after restart)",
+  "note": "The host rebooted at about 11:22 UTC on 2026-12-14 with the effect held 15.4 h; every node was down through both TLC expiries.",
+  "hashPrefix": "0x83eaa02cc0",
+  "hash": "0x83eaa02cc094039e58e3e00bba8bcc88d4aa77f74e947cc1e58fc9eb62f503dd",
+  "restartedAt": "2026-12-15T07:48:04.997Z",
+  "ended": "2026-12-15T08:07:35.887Z",
+  "tlcsAtRestart": {
+    "vh": {
+      "channelId": "0x609b59dbf67054baf8b82f41f596546b82cf32b63f1695cbbad81a319e08f4eb",
+      "hash": "0x83eaa02cc094039e58e3e00bba8bcc88d4aa77f74e947cc1e58fc9eb62f503dd",
+      "expiry": 1797273247318,
+      "status": {
+        "Outbound": "Committed"
+      }
+    },
+    "hs": {
+      "channelId": "0x77eec6096539e8b66650fa6b256b9e4cd955467a35fcdc1de86c866b58f56828",
+      "hash": "0x83eaa02cc094039e58e3e00bba8bcc88d4aa77f74e947cc1e58fc9eb62f503dd",
+      "expiry": 1797258847318,
+      "status": {
+        "Inbound": "Committed"
+      }
+    }
+  },
+  "channels": {
+    "vh": "0x609b59dbf67054baf8b82f41f596546b82cf32b63f1695cbbad81a319e08f4eb",
+    "hs": "0x77eec6096539e8b66650fa6b256b9e4cd955467a35fcdc1de86c866b58f56828"
+  },
+  "changes": [
+    {
+      "at": "2026-12-15T07:48:05.001Z",
+      "minutes": 0,
+      "invoice": "Received",
+      "payment": "Inflight",
+      "paymentError": null,
+      "vhTlc": {
+        "Outbound": "Committed"
+      },
+      "hsTlcAtS": {
+        "Inbound": "Committed"
+      },
+      "hsTlcAtH": {
+        "Outbound": "Committed"
+      },
+      "vhChannelAtV": {
+        "state_name": "ChannelReady"
+      },
+      "vhChannelAtH": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannelAtH": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannelAtS": {
+        "state_name": "ChannelReady"
+      },
+      "vhBalanceAtV": {
+        "local": 681.75749999,
+        "remote": 218.24250001
+      },
+      "hsBalanceAtS": {
+        "local": 132.82,
+        "remote": 767.18
+      }
+    },
+    {
+      "at": "2026-12-15T07:48:35.012Z",
+      "minutes": 0.5,
+      "invoice": "Received",
+      "payment": "Inflight",
+      "paymentError": null,
+      "vhTlc": {
+        "Outbound": "RemoteRemoved"
+      },
+      "hsTlcAtS": null,
+      "hsTlcAtH": null,
+      "vhChannelAtV": {
+        "state_name": "Closed",
+        "state_flags": "UNCOOPERATIVE_LOCAL|WAITING_ONCHAIN_SETTLEMENT"
+      },
+      "vhChannelAtH": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannelAtH": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannelAtS": {
+        "state_name": "ChannelReady"
+      },
+      "vhBalanceAtV": {
+        "local": 681.75749999,
+        "remote": 218.24250001
+      },
+      "hsBalanceAtS": {
+        "local": 132.82,
+        "remote": 767.18
+      }
+    },
+    {
+      "at": "2026-12-15T07:49:05.025Z",
+      "minutes": 1,
+      "invoice": "Received",
+      "payment": "Inflight",
+      "paymentError": null,
+      "vhTlc": {
+        "Outbound": "RemoteRemoved"
+      },
+      "hsTlcAtS": null,
+      "hsTlcAtH": null,
+      "vhChannelAtV": {
+        "state_name": "Closed",
+        "state_flags": "UNCOOPERATIVE_LOCAL|WAITING_ONCHAIN_SETTLEMENT"
+      },
+      "vhChannelAtH": {
+        "state_name": "ShuttingDown",
+        "state_flags": "WAITING_COMMITMENT_CONFIRMATION"
+      },
+      "hsChannelAtH": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannelAtS": {
+        "state_name": "ChannelReady"
+      },
+      "vhBalanceAtV": {
+        "local": 681.75749999,
+        "remote": 218.24250001
+      },
+      "hsBalanceAtS": {
+        "local": 132.82,
+        "remote": 767.18
+      }
+    },
+    {
+      "at": "2026-12-15T07:49:35.050Z",
+      "minutes": 1.5,
+      "invoice": "Received",
+      "payment": "Failed",
+      "paymentError": "ExpiryTooSoon",
+      "vhTlc": {
+        "Outbound": "RemoteRemoved"
+      },
+      "hsTlcAtS": null,
+      "hsTlcAtH": null,
+      "vhChannelAtV": {
+        "state_name": "Closed",
+        "state_flags": "UNCOOPERATIVE_LOCAL|WAITING_ONCHAIN_SETTLEMENT"
+      },
+      "vhChannelAtH": {
+        "state_name": "ShuttingDown",
+        "state_flags": "WAITING_COMMITMENT_CONFIRMATION"
+      },
+      "hsChannelAtH": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannelAtS": {
+        "state_name": "ChannelReady"
+      },
+      "vhBalanceAtV": {
+        "local": 681.75749999,
+        "remote": 218.24250001
+      },
+      "hsBalanceAtS": {
+        "local": 132.82,
+        "remote": 767.18
+      }
+    },
+    {
+      "at": "2026-12-15T07:52:35.204Z",
+      "minutes": 4.5,
+      "invoice": "Received",
+      "payment": "Failed",
+      "paymentError": "ExpiryTooSoon",
+      "vhTlc": {
+        "Outbound": "RemoteRemoved"
+      },
+      "hsTlcAtS": null,
+      "hsTlcAtH": null,
+      "vhChannelAtV": {
+        "state_name": "Closed",
+        "state_flags": "UNCOOPERATIVE_LOCAL"
+      },
+      "vhChannelAtH": {
+        "state_name": "Closed",
+        "state_flags": "UNCOOPERATIVE_REMOTE|WAITING_ONCHAIN_SETTLEMENT"
+      },
+      "hsChannelAtH": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannelAtS": {
+        "state_name": "ChannelReady"
+      },
+      "vhBalanceAtV": {
+        "local": 681.75749999,
+        "remote": 218.24250001
+      },
+      "hsBalanceAtS": {
+        "local": 132.82,
+        "remote": 767.18
+      }
+    },
+    {
+      "at": "2026-12-15T07:57:35.422Z",
+      "minutes": 9.5,
+      "invoice": "Received",
+      "payment": "Failed",
+      "paymentError": "ExpiryTooSoon",
+      "vhTlc": {
+        "Outbound": "RemoteRemoved"
+      },
+      "hsTlcAtS": null,
+      "hsTlcAtH": null,
+      "vhChannelAtV": {
+        "state_name": "Closed",
+        "state_flags": "UNCOOPERATIVE_LOCAL"
+      },
+      "vhChannelAtH": {
+        "state_name": "Closed",
+        "state_flags": "UNCOOPERATIVE_REMOTE"
+      },
+      "hsChannelAtH": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannelAtS": {
+        "state_name": "ChannelReady"
+      },
+      "vhBalanceAtV": {
+        "local": 681.75749999,
+        "remote": 218.24250001
+      },
+      "hsBalanceAtS": {
+        "local": 132.82,
+        "remote": 767.18
+      }
+    }
+  ],
+  "onChain": {
+    "note": "Read back from devnet A's CKB node after the run. Amounts in CKB, fees in shannons.",
+    "vBeforeRestart": {
+      "localBalance": 681.75749999,
+      "offeredTlc": 0.0105,
+      "note": "H had already failed the TLC back off-chain (Outbound RemoteRemoved), so V's local balance includes it; the commitment V broadcast still carried it as an output."
+    },
+    "forceClose": {
+      "tx": "0xa2ede8e0651176c11f98bab6ea834d28a29ca75d570bb0afebb91e053cd6af8f",
+      "block": 56204,
+      "by": "V",
+      "commitmentCell": 1099.99999543,
+      "feeShannons": 457
+    },
+    "tlcClaim": {
+      "tx": "0xe1f4ead02c0a77925fd5a07eff1183c97e6b6078ce50724084502f430443a42e",
+      "block": 56215,
+      "toV": 0.01049118,
+      "feeShannons": 882
+    },
+    "vSettlement": {
+      "tx": "0xb5abde1845462188e4e0440eb7706b076b4ea19f3f034632ac5a943dfcfd5f15",
+      "block": 56219,
+      "toV": 781.74699214,
+      "leftForH": 318.24249544,
+      "feeShannons": 785
+    },
+    "vNet": 781.75748332,
+    "vNetCheck": "681.75749999 local + 100 reserve - (882 + 785) shannons = 781.75748332"
+  }
+}

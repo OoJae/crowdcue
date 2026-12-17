@@ -1,0 +1,107 @@
+{
+  "spike": 3,
+  "date": "2026-12-13T19:21:38.859Z",
+  "network": "local devnet (tools/devnet; ckb 0.202.0, fnn 0.10.1 release, fiber-js 0.10.1 in headless Chromium)",
+  "baseline": {
+    "viewer": "browser1",
+    "channelId": "0x5b4ac0502ddbfa3442c864cbb06b641d04533397b040b059eb33181ac080d6f0",
+    "browserPeerMs": 214,
+    "watchtowerLogCreateLines": {
+      "before": 0,
+      "after": 0
+    },
+    "fundingCkb": 500,
+    "paymentsCkb": 31.5,
+    "bLocalAtCloseCkb": 368.5,
+    "walletCkb": {
+      "start": 100142,
+      "afterOpen": 99641.99999536,
+      "afterSweep": 100110.49998441
+    },
+    "forceClose": {
+      "atBlock": 905,
+      "msToFirstWatchtowerSettlement": 19047,
+      "msToSettled": 19047,
+      "elapsedMs": 37449
+    },
+    "watchtowerSettledCkb": 468.49998905,
+    "sweep": {
+      "txHash": "0x450ebe2aaf59f0494673c020b1402f1f191adc8abbd36a46d36f030105b18427",
+      "feeCkb": 4.64e-06
+    },
+    "endToEndLossCkb": 1.559e-05,
+    "recovered": true,
+    "extra": null,
+    "browserWarnings": [
+      "WARN crates/fiber-lib/src/fiber/gossip.rs:4228 Malicious gossip peer found Pubkey(028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d): PolicyRejectedMessage color: white; padding: 0 3p",
+      "WARN crates/fiber-lib/src/fiber/gossip.rs:1095 Active sync response from peer Pubkey(028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d) rejected: PolicyRejectedMessage color: white; p",
+      "ERROR crates/fiber-lib/src/ckb/actor.rs:356 [ckb] transaction Byte32(0x5fcefde50c7321dcd8507f484319db5949aa5680323bf752e528cac8101ef0a5) conflicts with one in the pool: Rpc(Error { code: ServerError(-",
+      "ERROR crates/fiber-lib/src/fiber/in_flight_ckb_tx_actor.rs:379 failed to send tx Hash256(0x5fcefde50c7321dcd8507f484319db5949aa5680323bf752e528cac8101ef0a5) because of rpc error: jsonrpc error: `Serve",
+      "WARN crates/fiber-lib/src/ckb/actor.rs:344 [ckb] transaction Byte32(0x5fcefde50c7321dcd8507f484319db5949aa5680323bf752e528cac8101ef0a5) already in pool color: white; padding: 0 3px; background: orange"
+    ]
+  },
+  "watchtowerDownAtStart": {
+    "started": true,
+    "ms": 588
+  },
+  "watchtowerRestartedDuringSession": {
+    "viewer": "browser3",
+    "channelId": "0x353620a974539a1141049a8cfc7ed778e59deaed6ecdd017db8c42c9ccec2abf",
+    "browserPeerMs": 207,
+    "watchtowerLogCreateLines": {
+      "before": 0,
+      "after": 0
+    },
+    "fundingCkb": 500,
+    "paymentsCkb": 10.5,
+    "bLocalAtCloseCkb": 368.5,
+    "walletCkb": {
+      "start": 100142,
+      "afterOpen": 99641.99999536,
+      "afterSweep": 99641.99999536
+    },
+    "forceClose": {
+      "atBlock": 967,
+      "msToFirstWatchtowerSettlement": null,
+      "msToSettled": null,
+      "elapsedMs": 600272
+    },
+    "watchtowerSettledCkb": 0,
+    "sweep": null,
+    "endToEndLossCkb": 489.50000464,
+    "recovered": false,
+    "extra": {
+      "paymentsAfterWatchtowerRestart": 2,
+      "forwardErrors": 16
+    },
+    "browserWarnings": [
+      "WARN crates/fiber-lib/src/fiber/gossip.rs:4228 Malicious gossip peer found Pubkey(028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d): PolicyRejectedMessage color: white; padding: 0 3p",
+      "WARN crates/fiber-lib/src/fiber/gossip.rs:1095 Active sync response from peer Pubkey(028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d) rejected: PolicyRejectedMessage color: white; p",
+      "ERROR crates/fiber-lib/src/ckb/actor.rs:356 [ckb] transaction Byte32(0x0fd40c584e2ffdcbc2d17d2023129427e54eee70b17a7753952b9ee403421773) conflicts with one in the pool: Rpc(Error { code: ServerError(-",
+      "ERROR crates/fiber-lib/src/fiber/in_flight_ckb_tx_actor.rs:379 failed to send tx Hash256(0x0fd40c584e2ffdcbc2d17d2023129427e54eee70b17a7753952b9ee403421773) because of rpc error: jsonrpc error: `Serve",
+      "WARN crates/fiber-lib/src/ckb/actor.rs:344 [ckb] transaction Byte32(0x0fd40c584e2ffdcbc2d17d2023129427e54eee70b17a7753952b9ee403421773) already in pool color: white; padding: 0 3px; background: orange",
+      "WARN crates/fiber-lib/src/fiber/gossip.rs:4228 Malicious gossip peer found Pubkey(028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d): PolicyRejectedMessage color: white; padding: 0 3p",
+      "WARN crates/fiber-lib/src/fiber/gossip.rs:1095 Active sync response from peer Pubkey(028bcf6c930a00e185f8294cbe4a317f86cfbe6cb73d8ab1c5d0302ba10b83115d) rejected: PolicyRejectedMessage color: white; p",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to update pending remote settlement: The background task closed WebSocket Closed: code: 1000, reason: ; ",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to update revocation: The background task closed WebSocket Closed: code: 1000, reason: ; restart require",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to update local settlement: The background task closed WebSocket Closed: code: 1000, reason: ; restart r",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to create preimage: The background task closed WebSocket Closed: code: 1000, reason: ; restart required ",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to update local settlement: The background task closed WebSocket Closed: code: 1000, reason: ; restart r"
+    ],
+    "onChainAfterTimeout": {
+      "note": "traced by hand after the run (tools: ckb get_transaction / indexer get_transactions)",
+      "commitmentTx": "0x8f16fc134a53d7592901806d53c4f8381bf5092e661bccdfd2349eaf56fe46be",
+      "commitmentBlock": 970,
+      "commitmentCellCkb": 599.99999543,
+      "hubPartialSettlementTx": "0xa9fd11023f7207a7cb68801e77d6639a21aeac117d3fcc46b4431d2ea5960974",
+      "hubPartialSettlementBlock": 983,
+      "hubTookCkb": 131.5,
+      "viewerShareLeftInCommitmentLockCkb": 468.49999543,
+      "viewerShareCellLiveAtBlock": 1552,
+      "watchtowerLog": "'Cannot recover settlement snapshot for channel 0x3536\u2026' every PeriodicCheck (actor.rs:592): W's stored remote settlement data predates the 2 payments made after its restart, so it does not match the commitment H broadcast",
+      "paymentsCkbTotal": 31.5,
+      "stuckCkb": 468.5
+    },
+    "endToEndLossCkbNote": "endToEndLossCkb counts the 21 CKB of the two post-restart payments as loss; the stuck amount is 468.5 CKB"
+  }
+}

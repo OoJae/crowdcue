@@ -1,0 +1,5020 @@
+{
+ "run": "load",
+ "profile": "real",
+ "chain": "devnet",
+ "startedAt": "2026-12-15T20:25:33.444Z",
+ "host": {
+  "cpus": 10,
+  "cpuModel": "Apple M5",
+  "ramGb": 16,
+  "platform": "darwin",
+  "note": "every node, the relay and the agents on this one machine: loopback latencies, no WAN"
+ },
+ "setup": {
+  "viewers": 10,
+  "streamers": 2,
+  "viewersPerStreamer": 5,
+  "channel": "100000000000",
+  "opened": 10,
+  "effects": [
+   {
+    "id": "wave",
+    "price": "10000000",
+    "target": "vts.hotkey"
+   },
+   {
+    "id": "blush",
+    "price": "15000000",
+    "target": "vts.hotkey"
+   },
+   {
+    "id": "spin",
+    "price": "20000000",
+    "target": "vts.hotkey"
+   },
+   {
+    "id": "cheer",
+    "price": "5000000",
+    "target": "overlay.alert"
+   }
+  ],
+  "relayLimits": {
+   "perAddress": "raised: every simulated viewer shares this machine's address"
+  },
+  "agentLimits": {},
+  "fnn": "fnn Fiber v0.10.1 (d9b6bbd 2026-11-14)"
+ },
+ "phases": {
+  "warmup": {
+   "taps": 10,
+   "outcomes": {
+    "fired": 10
+   },
+   "fired": 10,
+   "capped": 0,
+   "letThrough": 10,
+   "successRate": 1,
+   "unfinished": 0,
+   "held": 10,
+   "heldRate": 1,
+   "tapToHeld": {
+    "n": 10,
+    "min": 25,
+    "p50": 59,
+    "p90": 78,
+    "p95": 80,
+    "p99": 82,
+    "max": 82,
+    "mean": 58
+   },
+   "tapToInFlight": {
+    "n": 10,
+    "min": 13,
+    "p50": 16,
+    "p90": 20,
+    "p95": 20,
+    "p99": 20,
+    "max": 20,
+    "mean": 16
+   },
+   "heldPerSecond": 28.17,
+   "tapToFired": {
+    "n": 10,
+    "min": 132,
+    "p50": 141,
+    "p90": 355,
+    "p95": 355,
+    "p99": 355,
+    "max": 355,
+    "mean": 202
+   },
+   "tapToScreen": {
+    "n": 10,
+    "min": 29,
+    "p50": 76,
+    "p90": 298,
+    "p95": 309,
+    "p99": 318,
+    "max": 320,
+    "mean": 136
+   },
+   "parts": {
+    "invoice": {
+     "p50": 12,
+     "p95": 15
+    },
+    "toStreamer": {
+     "p50": 50,
+     "p95": 67
+    },
+    "queue": {
+     "p50": 0,
+     "p95": 223
+    },
+    "overlay": {
+     "p50": 11,
+     "p95": 29
+    },
+    "settle": {
+     "p50": 8,
+     "p95": 21
+    },
+    "receipt": {
+     "p50": 54,
+     "p95": 91
+    }
+   },
+   "firedPerSecond": 28.17,
+   "durationMs": 355
+  },
+  "steady": {
+   "taps": 133,
+   "outcomes": {
+    "fired": 133
+   },
+   "fired": 133,
+   "capped": 0,
+   "letThrough": 133,
+   "successRate": 1,
+   "unfinished": 0,
+   "held": 133,
+   "heldRate": 1,
+   "tapToHeld": {
+    "n": 133,
+    "min": 9,
+    "p50": 18,
+    "p90": 39,
+    "p95": 43,
+    "p99": 50,
+    "max": 61,
+    "mean": 21
+   },
+   "tapToInFlight": {
+    "n": 133,
+    "min": 2,
+    "p50": 4,
+    "p90": 11,
+    "p95": 13,
+    "p99": 17,
+    "max": 26,
+    "mean": 6
+   },
+   "heldPerSecond": 6.58,
+   "tapToFired": {
+    "n": 133,
+    "min": 53,
+    "p50": 61,
+    "p90": 266,
+    "p95": 423,
+    "p99": 577,
+    "max": 678,
+    "mean": 123
+   },
+   "tapToScreen": {
+    "n": 133,
+    "min": 14,
+    "p50": 32,
+    "p90": 228,
+    "p95": 392,
+    "p99": 549,
+    "max": 617,
+    "mean": 83
+   },
+   "parts": {
+    "invoice": {
+     "p50": 2,
+     "p95": 6
+    },
+    "toStreamer": {
+     "p50": 16,
+     "p95": 37
+    },
+    "queue": {
+     "p50": 0,
+     "p95": 371
+    },
+    "overlay": {
+     "p50": 5,
+     "p95": 10
+    },
+    "settle": {
+     "p50": 4,
+     "p95": 7
+    },
+    "receipt": {
+     "p50": 33,
+     "p95": 63
+    }
+   },
+   "firedPerSecond": 6.58,
+   "durationMs": 20220
+  },
+  "burst-1": {
+   "taps": 10,
+   "outcomes": {
+    "fired": 10
+   },
+   "fired": 10,
+   "capped": 0,
+   "letThrough": 10,
+   "successRate": 1,
+   "unfinished": 0,
+   "held": 10,
+   "heldRate": 1,
+   "tapToHeld": {
+    "n": 10,
+    "min": 32,
+    "p50": 65,
+    "p90": 79,
+    "p95": 79,
+    "p99": 79,
+    "max": 79,
+    "mean": 61
+   },
+   "tapToInFlight": {
+    "n": 10,
+    "min": 12,
+    "p50": 17,
+    "p90": 17,
+    "p95": 19,
+    "p99": 21,
+    "max": 21,
+    "mean": 16
+   },
+   "heldPerSecond": 17.86,
+   "tapToFired": {
+    "n": 10,
+    "min": 138,
+    "p50": 189,
+    "p90": 372,
+    "p95": 466,
+    "p99": 541,
+    "max": 560,
+    "mean": 241
+   },
+   "tapToScreen": {
+    "n": 10,
+    "min": 41,
+    "p50": 97,
+    "p90": 324,
+    "p95": 430,
+    "p99": 516,
+    "max": 537,
+    "mean": 169
+   },
+   "parts": {
+    "invoice": {
+     "p50": 9,
+     "p95": 13
+    },
+    "toStreamer": {
+     "p50": 56,
+     "p95": 69
+    },
+    "queue": {
+     "p50": 0,
+     "p95": 351
+    },
+    "overlay": {
+     "p50": 13,
+     "p95": 49
+    },
+    "settle": {
+     "p50": 14,
+     "p95": 30
+    },
+    "receipt": {
+     "p50": 58,
+     "p95": 96
+    }
+   },
+   "firedPerSecond": 17.86,
+   "durationMs": 560
+  },
+  "burst-3": {
+   "taps": 30,
+   "outcomes": {
+    "fired": 30
+   },
+   "fired": 30,
+   "capped": 0,
+   "letThrough": 30,
+   "successRate": 1,
+   "unfinished": 0,
+   "held": 30,
+   "heldRate": 1,
+   "tapToHeld": {
+    "n": 30,
+    "min": 34,
+    "p50": 149,
+    "p90": 207,
+    "p95": 221,
+    "p99": 232,
+    "max": 232,
+    "mean": 134
+   },
+   "tapToInFlight": {
+    "n": 30,
+    "min": 16,
+    "p50": 41,
+    "p90": 114,
+    "p95": 130,
+    "p99": 130,
+    "max": 130,
+    "mean": 53
+   },
+   "heldPerSecond": 10.41,
+   "tapToFired": {
+    "n": 30,
+    "min": 155,
+    "p50": 1099,
+    "p90": 2609,
+    "p95": 2756,
+    "p99": 2876,
+    "max": 2883,
+    "mean": 1232
+   },
+   "tapToScreen": {
+    "n": 30,
+    "min": 55,
+    "p50": 1054,
+    "p90": 2544,
+    "p95": 2687,
+    "p99": 2804,
+    "max": 2807,
+    "mean": 1165
+   },
+   "parts": {
+    "invoice": {
+     "p50": 25,
+     "p95": 84
+    },
+    "toStreamer": {
+     "p50": 114,
+     "p95": 147
+    },
+    "queue": {
+     "p50": 900,
+     "p95": 2461
+    },
+    "overlay": {
+     "p50": 8,
+     "p95": 35
+    },
+    "settle": {
+     "p50": 8,
+     "p95": 18
+    },
+    "receipt": {
+     "p50": 57,
+     "p95": 96
+    }
+   },
+   "firedPerSecond": 10.41,
+   "durationMs": 2883
+  }
+ },
+ "overall": {
+  "taps": 173,
+  "outcomes": {
+   "fired": 173
+  },
+  "fired": 173,
+  "capped": 0,
+  "letThrough": 173,
+  "successRate": 1,
+  "unfinished": 0,
+  "held": 173,
+  "heldRate": 1,
+  "tapToHeld": {
+   "n": 173,
+   "min": 9,
+   "p50": 23,
+   "p90": 135,
+   "p95": 154,
+   "p99": 214,
+   "max": 232,
+   "mean": 43
+  },
+  "tapToInFlight": {
+   "n": 173,
+   "min": 2,
+   "p50": 6,
+   "p90": 31,
+   "p95": 57,
+   "p99": 130,
+   "max": 130,
+   "mean": 15
+  },
+  "heldPerSecond": 5.14,
+  "tapToFired": {
+   "n": 173,
+   "min": 53,
+   "p50": 105,
+   "p90": 800,
+   "p95": 1848,
+   "p99": 2695,
+   "max": 2883,
+   "mean": 322
+  },
+  "tapToScreen": {
+   "n": 173,
+   "min": 14,
+   "p50": 41,
+   "p90": 758,
+   "p95": 1803,
+   "p99": 2623,
+   "max": 2807,
+   "mean": 275
+  },
+  "parts": {
+   "invoice": {
+    "p50": 2,
+    "p95": 39
+   },
+   "toStreamer": {
+    "p50": 20,
+    "p95": 123
+   },
+   "queue": {
+    "p50": 0,
+    "p95": 1640
+   },
+   "overlay": {
+    "p50": 5,
+    "p95": 22
+   },
+   "settle": {
+    "p50": 4,
+    "p95": 15
+   },
+   "receipt": {
+    "p50": 34,
+    "p95": 74
+   }
+  },
+  "firedPerSecond": 5.14,
+  "durationMs": 33671
+ },
+ "hub": [
+  {
+   "t": 1012,
+   "cpu": 41.6,
+   "rssMb": 70,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 2020,
+   "cpu": 7.9,
+   "rssMb": 70,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 3026,
+   "cpu": 7,
+   "rssMb": 70,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 4030,
+   "cpu": 26.9,
+   "rssMb": 73,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 5036,
+   "cpu": 14.9,
+   "rssMb": 75,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 6043,
+   "cpu": 26.8,
+   "rssMb": 79,
+   "tlcs": 5,
+   "channels": 36
+  },
+  {
+   "t": 7050,
+   "cpu": 33.8,
+   "rssMb": 86,
+   "tlcs": 7,
+   "channels": 36
+  },
+  {
+   "t": 8063,
+   "cpu": 23.7,
+   "rssMb": 75,
+   "tlcs": 7,
+   "channels": 36
+  },
+  {
+   "t": 9069,
+   "cpu": 18.9,
+   "rssMb": 77,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 10075,
+   "cpu": 27.8,
+   "rssMb": 97,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 11081,
+   "cpu": 26.8,
+   "rssMb": 104,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 12086,
+   "cpu": 32.8,
+   "rssMb": 107,
+   "tlcs": 4,
+   "channels": 36
+  },
+  {
+   "t": 13102,
+   "cpu": 30.5,
+   "rssMb": 108,
+   "tlcs": 7,
+   "channels": 36
+  },
+  {
+   "t": 14108,
+   "cpu": 22.9,
+   "rssMb": 108,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 15142,
+   "cpu": 16.4,
+   "rssMb": 70,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 16148,
+   "cpu": 30.8,
+   "rssMb": 75,
+   "tlcs": 8,
+   "channels": 36
+  },
+  {
+   "t": 17155,
+   "cpu": 29.8,
+   "rssMb": 76,
+   "tlcs": 5,
+   "channels": 36
+  },
+  {
+   "t": 18179,
+   "cpu": 29.3,
+   "rssMb": 64,
+   "tlcs": 7,
+   "channels": 36
+  },
+  {
+   "t": 19197,
+   "cpu": 34.4,
+   "rssMb": 60,
+   "tlcs": 5,
+   "channels": 36
+  },
+  {
+   "t": 20214,
+   "cpu": 17.7,
+   "rssMb": 61,
+   "tlcs": 5,
+   "channels": 36
+  },
+  {
+   "t": 21222,
+   "cpu": 26.8,
+   "rssMb": 64,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 22228,
+   "cpu": 23.9,
+   "rssMb": 67,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 23235,
+   "cpu": 37.7,
+   "rssMb": 74,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 24294,
+   "cpu": 13.2,
+   "rssMb": 66,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 25307,
+   "cpu": 6.9,
+   "rssMb": 49,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 26312,
+   "cpu": 5,
+   "rssMb": 50,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 27326,
+   "cpu": 3.9,
+   "rssMb": 50,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 28334,
+   "cpu": 5,
+   "rssMb": 40,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 29341,
+   "cpu": 41.7,
+   "rssMb": 62,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 30348,
+   "cpu": 5,
+   "rssMb": 59,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 31355,
+   "cpu": 4,
+   "rssMb": 56,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 32363,
+   "cpu": 9.9,
+   "rssMb": 75,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 33369,
+   "cpu": 5,
+   "rssMb": 76,
+   "tlcs": 3,
+   "channels": 36
+  },
+  {
+   "t": 34377,
+   "cpu": 34.7,
+   "rssMb": 89,
+   "tlcs": 55,
+   "channels": 36
+  },
+  {
+   "t": 35383,
+   "cpu": 46.7,
+   "rssMb": 88,
+   "tlcs": 31,
+   "channels": 36
+  },
+  {
+   "t": 36393,
+   "cpu": 27.7,
+   "rssMb": 85,
+   "tlcs": 15,
+   "channels": 36
+  },
+  {
+   "t": 37401,
+   "cpu": 26.8,
+   "rssMb": 77,
+   "tlcs": 3,
+   "channels": 36
+  }
+ ],
+ "perSecond": [
+  {
+   "s": 0,
+   "pressed": 10,
+   "fired": 10,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 3,
+   "pressed": 7,
+   "fired": 6,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 4,
+   "pressed": 3,
+   "fired": 4,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 5,
+   "pressed": 8,
+   "fired": 7,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 6,
+   "pressed": 12,
+   "fired": 11,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 7,
+   "pressed": 6,
+   "fired": 6,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 8,
+   "pressed": 2,
+   "fired": 3,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 9,
+   "pressed": 6,
+   "fired": 7,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 10,
+   "pressed": 8,
+   "fired": 8,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 11,
+   "pressed": 8,
+   "fired": 6,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 12,
+   "pressed": 8,
+   "fired": 10,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 13,
+   "pressed": 7,
+   "fired": 7,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 14,
+   "pressed": 3,
+   "fired": 3,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 15,
+   "pressed": 9,
+   "fired": 7,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 16,
+   "pressed": 8,
+   "fired": 9,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 17,
+   "pressed": 6,
+   "fired": 5,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 18,
+   "pressed": 4,
+   "fired": 6,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 19,
+   "pressed": 5,
+   "fired": 5,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 20,
+   "pressed": 5,
+   "fired": 5,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 21,
+   "pressed": 2,
+   "fired": 2,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 22,
+   "pressed": 14,
+   "fired": 13,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 23,
+   "pressed": 2,
+   "fired": 3,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 28,
+   "pressed": 10,
+   "fired": 7,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 29,
+   "pressed": 0,
+   "fired": 3,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 34,
+   "pressed": 30,
+   "fired": 12,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 35,
+   "pressed": 0,
+   "fired": 8,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 36,
+   "pressed": 0,
+   "fired": 8,
+   "capped": 0,
+   "other": 0
+  },
+  {
+   "s": 37,
+   "pressed": 0,
+   "fired": 2,
+   "capped": 0,
+   "other": 0
+  }
+ ],
+ "samples": [
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 9,
+   "held": 16,
+   "end": 135,
+   "hash": "0xa4a4599dac3f68cff83a377296be1d1fe108c403bcbac9cc34855759e996cc5c",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 28,
+    "firing": 28,
+    "acked": 32,
+    "settled": 40
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 10,
+   "held": 16,
+   "end": 135,
+   "hash": "0x958b899368f7df305d7996f6ef25979707f39a8c889e0ddff51101eac4085d34",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 36,
+    "firing": 36,
+    "acked": 44,
+    "settled": 49
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 8,
+   "held": 16,
+   "end": 135,
+   "hash": "0x4574b278ea2ccae0ec19663346c50748e76501b90fc31bb03e96a9bb37911a45",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 60,
+    "firing": 60,
+    "acked": 81,
+    "settled": 96
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 12,
+   "held": 19,
+   "end": 144,
+   "hash": "0x298b76b9a77499864b028b767cb117fc9dd43f859fd5c98a88062e71f4b58017",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 56,
+    "firing": 56,
+    "acked": 74,
+    "settled": 92
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 16,
+   "held": 21,
+   "end": 144,
+   "hash": "0x363e946f499d832eefd1fcf367aaafdf9b7a0ce6e1a2626a18b3c6cf7c49f692",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 68,
+    "firing": 68,
+    "acked": 104,
+    "settled": 109
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 18,
+   "held": 23,
+   "end": 358,
+   "hash": "0x521038dd4218074d2128525fa0fb22e1809bb98448697bf9c2ec952ccce19845",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 85,
+    "firing": 290,
+    "acked": 298,
+    "settled": 303
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 18,
+   "held": 23,
+   "end": 358,
+   "hash": "0x919d84e9ed173f683c1940599b32710feed4e3db36f4cafa9aab1f36b65f449b",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 81,
+    "firing": 280,
+    "acked": 286,
+    "settled": 294
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 14,
+   "held": 20,
+   "end": 144,
+   "hash": "0xcfaff50ed723ad46765836bb8b28859c021816d48fafc936974d7265947fff81",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 53,
+    "firing": 53,
+    "acked": 71,
+    "settled": 88
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 3,
+   "outcome": "fired",
+   "paying": 15,
+   "held": 19,
+   "end": 358,
+   "hash": "0xa41e7592238e4db89d5f4f6ac1b1ae198a61b49e56b9d8fd7c6be18df2f562ed",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 81,
+    "firing": 319,
+    "acked": 323,
+    "settled": 327
+   }
+  },
+  {
+   "phase": "warmup",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 4,
+   "outcome": "fired",
+   "paying": 17,
+   "held": 20,
+   "end": 144,
+   "hash": "0xbf688175d1025987864e73ed9d60459708fa8d0c0cb2b4937317f5c6e0ea62ec",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 64,
+    "firing": 64,
+    "acked": 77,
+    "settled": 100
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 3428,
+   "outcome": "fired",
+   "paying": 3430,
+   "held": 3434,
+   "end": 3485,
+   "hash": "0x97768ba090f6319b05478a2d19f80e5051a33ab65a56697ed102ac84ba9990e5",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 3445,
+    "firing": 3445,
+    "acked": 3450,
+    "settled": 3454
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 3631,
+   "outcome": "fired",
+   "paying": 3635,
+   "held": 3638,
+   "end": 3691,
+   "hash": "0x99516d7c5f6d4dbe19081c98b279b8edf8d487918fdd114357fcf279a010af2d",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 3660,
+    "firing": 3660,
+    "acked": 3664,
+    "settled": 3668
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 3734,
+   "outcome": "fired",
+   "paying": 3735,
+   "held": 3738,
+   "end": 3788,
+   "hash": "0x6cdb0b27c1341bd66bccfb0614dc205048a4b3b3349756a815e0b36b603cc411",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 3749,
+    "firing": 3749,
+    "acked": 3753,
+    "settled": 3757
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 3744,
+   "outcome": "fired",
+   "paying": 3745,
+   "held": 3747,
+   "end": 3801,
+   "hash": "0x1d5bb2d4586f74aa8ac7c060c124939563a63aa1ca656c8d076d49aebbbff59e",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 3768,
+    "firing": 3768,
+    "acked": 3773,
+    "settled": 3777
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 3772,
+   "outcome": "fired",
+   "paying": 3777,
+   "held": 3782,
+   "end": 3838,
+   "hash": "0x7b62abc160226dc3671e5486907e162dedc57bcfb62ecb40e0e3fba6fb340a5a",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 3803,
+    "firing": 3803,
+    "acked": 3807,
+    "settled": 3811
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 3819,
+   "outcome": "fired",
+   "paying": 3819,
+   "held": 3821,
+   "end": 3873,
+   "hash": "0xaf4c534948a74e8829289e03993f799c8dc383b3853ca0ff6c59f37c500785c9",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 3834,
+    "firing": 3834,
+    "acked": 3838,
+    "settled": 3842
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 3979,
+   "outcome": "fired",
+   "paying": 3980,
+   "held": 3982,
+   "end": 4033,
+   "hash": "0xe71cfd69c26f2fed9e3c288caeaaa7b988da04e27442902003994abfe6e584e0",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 3990,
+    "firing": 3990,
+    "acked": 3994,
+    "settled": 3998
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 4215,
+   "outcome": "fired",
+   "paying": 4217,
+   "held": 4221,
+   "end": 4273,
+   "hash": "0xedb682d7f673344d656d408ff711f2e515b7ed87948e2c0265ff53fcf41dfcbd",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 4237,
+    "firing": 4237,
+    "acked": 4241,
+    "settled": 4245
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 4406,
+   "outcome": "fired",
+   "paying": 4408,
+   "held": 4411,
+   "end": 4464,
+   "hash": "0xc363cef0c0cd0565076100d5c96bad7ad1c7cd53e56185e962eddabe41ce39fb",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 4423,
+    "firing": 4423,
+    "acked": 4427,
+    "settled": 4431
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 4541,
+   "outcome": "fired",
+   "paying": 4543,
+   "held": 4546,
+   "end": 4597,
+   "hash": "0xb8b0436a517c64ede61000ecfee538a09ac2f0c2926653c8b2bb1e0f25f9bc91",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 4565,
+    "firing": 4565,
+    "acked": 4569,
+    "settled": 4573
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 5107,
+   "outcome": "fired",
+   "paying": 5108,
+   "held": 5110,
+   "end": 5163,
+   "hash": "0x0d0a887b8565f3ab4fb55bb887f703ac24ce8606b12a0264a9d3160018193f31",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 5121,
+    "firing": 5121,
+    "acked": 5126,
+    "settled": 5130
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 5373,
+   "outcome": "fired",
+   "paying": 5376,
+   "held": 5379,
+   "end": 5431,
+   "hash": "0xa9c7c46f3e769265ebb5d59063a47ac904d29168467e02f44268f7ae4fb2435e",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 5390,
+    "firing": 5390,
+    "acked": 5395,
+    "settled": 5399
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 5536,
+   "outcome": "fired",
+   "paying": 5538,
+   "held": 5542,
+   "end": 5643,
+   "hash": "0x2dafc1f1ebec0c4ce07be4a67c4010f7b5bd205cf691195fcbb33e4b04d6e60b",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 5577,
+    "firing": 5577,
+    "acked": 5585,
+    "settled": 5589
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 5550,
+   "outcome": "fired",
+   "paying": 5552,
+   "held": 5555,
+   "end": 5606,
+   "hash": "0x593b486ccbd4c28b0446a9cf8423e68ecbee84cce58c481945644485bfdaca51",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 5569,
+    "firing": 5569,
+    "acked": 5573,
+    "settled": 5581
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 5837,
+   "outcome": "fired",
+   "paying": 5839,
+   "held": 5841,
+   "end": 5892,
+   "hash": "0x44281d5be534a4bac60bb900d25411f7ea4d9550a1b7e384c4f4248c80081c53",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 5852,
+    "firing": 5852,
+    "acked": 5857,
+    "settled": 5861
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 5882,
+   "outcome": "fired",
+   "paying": 5883,
+   "held": 5885,
+   "end": 5940,
+   "hash": "0x117fe30cfa71a7af384ee899bffed2ec875ed2ec93037b493bbb69372301adfc",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 5892,
+    "firing": 5892,
+    "acked": 5897,
+    "settled": 5901
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 5926,
+   "outcome": "fired",
+   "paying": 5927,
+   "held": 5929,
+   "end": 5979,
+   "hash": "0x540a272aefe42b57b791e95aa62d1538d7a6efc1ccb5807c5a1ab744480c1e15",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 5936,
+    "firing": 5936,
+    "acked": 5940,
+    "settled": 5944
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 5974,
+   "outcome": "fired",
+   "paying": 5975,
+   "held": 5987,
+   "end": 6205,
+   "hash": "0xedab334aa560813d3ccbd5a56e2d3cf64c597f46c2981e01bceb7ec52d13d53d",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 5998,
+    "firing": 6142,
+    "acked": 6146,
+    "settled": 6150
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 6074,
+   "outcome": "fired",
+   "paying": 6075,
+   "held": 6077,
+   "end": 6129,
+   "hash": "0xe188ea7cea393fbc8b6542e8e0892acacb9797ac78f6803923ce07c83c1d63a8",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 6084,
+    "firing": 6084,
+    "acked": 6088,
+    "settled": 6092
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 6096,
+   "outcome": "fired",
+   "paying": 6097,
+   "held": 6099,
+   "end": 6154,
+   "hash": "0xa5e2cb4cbbd4aed5f36a1b7daca0c99f2b945402637aafae05d11c8465989616",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 6117,
+    "firing": 6117,
+    "acked": 6121,
+    "settled": 6125
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 6165,
+   "outcome": "fired",
+   "paying": 6166,
+   "held": 6168,
+   "end": 6376,
+   "hash": "0x28194f8f7f5cc2075b0b0e6b3896f6fa1ab9e299c1a0823ce9484b4e6ea2fc9f",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 6179,
+    "firing": 6337,
+    "acked": 6342,
+    "settled": 6347
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 6306,
+   "outcome": "fired",
+   "paying": 6308,
+   "held": 6311,
+   "end": 6364,
+   "hash": "0xeb9db3a58910b7e6947635eb11fc59969c1f5c91071871cab213f5e4379609cf",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 6325,
+    "firing": 6325,
+    "acked": 6330,
+    "settled": 6334
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 6610,
+   "outcome": "fired",
+   "paying": 6611,
+   "held": 6614,
+   "end": 6669,
+   "hash": "0x0a75f85eb100d2781dff576428c795ef42d20273899eebe9e28933a5df76d51d",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 6624,
+    "firing": 6624,
+    "acked": 6629,
+    "settled": 6634
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 6624,
+   "outcome": "fired",
+   "paying": 6629,
+   "held": 6640,
+   "end": 6741,
+   "hash": "0xcc8af800aa31e06140c5c122503ad963b47d90212a03b0f79db196adea1b4ad4",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 6665,
+    "firing": 6665,
+    "acked": 6669,
+    "settled": 6677
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 6629,
+   "outcome": "fired",
+   "paying": 6638,
+   "held": 6641,
+   "end": 6742,
+   "hash": "0xbbab14da233e405f51b9c63fa86eddde4ae1de574af335ed966a8841ab87ddad",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 6673,
+    "firing": 6673,
+    "acked": 6681,
+    "settled": 6686
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 6737,
+   "outcome": "fired",
+   "paying": 6739,
+   "held": 6741,
+   "end": 6791,
+   "hash": "0x2a9ba0ae852239f71d6a4a97f06a21c5df68d77b0676eed4d55d813d1fc23c8c",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 6748,
+    "firing": 6749,
+    "acked": 6753,
+    "settled": 6757
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 6777,
+   "outcome": "fired",
+   "paying": 6778,
+   "held": 6779,
+   "end": 6835,
+   "hash": "0x14cd2afd7784de2fa7773a4f14f31642a5ed64da2b1b62b2a25da5735841e216",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 6786,
+    "firing": 6786,
+    "acked": 6791,
+    "settled": 6795
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 6821,
+   "outcome": "fired",
+   "paying": 6822,
+   "held": 6824,
+   "end": 6875,
+   "hash": "0xdd38711bfbc38a916c9750e859109b5d92b38baa5522bd07d9e7d6f896e7fc88",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 6831,
+    "firing": 6831,
+    "acked": 6835,
+    "settled": 6840
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 6856,
+   "outcome": "fired",
+   "paying": 6857,
+   "held": 6859,
+   "end": 7115,
+   "hash": "0xdf92487ea42362771ba943541a633ff8e742f35952a846e51313b7274981e19f",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 6869,
+    "firing": 7071,
+    "acked": 7074,
+    "settled": 7078
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 6868,
+   "outcome": "fired",
+   "paying": 6869,
+   "held": 6871,
+   "end": 7393,
+   "hash": "0xdddc848a3be10f9bedd8b5fd8a7bad8aaafe9bbae738119c069257eee56e843e",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 6878,
+    "firing": 7323,
+    "acked": 7327,
+    "settled": 7332
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 7047,
+   "outcome": "fired",
+   "paying": 7048,
+   "held": 7051,
+   "end": 7626,
+   "hash": "0x3e7da831db34bc1ee38e1a284c5e86b82eb4b2d69223f3c80b2afbec034cfbe7",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 7060,
+    "firing": 7572,
+    "acked": 7576,
+    "settled": 7580
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 7208,
+   "outcome": "fired",
+   "paying": 7209,
+   "held": 7212,
+   "end": 7263,
+   "hash": "0xfd44ab937423b37f3724826c84bdc3fd9d1d0c0ef0b7c4b5f7c7d77e55929e1c",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 7221,
+    "firing": 7221,
+    "acked": 7225,
+    "settled": 7229
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 7446,
+   "outcome": "fired",
+   "paying": 7447,
+   "held": 7449,
+   "end": 7868,
+   "hash": "0x88ac26927fc8b70638ca75a7f3249d4d8abd752a9658083e0ee0b7339ca50fbe",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 7457,
+    "firing": 7824,
+    "acked": 7828,
+    "settled": 7833
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 7673,
+   "outcome": "fired",
+   "paying": 7674,
+   "held": 7676,
+   "end": 8094,
+   "hash": "0xef1adbc550efc96f87336e86f3a62e8367ce9f9210580d4f5ed52da62eb4b3eb",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 7684,
+    "firing": 8075,
+    "acked": 8080,
+    "settled": 8083
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 7711,
+   "outcome": "fired",
+   "paying": 7712,
+   "held": 7714,
+   "end": 8389,
+   "hash": "0x1e282f0a463813bcee1a2f6c06ad2543a1f6e1988a803fcaba76e8966d258d8b",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 7725,
+    "firing": 8324,
+    "acked": 8328,
+    "settled": 8332
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 7798,
+   "outcome": "fired",
+   "paying": 7799,
+   "held": 7802,
+   "end": 7855,
+   "hash": "0xdaec66d9bc2023a3cfba3490f170c7498eec0e362a510c09c1a271461dabd995",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 7810,
+    "firing": 7811,
+    "acked": 7816,
+    "settled": 7821
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 8264,
+   "outcome": "fired",
+   "paying": 8266,
+   "held": 8270,
+   "end": 8321,
+   "hash": "0xc28c3f9841ea999ada372a44b6922d3ce66f6c8fd0b23a1f02d40df75db622d6",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 8283,
+    "firing": 8283,
+    "acked": 8288,
+    "settled": 8293
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 8979,
+   "outcome": "fired",
+   "paying": 8983,
+   "held": 8988,
+   "end": 9040,
+   "hash": "0x6be8b252bba0ce279aa20ee8268fcec45cd646382edb5f8c9e6febe801176e25",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 9003,
+    "firing": 9003,
+    "acked": 9008,
+    "settled": 9012
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 9175,
+   "outcome": "fired",
+   "paying": 9177,
+   "held": 9184,
+   "end": 9235,
+   "hash": "0xc53ffa8f10a68ddc982f596df7035fbf9e1654457084fd657dce66fe5c51e23d",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 9196,
+    "firing": 9196,
+    "acked": 9200,
+    "settled": 9204
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 9575,
+   "outcome": "fired",
+   "paying": 9579,
+   "held": 9584,
+   "end": 9637,
+   "hash": "0x14d787a1a9f88d737e2467f968e78288bba62e0449b92f1f75eea7bd2a9e5b98",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 9602,
+    "firing": 9602,
+    "acked": 9608,
+    "settled": 9612
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 9699,
+   "outcome": "fired",
+   "paying": 9701,
+   "held": 9703,
+   "end": 9757,
+   "hash": "0x7f07ad3363cd221e551950dc048139e613550aa92fa759cbfd11ef5494b50355",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 9713,
+    "firing": 9713,
+    "acked": 9718,
+    "settled": 9722
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 9756,
+   "outcome": "fired",
+   "paying": 9757,
+   "held": 9760,
+   "end": 9812,
+   "hash": "0xd984ec3f70380505e240264af1ae2228f0be8be61301d6bf4ad643e21bcdf052",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 9768,
+    "firing": 9768,
+    "acked": 9772,
+    "settled": 9776
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 9823,
+   "outcome": "fired",
+   "paying": 9824,
+   "held": 9827,
+   "end": 9879,
+   "hash": "0x24daaeacb11d1085c8db6f217dc38bf8b0b35dc6354009709e42958fbc65e3da",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 9834,
+    "firing": 9834,
+    "acked": 9839,
+    "settled": 9843
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 9918,
+   "outcome": "fired",
+   "paying": 9920,
+   "held": 9922,
+   "end": 9973,
+   "hash": "0x84aebcfcd291b32b3df5d5c1d7f5e81f8e3556716d4aae78c07a9496719cece4",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 9934,
+    "firing": 9934,
+    "acked": 9938,
+    "settled": 9942
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 10000,
+   "outcome": "fired",
+   "paying": 10001,
+   "held": 10003,
+   "end": 10053,
+   "hash": "0x894f2d4df52bfa7dd9c60c72dcef5df97e8d2d23d4aff7558441a920a6d584fc",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 10012,
+    "firing": 10012,
+    "acked": 10016,
+    "settled": 10020
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 10158,
+   "outcome": "fired",
+   "paying": 10159,
+   "held": 10162,
+   "end": 10213,
+   "hash": "0xf3f78fc68ccdb6d96ce8a19fc1ef6942a3a8117d3290536913cf1c9a28584d38",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 10171,
+    "firing": 10171,
+    "acked": 10176,
+    "settled": 10183
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 10160,
+   "outcome": "fired",
+   "paying": 10160,
+   "held": 10162,
+   "end": 10213,
+   "hash": "0x1287c66cc22234731ffec330a6e70623c2bfd754c0c3348f57fe012b5c1af35d",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 10179,
+    "firing": 10179,
+    "acked": 10192,
+    "settled": 10196
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 10498,
+   "outcome": "fired",
+   "paying": 10500,
+   "held": 10503,
+   "end": 10557,
+   "hash": "0x0641d2512b8c4fba5cb0f781eac37303c13944dd9fbf172ff16eacea8f36a0d1",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 10516,
+    "firing": 10516,
+    "acked": 10520,
+    "settled": 10524
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 10661,
+   "outcome": "fired",
+   "paying": 10662,
+   "held": 10665,
+   "end": 10723,
+   "hash": "0x49f3f033d5aae6864df7acca5ffb343619b8de48f379ed4ebbe8eab055068c5a",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 10675,
+    "firing": 10675,
+    "acked": 10680,
+    "settled": 10684
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 10691,
+   "outcome": "fired",
+   "paying": 10693,
+   "held": 10695,
+   "end": 10746,
+   "hash": "0x43a77c94f274cbfd5be36dc06c6c08817ad61ea6c5360e48084bc687f7467389",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 10715,
+    "firing": 10715,
+    "acked": 10720,
+    "settled": 10723
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 10735,
+   "outcome": "fired",
+   "paying": 10736,
+   "held": 10738,
+   "end": 10788,
+   "hash": "0xbf9d5ddfa2bf50cc439ceecbce37944eac88b3c8a373a5d9a7c817d8f5860496",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 10751,
+    "firing": 10751,
+    "acked": 10755,
+    "settled": 10759
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 10745,
+   "outcome": "fired",
+   "paying": 10746,
+   "held": 10747,
+   "end": 10800,
+   "hash": "0x00b728924388b674a40cc359e375ed2dfb65560fef039de2f381d779c984c2a8",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 10765,
+    "firing": 10771,
+    "acked": 10775,
+    "settled": 10779
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 11125,
+   "outcome": "fired",
+   "paying": 11126,
+   "held": 11129,
+   "end": 11181,
+   "hash": "0x82aa2f72a742c13ac332b5d0b7206fd4f3acef1a362e8ec6797ccfd6cd8e8c63",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 11140,
+    "firing": 11140,
+    "acked": 11144,
+    "settled": 11148
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 11336,
+   "outcome": "fired",
+   "paying": 11337,
+   "held": 11341,
+   "end": 11393,
+   "hash": "0x66bde9a483c28a7b4919cb0794fd33ff3ddbf9976f4f8b706cfc96f448f2d373",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 11356,
+    "firing": 11356,
+    "acked": 11361,
+    "settled": 11365
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 11701,
+   "outcome": "fired",
+   "paying": 11706,
+   "held": 11712,
+   "end": 11814,
+   "hash": "0xd96a3fed84439341fa4ced16a4988a4baba0b309ca2739eac7f6e918f413fe9d",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 11751,
+    "firing": 11751,
+    "acked": 11763,
+    "settled": 11766
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 11702,
+   "outcome": "fired",
+   "paying": 11707,
+   "held": 11712,
+   "end": 11825,
+   "hash": "0x2cec040435f1cc793ac8e1e814c93a31cedca4c6b2e1d767dee00be351e60556",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 11738,
+    "firing": 11739,
+    "acked": 11743,
+    "settled": 11748
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 11719,
+   "outcome": "fired",
+   "paying": 11724,
+   "held": 11729,
+   "end": 11831,
+   "hash": "0x2583678559ba3b62500ad5a2fe91e5c5d848cd2de308ae0beb0b925cd0e82c7b",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 11759,
+    "firing": 11759,
+    "acked": 11770,
+    "settled": 11774
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 11766,
+   "outcome": "fired",
+   "paying": 11778,
+   "held": 11780,
+   "end": 11831,
+   "hash": "0xdecbecea7dcae3b4350c95fc8f95c6e4c340fa8bd2e93acba69dfc2efc873f80",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 11809,
+    "firing": 11809,
+    "acked": 11814,
+    "settled": 11818
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 11825,
+   "outcome": "fired",
+   "paying": 11826,
+   "held": 11827,
+   "end": 12030,
+   "hash": "0xc600b864601489ae89324a3850390df3e2bb1803f3d2261395372db4c6daa60a",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 11850,
+    "firing": 12010,
+    "acked": 12013,
+    "settled": 12017
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 11873,
+   "outcome": "fired",
+   "paying": 11874,
+   "held": 11876,
+   "end": 12030,
+   "hash": "0x1beb82a3d0649858c5943ea874de8291d181005b4f49cd3482d17439b7866e4f",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 11884,
+    "firing": 11990,
+    "acked": 11994,
+    "settled": 11998
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 12027,
+   "outcome": "fired",
+   "paying": 12028,
+   "held": 12030,
+   "end": 12083,
+   "hash": "0xeca6e2f0a787f74dd7d7c8d92bad9ea1d141e14c78e60aace33a31fe98412558",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 12042,
+    "firing": 12060,
+    "acked": 12066,
+    "settled": 12070
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 12042,
+   "outcome": "fired",
+   "paying": 12043,
+   "held": 12045,
+   "end": 12098,
+   "hash": "0xbba7bca73938b7b0a0c822d8e5d3eb37e7aef0e45a70246deb50d3ad891c6688",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 12052,
+    "firing": 12052,
+    "acked": 12056,
+    "settled": 12063
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 12097,
+   "outcome": "fired",
+   "paying": 12098,
+   "held": 12100,
+   "end": 12151,
+   "hash": "0xe05ce35a540303b8e5ed3ec0dc18892feb8bbf169a2b944027f84222add8a454",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 12107,
+    "firing": 12107,
+    "acked": 12111,
+    "settled": 12115
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 12244,
+   "outcome": "fired",
+   "paying": 12246,
+   "held": 12248,
+   "end": 12299,
+   "hash": "0x85ec9b779794ec23cf6bba2738a0aa3d229429e4f8846c4677e31c57d698d9a6",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 12257,
+    "firing": 12257,
+    "acked": 12263,
+    "settled": 12267
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 12418,
+   "outcome": "fired",
+   "paying": 12420,
+   "held": 12422,
+   "end": 12577,
+   "hash": "0x07d0a2cf31e2ec729c39d80ffd2e4720086a390251d257df3d7ffac420ddfda5",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 12431,
+    "firing": 12515,
+    "acked": 12518,
+    "settled": 12523
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 12468,
+   "outcome": "fired",
+   "paying": 12473,
+   "held": 12476,
+   "end": 12527,
+   "hash": "0x956c7e2027e0ab4eb794a04201254314912ef79fd5bce619de7a0c49fe61c88b",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 12484,
+    "firing": 12484,
+    "acked": 12489,
+    "settled": 12493
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 12568,
+   "outcome": "fired",
+   "paying": 12568,
+   "held": 12570,
+   "end": 12831,
+   "hash": "0x3a27f9bfa9f32709ab7a3db2246df5177f2b727c8aee9a5d845d5eb88f2a6689",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 12578,
+    "firing": 12764,
+    "acked": 12768,
+    "settled": 12772
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 12814,
+   "outcome": "fired",
+   "paying": 12815,
+   "held": 12818,
+   "end": 12870,
+   "hash": "0x7521e4c91a3e13ffe2a170c17327ab1fa445693da5a01ccc686d9b68f0a3010b",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 12826,
+    "firing": 12826,
+    "acked": 12831,
+    "settled": 12836
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 13006,
+   "outcome": "fired",
+   "paying": 13008,
+   "held": 13010,
+   "end": 13063,
+   "hash": "0xd3dab84ab0ba7201d44c47b86f5b5e08fd957c6234a2a0c86356fcdd7d7e06ab",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 13018,
+    "firing": 13018,
+    "acked": 13022,
+    "settled": 13026
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 13021,
+   "outcome": "fired",
+   "paying": 13030,
+   "held": 13032,
+   "end": 13092,
+   "hash": "0x72a9fc1be86ec9242bba687bf30054970af700d11adbdb17e76dccfcdd52699f",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 13049,
+    "firing": 13049,
+    "acked": 13053,
+    "settled": 13058
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 13057,
+   "outcome": "fired",
+   "paying": 13063,
+   "held": 13065,
+   "end": 13168,
+   "hash": "0x74e37a4b78f2ae76350212f445a52d9c7166fadac72093877b55a7d417d467f4",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 13085,
+    "firing": 13085,
+    "acked": 13094,
+    "settled": 13098
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 13061,
+   "outcome": "fired",
+   "paying": 13063,
+   "held": 13065,
+   "end": 13116,
+   "hash": "0x7ba9f09c405f11cadf0877fbd2e7502f6dbd1311cd0fc96819db4fdef81abcc6",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 13076,
+    "firing": 13076,
+    "acked": 13081,
+    "settled": 13088
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 13194,
+   "outcome": "fired",
+   "paying": 13195,
+   "held": 13197,
+   "end": 13303,
+   "hash": "0x2cab3a847f76ce653a4ee3d3c97a975466a85d38d9c516b57335f543878505b7",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 13210,
+    "firing": 13264,
+    "acked": 13268,
+    "settled": 13272
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 13344,
+   "outcome": "fired",
+   "paying": 13346,
+   "held": 13348,
+   "end": 13401,
+   "hash": "0xb39cf2bd35a0c8e37efa525d485bc6a5371e6893ead382510ebf191ff4f17e31",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 13357,
+    "firing": 13358,
+    "acked": 13362,
+    "settled": 13366
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 13633,
+   "outcome": "fired",
+   "paying": 13636,
+   "held": 13639,
+   "end": 13691,
+   "hash": "0x02ae12b5a223bedb8148f0a0724e574d8176e388ec2bec02c418909c56843c88",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 13653,
+    "firing": 13653,
+    "acked": 13658,
+    "settled": 13662
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 14058,
+   "outcome": "fired",
+   "paying": 14059,
+   "held": 14061,
+   "end": 14113,
+   "hash": "0x7eaee9e040218dd29eb3ab9e97d2d54c1c140260dfa1aa8a8d9b3fc792519f87",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 14072,
+    "firing": 14072,
+    "acked": 14076,
+    "settled": 14080
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 14208,
+   "outcome": "fired",
+   "paying": 14210,
+   "held": 14213,
+   "end": 14273,
+   "hash": "0xca6c76af932e0127dcfd2569e161c60c5ee46d6720152d9f04ac92c0bd2b7b3d",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 14226,
+    "firing": 14226,
+    "acked": 14231,
+    "settled": 14235
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 14218,
+   "outcome": "fired",
+   "paying": 14219,
+   "held": 14222,
+   "end": 14323,
+   "hash": "0x6fad1d051cd4368bedb8ced3c427b876a76cb24da737d5d5fdae2e3971a50abf",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 14242,
+    "firing": 14261,
+    "acked": 14265,
+    "settled": 14269
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 15032,
+   "outcome": "fired",
+   "paying": 15036,
+   "held": 15039,
+   "end": 15094,
+   "hash": "0x3a9c9d9c79d85dc06d9062e1e8027f329bbb034e98ced225aa18e1f2f92c2cf9",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 15055,
+    "firing": 15055,
+    "acked": 15059,
+    "settled": 15064
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 15331,
+   "outcome": "fired",
+   "paying": 15337,
+   "held": 15344,
+   "end": 15397,
+   "hash": "0xca09fe5ebdfd4a3e2bc45dc669bd20e77cf1ec6ae98f3ed333d77ba7a3980f51",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 15357,
+    "firing": 15357,
+    "acked": 15363,
+    "settled": 15367
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 15389,
+   "outcome": "fired",
+   "paying": 15393,
+   "held": 15397,
+   "end": 15508,
+   "hash": "0x6e9d9615466765647cd09f8818b08072b1da428da29ded790b2683d422ad860c",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 15429,
+    "firing": 15429,
+    "acked": 15433,
+    "settled": 15437
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 15394,
+   "outcome": "fired",
+   "paying": 15398,
+   "held": 15402,
+   "end": 15454,
+   "hash": "0x61b60c29f3dede623282cbed158fa5e8eda0ce441979bdbf85836d7376574c1c",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 15414,
+    "firing": 15414,
+    "acked": 15418,
+    "settled": 15423
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 15763,
+   "outcome": "fired",
+   "paying": 15766,
+   "held": 15768,
+   "end": 15819,
+   "hash": "0x863d5724e5ee6c118f7b80b8370d7cf6df7042861e59ff7b4ade94a194de477f",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 15775,
+    "firing": 15775,
+    "acked": 15780,
+    "settled": 15785
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 15908,
+   "outcome": "fired",
+   "paying": 15909,
+   "held": 15912,
+   "end": 15965,
+   "hash": "0xb8a7c7b56b8173bccb0f7ecaa457c9eca1437ae1415290682d1a76cf56c771da",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 15918,
+    "firing": 15918,
+    "acked": 15922,
+    "settled": 15925
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 15943,
+   "outcome": "fired",
+   "paying": 15944,
+   "held": 15946,
+   "end": 15997,
+   "hash": "0x5b9c2fc0f79dee4435e737187565e102ca159bf34b6c9411f1a94b53dd0fcb5a",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 15961,
+    "firing": 15961,
+    "acked": 15965,
+    "settled": 15969
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 15954,
+   "outcome": "fired",
+   "paying": 15955,
+   "held": 15957,
+   "end": 16324,
+   "hash": "0x47b18b304ac36880490c753c28367f7f458dc27001b33f5b535c04227236b1d8",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 15974,
+    "firing": 16276,
+    "acked": 16280,
+    "settled": 16285
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 15979,
+   "outcome": "fired",
+   "paying": 15980,
+   "held": 15982,
+   "end": 16553,
+   "hash": "0xa1a9ddf7dc3a164623b5e7d3d501ecd43cbc3f9fa39de9ae853898bbbbbe803f",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 15996,
+    "firing": 16533,
+    "acked": 16538,
+    "settled": 16542
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 16010,
+   "outcome": "fired",
+   "paying": 16011,
+   "held": 16015,
+   "end": 16118,
+   "hash": "0x3f6cd6c989a87e5cc3532a114b818fd61d875df4f33f9038044e5d607bdffb99",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 16023,
+    "firing": 16075,
+    "acked": 16090,
+    "settled": 16094
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 16063,
+   "outcome": "fired",
+   "paying": 16065,
+   "held": 16067,
+   "end": 16118,
+   "hash": "0x088924122d839e526a1c515dc7622d220de4ac75814590239a07582cb0579a3d",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 16075,
+    "firing": 16079,
+    "acked": 16082,
+    "settled": 16086
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 16069,
+   "outcome": "fired",
+   "paying": 16070,
+   "held": 16072,
+   "end": 16174,
+   "hash": "0xce82a9b591667499feb00bbebc7824e946b7fd42e4cb2973f9f6e451c02f0dad",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 16098,
+    "firing": 16098,
+    "acked": 16102,
+    "settled": 16107
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 16353,
+   "outcome": "fired",
+   "paying": 16355,
+   "held": 16357,
+   "end": 16408,
+   "hash": "0x023486ff1cd40ccfe0a8847ea7f045553644b93341d3137b7df4d81fb86eea9c",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 16366,
+    "firing": 16366,
+    "acked": 16371,
+    "settled": 16374
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 16478,
+   "outcome": "fired",
+   "paying": 16480,
+   "held": 16482,
+   "end": 16855,
+   "hash": "0x4859871723723fda9ab129b0b28ca7c13e613e0b31ebb10e24ee977af26d2f54",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 16492,
+    "firing": 16785,
+    "acked": 16793,
+    "settled": 16797
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 16506,
+   "outcome": "fired",
+   "paying": 16508,
+   "held": 16511,
+   "end": 16563,
+   "hash": "0xc9dacb3bc5406ebea3798b296d908ebc86b1a006af806183f86c238b4e16c73a",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 16521,
+    "firing": 16521,
+    "acked": 16526,
+    "settled": 16530
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 16550,
+   "outcome": "fired",
+   "paying": 16551,
+   "held": 16553,
+   "end": 16813,
+   "hash": "0xc1fcf7f1148477c1a52eee5b646af74517d4e315662add82f7e6123cb1537826",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 16569,
+    "firing": 16771,
+    "acked": 16777,
+    "settled": 16789
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 16856,
+   "outcome": "fired",
+   "paying": 16858,
+   "held": 16862,
+   "end": 17066,
+   "hash": "0x483745b680d7a0183e8aebefcfcfffc15c7ad66d2f857e3919f7d71faf9a6c9d",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 16877,
+    "firing": 17027,
+    "acked": 17030,
+    "settled": 17035
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 17053,
+   "outcome": "fired",
+   "paying": 17055,
+   "held": 17058,
+   "end": 17317,
+   "hash": "0xb3a05d9d08c04ac0614e4554a32eb9da8801cea6c93928c1ef91b68d0672fe87",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 17073,
+    "firing": 17276,
+    "acked": 17281,
+    "settled": 17285
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 17300,
+   "outcome": "fired",
+   "paying": 17302,
+   "held": 17306,
+   "end": 17566,
+   "hash": "0x408046da11ee8e210b1ef64e6cd731628085a60b835eb305511e8539ea8e3788",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 17328,
+    "firing": 17527,
+    "acked": 17532,
+    "settled": 17536
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 17380,
+   "outcome": "fired",
+   "paying": 17383,
+   "held": 17387,
+   "end": 17805,
+   "hash": "0x9b74252a6f4a52d273aab0678dea1e99338d854f455d57b9d494eb3e98434675",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 17403,
+    "firing": 17779,
+    "acked": 17784,
+    "settled": 17790
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 17652,
+   "outcome": "fired",
+   "paying": 17654,
+   "held": 17658,
+   "end": 18077,
+   "hash": "0xb964abc133066230517326a5a5ea302af4deb6b3e1d3107d328e4fb23d7c5656",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 17674,
+    "firing": 18032,
+    "acked": 18036,
+    "settled": 18041
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 17774,
+   "outcome": "fired",
+   "paying": 17776,
+   "held": 17779,
+   "end": 18324,
+   "hash": "0x97b3ed3d4cea37856df278c8a726f035b8bffbe56987707e34b3ec842a73314d",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 17805,
+    "firing": 18280,
+    "acked": 18286,
+    "settled": 18292
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 17809,
+   "outcome": "fired",
+   "paying": 17811,
+   "held": 17815,
+   "end": 17865,
+   "hash": "0x72164f9175776121eca9a52f5674dc0bb7dbb08f104f4a92d0bb7074eea53a4b",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 17825,
+    "firing": 17825,
+    "acked": 17830,
+    "settled": 17834
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 18122,
+   "outcome": "fired",
+   "paying": 18126,
+   "held": 18131,
+   "end": 18236,
+   "hash": "0x68883f6ff616dd67603e113a23daecccb32f9610620744be5d6f1754831ff0f5",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 18151,
+    "firing": 18151,
+    "acked": 18169,
+    "settled": 18174
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 18291,
+   "outcome": "fired",
+   "paying": 18298,
+   "held": 18307,
+   "end": 18418,
+   "hash": "0x81b379b90b309ddee2aeffe5b5d850e3c070fb2cd920680a7a4ec41f96061204",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 18337,
+    "firing": 18337,
+    "acked": 18340,
+    "settled": 18346
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 18611,
+   "outcome": "fired",
+   "paying": 18615,
+   "held": 18626,
+   "end": 18678,
+   "hash": "0x88775971f1b9d44bf12b87ea38e1d1ede531aa0eab3b8f2c937f3ceb2027830f",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 18645,
+    "firing": 18645,
+    "acked": 18651,
+    "settled": 18657
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 18674,
+   "outcome": "fired",
+   "paying": 18677,
+   "held": 18685,
+   "end": 18737,
+   "hash": "0x51aafd0f052e035d59401122c9d7bc411f15fa4983dcc57255e7cb955786523c",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 18713,
+    "firing": 18713,
+    "acked": 18718,
+    "settled": 18723
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 19075,
+   "outcome": "fired",
+   "paying": 19079,
+   "held": 19085,
+   "end": 19142,
+   "hash": "0xaf806dcf02d4a01ce7900a9f26428f4e4e572aa73eddd67459e502e4a163de75",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 19104,
+    "firing": 19104,
+    "acked": 19110,
+    "settled": 19114
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 19093,
+   "outcome": "fired",
+   "paying": 19095,
+   "held": 19100,
+   "end": 19204,
+   "hash": "0x908d5428c4cf310f63827a39f8e85e5309088fae2b40770d775bd20822e46a28",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 19132,
+    "firing": 19132,
+    "acked": 19138,
+    "settled": 19142
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 19171,
+   "outcome": "fired",
+   "paying": 19173,
+   "held": 19177,
+   "end": 19386,
+   "hash": "0xd323a92d0da5d8c3955e7df2ea268daa628bf85ca8c5c4cd1a7a47b48761bc82",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 19203,
+    "firing": 19356,
+    "acked": 19361,
+    "settled": 19366
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 19481,
+   "outcome": "fired",
+   "paying": 19483,
+   "held": 19507,
+   "end": 19559,
+   "hash": "0x42f5deecc6e9190f148121e49a52db4bc916e46e8b71b44027f3f15c2c7260c5",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 19527,
+    "firing": 19527,
+    "acked": 19532,
+    "settled": 19539
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 19500,
+   "outcome": "fired",
+   "paying": 19507,
+   "held": 19518,
+   "end": 19673,
+   "hash": "0xc6b4320abb4c3541779dc8cebafc52b0894bb1ff8193b75aebfe54af9c1c1df4",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 19544,
+    "firing": 19608,
+    "acked": 19613,
+    "settled": 19618
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 20175,
+   "outcome": "fired",
+   "paying": 20178,
+   "held": 20185,
+   "end": 20239,
+   "hash": "0x78e79d48228eda87c9b563d9e59bb2009a82aab7692ac6c9b46a3bcd982fe705",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 20196,
+    "firing": 20197,
+    "acked": 20207,
+    "settled": 20214
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 20225,
+   "outcome": "fired",
+   "paying": 20227,
+   "held": 20233,
+   "end": 20495,
+   "hash": "0xd3a5f76a611776f9e81ad1c68bfd969fb7e843446d5a43fe70541c4e3f70b7d0",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 20286,
+    "firing": 20448,
+    "acked": 20453,
+    "settled": 20459
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 20346,
+   "outcome": "fired",
+   "paying": 20349,
+   "held": 20355,
+   "end": 20466,
+   "hash": "0xcbc5093ecae7383410dd8840c9dc9b32c6d8488268a6983c530fec23a39bfa09",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 20384,
+    "firing": 20384,
+    "acked": 20391,
+    "settled": 20400
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 20565,
+   "outcome": "fired",
+   "paying": 20567,
+   "held": 20575,
+   "end": 20630,
+   "hash": "0x99615f3e9c3d46ff0208615c929ae2322e1a10b253a1e273b1e05f7ad0ffa061",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 20592,
+    "firing": 20592,
+    "acked": 20597,
+    "settled": 20604
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 20711,
+   "outcome": "fired",
+   "paying": 20716,
+   "held": 20720,
+   "end": 20772,
+   "hash": "0xd217715f18151707ed9014db719def894fff99e6fb1724c6a6ca9ad584626bfb",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 20747,
+    "firing": 20747,
+    "acked": 20752,
+    "settled": 20756
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 21436,
+   "outcome": "fired",
+   "paying": 21438,
+   "held": 21440,
+   "end": 21492,
+   "hash": "0xbfa4911e372c16d865709038feedf6e3edf57a8d561cec311ffe0ddd2d31c976",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 21447,
+    "firing": 21447,
+    "acked": 21453,
+    "settled": 21457
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 21602,
+   "outcome": "fired",
+   "paying": 21608,
+   "held": 21615,
+   "end": 21668,
+   "hash": "0x0ab0d9652c1a0763e63ba5ab0cc6fe6ba55f4d0f386af8cd5964208e912d7beb",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 21633,
+    "firing": 21633,
+    "acked": 21641,
+    "settled": 21647
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 22008,
+   "outcome": "fired",
+   "paying": 22010,
+   "held": 22015,
+   "end": 22071,
+   "hash": "0xb602cb5981b06081bed610f9a4f284e438d8f989555158fe6d4f8873a225d897",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 22024,
+    "firing": 22024,
+    "acked": 22030,
+    "settled": 22034
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 22047,
+   "outcome": "fired",
+   "paying": 22049,
+   "held": 22053,
+   "end": 22108,
+   "hash": "0xb951a676984a2fb3245a3f16fac6a148d1cd6d8bba3a25341754438956741740",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 22066,
+    "firing": 22067,
+    "acked": 22071,
+    "settled": 22075
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 22075,
+   "outcome": "fired",
+   "paying": 22082,
+   "held": 22085,
+   "end": 22138,
+   "hash": "0xacc08b1c4a0b0bd605b2646b4b1484d9fd219151a820a8b004d6cd196d752a59",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 22104,
+    "firing": 22104,
+    "acked": 22108,
+    "settled": 22112
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 22310,
+   "outcome": "fired",
+   "paying": 22311,
+   "held": 22314,
+   "end": 22367,
+   "hash": "0x3cecca149744a64da8f715e8c91a28486bc12f1e84e42674a4aa3751afcd706b",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 22328,
+    "firing": 22329,
+    "acked": 22333,
+    "settled": 22338
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 22332,
+   "outcome": "fired",
+   "paying": 22338,
+   "held": 22345,
+   "end": 22455,
+   "hash": "0x1ced824f894527e6690d9ebb99c026ca0cbb5bd454027694d59be59e8694d483",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 22381,
+    "firing": 22381,
+    "acked": 22385,
+    "settled": 22394
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 22338,
+   "outcome": "fired",
+   "paying": 22344,
+   "held": 22348,
+   "end": 22455,
+   "hash": "0xc161150a824948524fc9ee65607c4c8131ee3b0b00e161aed39f656882e75419",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 22374,
+    "firing": 22374,
+    "acked": 22390,
+    "settled": 22398
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 22401,
+   "outcome": "fired",
+   "paying": 22403,
+   "held": 22406,
+   "end": 22466,
+   "hash": "0x5fe180fbfb59106c97a68acae1681bdda944137f50b23e7bcdaa0e95c92a6192",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 22434,
+    "firing": 22434,
+    "acked": 22438,
+    "settled": 22443
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 22422,
+   "outcome": "fired",
+   "paying": 22424,
+   "held": 22427,
+   "end": 22479,
+   "hash": "0x40a2d6e62e58b1d7a8ccfcf174f62a0028717499cfb58704d3705faef94295f9",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 22450,
+    "firing": 22450,
+    "acked": 22455,
+    "settled": 22462
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 22527,
+   "outcome": "fired",
+   "paying": 22528,
+   "held": 22531,
+   "end": 22688,
+   "hash": "0xc525e65aa973591dface1b1c41a0bb654c71a9e9c62471d52d138b724fabc09b",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 22540,
+    "firing": 22624,
+    "acked": 22628,
+    "settled": 22632
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 22540,
+   "outcome": "fired",
+   "paying": 22541,
+   "held": 22543,
+   "end": 22593,
+   "hash": "0xa9188049b5046341ef1fc04e91215a81dbdc36d16f55844bca5e13216596367b",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 22550,
+    "firing": 22550,
+    "acked": 22554,
+    "settled": 22558
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 22699,
+   "outcome": "fired",
+   "paying": 22700,
+   "held": 22702,
+   "end": 22755,
+   "hash": "0xc47b154e93400fbaf1ecaf070cd9a316e271ba35881ff90d5e5b7a0a5a3231a5",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 22710,
+    "firing": 22710,
+    "acked": 22714,
+    "settled": 22718
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 22714,
+   "outcome": "fired",
+   "paying": 22722,
+   "held": 22725,
+   "end": 22778,
+   "hash": "0x237037aab87af70ac011e42e18e28236ff442827798fe53c417a6e14b37b36ce",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 22742,
+    "firing": 22742,
+    "acked": 22746,
+    "settled": 22750
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 22777,
+   "outcome": "fired",
+   "paying": 22778,
+   "held": 22780,
+   "end": 22883,
+   "hash": "0x63e8df6faa3908c17e2d9764972ddbe86b6e8954832ef21a5170d9d450e92aa5",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 22788,
+    "firing": 22818,
+    "acked": 22823,
+    "settled": 22827
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 22890,
+   "outcome": "fired",
+   "paying": 22891,
+   "held": 22893,
+   "end": 23101,
+   "hash": "0x940b3d8604a38ee02486d362e24cad33a5808329bc007c58e05e68ec68110c6f",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 22900,
+    "firing": 23067,
+    "acked": 23071,
+    "settled": 23074
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 23315,
+   "outcome": "fired",
+   "paying": 23317,
+   "held": 23319,
+   "end": 23370,
+   "hash": "0x007b9608abe4cf29169595061856f643c1d4c5e5136296e233bc86c310759f23",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 23329,
+    "firing": 23329,
+    "acked": 23333,
+    "settled": 23337
+   }
+  },
+  {
+   "phase": "steady",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 23318,
+   "outcome": "fired",
+   "paying": 23319,
+   "held": 23322,
+   "end": 23648,
+   "hash": "0x92ab7abc68ecf3efa20eb518aa4c30dcff7b0acb2bb7328ec1a0b1f3163d19c9",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 23341,
+    "firing": 23568,
+    "acked": 23587,
+    "settled": 23595
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28656,
+   "held": 28664,
+   "end": 28790,
+   "hash": "0xfc49e8543fbcdd284133672e6bb20b5b6b6823bddeca6df2d4d93c729835211e",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 28689,
+    "firing": 28689,
+    "acked": 28697,
+    "settled": 28713
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28657,
+   "held": 28664,
+   "end": 28790,
+   "hash": "0x9ef8495c9fda22e50002e035f8da9fa9d007e160def49fd9724d77cddf8f59f8",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 28708,
+    "firing": 28709,
+    "acked": 28725,
+    "settled": 28759
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28658,
+   "held": 28664,
+   "end": 28841,
+   "hash": "0x78080e2ead16cf43ad6dfbf5961dfec573d65e2d650f32374288de9db2941078",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 28717,
+    "firing": 28717,
+    "acked": 28737,
+    "settled": 28763
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28659,
+   "held": 28666,
+   "end": 28841,
+   "hash": "0x6a535e728315f792db0480a817e8cc68a5b3bf54ed920a9290819b895d823eed",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 28701,
+    "firing": 28701,
+    "acked": 28754,
+    "settled": 28771
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28660,
+   "held": 28669,
+   "end": 28841,
+   "hash": "0x1af6544d39cab2fc1908eda02159ac09379442cfaaee18a8b325ee6721bee541",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 28731,
+    "firing": 28731,
+    "acked": 28775,
+    "settled": 28781
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28662,
+   "held": 28669,
+   "end": 28815,
+   "hash": "0x4f21ead145b05c763ce5e195de31549863e5315a954182d2f3dbda539308c77a",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 28684,
+    "firing": 28684,
+    "acked": 28693,
+    "settled": 28704
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28662,
+   "held": 28669,
+   "end": 28790,
+   "hash": "0xb4cb50fcd2272af49e6a9167a1d99c050cee9db4a6765878ffdf875cf28280cc",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 28721,
+    "firing": 28721,
+    "acked": 28744,
+    "settled": 28768
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28663,
+   "held": 28669,
+   "end": 29003,
+   "hash": "0x0495ae39372321993d4085c9ad4ac8ea12362769db49b9c2a779b826dfd21c2c",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 28730,
+    "firing": 28935,
+    "acked": 28939,
+    "settled": 28947
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28664,
+   "held": 28669,
+   "end": 29003,
+   "hash": "0x4a96d133c23f5d2763904a294ac28df7c9867681537c2f0637f9c03340fa5c02",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 28717,
+    "firing": 28943,
+    "acked": 28952,
+    "settled": 28956
+   }
+  },
+  {
+   "phase": "burst-1",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 28652,
+   "outcome": "fired",
+   "paying": 28665,
+   "held": 28673,
+   "end": 29212,
+   "hash": "0x0de197440bf6dd92c4e58ccb403a9ea4ed1bb26afa2143c4a15ff79113bf6a38",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 28731,
+    "firing": 29185,
+    "acked": 29189,
+    "settled": 29193
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34228,
+   "held": 34233,
+   "end": 34578,
+   "hash": "0xc2fbb73227e87fd30a3be8deb99810a5677b0d1ccce6c3b9e63234c99d55693b",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34269,
+    "firing": 34500,
+    "acked": 34505,
+    "settled": 34513
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "spin",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34228,
+   "held": 34233,
+   "end": 34371,
+   "hash": "0x58ee4786cfa1e5d0de9540134c810d27b106baaa8cab48b93667159b2feccef6",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 34263,
+    "firing": 34263,
+    "acked": 34286,
+    "settled": 34304
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 0,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34228,
+   "held": 34232,
+   "end": 34371,
+   "hash": "0x4ce5ab1e41f3356e7ad782285e8ea29c42e5c745821bfeb7d028bee8b62a232a",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34250,
+    "firing": 34250,
+    "acked": 34271,
+    "settled": 34290
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34231,
+   "held": 34235,
+   "end": 34421,
+   "hash": "0x75f78912c404d7ecae234760d321e27700d5ccb56757969739949ea7951a1799",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34278,
+    "firing": 34278,
+    "acked": 34332,
+    "settled": 34342
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34232,
+   "held": 34237,
+   "end": 34421,
+   "hash": "0xe69f976c7b941bee02589a6ba622f02010750fc4c2414ffc851274b78ef09022",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34312,
+    "firing": 34312,
+    "acked": 34346,
+    "settled": 34358
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 1,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34231,
+   "held": 34236,
+   "end": 34371,
+   "hash": "0x428cfbfc5ab3d07c8a39fe0c384a9ea9a5b5f13b6352ae2968fec3431d03cbe1",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 34258,
+    "firing": 34258,
+    "acked": 34282,
+    "settled": 34300
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34233,
+   "held": 34239,
+   "end": 34421,
+   "hash": "0x207f37e244fc3ee67bd9d1ba19a75fa2fa3b60a19a694c095817facb1baa0e7a",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 34295,
+    "firing": 34295,
+    "acked": 34323,
+    "settled": 34337
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34234,
+   "held": 34239,
+   "end": 34784,
+   "hash": "0x81751b6e1a9dd5fd7bc2244bb2b2d77b82941322f2d1581acee1a7d84d8d334a",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34322,
+    "firing": 34755,
+    "acked": 34759,
+    "settled": 34766
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 2,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34233,
+   "held": 34239,
+   "end": 34472,
+   "hash": "0xe885f850e904842ba9df22d103076b913802c99697b5251ba4a3b8241a488d7c",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34318,
+    "firing": 34318,
+    "acked": 34354,
+    "settled": 34366
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34235,
+   "held": 34243,
+   "end": 35315,
+   "hash": "0x474c3013d9b85d3293289e22c18bab152486c2f38c267bf5b64560efa2edd951",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34365,
+    "firing": 35264,
+    "acked": 35272,
+    "settled": 35280
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34237,
+   "held": 34244,
+   "end": 34421,
+   "hash": "0x3a7708be2dedd0c77c907a7e04059886e53f7825bf78a94660158bf8feb161b5",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 34329,
+    "firing": 34329,
+    "acked": 34350,
+    "settled": 34361
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 3,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34236,
+   "held": 34249,
+   "end": 35583,
+   "hash": "0x4968272224eecca0994ed8f21801e03a972b82d497f4c41ad413fdda3c58ce71",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34365,
+    "firing": 35521,
+    "acked": 35529,
+    "settled": 35533
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34239,
+   "held": 34247,
+   "end": 35047,
+   "hash": "0xadd03082ccffea99c29aee3f9ced661870dd327983f148c86c84c5f3d11882b3",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 34328,
+    "firing": 35005,
+    "acked": 35009,
+    "settled": 35016
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34239,
+   "held": 34247,
+   "end": 35315,
+   "hash": "0xec58223ec11efb00e42e2c68c2c82c63b047ad0266e65e3e2f1fa3f985da97c4",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34354,
+    "firing": 35255,
+    "acked": 35267,
+    "settled": 35276
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 4,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34239,
+   "held": 34250,
+   "end": 35583,
+   "hash": "0x0cc93db5ee6dd7932407b8e032db72b7e066c2b760eda8d30bdbc445e1ae5169",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34354,
+    "firing": 35509,
+    "acked": 35516,
+    "settled": 35524
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34242,
+   "held": 34263,
+   "end": 34836,
+   "hash": "0x466f32b8f8a41218584a0973b85f4fb69100c5c80189965b0b5621320a1e25a7",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34341,
+    "firing": 34763,
+    "acked": 34770,
+    "settled": 34774
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34242,
+   "held": 34263,
+   "end": 36531,
+   "hash": "0xbe7c4c4f3a751325ea5978796cb51287de661b8ff01697dbbb0561d31fc981d1",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34370,
+    "firing": 36268,
+    "acked": 36272,
+    "settled": 36276
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 5,
+   "streamer": "load-2",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34242,
+   "held": 34263,
+   "end": 35047,
+   "hash": "0xc71ee00cc0c57bdad956325e96a7525a2d985bd01c539487f3595d5148b64143",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34365,
+    "firing": 35012,
+    "acked": 35020,
+    "settled": 35024
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34246,
+   "held": 34268,
+   "end": 35790,
+   "hash": "0xeb29668b188f3b32df1d0abe0ff60f827521efe041004b9652f0210bb5edee7d",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34370,
+    "firing": 35757,
+    "acked": 35762,
+    "settled": 35770
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34255,
+   "held": 34271,
+   "end": 36083,
+   "hash": "0x0e019ff63a3a5fe281c050a3680da9f86ab3570ef2992ce967575cd89ce9614a",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34370,
+    "firing": 36006,
+    "acked": 36010,
+    "settled": 36028
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 6,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34245,
+   "held": 34269,
+   "end": 36289,
+   "hash": "0xb1dfe18d41d351db39e5fdca5da54bd5407a0ca882a73d4d3182179c358d83d7",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34370,
+    "firing": 36256,
+    "acked": 36260,
+    "settled": 36264
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34256,
+   "held": 34300,
+   "end": 35790,
+   "hash": "0xca233b266fb7e9d66fb45bae1b4548f02b3170ffa356236b7e5a119575ec6150",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 34370,
+    "firing": 35766,
+    "acked": 35774,
+    "settled": 35778
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34263,
+   "held": 34277,
+   "end": 34547,
+   "hash": "0xb8e207675ac9e32d39ac53afa77e4c74ac56f4b9f5714afde25ac007e6bdf160",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 34370,
+    "firing": 34509,
+    "acked": 34517,
+    "settled": 34521
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 7,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34257,
+   "held": 34300,
+   "end": 36051,
+   "hash": "0xf20e8f8cfa60f19b6a309e70026092a690b8d28a389250bab2e23b95295edac8",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 34370,
+    "firing": 36017,
+    "acked": 36033,
+    "settled": 36037
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34276,
+   "held": 34317,
+   "end": 36569,
+   "hash": "0xbb17247c767c37cf435079fa79d4ce84b0b73cc479d9024e8cad1680ecd68b40",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 34398,
+    "firing": 36506,
+    "acked": 36511,
+    "settled": 36519
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "cheer",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34276,
+   "held": 34328,
+   "end": 36822,
+   "hash": "0xe2cbf7ad0614d68ebf0cdeefba33b234d50ed51df8f69ffba3f7eeb42a8b33b6",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 34423,
+    "firing": 36755,
+    "acked": 36759,
+    "settled": 36767
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 8,
+   "streamer": "load-1",
+   "effectId": "wave",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34276,
+   "held": 34317,
+   "end": 37074,
+   "hash": "0x00548952e0a0fe18b37601957b06f9eb052a14cd4de2c84b1cd467cf8ac03917",
+   "attempts": 1,
+   "amount": "10000000",
+   "fee": "500000",
+   "s": {
+    "received": 34423,
+    "firing": 37006,
+    "acked": 37011,
+    "settled": 37019
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "spin",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34300,
+   "held": 34346,
+   "end": 37099,
+   "hash": "0xb62c88772b03854ed3a8659b1fe6d5552d24b44996aec702c0c945dc68442d5f",
+   "attempts": 1,
+   "amount": "20000000",
+   "fee": "1000000",
+   "s": {
+    "received": 34448,
+    "firing": 37015,
+    "acked": 37023,
+    "settled": 37027
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "cheer",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34312,
+   "held": 34346,
+   "end": 36848,
+   "hash": "0x2d8d7517716b4eaf232ae12bf47a26c975e190a4f6165e7cec42d3ec06c71b09",
+   "attempts": 1,
+   "amount": "5000000",
+   "fee": "250000",
+   "s": {
+    "received": 34448,
+    "firing": 36763,
+    "acked": 36772,
+    "settled": 36777
+   }
+  },
+  {
+   "phase": "burst-3",
+   "region": "local",
+   "viewer": 9,
+   "streamer": "load-2",
+   "effectId": "blush",
+   "at": 34216,
+   "outcome": "fired",
+   "paying": 34299,
+   "held": 34346,
+   "end": 36595,
+   "hash": "0x2a684f34650d383a8f3bc331c97bf3d4f4276585f86159a76c2e6d4433dc074a",
+   "attempts": 1,
+   "amount": "15000000",
+   "fee": "750000",
+   "s": {
+    "received": 34398,
+    "firing": 36515,
+    "acked": 36525,
+    "settled": 36534
+   }
+  }
+ ],
+ "pass": true,
+ "finishedAt": "2026-12-15T20:26:56.736Z",
+ "checks": [
+  {
+   "name": "every one of the 183 taps ended fired or not charged",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "no tap refused by a limit had an invoice to pay",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "steady: 133 of the 133 taps the limits let through fired (at least 99%)",
+   "ok": true,
+   "detail": {
+    "fired": 133
+   }
+  },
+  {
+   "name": "steady: press → fired p95 423 ms (target 2000 ms)",
+   "ok": true,
+   "detail": {
+    "n": 133,
+    "min": 53,
+    "p50": 61,
+    "p90": 266,
+    "p95": 423,
+    "p99": 577,
+    "max": 678,
+    "mean": 123
+   }
+  },
+  {
+   "name": "burst-1: 10 of 10 fired (each streamer got 5, inside its burst of 16)",
+   "ok": true,
+   "detail": {
+    "fired": 10
+   }
+  },
+  {
+   "name": "burst-3: 0 of 30 refused by the per-streamer limit before any money moved, and every tap let through fired",
+   "ok": true,
+   "detail": {
+    "fired": 30
+   }
+  },
+  {
+   "name": "each of the 10 viewers was charged exactly for its fired taps, and nothing is held",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "VTube Studio ran exactly one hotkey per fired hotkey tap, on every streamer",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "no agent logged an anomaly",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "every channel the hub opened was still open at the end",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "summarized": {
+  "at": "2026-12-15T22:07:36.266Z",
+  "by": "tools/loadgen/src/resummarize.ts",
+  "why": "held = the streamer's node holding the money (s.received); the viewer's first hop is tapToInFlight"
+ }
+}

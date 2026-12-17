@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0a10" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Privacy · Crowdcue</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%230b0a10'/%3E%3Ccircle cx='10' cy='10' r='4.5' fill='%23c6ff3a'/%3E%3C/svg%3E" />
+    <style>
+      body { margin: 0; background: #0b0a10; color: #e9e7f0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+      h1 { font-size: 1.75rem; margin: 0 0 0.25rem; }
+      h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+      p, li { color: #cfcbdc; }
+      ul { padding-left: 1.25rem; }
+      a { color: #c6ff3a; }
+      .muted { color: #8f8a9f; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Crowdcue privacy policy</h1>
+      <p class="muted">Last updated 16 December 2026</p>
+
+      <p>Crowdcue lets viewers pay a streamer per stream effect, over the Fiber Network on the CKB testnet. It runs on test money only: testnet CKB has no value. This page says what Crowdcue's servers see and keep, and what stays with you.</p>
+
+      <h2>If you're a viewer</h2>
+      <ul>
+        <li><strong>Your wallet runs in this page.</strong> Its keys come from your passkey. The page keeps your wallet's settings and channel state in this browser's own storage (local storage and IndexedDB). There are no cookies, ads or analytics.</li>
+        <li><strong>What our relay sees:</strong> your IP address, used for per-address limits; your signed-in viewer session; the amount and time of each payment and which streamer it goes to; and any message or song pick you send with a tap, passed on to the streamer.</li>
+        <li><strong>On chain:</strong> opening and closing a channel are transactions on the CKB testnet, which anyone can read.</li>
+        <li><strong>Our watchtower</strong> gets what it needs to settle your side of a channel if it's ever closed by force while you're away, and sends that balance back to your address.</li>
+        <li><strong>Chat names:</strong> if you link a chat account by typing a <code>!cue</code> code, the relay keeps which chat account (platform, account id and name) is yours, for that streamer. <strong>Unlink</strong> on the pay page removes it.</li>
+      </ul>
+
+      <h2>If you're a streamer: the chat bot</h2>
+      <ul>
+        <li><strong>Twitch and YouTube:</strong> the chat bot runs on your own node, not on our servers. Your Twitch and YouTube tokens are kept on your node, in a file only the bot can read, and are never sent to us.</li>
+        <li><strong>YouTube:</strong> when you connect YouTube, you sign in with Google and allow Crowdcue to manage your YouTube account. The bot uses that access only to find your live broadcast, read its live chat for <code>!cue</code> commands, and post short replies in that chat. It doesn't touch your videos, playlists or anything else on the account.</li>
+        <li><strong>Kick:</strong> Kick sends chat to one address per app, so our relay keeps the Kick token of streamers who connect Kick and receives their chat. It reads the chat for <code>!cue</code> commands and posts replies there.</li>
+        <li><strong>Chat messages aren't stored.</strong> The bot reads each one as it arrives. When a chatter types a <code>!cue</code> code, their platform account id and name go to the relay to link the chat name.</li>
+        <li><strong>Disconnecting</strong> in your studio revokes the token at the platform and deletes it. You can also remove Crowdcue's access to your Google account at any time from <a href="https://myaccount.google.com/permissions">Google's third-party access page</a>.</li>
+      </ul>
+
+      <h2>YouTube and Google data</h2>
+      <p>Crowdcue uses YouTube API Services. By connecting YouTube you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google's handling of your data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+      <p>Crowdcue's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Data from your YouTube account is used only to run your chat bot, stays on your own node, and is never sold, shared, or used for ads.</p>
+
+      <h2>Sharing and hosting</h2>
+      <p>Crowdcue doesn't sell or share personal data. Its servers run on Railway, in the US and the EU. Railway keeps the servers' logs for a limited time.</p>
+
+      <h2>Changes and questions</h2>
+      <p>Changes to this policy appear on this page with a new date. To have your chat-name links deleted, or with any question, write to the support address on Crowdcue's Google sign-in screen.</p>
+    </main>
+  </body>
+</html>

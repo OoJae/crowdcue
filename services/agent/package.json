@@ -1,0 +1,39 @@
+{
+  "name": "@crowdcue/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cue agent: runs beside the streamer's fnn node. Issues hold invoices, fires effects on the overlay, settles on ack, releases otherwise.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "crowdcue-agent": "./dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@crowdcue/fiber-rpc": "workspace:*",
+    "@crowdcue/keys": "workspace:*",
+    "@crowdcue/protocol": "workspace:*",
+    "ws": "^8.18.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "spike": 7,
+  "date": "2026-12-13T19:29:29.233Z",
+  "network": "local devnet (tools/devnet), fnn 0.10.1 hub, fiber-js 0.10.1 viewers in headless Chromium",
+  "fundingCkb": 500,
+  "slots": {
+    "mode": "slots",
+    "viewers": 10,
+    "ready": 1,
+    "wallMs": 10662.727083999998,
+    "sharedInputCells": 0,
+    "openMs": {
+      "n": 1,
+      "p50": 1201.3634579999998,
+      "p95": 1201.3634579999998,
+      "max": 1201.3634579999998,
+      "min": 1201.3634579999998
+    },
+    "submitToReadyMs": {
+      "n": 1,
+      "p50": 9233.928999999998,
+      "p95": 9233.928999999998,
+      "max": 9233.928999999998,
+      "min": 9233.928999999998
+    },
+    "totalMs": {
+      "n": 1,
+      "p50": 10459.443458000002,
+      "p95": 10459.443458000002,
+      "max": 10459.443458000002,
+      "min": 10459.443458000002
+    },
+    "errors": [
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x46a59fced86d441fe856c096ebed2253ecbf31b871ee5fc6ea6c74c0ea1d19cb) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x46a59fced86d441fe856c096ebe",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0xd9f123a392e37d2c4ef7b8c4de6fdfad51058d808fe15139a0d9aac85c0ed3fb) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0xd9f123a392e37d2c4ef7b8c4de6",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x9e57bba1d382106e5a7f4b21f6e735946f3b3ad4a610d12d4731ee864916f4d0) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x9e57bba1d382106e5a7f4b21f6e",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x6d480b735810826040b945daaecbe04a41ee753506ae87692b92309045f3732b) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x6d480b735810826040b945daaec",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x683aab4e0d3cef74b693642c88ce426b78a8cf620f74422cc41761f9ec835922) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x683aab4e0d3cef74b693642c88c",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0xceedc758880cc59c40cd0448d0635fa6cc10a7c67aeaf6168f05e09bad76b7eb) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0xceedc758880cc59c40cd0448d06",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x3c1d892d47d8b404215a4b46f6c10c40fd6d9b3c292d77bd0f10919e88b77253) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x3c1d892d47d8b404215a4b46f6c",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x73826b0a514ec1222d36daebdf6f3c1cba7429f0ee01836fb098baaaaf25a199) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x73826b0a514ec1222d36daebdf6",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x947184e42e239b46b0e2cd7ea503c40bb75252b6406372a78e3e5a2a81e3eccb) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x947184e42e239b46b0e2cd7ea50"
+    ],
+    "results": [
+      {
+        "viewer": 0,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x46a59fced86d441fe856c096ebed2253ecbf31b871ee5fc6ea6c74c0ea1d19cb) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x46a59fced86d441fe856c096ebe"
+      },
+      {
+        "viewer": 1,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0xd9f123a392e37d2c4ef7b8c4de6fdfad51058d808fe15139a0d9aac85c0ed3fb) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0xd9f123a392e37d2c4ef7b8c4de6"
+      },
+      {
+        "viewer": 2,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x9e57bba1d382106e5a7f4b21f6e735946f3b3ad4a610d12d4731ee864916f4d0) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x9e57bba1d382106e5a7f4b21f6e"
+      },
+      {
+        "viewer": 3,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x6d480b735810826040b945daaecbe04a41ee753506ae87692b92309045f3732b) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x6d480b735810826040b945daaec"
+      },
+      {
+        "viewer": 4,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x683aab4e0d3cef74b693642c88ce426b78a8cf620f74422cc41761f9ec835922) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x683aab4e0d3cef74b693642c88c"
+      },
+      {
+        "viewer": 5,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0xceedc758880cc59c40cd0448d0635fa6cc10a7c67aeaf6168f05e09bad76b7eb) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0xceedc758880cc59c40cd0448d06"
+      },
+      {
+        "viewer": 6,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x3c1d892d47d8b404215a4b46f6c10c40fd6d9b3c292d77bd0f10919e88b77253) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x3c1d892d47d8b404215a4b46f6c"
+      },
+      {
+        "viewer": 7,
+        "openMs": 1201.3634579999998,
+        "inputs": [
+          "0xb43c80b63056a8faca2cb078163d1ba1bf1708747e8688321fc2ea4b56f9e9b5:0x7",
+          "0xde1769e39f195e4d84ba08eeb7ab0d2d8dde427e161d7f3bfc5750454a5204c9:0x1"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 9233.928999999998,
+        "totalMs": 10459.443458000002,
+        "ready": true
+      },
+      {
+        "viewer": 8,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x73826b0a514ec1222d36daebdf6f3c1cba7429f0ee01836fb098baaaaf25a199) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x73826b0a514ec1222d36daebdf6"
+      },
+      {
+        "viewer": 9,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x947184e42e239b46b0e2cd7ea503c40bb75252b6406372a78e3e5a2a81e3eccb) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x947184e42e239b46b0e2cd7ea50"
+      }
+    ]
+  },
+  "shared": {
+    "mode": "shared",
+    "viewers": 10,
+    "ready": 1,
+    "wallMs": 12434.558542000002,
+    "sharedInputCells": 0,
+    "openMs": {
+      "n": 1,
+      "p50": 2004.0317910000012,
+      "p95": 2004.0317910000012,
+      "max": 2004.0317910000012,
+      "min": 2004.0317910000012
+    },
+    "submitToReadyMs": {
+      "n": 1,
+      "p50": 10332.751583999998,
+      "p95": 10332.751583999998,
+      "max": 10332.751583999998,
+      "min": 10332.751583999998
+    },
+    "totalMs": {
+      "n": 1,
+      "p50": 12408.217708,
+      "p95": 12408.217708,
+      "max": 12408.217708,
+      "min": 12408.217708
+    },
+    "errors": [
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x49a976457e2b98a8f9429798bee024aae305f9e888e35c8c9e9a173cc1c4a395) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x49a976457e2b98a8f9429798bee",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x7df148017af50b4fd76cc7a0a59266922cc8a095904ef4d20f2b82f443174f1c) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x7df148017af50b4fd76cc7a0a59",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x3bbf8eda37fc0812d7f34baa705ee58cce81bf6b2149e62483487695506a624a) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x3bbf8eda37fc0812d7f34baa705",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x3eb38ab09a441ab3ad3f5fd18d438a04f7aff28f2bda89c8779d801e685dd129) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x3eb38ab09a441ab3ad3f5fd18d4",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x03ea87a8c61a72cfea0d1cf1c4d61ae48415576e3ebdebf3c9df46cd42d56641) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x03ea87a8c61a72cfea0d1cf1c4d",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x9f1eb7d3caf95a2fb0f8c53798256b2a493128f121038cc03ef10215b5d0ef55) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x9f1eb7d3caf95a2fb0f8c537982",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x7e3d0b17ba34d19bd93654495fa8d961179c788f880f6b312dc44795196dfdfe) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x7e3d0b17ba34d19bd93654495fa",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0xb078564537eefebbfbb88f35df07186024aa6afe9e6ea1184fbf220126f1acfc) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0xb078564537eefebbfbb88f35df0",
+      "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0xcfe568b96f902b6d3ae2bd564947724f7494959878b90fcfe0b3de44913009ac) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0xcfe568b96f902b6d3ae2bd56494"
+    ],
+    "results": [
+      {
+        "viewer": 0,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x49a976457e2b98a8f9429798bee024aae305f9e888e35c8c9e9a173cc1c4a395) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x49a976457e2b98a8f9429798bee"
+      },
+      {
+        "viewer": 1,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x7df148017af50b4fd76cc7a0a59266922cc8a095904ef4d20f2b82f443174f1c) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x7df148017af50b4fd76cc7a0a59"
+      },
+      {
+        "viewer": 2,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x3bbf8eda37fc0812d7f34baa705ee58cce81bf6b2149e62483487695506a624a) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x3bbf8eda37fc0812d7f34baa705"
+      },
+      {
+        "viewer": 3,
+        "openMs": 2004.0317910000012,
+        "inputs": [
+          "0xb43c80b63056a8faca2cb078163d1ba1bf1708747e8688321fc2ea4b56f9e9b5:0xa",
+          "0x4c38f517f9db5aef21aa63ff3674724b2e2493975f8989cf9b7bc866050f58ea:0x2"
+        ],
+        "check": {
+          "ok": true,
+          "slotSpendCkb": 500.00000464
+        },
+        "submitToReadyMs": 10332.751583999998,
+        "totalMs": 12408.217708,
+        "ready": true
+      },
+      {
+        "viewer": 4,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x3eb38ab09a441ab3ad3f5fd18d438a04f7aff28f2bda89c8779d801e685dd129) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x3eb38ab09a441ab3ad3f5fd18d4"
+      },
+      {
+        "viewer": 5,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x03ea87a8c61a72cfea0d1cf1c4d61ae48415576e3ebdebf3c9df46cd42d56641) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x03ea87a8c61a72cfea0d1cf1c4d"
+      },
+      {
+        "viewer": 6,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x9f1eb7d3caf95a2fb0f8c53798256b2a493128f121038cc03ef10215b5d0ef55) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x9f1eb7d3caf95a2fb0f8c537982"
+      },
+      {
+        "viewer": 7,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0x7e3d0b17ba34d19bd93654495fa8d961179c788f880f6b312dc44795196dfdfe) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0x7e3d0b17ba34d19bd93654495fa"
+      },
+      {
+        "viewer": 8,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0xb078564537eefebbfbb88f35df07186024aa6afe9e6ea1184fbf220126f1acfc) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0xb078564537eefebbfbb88f35df0"
+      },
+      {
+        "viewer": 9,
+        "ready": false,
+        "error": "open_channel_with_external_funding: ErrorObject { code: ServerError(-32000), message: \"Channel Hash256(0xcfe568b96f902b6d3ae2bd564947724f7494959878b90fcfe0b3de44913009ac) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\\\"[Channel Hash256(0xcfe568b96f902b6d3ae2bd56494"
+      }
+    ]
+  },
+  "hubPendingChannelsAfter": 18
+}

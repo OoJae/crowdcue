@@ -1,0 +1,86 @@
+{
+  "route": "trampoline",
+  "spike": 11,
+  "date": "2026-12-13T19:52:37.715Z",
+  "pledges": 60,
+  "goalA_hit": {
+    "allHeldMs": 108.5029169999998,
+    "hubCount": 60,
+    "hsPendingTlcsRaw": 60,
+    "hsRemovedLeftovers": 0,
+    "expiryHours": {
+      "vh": {
+        "n": 60,
+        "p50": 21.66609083333333,
+        "p95": 21.666574444444443,
+        "max": 21.66661722222222,
+        "min": 21.665656944444443
+      },
+      "hs": {
+        "n": 60,
+        "p50": 14.999405555555555,
+        "p95": 17.666508611111112,
+        "max": 17.66661722222222,
+        "min": 6.999201111111111
+      }
+    },
+    "settleAll": {
+      "ms": 974.7724170000001,
+      "statuses": {
+        "Success": 60
+      }
+    },
+    "vBalanceDelta": "1575000000",
+    "expectedDelta": "1575000000"
+  },
+  "goalB_miss": {
+    "hubCount": 60,
+    "hsPendingTlcsRaw": 60,
+    "hsRemovedLeftovers": 0,
+    "cancelAll": {
+      "ms": 779.9670839999999,
+      "statuses": {
+        "Failed": 60
+      }
+    },
+    "vBalanceWhileHeld": "147651799961",
+    "vBalanceAfterCancel": "147651799961",
+    "releasedExactly": true
+  },
+  "errorProbes": [
+    {
+      "label": "settle while Open (no TLC)",
+      "error": "settle_invoice: Invoice is still open",
+      "classifiedAs": "not_received"
+    },
+    {
+      "label": "settle twice (Paid)",
+      "error": "settle_invoice: Invoice is already paid",
+      "classifiedAs": "already_settled"
+    },
+    {
+      "label": "cancel after Paid",
+      "error": "cancel_invoice: invoice can not be canceled, current status: Paid",
+      "classifiedAs": "already_settled"
+    },
+    {
+      "label": "cancel twice (Cancelled)",
+      "error": "cancel_invoice: invoice can not be canceled, current status: Cancelled",
+      "classifiedAs": "already_cancelled"
+    },
+    {
+      "label": "settle after Cancelled",
+      "error": "settle_invoice: Invoice is already cancelled",
+      "classifiedAs": "already_cancelled"
+    }
+  ],
+  "retries": {
+    "count": 0,
+    "distinctPledges": 0,
+    "errors": []
+  },
+  "stuck": {
+    "A": 0,
+    "B": 0
+  }
+}

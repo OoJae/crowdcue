@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-14T01:37:49.194Z",
+  "network": "local devnet B, fnn 0.10.1",
+  "A": {
+    "skBytes": 32,
+    "derived": "021f17b58bfbb2012eab16db2cb3c392847beb2e84465baab0c15763e2c4b9d5d8",
+    "nodeInfo": "021f17b58bfbb2012eab16db2cb3c392847beb2e84465baab0c15763e2c4b9d5d8",
+    "same": true
+  },
+  "B": [
+    {
+      "end": "settle",
+      "sendError": null,
+      "sentStatus": "Created",
+      "receivedMs": 66,
+      "hubWhileHeld": "Inflight",
+      "hubEnd": "Success",
+      "hubFee": "0",
+      "failedError": null,
+      "endMs": 119
+    },
+    {
+      "end": "cancel",
+      "sendError": null,
+      "sentStatus": "Created",
+      "receivedMs": 54,
+      "hubWhileHeld": "Inflight",
+      "hubEnd": "Failed",
+      "hubFee": "0",
+      "failedError": "InvoiceCancelled",
+      "endMs": 108
+    }
+  ],
+  "C": {
+    "slotCkb": 363,
+    "openReturnedAfterMs": 4079,
+    "beforeAccept": {
+      "opener": [
+        {
+          "id": "0xdc497eb824fa722d96a2ecf63437f04da613292df5aa62caa50a4a44772aee79",
+          "state": "NegotiatingFunding",
+          "flags": "",
+          "acceptor": false,
+          "local": "20000000000"
+        }
+      ],
+      "hub": [
+        {
+          "id": "0xdc497eb824fa722d96a2ecf63437f04da613292df5aa62caa50a4a44772aee79",
+          "state": "NegotiatingFunding",
+          "flags": "",
+          "acceptor": true,
+          "local": "0"
+        }
+      ]
+    },
+    "channelId": "0x4638fec6f4a9cdf0be4ef9356b67fef2eca7203091c83854d25d15c7ea467f43",
+    "beforeSignature": {
+      "opener": [
+        {
+          "id": "0x4638fec6f4a9cdf0be4ef9356b67fef2eca7203091c83854d25d15c7ea467f43",
+          "state": "SigningCommitment",
+          "flags": "OUR_COMMITMENT_SIGNED_SENT|THEIR_COMMITMENT_SIGNED_SENT|COMMITMENT_SIGNED_SENT",
+          "acceptor": false,
+          "local": "20000000000"
+        }
+      ],
+      "hub": [
+        {
+          "id": "0x4638fec6f4a9cdf0be4ef9356b67fef2eca7203091c83854d25d15c7ea467f43",
+          "state": "SigningCommitment",
+          "flags": "OUR_COMMITMENT_SIGNED_SENT|THEIR_COMMITMENT_SIGNED_SENT|COMMITMENT_SIGNED_SENT",
+          "acceptor": true,
+          "local": "0"
+        }
+      ]
+    },
+    "sameIdOnHub": true,
+    "check": {
+      "ok": true,
+      "slotSpendCkb": 300.00000464
+    },
+    "outputs": [
+      {
+        "ckb": 400,
+        "to": "channel"
+      },
+      {
+        "ckb": 62.99999536,
+        "to": "slot (change)"
+      },
+      {
+        "ckb": 999215.06743732,
+        "to": "hub (change)"
+      }
+    ],
+    "fundingTxHash": "0xfe838ba7cafcd89ce07f7b0d0390edf3577466b0d927fdb12700b92869f3df94",
+    "afterSubmit": {
+      "opener": [
+        {
+          "id": "0x4638fec6f4a9cdf0be4ef9356b67fef2eca7203091c83854d25d15c7ea467f43",
+          "state": "AwaitingTxSignatures",
+          "flags": "",
+          "acceptor": false,
+          "local": "20000000000"
+        }
+      ],
+      "hub": [
+        {
+          "id": "0x4638fec6f4a9cdf0be4ef9356b67fef2eca7203091c83854d25d15c7ea467f43",
+          "state": "AwaitingTxSignatures",
+          "flags": "OUR_TX_SIGNATURES_SENT|TX_SIGNATURES_SENT",
+          "acceptor": true,
+          "local": "0"
+        }
+      ]
+    },
+    "submitAgain": "submit_signed_funding_tx: Repeated processing message: Signed funding tx has already been submitted",
+    "readyAfterSubmitMs": 7529,
+    "ready": true,
+    "openerBalanceCkb": 200,
+    "slotLeftCkb": 62.99999536
+  },
+  "D": {
+    "shutdown": "accepted",
+    "elsewhereCkb": 299.99999472,
+    "ownerCkb": 0,
+    "openerAfter": []
+  },
+  "E": {
+    "before": {
+      "opener": [
+        {
+          "id": "0x795ed89d81b1a7c33b43fd9ed24882eb8b600239ee2303deb41446674c029d23",
+          "state": "SigningCommitment",
+          "flags": "OUR_COMMITMENT_SIGNED_SENT|THEIR_COMMITMENT_SIGNED_SENT|COMMITMENT_SIGNED_SENT",
+          "acceptor": false,
+          "local": "20000000000"
+        }
+      ],
+      "hub": [
+        {
+          "id": "0x795ed89d81b1a7c33b43fd9ed24882eb8b600239ee2303deb41446674c029d23",
+          "state": "SigningCommitment",
+          "flags": "OUR_COMMITMENT_SIGNED_SENT|THEIR_COMMITMENT_SIGNED_SENT|COMMITMENT_SIGNED_SENT",
+          "acceptor": true,
+          "local": "0"
+        }
+      ]
+    },
+    "abandon": "accepted",
+    "after": {
+      "opener": [
+        {
+          "id": "0x795ed89d81b1a7c33b43fd9ed24882eb8b600239ee2303deb41446674c029d23",
+          "state": "Closed",
+          "flags": "FUNDING_ABORTED",
+          "acceptor": false,
+          "local": "30000000000"
+        }
+      ],
+      "hub": [
+        {
+          "id": "0x795ed89d81b1a7c33b43fd9ed24882eb8b600239ee2303deb41446674c029d23",
+          "state": "SigningCommitment",
+          "flags": "OUR_COMMITMENT_SIGNED_SENT|THEIR_COMMITMENT_SIGNED_SENT|COMMITMENT_SIGNED_SENT",
+          "acceptor": true,
+          "local": "0"
+        }
+      ]
+    },
+    "secondOpen": "open_channel_with_external_funding: Channel Hash256(0xcdae57121c2e8a1ebb2bd94ab5d73bb18462a4dac79d6e569b813d45207f842a) stopped before unsigned external funding tx was returned: AbortFundingWithDetail(\"[Channel Hash256(0xcdae57121c2e8a1ebb2bd94ab5d73bb18462a4dac79d6e569b813d45207f842a)] Received TxAbort from peer during state CollaboratingFundingTx(CollaboratingFundingTxFlags(AWAITING_REMOTE_TX_CO",
+    "end": {
+      "opener": [
+        {
+          "id": "0xcdae57121c2e8a1ebb2bd94ab5d73bb18462a4dac79d6e569b813d45207f842a",
+          "state": "Closed",
+          "flags": "FUNDING_ABORTED",
+          "acceptor": false,
+          "local": "30000000000"
+        },
+        {
+          "id": "0x795ed89d81b1a7c33b43fd9ed24882eb8b600239ee2303deb41446674c029d23",
+          "state": "Closed",
+          "flags": "FUNDING_ABORTED",
+          "acceptor": false,
+          "local": "30000000000"
+        }
+      ],
+      "hub": [
+        {
+          "id": "0xcdae57121c2e8a1ebb2bd94ab5d73bb18462a4dac79d6e569b813d45207f842a",
+          "state": "Closed",
+          "flags": "FUNDING_ABORTED",
+          "acceptor": true,
+          "local": "0"
+        },
+        {
+          "id": "0x795ed89d81b1a7c33b43fd9ed24882eb8b600239ee2303deb41446674c029d23",
+          "state": "SigningCommitment",
+          "flags": "OUR_COMMITMENT_SIGNED_SENT|THEIR_COMMITMENT_SIGNED_SENT|COMMITMENT_SIGNED_SENT",
+          "acceptor": true,
+          "local": "0"
+        }
+      ]
+    },
+    "slotLeftCkb": 363
+  }
+}

@@ -1,0 +1,43 @@
+# An allowlist. Images build from the repo root but take only the workspace manifests and the
+# sources they build: never keys (.devnet*, .testnet), node_modules, build output or vendor.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!apps/*/package.json
+!services/*/package.json
+!packages/*/package.json
+!tools/*/package.json
+!packages/protocol
+!packages/keys
+!packages/fiber-rpc
+!services/agent
+!apps/overlay
+!apps/studio
+!infra/streamer
+!infra/hub
+!infra/watchtower
+!infra/loadgen
+!tools/loadgen
+!tools/e2e
+!tools/mock-vts
+!tools/mock-obs
+!tools/stage
+!infra/stage
+!packages/game-link
+!services/watch-proxy
+!services/relay
+!packages/ckb
+!packages/viewer
+!apps/pay
+**/node_modules
+**/dist
+**/*.log
+**/.env
+**/.env.*
+# The status page publishes the load-test and drill records (apps/pay/evidence.mjs).
+!docs/m6/*.json
+!docs/m6/charts
+!docs/m4/*.json
+!docs/m6/hosted

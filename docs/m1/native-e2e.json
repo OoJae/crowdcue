@@ -1,0 +1,689 @@
+{
+  "startedAt": "2026-12-17T06:48:38.236Z",
+  "nodes": {
+    "viewer": "02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb",
+    "hub": "0227e7ebcdf22934fd770fe079b05dd49cda86248dfa8ee5e58608852e95fad5b0",
+    "streamer": "029b07675dbebb37f917f90391bd6c2dd4614e13d34ac65c2b8f6481c7e7a5720a"
+  },
+  "hubToStreamerReadyMs": 18,
+  "viewerChannelReadyMs": 12,
+  "setupMs": 44,
+  "firstTapMs": 65,
+  "frozenVtsReleaseMs": 4053,
+  "messages": {
+    "approvedTapToFiredMs": 1629,
+    "reviewTimeoutMs": 8114,
+    "blockedMs": 62,
+    "secondWaitedMs": 3486
+  },
+  "songs": {
+    "tapToFiredMs": 59,
+    "secondWaitedMs": 3999
+  },
+  "game": {
+    "tapToFiredMs": 63,
+    "busyMs": 60
+  },
+  "restartReleaseMs": 333,
+  "burst": {
+    "taps": 16,
+    "fired": 14,
+    "notCharged": 2,
+    "outcomes": {
+      "fired": 14,
+      "released:vts_queue_full": 2
+    },
+    "wallMs": 3595,
+    "tapToFiredMs": {
+      "n": 14,
+      "p50": 1357,
+      "p95": 3089,
+      "max": 3089
+    }
+  },
+  "overload": {
+    "taps": 30,
+    "fired": 30,
+    "outcomes": {
+      "fired": 30
+    },
+    "sendsPerFiredTap": {
+      "1": 20,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 3,
+      "6": 1
+    },
+    "sendsPerUnroutableTap": {},
+    "unroutableDetails": [],
+    "wallMs": 7827,
+    "tapToFiredMs": {
+      "n": 30,
+      "p50": 3839,
+      "p95": 7347,
+      "max": 7418
+    },
+    "pricierTapAfter": {
+      "fired": true,
+      "sends": 4,
+      "reconnectedToHub": true,
+      "ms": 700
+    }
+  },
+  "totals": {
+    "taps": 97,
+    "fired": 69,
+    "agent": {
+      "settled": 69,
+      "released": 17,
+      "dropped": 152,
+      "pooled": 152
+    },
+    "engine": {
+      "queued": 0,
+      "firing": 0,
+      "settling": 0,
+      "draining": false,
+      "reviewing": 0,
+      "toRead": 0,
+      "speaking": false,
+      "toPlay": 0,
+      "playing": false
+    },
+    "reasons": {
+      "Too many effects at once": 3,
+      "The streamer's node restarted": 1,
+      "The overlay didn't answer in time": 1,
+      "The streamer's game is busy right now": 1,
+      "The streamer skipped it": 2,
+      "The song couldn't be played": 1,
+      "The message couldn't be read aloud": 1,
+      "The message has a word the streamer doesn't allow": 1,
+      "The streamer didn't get to it in time": 1,
+      "The streamer's OBS is busy right now": 1,
+      "The streamer's avatar app is busy right now": 1,
+      "The avatar app refused the effect": 2,
+      "That effect was still cooling down": 1
+    }
+  },
+  "tapToFiredMs": {
+    "n": 69,
+    "p50": 1357,
+    "p95": 6843,
+    "max": 7418
+  },
+  "checks": [
+    {
+      "name": "the streamer's node dialled the hub by itself",
+      "ok": true
+    },
+    {
+      "name": "the hub's channel to the streamer is private, one-way and charges 5%",
+      "ok": true,
+      "detail": "{\"is_public\":false,\"is_one_way\":true,\"fee\":\"0xc350\"}"
+    },
+    {
+      "name": "the viewer already had a channel to the hub",
+      "ok": true,
+      "detail": "[\"registering\",\"connecting\"]"
+    },
+    {
+      "name": "the streamer page shows live, with the hub's fee",
+      "ok": true
+    },
+    {
+      "name": "an effect whose hotkey the model lacks is shown as unavailable",
+      "ok": true,
+      "detail": "[[\"wave\",true],[\"hat\",true],[\"blush\",true],[\"spin\",true],[\"cheer\",true],[\"backflip\",false],[\"tomato\",true],[\"headbang\",true],[\"boss\",true],[\"shake\",true],[\"confetti\",true],[\"horn\",true],[\"jumpscare\",true],[\"shout\",true],[\"song\",true],[\"slimes\",true],[\"rain\",true],[\"ask\",true],[\"dj\",true]]"
+    },
+    {
+      "name": "the tap ended fired",
+      "ok": true,
+      "detail": "{\"id\":\"tmxr77g64-1\",\"slug\":\"demo\",\"streamerKey\":\"029b07675dbebb37f917f90391bd6c2dd4614e13d34ac65c2b8f6481c7e7a5720a\",\"effectId\":\"wave\",\"effectName\":\"Wave\",\"phase\":\"fired\",\"startedAt\":1797490118812,\"symbol\":\"CKB\",\"decimals\":8,\"hash\":\"0xfb5188fb9396ccd2632d58cc0efe6c0058716de6acadef764bf67f016dde2ae9\",\"amount\":\"10000000\",\"fee\":\"500000\",\"attempts\":1,\"endedAt\":1797490118877,\"preimage\":\"0xf384a19d7b37fcb2f1d3ea26ecc3dbf7ca64cd7a31ee9bfd16490ddda9c9e93f\"}"
+    },
+    {
+      "name": "VTube Studio ran the Wave hotkey once",
+      "ok": true
+    },
+    {
+      "name": "the overlay showed the alert",
+      "ok": true
+    },
+    {
+      "name": "the receipt is the invoice's preimage",
+      "ok": true
+    },
+    {
+      "name": "the viewer paid the price plus the 5% fee, to the shannon",
+      "ok": true,
+      "detail": "{\"paid\":\"0.105 CKB\",\"expected\":\"0.105 CKB\"}"
+    },
+    {
+      "name": "the streamer received exactly the price",
+      "ok": true,
+      "detail": "{\"received\":\"0.1 CKB\"}"
+    },
+    {
+      "name": "the relay reports the tap as fired",
+      "ok": true
+    },
+    {
+      "name": "error 200: the tap ended not charged, reason vts_queue_full",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"vts_queue_full\"}"
+    },
+    {
+      "name": "error 200: the viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "error 200: nothing fired and there is no receipt",
+      "ok": true
+    },
+    {
+      "name": "error 203: the tap ended not charged, reason vts_cooldown",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"vts_cooldown\"}"
+    },
+    {
+      "name": "error 203: the viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "error 203: nothing fired and there is no receipt",
+      "ok": true
+    },
+    {
+      "name": "error 206: the tap ended not charged, reason vts_error",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"vts_error\"}"
+    },
+    {
+      "name": "error 206: the viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "error 206: nothing fired and there is no receipt",
+      "ok": true
+    },
+    {
+      "name": "VTube Studio frozen: not charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"vts_error\"}"
+    },
+    {
+      "name": "VTube Studio frozen: the viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "an alert-only effect fires without VTube Studio",
+      "ok": true
+    },
+    {
+      "name": "an effect with a cooldown fires once…",
+      "ok": true,
+      "detail": "{\"id\":\"tmxr77lb3-7\",\"slug\":\"demo\",\"streamerKey\":\"029b07675dbebb37f917f90391bd6c2dd4614e13d34ac65c2b8f6481c7e7a5720a\",\"effectId\":\"hat\",\"effectName\":\"Hat\",\"phase\":\"fired\",\"startedAt\":1797490125471,\"symbol\":\"CKB\",\"decimals\":8,\"hash\":\"0xdf7dc36b3f90e7a2321b7e19de1d208f2a2d3de38b834a0ea042a2ed3162a87c\",\"amount\":\"25000000\",\"fee\":\"1250000\",\"attempts\":1,\"endedAt\":1797490125534,\"preimage\":\"0xc1391c3cf1c4b42f1e1a61b8201be0f72299e0bdf21ad09847e2562a55df7012\"}"
+    },
+    {
+      "name": "…and a second tap inside the cooldown is refused before any money moves",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"cooldown\",\"retryAfterMs\":2960}"
+    },
+    {
+      "name": "an unavailable effect is refused",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unavailable\"}"
+    },
+    {
+      "name": "only the fired hat was charged",
+      "ok": true
+    },
+    {
+      "name": "after the cooldown the effect fires again",
+      "ok": true
+    },
+    {
+      "name": "a tomato fires: VTube Studio loaded the item and sent it at the avatar",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"actions\":[\"item.load\",\"item.move\"]}"
+    },
+    {
+      "name": "it knocked the avatar's head, fell away and was unloaded",
+      "ok": true,
+      "detail": "[\"item.load\",\"item.move\",\"inject\",\"item.move\",\"inject\",\"inject\",\"inject\",\"inject\",\"inject\",\"inject\",\"inject\",\"inject\",\"inject\",\"inject\",\"inject\",\"inject\",\"item.unload\"]"
+    },
+    {
+      "name": "boss mode fires: a red tint, the Boss preset, the angry face and OBS's red webcam filter at once",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"pp\":{\"on\":true,\"preset\":\"Boss\"},\"angry\":true,\"tint\":{\"type\":\"tint\",\"rgba\":[255,42,42,255],\"matched\":8,\"at\":1797490130842},\"red\":true}"
+    },
+    {
+      "name": "…and wears off by itself: tint back to white, post-processing off, the expression and the filter off",
+      "ok": true
+    },
+    {
+      "name": "a headbang fires: VTube Studio took the move of the avatar's FaceAngleY, added on top of face tracking",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"nods\":2}"
+    },
+    {
+      "name": "…it swung both ways, never past how far the streamer set, and ended back at nothing",
+      "ok": true,
+      "detail": "{\"frames\":32,\"max\":17.983,\"min\":-17.796}"
+    },
+    {
+      "name": "with a VTube Studio menu open the tomato isn't thrown, and isn't charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"vts_busy\"}"
+    },
+    {
+      "name": "only the tomato, the headbang and boss mode that fired were charged",
+      "ok": true
+    },
+    {
+      "name": "the overlay signed in to OBS with its password, and every OBS effect is available",
+      "ok": true,
+      "detail": "{\"ok\":1,\"failed\":0}"
+    },
+    {
+      "name": "Shake fires: OBS turned the webcam's Shake filter on",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\"}"
+    },
+    {
+      "name": "Confetti fires: OBS showed the hidden Confetti source in the live scene",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\"}"
+    },
+    {
+      "name": "Horn fires once OBS reports the sound playing from the start",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\"}"
+    },
+    {
+      "name": "Jumpscare fires: OBS cut to the Jumpscare scene",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"program\":\"Jumpscare\"}"
+    },
+    {
+      "name": "…and cut back to the streamer's scene, with every filter and source as it was",
+      "ok": true
+    },
+    {
+      "name": "with the streamer's own Shake on, the tap isn't charged, and their filter is left alone",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"obs_busy\"}"
+    },
+    {
+      "name": "a deleted filter's effect greys out and is refused",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unavailable\"}"
+    },
+    {
+      "name": "a filter that was on when OBS dropped is turned off once OBS is back",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"leftOn\":true}"
+    },
+    {
+      "name": "exactly the OBS effects that fired were charged",
+      "ok": true,
+      "detail": "{\"paid\":\"0.6825 CKB\",\"expected\":\"0.6825 CKB\"}"
+    },
+    {
+      "name": "the overlay reported its voices, and both message effects are available",
+      "ok": true
+    },
+    {
+      "name": "the message waits for the streamer's approval, cleaned, with when it is released",
+      "ok": true,
+      "detail": "{\"hash\":\"0x51de084bfd806270fa983a074f8fb341c98fce626058c16635f930c630b611c2\",\"effectId\":\"shout\",\"effectName\":\"Shout-out\",\"line\":\"voice\",\"message\":\"Hello from the native viewer!\",\"receivedAt\":1797490144349,\"until\":1797490152349,\"viewer\":\"02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb\"}"
+    },
+    {
+      "name": "the viewer's page says it waits for approval, with the time left",
+      "ok": true,
+      "detail": "Waiting for the streamer to approve · 0:07 left"
+    },
+    {
+      "name": "nothing is read while it waits, and the payment is held",
+      "ok": true
+    },
+    {
+      "name": "approved: read aloud, then fired and charged",
+      "ok": true,
+      "detail": "{\"status\":200,\"phase\":\"fired\"}"
+    },
+    {
+      "name": "the overlay showed it as a caption, and the receipt is valid",
+      "ok": true
+    },
+    {
+      "name": "the viewer's page then says it was read on stream",
+      "ok": true
+    },
+    {
+      "name": "skipped: not read, not charged, and the viewer is told why",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"skipped\"}"
+    },
+    {
+      "name": "a message already decided can't be approved again",
+      "ok": true
+    },
+    {
+      "name": "not approved within 8 s: released, not charged",
+      "ok": true,
+      "detail": "{\"why\":{\"kind\":\"released\",\"reason\":\"review_timeout\"},\"ms\":8114}"
+    },
+    {
+      "name": "a blocked word: released at once, never in the review list, not charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"blocked\"}"
+    },
+    {
+      "name": "a link is refused on the page before the relay is asked",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"bad_message\",\"message\":\"Messages can't contain links\"}"
+    },
+    {
+      "name": "…and by the relay, without an invoice",
+      "ok": true,
+      "detail": "relay: bad_message: Messages can't contain links"
+    },
+    {
+      "name": "two messages at once: both read and charged, the second only after the first ended",
+      "ok": true,
+      "detail": "{\"one\":\"fired\",\"two\":\"fired\",\"firstEnded\":1797490158966,\"secondStarted\":1797490158971}"
+    },
+    {
+      "name": "the second's page showed it next in line while the first was read",
+      "ok": true,
+      "detail": "[null,null,null,{\"stage\":\"queue\",\"ahead\":1},null]"
+    },
+    {
+      "name": "a voice that errors: not charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"tts_failed\"}"
+    },
+    {
+      "name": "an overlay with no voices greys message effects out, and taps are refused",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unavailable\"}"
+    },
+    {
+      "name": "exactly the three messages read were charged, to the shannon",
+      "ok": true,
+      "detail": "{\"paid\":\"0.42 CKB\",\"expected\":\"0.42 CKB\"}"
+    },
+    {
+      "name": "the streamer received their prices",
+      "ok": true,
+      "detail": "{\"received\":\"0.4 CKB\",\"expected\":\"0.4 CKB\"}"
+    },
+    {
+      "name": "the overlay reported its player; viewers see the song list, never the files",
+      "ok": true,
+      "detail": "{\"review\":false,\"reviewMs\":120000,\"turnMs\":1800000,\"tracks\":[{\"id\":\"sunrise\",\"title\":\"Sunrise\",\"artist\":\"Crowdcue test tones\",\"durationMs\":2400},{\"id\":\"night-drive\",\"title\":\"Night drive\",\"artist\":\"Crowdcue test tones\",\"durationMs\":4000},{\"id\":\"tiny-loop\",\"title\":\"Tiny loop\",\"artist\":\"Crowdcue test tones\",\"durationMs\":1760}]}"
+    },
+    {
+      "name": "requested: the song plays, then the tap fired and was charged",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"url\":\"http://127.0.0.1:58702/overlay/music/song/sunrise?token=…\"}"
+    },
+    {
+      "name": "the overlay got the whole file from the agent, and showed it as now playing",
+      "ok": true,
+      "detail": "{\"bytes\":76844,\"expected\":76844}"
+    },
+    {
+      "name": "the viewer's page says it played on stream, with the song, and the receipt is valid",
+      "ok": true
+    },
+    {
+      "name": "two requests at once: both played and charged, the second only after the first ended",
+      "ok": true,
+      "detail": "{\"a\":\"fired\",\"b\":\"fired\",\"firstEnded\":1797490170013,\"secondStarted\":1797490170021}"
+    },
+    {
+      "name": "the second's page showed it next in line while the first played",
+      "ok": true,
+      "detail": "[null,null,null,{\"stage\":\"queue\",\"ahead\":1},null]"
+    },
+    {
+      "name": "a song not on the list is refused on the page before the relay is asked",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"bad_track\",\"message\":\"That song isn't on the streamer's list\"}"
+    },
+    {
+      "name": "…and by the relay, with or without a song, without an invoice",
+      "ok": true,
+      "detail": "[{\"error\":\"bad_track\",\"message\":\"Pick a song first\"},{\"error\":\"bad_track\",\"message\":\"That song isn't on the streamer's list\"}]"
+    },
+    {
+      "name": "a song's file needs the overlay's token, and only the list's songs are served",
+      "ok": true,
+      "detail": "[401,401,404,404]"
+    },
+    {
+      "name": "the file is served in parts, as an audio element asks for it",
+      "ok": true,
+      "detail": "{\"status\":206,\"range\":\"bytes 0-43/76844\",\"type\":\"audio/wav\"}"
+    },
+    {
+      "name": "a song that won't play: not charged, and the viewer is told why",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"track_failed\"}"
+    },
+    {
+      "name": "an overlay that can't play greys song requests out, and taps are refused",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unavailable\"}"
+    },
+    {
+      "name": "a request to review waits in the streamer's list, as a song",
+      "ok": true,
+      "detail": "{\"hash\":\"0x33529b9d2c8bdbf1cb6992401af2b673cb128e632a001de6648d5b9c40e1e539\",\"effectId\":\"dj\",\"effectName\":\"DJ pick\",\"line\":\"music\",\"track\":{\"id\":\"tiny-loop\",\"title\":\"Tiny loop\",\"artist\":\"Crowdcue test tones\",\"durationMs\":1760},\"receivedAt\":1797490172130,\"until\":1797490180130,\"viewer\":\"02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb\"}"
+    },
+    {
+      "name": "skipped: not played, not charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"skipped\"}"
+    },
+    {
+      "name": "nothing plays while it waits for review",
+      "ok": true
+    },
+    {
+      "name": "approved: played, then charged",
+      "ok": true,
+      "detail": "{\"status\":200,\"phase\":\"fired\"}"
+    },
+    {
+      "name": "exactly the four songs played were charged, to the shannon",
+      "ok": true,
+      "detail": "{\"paid\":\"0.735 CKB\",\"expected\":\"0.735 CKB\"}"
+    },
+    {
+      "name": "the streamer received their prices",
+      "ok": true,
+      "detail": "{\"received\":\"0.7 CKB\",\"expected\":\"0.7 CKB\"}"
+    },
+    {
+      "name": "the overlay signed in to the game with its key; the game effects are available",
+      "ok": true,
+      "detail": "{\"state\":\"ready\",\"game\":\"Slime Garden\",\"actions\":[{\"id\":\"spawn-slime\",\"name\":\"Drop slimes\"},{\"id\":\"rain\",\"name\":\"Make it rain\"},{\"id\":\"night\",\"name\":\"Bring on the night\"},{\"id\":\"gift\",\"name\":\"Drop a gift\"}]}"
+    },
+    {
+      "name": "Slime drop: the game dropped three slimes, then the tap fired and was charged",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"sent\":{\"slimes\":3,\"rains\":0,\"nights\":0,\"gifts\":0}}"
+    },
+    {
+      "name": "the game was told the action, its params, the effect and the tap's id",
+      "ok": true,
+      "detail": "{\"id\":\"0x80319ae1511faa6c84b492fc1d314101b762768591de1ae34873c82b7bea646f\",\"action\":\"spawn-slime\",\"params\":{\"count\":3},\"effect\":\"Slime drop\",\"ok\":true}"
+    },
+    {
+      "name": "Garden rain fired; a second one while it rains: the game is busy, not charged",
+      "ok": true,
+      "detail": "{\"first\":\"fired\",\"second\":{\"kind\":\"released\",\"reason\":\"game_busy\"}}"
+    },
+    {
+      "name": "a paused game offers nothing: its effects grey out and taps are refused, other effects still fire",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unavailable\"}"
+    },
+    {
+      "name": "a game that quits: its effects grey out",
+      "ok": true
+    },
+    {
+      "name": "the overlay finds the game again by itself, and its effects fire",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\"}"
+    },
+    {
+      "name": "exactly the three actions the game did were charged, to the shannon",
+      "ok": true,
+      "detail": "{\"paid\":\"0.315 CKB\",\"expected\":\"0.315 CKB\"}"
+    },
+    {
+      "name": "the streamer received their prices",
+      "ok": true,
+      "detail": "{\"received\":\"0.3 CKB\",\"expected\":\"0.3 CKB\"}"
+    },
+    {
+      "name": "off air: taps are refused with the reason",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"paused\",\"paused\":\"off_air\"}"
+    },
+    {
+      "name": "overlay closed: taps are refused with the reason",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"paused\",\"paused\":\"no_overlay\"}"
+    },
+    {
+      "name": "the stream takes taps again once the overlay is back",
+      "ok": true
+    },
+    {
+      "name": "the refusals cost nothing",
+      "ok": true
+    },
+    {
+      "name": "the held tap is released, not charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"ack_timeout\"}"
+    },
+    {
+      "name": "the viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "with the agent down, the payment is still held on the streamer's node",
+      "ok": true,
+      "detail": "{\"held\":1}"
+    },
+    {
+      "name": "with the agent down, new taps are refused",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"paused\",\"paused\":\"agent_offline\"}"
+    },
+    {
+      "name": "on restart the agent releases the held tap: not charged, reason \"restart\"",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"restart\"}"
+    },
+    {
+      "name": "the viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "after the restart a tap fires again",
+      "ok": true
+    },
+    {
+      "name": "every tap ended: 14 fired, 2 not charged",
+      "ok": true,
+      "detail": "{\"fired\":14,\"released:vts_queue_full\":2}"
+    },
+    {
+      "name": "every tap that wasn't charged says VTube Studio's queue was full",
+      "ok": true,
+      "detail": "[{\"kind\":\"released\",\"reason\":\"vts_queue_full\"},{\"kind\":\"released\",\"reason\":\"vts_queue_full\"}]"
+    },
+    {
+      "name": "VTube Studio ran one hotkey per fired hotkey tap",
+      "ok": true,
+      "detail": "{\"ran\":10,\"fired\":10}"
+    },
+    {
+      "name": "the overlay showed each fired tap once",
+      "ok": true,
+      "detail": "{\"shown\":14,\"fired\":14}"
+    },
+    {
+      "name": "the viewer paid for the fired taps only, to the shannon",
+      "ok": true,
+      "detail": "{\"paid\":\"1.8375 CKB\",\"expected\":\"1.8375 CKB\"}"
+    },
+    {
+      "name": "the streamer received the fired taps' prices",
+      "ok": true,
+      "detail": "{\"received\":\"1.75 CKB\",\"expected\":\"1.75 CKB\"}"
+    },
+    {
+      "name": "every fired tap has a valid receipt, every other tap has none",
+      "ok": true
+    },
+    {
+      "name": "every tap ended: 30 fired, 0 not charged",
+      "ok": true,
+      "detail": "{\"fired\":30}"
+    },
+    {
+      "name": "taps that didn't fire were turned away for load, never by VTube Studio",
+      "ok": true,
+      "detail": "{\"fired\":30}"
+    },
+    {
+      "name": "VTube Studio ran one hotkey per fired tap",
+      "ok": true,
+      "detail": "{\"ran\":30,\"fired\":30}"
+    },
+    {
+      "name": "the viewer paid for the fired taps only, to the shannon",
+      "ok": true,
+      "detail": "{\"paid\":\"3.15 CKB\",\"expected\":\"3.15 CKB\"}"
+    },
+    {
+      "name": "the streamer received the fired taps' prices",
+      "ok": true
+    },
+    {
+      "name": "afterwards a pricier effect still fires",
+      "ok": true
+    },
+    {
+      "name": "no payment is left in flight on any channel",
+      "ok": true,
+      "detail": "{\"viewer\":0,\"hubToStreamer\":0,\"streamer\":0}"
+    },
+    {
+      "name": "the agent logged no charged-without-fire and no fire-without-charge",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "the viewer's page has no tap left pending",
+      "ok": true
+    },
+    {
+      "name": "the agent's journal has no tap between received and settled",
+      "ok": true,
+      "detail": "{\"settled\":69,\"released\":17,\"dropped\":152,\"pooled\":152}"
+    }
+  ],
+  "pass": true,
+  "durationMs": 84603
+}

@@ -1,0 +1,70 @@
+{
+  "drill": "kill-agent",
+  "startedAt": "2026-12-17T00:07:52.131Z",
+  "chain": "devnet",
+  "pausedAfterMs": 64,
+  "releasedAfterRestartMs": 115,
+  "pass": true,
+  "durationMs": 12301,
+  "checks": [
+    {
+      "name": "a tap fires as usual",
+      "ok": true
+    },
+    {
+      "name": "the pledge is held",
+      "ok": true,
+      "detail": "{\"hash\":\"0x991bd4382459ca5d4deeb409687be99a049e9af4453b35f9d3184ba260183241\"}"
+    },
+    {
+      "name": "the tap is paid and held, waiting for the effect",
+      "ok": true,
+      "detail": "{\"phase\":\"held\",\"effectId\":\"wave\",\"goalId\":null,\"hash\":\"0x109e12c6e7388098f09b1a9957ea93e90f61a7ce0aa8f8e8a9aa0547aa85225e\",\"why\":null,\"slow\":false}"
+    },
+    {
+      "name": "within 64 ms the page greys the effects out (\"paused\")",
+      "ok": true
+    },
+    {
+      "name": "the streamer's node still holds both payments (the tap and the pledge)",
+      "ok": true,
+      "detail": "{\"heldOnS\":2}"
+    },
+    {
+      "name": "the tap whose effect may not have fired is released 115 ms after the restart: not charged",
+      "ok": true,
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"goalId\":null,\"hash\":\"0x109e12c6e7388098f09b1a9957ea93e90f61a7ce0aa8f8e8a9aa0547aa85225e\",\"why\":\"released\",\"slow\":false}"
+    },
+    {
+      "name": "nothing fired a second time",
+      "ok": true,
+      "detail": "{\"triggeredDuringTheDrill\":0}"
+    },
+    {
+      "name": "the pledge is still held",
+      "ok": true
+    },
+    {
+      "name": "the pledge is charged",
+      "ok": true
+    },
+    {
+      "name": "the goal's reward fired once",
+      "ok": true
+    },
+    {
+      "name": "the next tap fires",
+      "ok": true
+    },
+    {
+      "name": "the viewer's channel is open, with nothing pending",
+      "ok": true,
+      "detail": "{\"state\":\"ChannelReady\"}"
+    },
+    {
+      "name": "the agent logged no anomaly",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

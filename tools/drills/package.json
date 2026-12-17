@@ -1,0 +1,29 @@
+{
+  "name": "@crowdcue/drills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Failure drills on the local devnet: each breaks one thing on purpose (a tab, the agent, the hub, a link, the browser's storage, the watchtower) and checks that nothing is stuck, charged twice or lost.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "wipe": "tsx src/wipe-storage.ts",
+    "hide": "tsx src/hide-tab.ts",
+    "agent": "tsx src/kill-agent.ts",
+    "hub": "tsx src/restart-hub.ts",
+    "cut": "tsx src/cut-streamer.ts",
+    "wdown": "tsx src/watchtower-down.ts",
+    "all": "tsx src/all.ts",
+    "overflow": "tsx src/overflow.ts"
+  },
+  "dependencies": {
+    "@crowdcue/e2e": "workspace:*",
+    "@crowdcue/fiber-rpc": "workspace:*",
+    "@crowdcue/viewer": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "playwright": "1.66.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

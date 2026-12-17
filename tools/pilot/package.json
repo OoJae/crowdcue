@@ -1,0 +1,25 @@
+{
+  "name": "@crowdcue/pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/report.ts"
+  },
+  "description": "The pilot's operator tools: the report (the relay's pseudonymous activity record counted against the build plan's pilot targets, §8, written to docs/m7) and invites (adding pilot streamers to a running relay).",
+  "scripts": {
+    "report": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "invite": "tsx src/invite.ts"
+  },
+  "dependencies": {
+    "@crowdcue/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

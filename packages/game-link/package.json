@@ -1,0 +1,25 @@
+{
+  "name": "@crowdcue/game-link",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Crowdcue Game Link for games and mods: listen on this machine, offer actions, and run them when a viewer's tap fires. The viewer is charged only when the game says the action happened.",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crowdcue/protocol": "workspace:*",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

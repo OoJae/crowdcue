@@ -1,0 +1,137 @@
+{
+  "startedAt": "2026-12-16T17:22:49.797Z",
+  "chain": "testnet",
+  "relay": "https://hub-production-eded20a3.up.railway.app",
+  "streamer": "oojae",
+  "checks": [
+    {
+      "name": "the streamer's overlay is connected and the stream is on air",
+      "ok": true
+    },
+    {
+      "name": "the pay page shows the streamer's effects, live, with at least one free for a new viewer",
+      "ok": true,
+      "detail": [
+        {
+          "id": "cheer",
+          "free": true
+        },
+        {
+          "id": "gg",
+          "free": false
+        },
+        {
+          "id": "hype",
+          "free": false
+        }
+      ]
+    },
+    {
+      "name": "the first tap fired, free",
+      "ok": true,
+      "detail": {
+        "phase": "fired",
+        "effectId": "cheer",
+        "sponsored": true
+      }
+    },
+    {
+      "name": "the wallet's keys came from the passkey",
+      "ok": true,
+      "detail": {
+        "source": "passkey"
+      }
+    },
+    {
+      "name": "the overlay showed the alert",
+      "ok": true
+    },
+    {
+      "name": "the treasury funded the viewer's channel, which holds the funding less the 100 CKB deposit",
+      "ok": true,
+      "detail": {
+        "balance": "5000000000"
+      }
+    },
+    {
+      "name": "the viewer set a limit",
+      "ok": true,
+      "detail": {
+        "limit": "500000000",
+        "spent": "0"
+      }
+    },
+    {
+      "name": "every free tap fired",
+      "ok": true,
+      "detail": {
+        "freeFired": 5
+      }
+    },
+    {
+      "name": "a paid tap fired, charged from the viewer's own channel",
+      "ok": true,
+      "detail": {
+        "phase": "fired",
+        "effectId": "cheer",
+        "sponsored": false
+      }
+    },
+    {
+      "name": "the channel paid for it",
+      "ok": true,
+      "detail": {
+        "effect": "cheer",
+        "before": "5000000000",
+        "after": "4895000000",
+        "charged": "105000000",
+        "freeTapsFired": 5
+      }
+    },
+    {
+      "name": "the balance and the deposit reached the address given",
+      "ok": true,
+      "detail": {
+        "channelLeft": "4895000000",
+        "arrived": "14894999462"
+      }
+    }
+  ],
+  "timings": {
+    "pageToEffectsMs": 2042,
+    "firstTapToFiredMs": 1766,
+    "pageToFirstFireMs": 3920,
+    "fundedOpenMs": 67233,
+    "pageToFundedWalletMs": 71286,
+    "paidTapToFiredMs": 1730,
+    "withdrawClosedMs": 1119,
+    "withdrawOnChainMs": 25326
+  },
+  "effects": [
+    {
+      "id": "cheer",
+      "free": true
+    },
+    {
+      "id": "gg",
+      "free": false
+    },
+    {
+      "id": "hype",
+      "free": false
+    }
+  ],
+  "paidTap": {
+    "effect": "cheer",
+    "before": "5000000000",
+    "after": "4895000000",
+    "charged": "105000000",
+    "freeTapsFired": 5
+  },
+  "withdrawal": {
+    "channelLeft": "4895000000",
+    "arrived": "14894999462"
+  },
+  "durationMs": 116382,
+  "pass": true
+}

@@ -1,0 +1,102 @@
+{
+  "spike": 9,
+  "date": "2026-12-13T19:34:39.699Z",
+  "linkCut": {
+    "cutSeconds": 20,
+    "linkSamplesDuringCut": 78,
+    "linkUpSamplesDuringCut": 70,
+    "autoRedialMs": 2023.5351249999999,
+    "tapsDuringCut": 10,
+    "outcomesDuringCut": {
+      "Failed": 1,
+      "RpcError": 9
+    },
+    "failLatencyMs": {
+      "n": 1,
+      "p50": 211.69295899999997,
+      "p95": 211.69295899999997,
+      "max": 211.69295899999997,
+      "min": 211.69295899999997
+    },
+    "errorsDuringCut": [
+      "Build payment route error: Failed to build route, PathFind error: no path found",
+      "send_payment: Send payment error: Failed to build route, PathFind error: no path found"
+    ],
+    "reconnectMs": 3.3132079999995767,
+    "heldEffectsAfterReconnect": {
+      "Success": 5
+    },
+    "firstTapAfterReconnect": "Success",
+    "channelsClosedOrClosing": {
+      "before": 5,
+      "after": 5
+    }
+  },
+  "overflow": {
+    "burst": 600,
+    "concurrency": 60,
+    "wallMs": 5814.920249999999,
+    "successPerSecond": 75.83938919884586,
+    "outcomes": {
+      "Success": 441,
+      "Failed": 159
+    },
+    "latencyMs": {
+      "n": 441,
+      "p50": 686.9570830000011,
+      "p95": 846.666957999998,
+      "max": 1003.939875,
+      "min": 95.84229199999754
+    },
+    "errors": [
+      "Build payment route error: Failed to build route, PathFind error: no path found"
+    ],
+    "linkDropsObserved": 0,
+    "policyLogLines": {
+      "lines": [
+        "Disconnecting Fiber peer after ingress admission overflow",
+        "Disconnecting peer after repeated Fiber message rate-limit violations",
+        "Temporarily banning peer after repeated invalid Fiber messages"
+      ],
+      "before": {
+        "hub": [
+          0,
+          0,
+          0
+        ],
+        "streamer": [
+          0,
+          0,
+          0
+        ],
+        "viewer": [
+          0,
+          0,
+          0
+        ]
+      },
+      "after": {
+        "hub": [
+          0,
+          0,
+          0
+        ],
+        "streamer": [
+          0,
+          0,
+          0
+        ],
+        "viewer": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stillConnectedAfter": {
+      "hubStreamer": true,
+      "viewerHub": true
+    },
+    "channelsClosedOrClosing": 5
+  }
+}

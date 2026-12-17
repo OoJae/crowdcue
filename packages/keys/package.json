@@ -1,0 +1,29 @@
+{
+  "name": "@crowdcue/keys",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Passkey PRF -> HKDF -> viewer keys (fiber node key per device, CKB wallet key per passkey), and the signature a viewer signs in to the relay with.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.0.0",
+    "@noble/hashes": "^2.0.0",
+    "bech32": "^2.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@crowdcue/overlay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The OBS browser source: takes fire messages from the cue agent, triggers VTube Studio hotkeys, shows alerts, and answers fired or not fired. Holds no keys.",
+  "exports": {
+    "./core": "./src/core.ts",
+    "./vts": "./src/vts.ts",
+    "./obs": "./src/obs.ts",
+    "./socket": "./src/socket.ts",
+    "./speech": "./src/speech.ts",
+    "./music": "./src/music.ts",
+    "./game": "./src/game.ts",
+    "./streamerbot": "./src/streamerbot.ts"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crowdcue/protocol": "workspace:*",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@crowdcue/game-link": "workspace:*",
+    "@crowdcue/mock-obs": "workspace:*",
+    "@crowdcue/mock-streamerbot": "workspace:*",
+    "@crowdcue/mock-vts": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "ws": "^8.18.0"
+  }
+}

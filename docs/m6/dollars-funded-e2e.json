@@ -1,0 +1,165 @@
+{
+  "startedAt": "2026-12-17T05:21:19.727Z",
+  "chain": "devnet",
+  "decimals": 6,
+  "openMs": 9250,
+  "treasury": {
+    "lock": {
+      "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+      "hash_type": "type",
+      "args": "0xc3b3ba54ac936e160d4ec87681fa111277546553"
+    },
+    "balance": "498072199947643",
+    "slots": {
+      "free": 2
+    },
+    "slotsFunded": 1,
+    "token": {
+      "fundingAmount": "20000000",
+      "balance": "999920000000",
+      "slotsFunded": 1,
+      "problem": null
+    },
+    "fundingAmount": "30000000000",
+    "streamerGrant": "0",
+    "expectedMs": 15000,
+    "problem": null,
+    "hubFloat": null,
+    "granted": 1,
+    "signed": 1,
+    "funded": 1,
+    "refused": 0,
+    "expired": 0,
+    "cancelled": 0,
+    "refills": 0,
+    "streamerGrants": 0,
+    "hubFloatCells": 0,
+    "tokenGranted": 1,
+    "tokenFunded": 1
+  },
+  "withdrawMs": 3679,
+  "l1After": {
+    "usd": "19632500",
+    "ckb": "18099999218"
+  },
+  "checks": [
+    {
+      "name": "the wallet's address holds no CKB and no test dollars",
+      "ok": true
+    },
+    {
+      "name": "the cards show prices in dollars",
+      "ok": true,
+      "detail": "👋\nWave\nMake the avatar wave\n$0.10"
+    },
+    {
+      "name": "the relay offers this viewer a wallet with $20 in test dollars",
+      "ok": true,
+      "detail": "{\"state\":\"available\",\"amount\":\"20000000\"}"
+    },
+    {
+      "name": "the page says Crowdcue puts $20.00 in test dollars into a channel only this wallet controls",
+      "ok": true,
+      "detail": "Setting up your wallet\n\nAbout 16s left\n\nConnecting to the hub\nSetting test dollars aside for your wallet\nOpening your channel\nCrowdcue signs for the test dollars it puts in\nWaiting for the network to confirm it\n\nCrowdcue puts $20.00 in test dollars into a channel that only this wallet controls. This happens once; you can leave this tab open and watch the stream."
+    },
+    {
+      "name": "its steps name dollars, not CKB",
+      "ok": true,
+      "detail": "Setting up your wallet\n\nAbout 16s left\n\nConnecting to the hub\nSetting test dollars aside for your wallet\nOpening your channel\nCrowdcue signs for the test dollars it puts in\nWaiting for the network to confirm it\n\nCrowdcue puts $20.00 in test dollars into a channel that only this wallet controls. This happens once; you can leave this tab open and watch the stream."
+    },
+    {
+      "name": "the channel holds $20",
+      "ok": true,
+      "detail": "20000000"
+    },
+    {
+      "name": "the balance shows in dollars",
+      "ok": true
+    },
+    {
+      "name": "on the hub, the viewer's channel is in test-USD, the viewer's side $20",
+      "ok": true,
+      "detail": "{\"udt\":{\"code_hash\":\"0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95\",\"hash_type\":\"data2\",\"args\":\"0x4c11911335ac64860a6478a8f73c31fce437175625fba22df2389b514c9d882d\"},\"remote\":\"20000000\"}"
+    },
+    {
+      "name": "its funding cell is a test-USD cell holding the $20",
+      "ok": true,
+      "detail": "{\"capacity\":\"36200000000\",\"usd\":\"20000000\"}"
+    },
+    {
+      "name": "the wallet's own address still holds nothing: the treasury paid the dollars and the 181 CKB",
+      "ok": true
+    },
+    {
+      "name": "the treasury counts one channel funded in the token",
+      "ok": true,
+      "detail": "{\"lock\":{\"code_hash\":\"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8\",\"hash_type\":\"type\",\"args\":\"0xc3b3ba54ac936e160d4ec87681fa111277546553\"},\"balance\":\"498072199947643\",\"slots\":{\"free\":2},\"slotsFunded\":1,\"token\":{\"fundingAmount\":\"20000000\",\"balance\":\"999920000000\",\"slotsFunded\":1,\"problem\":null},\"fundingAmount\":\"30000000000\",\"streamerGrant\":\"0\",\"expectedMs\":15000,\"problem\":null,\"hubFloat\":null,\"granted\":1,\"signed\":1,\"funded\":1,\"refused\":0,\"expired\":0,\"cancelled\":0,\"refills\":0,\"streamerGrants\":0,\"hubFloatCells\":0,\"tokenGranted\":1,\"tokenFunded\":1}"
+    },
+    {
+      "name": "paid taps wait for a limit: the money was given, so the viewer chooses how much taps may spend",
+      "ok": true
+    },
+    {
+      "name": "a paid wave fires, charged its price and the hub's 5% in dollars",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":false,\"amount\":\"100000\",\"fee\":\"5000\"}"
+    },
+    {
+      "name": "a paid hat fires, charged its price and the hub's 5% in dollars",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"hat\",\"sponsored\":false,\"amount\":\"250000\",\"fee\":\"12500\"}"
+    },
+    {
+      "name": "the balance went down by exactly what the taps cost",
+      "ok": true,
+      "detail": "{\"balance\":\"19632500\",\"expected\":\"19632500\"}"
+    },
+    {
+      "name": "the streamer's node received the prices, in the token",
+      "ok": true,
+      "detail": "{\"got\":\"350000\"}"
+    },
+    {
+      "name": "the dollars left in the channel are at the viewer's address, to the unit",
+      "ok": true,
+      "detail": "{\"back\":\"19632500\",\"left\":\"19632500\"}"
+    },
+    {
+      "name": "so is the channel's 181 CKB, less the closing fee",
+      "ok": true,
+      "detail": "{\"ckbBack\":\"18099999218\"}"
+    },
+    {
+      "name": "the page shows what came back to the address",
+      "ok": true,
+      "detail": "It holds $19.63 and 180.99 CKB. A channel in dollars also needs 400 CKB on the address: 181 CKB of it is the channel's deposit, returned when you withdraw."
+    },
+    {
+      "name": "the page says Crowdcue set up a channel for this wallet once, and offers bringing their own",
+      "ok": true,
+      "detail": "Set up your wallet\n\nCrowdcue already set up a channel for this wallet once.\n\nThis streamer's prices are in test dollars. You can bring your own. Your money stays in your own wallet, in this browser: you bring some once, then every tap is instant.\n\n1\nSend test dollars and some CKB to your wallet\nckt1qzda0cr08m…656gmndujt\nCOPY\n\nIt holds $19.63 and 180.99 CKB. A channel in dollars also needs 400 CKB on the address: 181 CKB of it is the channel's deposit, returned when you withdraw.\n\n2\nChoose how much to bring\n\nAvailable once your wallet holds enough.\n\nOpen my wallet\n\nTest build: these dollars are a token minted for testing, with no value."
+    },
+    {
+      "name": "the treasury topped its token slot up to $20 again",
+      "ok": true,
+      "detail": "{\"fundingAmount\":\"20000000\",\"balance\":\"999920000000\",\"slotsFunded\":1,\"problem\":null}"
+    },
+    {
+      "name": "the browser blocked nothing and no page threw",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no charged-without-fire and no fire-without-charge",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "the treasury refused nothing",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": true,
+  "durationMs": 41740
+}

@@ -1,0 +1,63 @@
+{
+  "startedAt": "2026-12-17T00:04:54.335Z",
+  "chain": "devnet",
+  "pass": true,
+  "drills": [
+    {
+      "drill": "hide",
+      "title": "Hide a tab mid-goal",
+      "pass": true,
+      "checks": "19/19",
+      "durationS": 177.2,
+      "exit": 0
+    },
+    {
+      "drill": "agent",
+      "title": "Kill the agent",
+      "pass": true,
+      "checks": "13/13",
+      "durationS": 12.9,
+      "exit": 0
+    },
+    {
+      "drill": "hub",
+      "title": "Restart H mid-goal",
+      "pass": true,
+      "checks": "12/12",
+      "durationS": 30.6,
+      "exit": 0
+    },
+    {
+      "drill": "cut",
+      "title": "Cut the S link for 20 s",
+      "pass": true,
+      "checks": "11/11",
+      "durationS": 51.5,
+      "exit": 0
+    },
+    {
+      "drill": "wipe",
+      "title": "Wipe IndexedDB and recover through W",
+      "pass": true,
+      "checks": "8/8",
+      "durationS": 38.1,
+      "exit": 0
+    },
+    {
+      "drill": "wdown",
+      "title": "W down at start",
+      "pass": true,
+      "checks": "9/9",
+      "durationS": 39.3,
+      "exit": 0
+    },
+    {
+      "drill": "overflow",
+      "title": "Force an admission overflow",
+      "pass": true,
+      "checks": "18/18",
+      "durationS": 23.7,
+      "exit": 0
+    }
+  ]
+}

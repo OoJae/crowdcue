@@ -1,0 +1,69 @@
+{
+  "drill": "restart-hub",
+  "startedAt": "2026-12-17T00:08:04.999Z",
+  "chain": "devnet",
+  "reconnect": {
+    "streamerMs": 3097,
+    "viewerMs": 3097
+  },
+  "pass": true,
+  "durationMs": 30068,
+  "checks": [
+    {
+      "name": "the pledge is held",
+      "ok": true,
+      "detail": "{\"hash\":\"0x928b8f637292f046002e072d58177400a8b7b1fc6dbc9b62de29c66aebbf4978\"}"
+    },
+    {
+      "name": "H is down",
+      "ok": true
+    },
+    {
+      "name": "a tap tried while H is down ends not charged",
+      "ok": true,
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"goalId\":null,\"hash\":\"0x291f9facae2704a030c11c4d7ec67271aeff954fa3c2d95b793e937768a5bcde\",\"why\":\"unroutable\",\"slow\":false}"
+    },
+    {
+      "name": "H has every channel it had, ready",
+      "ok": true,
+      "detail": "{\"before\":83,\"after\":83}"
+    },
+    {
+      "name": "the streamer's node is H's peer again 3.1 s after H started",
+      "ok": true
+    },
+    {
+      "name": "the viewer's page has its node with H again 3.1 s after H started, with no one touching it",
+      "ok": true
+    },
+    {
+      "name": "H still holds the viewer's pledge",
+      "ok": true,
+      "detail": "{\"held\":1}"
+    },
+    {
+      "name": "the viewer's balance didn't move",
+      "ok": true,
+      "detail": "{\"before\":\"20000000000\",\"now\":\"20000000000\"}"
+    },
+    {
+      "name": "the pledge is charged",
+      "ok": true
+    },
+    {
+      "name": "H's count of the goal, after its restart, has the pledge",
+      "ok": true,
+      "detail": "{\"v\":1,\"slug\":\"demo\",\"goalId\":\"hub-mxqswbp4\",\"hub\":\"0227e7ebcdf22934fd770fe079b05dd49cda86248dfa8ee5e58608852e95fad5b0\",\"streamerNode\":\"029b07675dbebb37f917f90391bd6c2dd4614e13d34ac65c2b8f6481c7e7a5720a\",\"at\":1797466113709,\"held\":[{\"hash\":\"0x928b8f637292f046002e072d58177400a8b7b1fc6dbc9b62de29c66aebbf4978\",\"amount\":\"50000000\"}],\"count\":1,\"total\":\"50000000\"}"
+    },
+    {
+      "name": "the next tap fires",
+      "ok": true,
+      "detail": "fired"
+    },
+    {
+      "name": "the viewer's channel is open, with nothing pending",
+      "ok": true,
+      "detail": "{\"state\":\"ChannelReady\"}"
+    }
+  ]
+}

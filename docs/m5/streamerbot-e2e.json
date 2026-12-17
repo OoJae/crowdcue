@@ -1,0 +1,174 @@
+{
+  "startedAt": "2026-12-17T06:40:27.621Z",
+  "nodes": {
+    "viewer": "02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb",
+    "hub": "0227e7ebcdf22934fd770fe079b05dd49cda86248dfa8ee5e58608852e95fad5b0",
+    "streamer": "029b07675dbebb37f917f90391bd6c2dd4614e13d34ac65c2b8f6481c7e7a5720a"
+  },
+  "streamerbot": {
+    "stand_in": true,
+    "version": "0.2.6",
+    "password": true
+  },
+  "firstTapMs": 64,
+  "tapToFiredMs": [
+    60,
+    58,
+    57,
+    59,
+    109
+  ],
+  "turnedOffTap": "released:sb_error",
+  "turnedOffShownMs": 28549,
+  "hungReleaseMs": 4281,
+  "reconnectMs": 708,
+  "totals": {
+    "taps": 12,
+    "fired": 10,
+    "streamerbotRuns": 8,
+    "streamerbotRequests": 10,
+    "signIns": 2
+  },
+  "checks": [
+    {
+      "name": "the viewer already had a channel to the hub",
+      "ok": true
+    },
+    {
+      "name": "the overlay signed in to Streamer.bot with its password",
+      "ok": true,
+      "detail": "{\"connections\":1,\"authOk\":1,\"authFailed\":0,\"getActions\":1,\"doAction\":0,\"refused\":0}"
+    },
+    {
+      "name": "the agent sees Streamer.bot's version and its actions",
+      "ok": true,
+      "detail": "{\"state\":\"ready\",\"version\":\"0.2.6\",\"actions\":[{\"name\":\"VNyan: throw a cake\",\"enabled\":true},{\"name\":\"Confetti cannon\",\"enabled\":true},{\"name\":\"Raid alert\",\"enabled\":true}]}"
+    },
+    {
+      "name": "an effect whose Streamer.bot action exists is available",
+      "ok": true
+    },
+    {
+      "name": "an effect whose action Streamer.bot doesn't have is shown as unavailable",
+      "ok": true,
+      "detail": "[[\"wave\",true],[\"hat\",true],[\"blush\",true],[\"spin\",true],[\"cheer\",true],[\"backflip\",false],[\"tomato\",true],[\"headbang\",true],[\"boss\",true],[\"shake\",true],[\"confetti\",true],[\"horn\",true],[\"jumpscare\",true],[\"shout\",true],[\"song\",true],[\"slimes\",true],[\"rain\",true],[\"cake\",true],[\"cannon\",true],[\"ghost\",false]]"
+    },
+    {
+      "name": "the tap ended fired",
+      "ok": true
+    },
+    {
+      "name": "Streamer.bot ran the action once, by its id",
+      "ok": true,
+      "detail": "[{\"at\":1797489628229,\"id\":\"8a391d1f-aafa-4a24-ab9a-27e2faa0f241\",\"name\":\"VNyan: throw a cake\",\"args\":{\"size\":2,\"flavour\":\"lemon\",\"crowdcueEffect\":\"Cake\"}}]"
+    },
+    {
+      "name": "with the effect's args, and the effect's name for the action to use",
+      "ok": true,
+      "detail": "{\"size\":2,\"flavour\":\"lemon\",\"crowdcueEffect\":\"Cake\"}"
+    },
+    {
+      "name": "the overlay showed the alert",
+      "ok": true
+    },
+    {
+      "name": "the receipt is the invoice's preimage",
+      "ok": true
+    },
+    {
+      "name": "the viewer paid the price plus the 5% fee, to the shannon",
+      "ok": true,
+      "detail": "{\"paid\":\"0.105 CKB\"}"
+    },
+    {
+      "name": "the streamer received exactly the price",
+      "ok": true,
+      "detail": "{\"received\":\"0.1 CKB\"}"
+    },
+    {
+      "name": "five more taps fired, each running the action",
+      "ok": true,
+      "detail": "{\"fired\":5,\"runs\":6}"
+    },
+    {
+      "name": "a tap on the missing action is refused before any money moves",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unavailable\"}"
+    },
+    {
+      "name": "a tap on the action just turned off is not charged",
+      "ok": true,
+      "detail": "{\"how\":\"released:sb_error\",\"why\":{\"kind\":\"released\",\"reason\":\"sb_error\"}}"
+    },
+    {
+      "name": "the viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "within 30 s the pay page shows it as unavailable",
+      "ok": true,
+      "detail": "{\"ms\":28549}"
+    },
+    {
+      "name": "and a tap on it is then refused before any money moves",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unavailable\"}"
+    },
+    {
+      "name": "turned back on, it fires and is charged",
+      "ok": true
+    },
+    {
+      "name": "other effects kept firing throughout",
+      "ok": true
+    },
+    {
+      "name": "Streamer.bot took the request but never answered: released, not charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"sb_error\"}"
+    },
+    {
+      "name": "the viewer's balance is unchanged",
+      "ok": true
+    },
+    {
+      "name": "Streamer.bot closed: its effects show as unavailable",
+      "ok": true
+    },
+    {
+      "name": "a tap then is refused before any money moves",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unavailable\"}"
+    },
+    {
+      "name": "the rest of the stream still takes taps",
+      "ok": true
+    },
+    {
+      "name": "the viewer paid only for the wave",
+      "ok": true
+    },
+    {
+      "name": "Streamer.bot back on the same port: the overlay signed in again and the action fires",
+      "ok": true,
+      "detail": "{\"ms\":708}"
+    },
+    {
+      "name": "no payment is left in flight on any channel",
+      "ok": true,
+      "detail": "{\"viewer\":0,\"hubToStreamer\":0,\"streamer\":0}"
+    },
+    {
+      "name": "the agent logged no charged-without-fire and no fire-without-charge",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "every charged Streamer.bot tap matches one run in Streamer.bot",
+      "ok": true,
+      "detail": "{\"charged\":8,\"runs\":8}"
+    }
+  ],
+  "pass": true,
+  "durationMs": 66768
+}

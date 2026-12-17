@@ -1,0 +1,173 @@
+{
+  "spike": 15,
+  "question": "Does an fnn 0.10.1 node on Railway keep its store (identity, invoices) across restart, redeploy and a fresh build?",
+  "setup": {
+    "image": "nervos/fiber:0.10.1@sha256:a808a66e9b3d0f8b31fc848e6a96b7e225add71213b266f01e1a5780abdfbbab + curl",
+    "files": "infra/railway/fnn (Dockerfile, railway-entrypoint.sh, config.yml)",
+    "volume": "/fiber (Railway volume)",
+    "chain": "CKB testnet via https://testnet.ckbapp.dev/",
+    "config": "store_sync_writes true; not announced; RPC on 127.0.0.1 only"
+  },
+  "initial": {
+    "at": "2026-12-13T20:18:36.753Z",
+    "pubkey": "02329f2760f9ca23c6f334a3d7bc7b5794eb3f460da6bcd56edc97e633078c725d",
+    "boots": 1,
+    "invoiceStatus": null,
+    "peers": 2,
+    "channels": 0,
+    "volumeKb": 76316
+  },
+  "paymentHash": "0x1149ec613a761432680523581a4350d5aee2291f72f18a7bbc4bd864d6452ec5",
+  "steps": [
+    {
+      "step": "restart",
+      "fromDeployment": "08126742-8214-48f1-814b-717abf6e66ff",
+      "deployment": null,
+      "backMs": 21503,
+      "pollAttempts": 1,
+      "before": {
+        "at": "2026-12-13T20:19:11.674Z",
+        "pubkey": "02329f2760f9ca23c6f334a3d7bc7b5794eb3f460da6bcd56edc97e633078c725d",
+        "boots": 1,
+        "invoiceStatus": "Open",
+        "peers": 2,
+        "channels": 0,
+        "volumeKb": 76316
+      },
+      "after": {
+        "at": "2026-12-13T20:20:04.836Z",
+        "pubkey": "02329f2760f9ca23c6f334a3d7bc7b5794eb3f460da6bcd56edc97e633078c725d",
+        "boots": 2,
+        "invoiceStatus": "Open",
+        "peers": 6,
+        "channels": 0,
+        "volumeKb": 4900
+      },
+      "samePubkey": true,
+      "invoiceStillOpen": true,
+      "bootDelta": 1
+    },
+    {
+      "step": "redeploy",
+      "fromDeployment": "08126742-8214-48f1-814b-717abf6e66ff",
+      "deployment": {
+        "id": "90d154a2-804d-4fce-a862-3d45c7886394",
+        "status": "SUCCESS",
+        "ms": 17240
+      },
+      "backMs": 37881,
+      "pollAttempts": 1,
+      "before": {
+        "at": "2026-12-13T20:20:04.836Z",
+        "pubkey": "02329f2760f9ca23c6f334a3d7bc7b5794eb3f460da6bcd56edc97e633078c725d",
+        "boots": 2,
+        "invoiceStatus": "Open",
+        "peers": 6,
+        "channels": 0,
+        "volumeKb": 4900
+      },
+      "after": {
+        "at": "2026-12-13T20:21:13.266Z",
+        "pubkey": "02329f2760f9ca23c6f334a3d7bc7b5794eb3f460da6bcd56edc97e633078c725d",
+        "boots": 3,
+        "invoiceStatus": "Open",
+        "peers": 4,
+        "channels": 0,
+        "volumeKb": 77628
+      },
+      "samePubkey": true,
+      "invoiceStillOpen": true,
+      "bootDelta": 1
+    },
+    {
+      "step": "rebuild",
+      "fromDeployment": "90d154a2-804d-4fce-a862-3d45c7886394",
+      "deployment": {
+        "id": "339ea273-9f3e-4211-ae50-14acd0335615",
+        "status": "SUCCESS",
+        "ms": 24326
+      },
+      "backMs": 38145,
+      "pollAttempts": 1,
+      "before": {
+        "at": "2026-12-13T20:21:13.266Z",
+        "pubkey": "02329f2760f9ca23c6f334a3d7bc7b5794eb3f460da6bcd56edc97e633078c725d",
+        "boots": 3,
+        "invoiceStatus": "Open",
+        "peers": 4,
+        "channels": 0,
+        "volumeKb": 77628
+      },
+      "after": {
+        "at": "2026-12-13T20:22:25.855Z",
+        "pubkey": "02329f2760f9ca23c6f334a3d7bc7b5794eb3f460da6bcd56edc97e633078c725d",
+        "boots": 4,
+        "invoiceStatus": "Open",
+        "peers": 3,
+        "channels": 0,
+        "volumeKb": 5608
+      },
+      "samePubkey": true,
+      "invoiceStillOpen": true,
+      "bootDelta": 1
+    }
+  ],
+  "pass": true,
+  "projectRegion": "sfo (Railway us-west)",
+  "fromRailwayLogs": {
+    "boots": [
+      {
+        "n": 1,
+        "trigger": "first deploy",
+        "bootAt": "2026-12-13T20:16:16.819Z",
+        "readyMs": 2094,
+        "volumeFilesAtBoot": 2
+      },
+      {
+        "n": 2,
+        "trigger": "restart",
+        "sigtermAt": "2026-12-13T20:19:20.841Z",
+        "bootAt": "2026-12-13T20:19:22.466Z",
+        "readyAt": "2026-12-13T20:19:24.294Z",
+        "readyMs": 1810,
+        "sigtermToReadyMs": 3453,
+        "volumeFilesAtBoot": 18
+      },
+      {
+        "n": 3,
+        "trigger": "redeploy",
+        "sigtermAt": "2026-12-13T20:20:17.743Z",
+        "bootAt": "2026-12-13T20:20:20.499Z",
+        "readyAt": "2026-12-13T20:20:22.574Z",
+        "readyMs": 1809,
+        "sigtermToReadyMs": 4831,
+        "volumeFilesAtBoot": 30
+      },
+      {
+        "n": 4,
+        "trigger": "rebuild (railway up)",
+        "sigtermAt": "2026-12-13T20:21:27.982Z",
+        "bootAt": "2026-12-13T20:21:31.880Z",
+        "readyAt": "2026-12-13T20:21:33.612Z",
+        "readyMs": 1551,
+        "sigtermToReadyMs": 5630,
+        "volumeFilesAtBoot": 37
+      }
+    ],
+    "overlap": "none: each new container started after the old fnn logged 'SIGTERM received, shutting down'",
+    "errorOrWarnLines": 0,
+    "lockOrPanicLines": 0,
+    "note": "backMs in steps[] is measured from the CLI command and includes ~11 s per `railway ssh` call; sigtermToReadyMs is the node's real gap"
+  },
+  "volume": {
+    "sizeKb": 4725096,
+    "usedKb": 78896,
+    "storeNote": "du of /fiber/fiber/store swings between ~5 MB and ~76 MB across boots; no file is over 4 MB, so the difference is RocksDB's preallocated write-ahead log. fnn's backups (fiber/backups) hard-link the store's .sst files."
+  },
+  "railwayJson": "Ignored: Railway stopped reading Config as Code (railway.json) on 2026-12-01. Restart policy ALWAYS and drainingSeconds 30 were set afterwards as service settings; they were not in effect during this run (defaults were).",
+  "peersCountAfterEachBoot": [
+    6,
+    4,
+    3
+  ]
+}

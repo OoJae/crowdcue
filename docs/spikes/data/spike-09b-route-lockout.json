@@ -1,0 +1,239 @@
+{
+  "spike": "9b",
+  "date": "2026-12-13T19:44:13Z",
+  "note": "Run crashed in phase 4 (the V restart raced the old process's store LOCK; fixed in recovery.ts stopNode). Phases 0-3 are taken from .devnet/logs/run-spike9b.out; phase 4 was re-done by hand at 19:45:57Z with a one-off probe (same V, after a clean restart).",
+  "amountCkb": 0.01,
+  "maxFeeShannons": 50001,
+  "trampolineTlcExpiryLimitMs": 86400000,
+  "hintTlcExpiryLimitMs": 54000000,
+  "baseline": {
+    "hint": {
+      "outcomes": [
+        "Success",
+        "Success",
+        "Success",
+        "Success",
+        "Success"
+      ],
+      "fee": [
+        50000,
+        50000,
+        50000,
+        50000,
+        50000
+      ],
+      "ms": {
+        "n": 5,
+        "p50": 57.05166700000018,
+        "p95": 78.02337499999976,
+        "max": 78.02337499999976,
+        "min": 56.11000000000013
+      },
+      "errors": []
+    },
+    "trampoline": {
+      "outcomes": [
+        "Success",
+        "Success",
+        "Success",
+        "Success",
+        "Success"
+      ],
+      "fee": [
+        50001,
+        50001,
+        50001,
+        50001,
+        50001
+      ],
+      "ms": {
+        "n": 5,
+        "p50": 57.7829999999999,
+        "p95": 60.447541999999885,
+        "max": 60.447541999999885,
+        "min": 57.1271670000001
+      },
+      "errors": []
+    }
+  },
+  "lockout": {
+    "hintTapWhileSAway": "Failed (Build payment route error: Failed to build route, PathFind error: no path found)",
+    "relink": "S back, link ready in 16 ms",
+    "timeline": [
+      {
+        "t": 0,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 11,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 21,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 32,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 42,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 52,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 63,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 73,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 83,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 94,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 104,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 114,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 124,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 134,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 144,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 155,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 165,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      },
+      {
+        "t": 175,
+        "hint": "RpcError",
+        "trampoline": "Success"
+      }
+    ],
+    "samples": 18,
+    "hintSucceededAfterRelink": 0,
+    "trampolineSucceededAfterRelink": 18
+  },
+  "trampolineOutage": {
+    "tapWhileSAway": {
+      "mode": "trampoline",
+      "status": "Failed",
+      "ms": 72,
+      "fee": 0,
+      "error": "TemporaryNodeFailure"
+    },
+    "relinkMs": 18.88020799998776,
+    "tapsRightAfter": [
+      {
+        "mode": "trampoline",
+        "status": "Success",
+        "ms": 190,
+        "fee": 50001,
+        "error": null
+      },
+      {
+        "mode": "trampoline",
+        "status": "Success",
+        "ms": 118,
+        "fee": 50001,
+        "error": null
+      },
+      {
+        "mode": "trampoline",
+        "status": "Success",
+        "ms": 220,
+        "fee": 50001,
+        "error": null
+      },
+      {
+        "mode": "trampoline",
+        "status": "Success",
+        "ms": 74,
+        "fee": 50001,
+        "error": null
+      },
+      {
+        "mode": "trampoline",
+        "status": "Success",
+        "ms": 63,
+        "fee": 50001,
+        "error": null
+      }
+    ]
+  },
+  "holdOverTrampoline": {
+    "settle": {
+      "status": "Success",
+      "fee": 50001
+    },
+    "cancel": {
+      "status": "Failed",
+      "error": "InvoiceCancelled"
+    },
+    "nextTapAfterCancel": {
+      "mode": "trampoline",
+      "status": "Success",
+      "ms": 64,
+      "fee": 50001,
+      "error": null
+    },
+    "expiriesHours": {
+      "trampoline": {
+        "vToH_h": 22.66659472222222,
+        "hToS_atS_h": 18.66659472222222
+      },
+      "hint": "hint route locked out, not measured"
+    }
+  },
+  "afterViewerRestart": {
+    "at": "19:45:57Z, ~4 min 53 s after the hint lockout began",
+    "hint": {
+      "status": "RpcError",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found"
+    },
+    "trampoline": {
+      "status": "Success"
+    }
+  }
+}

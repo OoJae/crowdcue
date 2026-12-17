@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-12-17T01:07:05.332Z",
+  "chain": "devnet",
+  "checks": [
+    {
+      "name": "the hub's wallet reached 61 cells (4.1 s)",
+      "ok": true,
+      "detail": {
+        "before": 58,
+        "after": 61
+      }
+    },
+    {
+      "name": "the treasury sent exactly the 3 missing cells, in one transaction",
+      "ok": true,
+      "detail": {
+        "sent": 3,
+        "txHash": "0xe568bd141a34f7f5c7a5abe5600c4a061c55790f179c1519c429d7303adc1958"
+      }
+    },
+    {
+      "name": "nothing more was sent once the count was at the target",
+      "ok": true,
+      "detail": {
+        "sent": 3,
+        "cells": 61
+      }
+    },
+    {
+      "name": "the funding slots were topped up as usual, and the treasury isn't short",
+      "ok": true,
+      "detail": {
+        "slotsFunded": 2,
+        "problem": null,
+        "hubFloat": {
+          "target": 61,
+          "cellCkb": 300,
+          "hubCells": 61,
+          "problem": null
+        }
+      }
+    }
+  ],
+  "timings": {
+    "topUpMs": 4053
+  },
+  "hub": {
+    "lockArgs": "0xe2c1615797cdcc59b5e71a7ec3bca515c80fdc02",
+    "cellsBefore": 58,
+    "target": 61,
+    "cellCkb": 300
+  },
+  "txHash": "0xe568bd141a34f7f5c7a5abe5600c4a061c55790f179c1519c429d7303adc1958",
+  "durationMs": 39216,
+  "pass": true
+}

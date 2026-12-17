@@ -1,0 +1,65 @@
+{
+  "spike": 6,
+  "part": "desktop Chromium, CDP virtual authenticator",
+  "date": "2026-12-14T08:02:29.956Z",
+  "chromium": "160.0.8195.19",
+  "support": {
+    "webauthn": true,
+    "capabilities": {
+      "conditionalCreate": true,
+      "conditionalGet": true,
+      "extension:appid": true,
+      "extension:appidExclude": true,
+      "extension:cmtgKey": false,
+      "extension:credBlob": true,
+      "extension:credProps": true,
+      "extension:credentialProtectionPolicy": true,
+      "extension:crossDeviceFallbackUrl": false,
+      "extension:enforceCredentialProtectionPolicy": true,
+      "extension:getCredBlob": true,
+      "extension:hmacCreateSecret": true,
+      "extension:largeBlob": true,
+      "extension:minPinLength": true,
+      "extension:payment": true,
+      "extension:prf": true,
+      "hybridTransport": true,
+      "immediateGet": true,
+      "passkeyPlatformAuthenticator": true,
+      "relatedOrigins": true,
+      "signalAllAcceptedCredentials": true,
+      "signalCurrentUserDetails": true,
+      "signalUnknownCredential": true,
+      "userVerifyingPlatformAuthenticator": true
+    }
+  },
+  "prfAuthenticator": {
+    "createEnabled": true,
+    "createReturnedOutput": true,
+    "createOutputMatchesGet": true,
+    "getOutputBytes": 32,
+    "sameOutputOnRepeatGet": true,
+    "discoverableGetSameOutput": true,
+    "pageAndNodeDeriveSameKeys": true
+  },
+  "copiedCredential": {
+    "credentialFieldsExported": [
+      "backupEligibility",
+      "backupState",
+      "credentialId",
+      "isResidentCredential",
+      "privateKey",
+      "rpId",
+      "signCount",
+      "userDisplayName",
+      "userHandle",
+      "userName"
+    ],
+    "outputReturned": false,
+    "sameOutput": false,
+    "sameCkbKey": false
+  },
+  "noPrfAuthenticator": {
+    "createEnabled": false,
+    "getReturnedOutput": false
+  }
+}

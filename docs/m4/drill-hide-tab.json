@@ -1,0 +1,130 @@
+{
+  "drill": "hide-tab",
+  "startedAt": "2026-12-17T00:04:54.826Z",
+  "chain": "devnet",
+  "channel": "0x747004c207632b1ea451ae72115a9377ef2f819150d90d9cde1d22de345a9880",
+  "A": {
+    "leftMs": 23,
+    "frozenThreads": 3,
+    "settledMs": 111,
+    "waitedMs": 40270,
+    "states": [
+      "ChannelReady"
+    ],
+    "closingAfterSettleMs": null,
+    "connected": false,
+    "after": "ChannelReady",
+    "hubTlcs": 1,
+    "end": "fired",
+    "backMs": 169,
+    "chargedMs": 1063
+  },
+  "B": {
+    "droppedAfterMs": 32792,
+    "frozenThreads": 3,
+    "settledMs": 110,
+    "waitedMs": 40292,
+    "states": [
+      "ChannelReady"
+    ],
+    "closingAfterSettleMs": null,
+    "connected": false,
+    "after": "ChannelReady",
+    "hubTlcs": 1,
+    "end": "fired",
+    "backMs": 2064,
+    "chargedMs": 4062
+  },
+  "pass": true,
+  "durationMs": 176695,
+  "checks": [
+    {
+      "name": "the page is ready, visible and with the hub",
+      "ok": true
+    },
+    {
+      "name": "A: the pledge is held",
+      "ok": true,
+      "detail": "{\"hash\":\"0x20959326dbaca599b8dce158c98b01f1f77b191d48d67af7447936f53bd98d46\"}"
+    },
+    {
+      "name": "A: hidden with only a pledge held, the page leaves the hub at once (23 ms)",
+      "ok": true
+    },
+    {
+      "name": "A: the hub no longer has the viewer's node as a peer",
+      "ok": true
+    },
+    {
+      "name": "A: the page stayed frozen until after the deadline",
+      "ok": true,
+      "detail": "{\"leftMs\":9730}"
+    },
+    {
+      "name": "A: the goal hit and the streamer's node settled the pledge (111 ms after the close)",
+      "ok": true
+    },
+    {
+      "name": "A: 40 s on, past fnn's 30 s deadline, the hub hasn't closed the channel",
+      "ok": true,
+      "detail": "{\"settledMs\":111,\"waitedMs\":40270,\"states\":[\"ChannelReady\"],\"closingAfterSettleMs\":null,\"connected\":false,\"after\":\"ChannelReady\",\"hubTlcs\":1}"
+    },
+    {
+      "name": "A: the hub keeps the settlement for the viewer (its payment still pending on the channel), and never had the node back while frozen",
+      "ok": true,
+      "detail": "{\"settledMs\":111,\"waitedMs\":40270,\"states\":[\"ChannelReady\"],\"closingAfterSettleMs\":null,\"connected\":false,\"after\":\"ChannelReady\",\"hubTlcs\":1}"
+    },
+    {
+      "name": "A: thawed and shown, the node is with the hub again in 169 ms and the pledge is charged 1063 ms in",
+      "ok": true,
+      "detail": "{\"end\":\"fired\",\"backMs\":169,\"chargedMs\":1063}"
+    },
+    {
+      "name": "A: the channel is still open on the hub, with nothing pending",
+      "ok": true,
+      "detail": "{\"state\":\"ChannelReady\",\"tlcs\":0}"
+    },
+    {
+      "name": "B: the pledge is held",
+      "ok": true,
+      "detail": "{\"hash\":\"0xb078a7dd0ce2ee849f714e1d0c21d503f4bc82c4602c951e81a72a664dc78fcc\"}"
+    },
+    {
+      "name": "B: before the freeze the page is visible and its node is the hub's peer",
+      "ok": true
+    },
+    {
+      "name": "B: frozen without a word, the page's node is dropped by the hub 32.8 s later (30 s of silence, checked every 5 s)",
+      "ok": true
+    },
+    {
+      "name": "B: the page stayed frozen until after the deadline",
+      "ok": true,
+      "detail": "{\"leftMs\":36915}"
+    },
+    {
+      "name": "B: the goal hit and the streamer's node settled the pledge (110 ms after the close)",
+      "ok": true
+    },
+    {
+      "name": "B: 40 s on, past fnn's 30 s deadline, the hub hasn't closed the channel",
+      "ok": true,
+      "detail": "{\"settledMs\":110,\"waitedMs\":40292,\"states\":[\"ChannelReady\"],\"closingAfterSettleMs\":null,\"connected\":false,\"after\":\"ChannelReady\",\"hubTlcs\":1}"
+    },
+    {
+      "name": "B: the hub keeps the settlement for the viewer (its payment still pending on the channel), and never had the node back while frozen",
+      "ok": true,
+      "detail": "{\"settledMs\":110,\"waitedMs\":40292,\"states\":[\"ChannelReady\"],\"closingAfterSettleMs\":null,\"connected\":false,\"after\":\"ChannelReady\",\"hubTlcs\":1}"
+    },
+    {
+      "name": "B: thawed, the node is with the hub again in 2064 ms and the pledge is charged 4062 ms in",
+      "ok": true,
+      "detail": "{\"end\":\"fired\",\"backMs\":2064,\"chargedMs\":4062}"
+    },
+    {
+      "name": "B: the channel is still open on the hub, with nothing pending",
+      "ok": true,
+      "detail": "{\"state\":\"ChannelReady\",\"tlcs\":0}"
+    }
+  ]
+}

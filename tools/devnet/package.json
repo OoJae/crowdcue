@@ -1,0 +1,23 @@
+{
+  "name": "@crowdcue/devnet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-capable local devnet: genesis with bundled cells only, Fiber contracts deployed post-genesis, node configs",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "genesis": "tsx src/devnet.ts genesis",
+    "deploy": "tsx src/devnet.ts deploy",
+    "mint-usd": "tsx src/devnet.ts mint-usd"
+  },
+  "dependencies": {
+    "@crowdcue/ckb": "workspace:*",
+    "@crowdcue/fiber-rpc": "workspace:*",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

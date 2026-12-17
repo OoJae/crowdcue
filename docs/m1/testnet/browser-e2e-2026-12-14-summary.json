@@ -1,0 +1,18 @@
+{
+  "note": "The summary of the passing testnet run of 14 Dec 2026 (39 of 39 checks), recovered from the build session's log after a run on 17 Dec overwrote browser-e2e.json. The 17 Dec run stopped because the test wallet had too little testnet CKB to open a channel (about 148 CKB; it needs 300). The list of the 39 checks wasn't kept in the log; the measurements below are as that run wrote them.",
+  "startedAt": "2026-12-14T00:59:24.223Z",
+  "chain": "testnet",
+  "effectsVisibleMs": 57,
+  "walletStartedMs": 2217,
+  "channelOpenMs": 100465,
+  "tapToFiredMs": 416,
+  "quickTaps": { "fired": 5, "refused": 0 },
+  "returningViewerReadyMs": 1273,
+  "withdrawMs": 125,
+  "withdrawOnChainMs": 39652,
+  "session": { "opened": "20000000000", "returned": "29894999462" },
+  "checks": 39,
+  "failed": 0,
+  "pass": true,
+  "durationMs": 198801
+}

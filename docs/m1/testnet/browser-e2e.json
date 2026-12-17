@@ -1,0 +1,87 @@
+{
+  "startedAt": "2026-12-17T04:54:11.530Z",
+  "chain": "testnet",
+  "effectsVisibleMs": 68,
+  "walletStartedMs": 3355,
+  "checks": [
+    {
+      "name": "off air, the overlay page shows the streamer its setup state",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "and names the effect the avatar has no hotkey for",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "and that it has a voice to read viewers' messages with",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "and that it can play the streamer's songs",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "and that it signed in to the streamer's game with the key from its URL's fragment",
+      "ok": true,
+      "detail": "Connected as Demo Streamer · 17 effects\nThis model has no hotkey for: Backflip\nOBS ready · 31.0.2\nGame ready · Slime Garden · 4 actions\nSong requests ready · 3 songs. In OBS, tick “Control audio via OBS” on this source to hear them on stream.\nRead aloud ready · 1 voice"
+    },
+    {
+      "name": "the overlay page signed in to OBS with the password from its URL's fragment",
+      "ok": true,
+      "detail": "{\"ok\":1,\"failed\":0}"
+    },
+    {
+      "name": "on air, the setup text is hidden from the stream",
+      "ok": true
+    },
+    {
+      "name": "the effects and prices show before the wallet has started",
+      "ok": true,
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB"
+    },
+    {
+      "name": "the key from the link is taken out of the address bar",
+      "ok": true,
+      "detail": "http://127.0.0.1:8897/s/demo"
+    },
+    {
+      "name": "the page is cross-origin isolated (the wallet needs it)",
+      "ok": true
+    },
+    {
+      "name": "the wallet started in the page",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "it is a new wallet, with no channel yet",
+      "ok": true,
+      "detail": "setup"
+    },
+    {
+      "name": "without a wallet the effects can't be tapped",
+      "ok": true
+    },
+    {
+      "name": "the wallet shows what its address holds on the chain",
+      "ok": false,
+      "detail": "{\"l1\":\"14836940105\"}"
+    },
+    {
+      "name": "after 40 s of reading the page, the wallet is still connected to the hub",
+      "ok": true,
+      "detail": "[\"02baa869e0834363afc78d0eb13368e51180d8e025a607ddc43519606e741ed6b7\"]"
+    },
+    {
+      "name": "the run completed",
+      "ok": false,
+      "detail": "Error: timed out waiting for the pay page to reach \"ready\"\n    at until (tools/e2e/src/stack.ts:686:33)\n    at async <anonymous> (tools/e2e/src/browser.ts:266:3)"
+    }
+  ],
+  "pass": false,
+  "durationMs": 946295
+}

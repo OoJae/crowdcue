@@ -1,0 +1,25 @@
+{
+  "name": "@crowdcue/mock-vts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A stand-in for VTube Studio's plugin API (ws://localhost:8001): tokens, the Allow popup, hotkeys, the hotkey queue and its errors. For tests and for demos on a machine without VTube Studio.",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "mock-vts": "./dist/cli.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "tsx src/cli.ts"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

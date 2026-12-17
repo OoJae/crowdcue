@@ -1,0 +1,71 @@
+{
+  "spike": "11c (trampoline, interrupted)",
+  "note": "One effect paid V->H->S with H as trampoline; nobody settled or cancelled it. Polled every minute. The host rebooted at about 11:22 UTC on 2026-12-14, before the race; see spike-11c-after-restart.json for what happened next.",
+  "hash": "0x83eaa02cc094039e58e3e00bba8bcc88d4aa77f74e947cc1e58fc9eb62f503dd",
+  "route": "trampoline",
+  "vhExpiryHours": 22.67,
+  "hsExpiryHours": 18.667,
+  "from": "2026-12-13T19:54:07.606Z",
+  "to": "2026-12-14T11:18:14.706Z",
+  "hoursHeld": 15.402,
+  "hoursToHsExpiryAtEnd": 3.265,
+  "samples": 923,
+  "distinctStates": 1,
+  "state": {
+    "invoice": "Received",
+    "payment": "Inflight",
+    "paymentError": null,
+    "vhTlc": {
+      "Outbound": "Committed"
+    },
+    "hsTlc": {
+      "Inbound": "Committed"
+    },
+    "vhChannel": {
+      "state_name": "ChannelReady"
+    },
+    "hsChannel": {
+      "state_name": "ChannelReady"
+    }
+  },
+  "first": {
+    "at": "2026-12-13T19:54:07.606Z",
+    "hoursHeld": 0,
+    "hoursToHsExpiry": 18.667,
+    "invoice": "Received",
+    "payment": "Inflight",
+    "paymentError": null,
+    "vhTlc": {
+      "Outbound": "Committed"
+    },
+    "hsTlc": {
+      "Inbound": "Committed"
+    },
+    "vhChannel": {
+      "state_name": "ChannelReady"
+    },
+    "hsChannel": {
+      "state_name": "ChannelReady"
+    }
+  },
+  "last": {
+    "at": "2026-12-14T11:18:14.706Z",
+    "hoursHeld": 15.402,
+    "hoursToHsExpiry": 3.265,
+    "invoice": "Received",
+    "payment": "Inflight",
+    "paymentError": null,
+    "vhTlc": {
+      "Outbound": "Committed"
+    },
+    "hsTlc": {
+      "Inbound": "Committed"
+    },
+    "vhChannel": {
+      "state_name": "ChannelReady"
+    },
+    "hsChannel": {
+      "state_name": "ChannelReady"
+    }
+  }
+}

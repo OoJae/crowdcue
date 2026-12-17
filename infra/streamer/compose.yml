@@ -1,0 +1,45 @@
+# A Crowdcue streamer node with Docker Compose, on any machine that stays on.
+#
+#   cd infra/streamer
+#   ./new-env.sh > .env        # once: makes the secrets, then fill in what your invite gives you
+#   docker compose up -d                      # studio on this machine: http://localhost:8788/studio/
+#   docker compose --profile https up -d      # on a server with a domain: https://$DOMAIN/studio/
+#
+# Everything that must last (fnn's store and encrypted key, the tap journal, the studio's devices)
+# is in the `node` volume. Keep .env too: the seed and the key password are only there.
+name: crowdcue-streamer
+
+services:
+  node:
+    build:
+      context: ../..
+      dockerfile: infra/streamer/Dockerfile
+    image: crowdcue-streamer:local
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - node:/data
+    # Loopback only: OBS and your browser on this machine reach it; nothing else does. On a server,
+    # use the https profile instead, which puts Caddy (with a certificate) in front.
+    ports:
+      - "127.0.0.1:8788:8788"
+    # The agent finishes the taps in flight (up to 25 s) before fnn stops.
+    stop_grace_period: 40s
+
+  https:
+    profiles: [https]
+    image: caddy:2
+    restart: unless-stopped
+    # DOMAIN comes from .env. Left empty, Caddy stops at once with this placeholder in its error.
+    command: ["caddy", "reverse-proxy", "--from", "${DOMAIN:-set-DOMAIN-in-.env}", "--to", "node:8788"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy:/data
+    depends_on:
+      - node
+
+volumes:
+  node:
+  caddy:

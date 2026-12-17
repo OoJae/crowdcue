@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.bin/
+vendor/
+.devnet/
+.devnet-*/
+.testnet/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+docs/research/upstream-v0.10.1/
+coverage/

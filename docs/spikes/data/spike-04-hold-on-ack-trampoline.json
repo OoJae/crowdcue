@@ -1,0 +1,43 @@
+{
+  "route": "trampoline",
+  "spike": 4,
+  "date": "2026-12-13T19:53:54.269Z",
+  "network": "local devnet (fnn 0.10.1 release)",
+  "amountShannons": "10000000",
+  "baselineMs": {
+    "n": 100,
+    "p50": 30.501083000000108,
+    "p95": 61.278958999999986,
+    "max": 95.640625,
+    "min": 26.119208999999955
+  },
+  "holdOnAckMs": {
+    "n": 100,
+    "p50": 43.516999999999825,
+    "p95": 90.17870799999946,
+    "max": 134.60054200000013,
+    "min": 25.21337499999936
+  },
+  "addedP50Ms": 13.015916999999718,
+  "failureInjection": {
+    "taps": 500,
+    "fired": 400,
+    "failed": 100,
+    "errors": 0,
+    "chargedNotFired": 0,
+    "firedNotCharged": 0,
+    "cancelToFailedMs": {
+      "n": 100,
+      "p50": 26.67725000000064,
+      "p95": 62.55729199999769,
+      "max": 90.80629200000112,
+      "min": 11.981207999997423
+    }
+  },
+  "balanceCheck": {
+    "expectedDelta": "4200000000",
+    "actualDelta": "4200000000",
+    "exact": true
+  },
+  "pass": true
+}

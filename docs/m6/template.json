@@ -1,0 +1,122 @@
+{
+  "startedAt": "2026-12-16T22:24:19.242Z",
+  "chain": "testnet",
+  "template": "MxXpWD",
+  "slug": "template-test",
+  "checks": [
+    {
+      "name": "the template has one service, from an image",
+      "ok": true,
+      "detail": {
+        "services": 1,
+        "image": "ghcr.io/oojae/crowdcue-streamer:0.1.0"
+      }
+    },
+    {
+      "name": "the template generates the seed, the key password and both tokens",
+      "ok": true,
+      "detail": {
+        "generated": [
+          "CROWDCUE_SEED",
+          "FIBER_SECRET_KEY_PASSWORD",
+          "CROWDCUE_CONTROL_TOKEN",
+          "CROWDCUE_OVERLAY_TOKEN"
+        ]
+      }
+    },
+    {
+      "name": "Railway's deploy succeeded, healthcheck included",
+      "ok": true,
+      "detail": {
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "name": "the node answers on its domain and reached the relay",
+      "ok": true,
+      "detail": {
+        "slug": "template-test"
+      }
+    },
+    {
+      "name": "each generated secret is random hex of the right length",
+      "ok": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "name": "the studio signs in with the generated setup code",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "the studio shows the node's wallet, empty",
+      "ok": true,
+      "detail": {
+        "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0z4xmmwktuezk8ur5rgh4jwv69ws4uvec0mgnmh",
+        "spendable": "0",
+        "needed": "16200000000"
+      }
+    },
+    {
+      "name": "the funding transaction is committed",
+      "ok": true,
+      "detail": {
+        "ckb": "300",
+        "txHash": "0xbb398a5e1f080308785993c99973cffa58e3cf40d240a0cea0eda29dae53ed6d",
+        "link": "https://testnet.explorer.nervos.org/transaction/0xbb398a5e1f080308785993c99973cffa58e3cf40d240a0cea0eda29dae53ed6d"
+      }
+    },
+    {
+      "name": "the hub's channel to the node is ready",
+      "ok": true,
+      "detail": {
+        "pubkey": "02348927b38973456e01f3e1ce83bec64d585c17ce4d2d09df24cd8c140aac9ea6",
+        "connected": true,
+        "ready": 1,
+        "opening": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "name": "a new viewer's taps fire and settle on the new node (docs/m6/template-hosted.json)",
+      "ok": true,
+      "detail": {
+        "record": "docs/m6/template-hosted.json",
+        "exitCode": 0
+      }
+    }
+  ],
+  "timings": {
+    "deploySuccessMs": 18761,
+    "relayConnectedMs": 20022,
+    "studioMs": 22510,
+    "fundedOnChainMs": 29186,
+    "hubReadyAfterFundingMs": 123671,
+    "hubReadyMs": 146185
+  },
+  "image": "ghcr.io/oojae/crowdcue-streamer:0.1.0",
+  "projectId": "fd7525d6-ba36-4fc4-ad03-5c267c4213a5",
+  "domain": "streamer-production-52f5e1e0.up.railway.app",
+  "funding": {
+    "ckb": "300",
+    "txHash": "0xbb398a5e1f080308785993c99973cffa58e3cf40d240a0cea0eda29dae53ed6d",
+    "link": "https://testnet.explorer.nervos.org/transaction/0xbb398a5e1f080308785993c99973cffa58e3cf40d240a0cea0eda29dae53ed6d"
+  },
+  "hub": {
+    "pubkey": "02348927b38973456e01f3e1ce83bec64d585c17ce4d2d09df24cd8c140aac9ea6",
+    "connected": true,
+    "ready": 1,
+    "opening": 0,
+    "accepted": 1
+  },
+  "tap": {
+    "record": "docs/m6/template-hosted.json",
+    "exitCode": 0
+  },
+  "durationMs": 253009,
+  "pass": true
+}

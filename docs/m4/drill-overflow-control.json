@@ -1,0 +1,235 @@
+{
+  "drill": "overflow-control",
+  "startedAt": "2026-12-15T11:09:05.348Z",
+  "chain": "devnet",
+  "setup": {
+    "viewers": [
+      {
+        "name": "viewer",
+        "node": "02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb"
+      },
+      {
+        "name": "crowd1",
+        "node": "0201956e5bf8859d9a77ba77b2a44414a8add4203e54285aa66a75b7e6ab7b6c15"
+      },
+      {
+        "name": "crowd2",
+        "node": "02e2f62983f7e04cff20e6f8baaa994d30d21020f2d7fb2db83fdf761baeb80437"
+      },
+      {
+        "name": "crowd3",
+        "node": "0332146f98adb2a0b58b72f075aab7afe2d29bea476ca6e79bb80970c2e8b85fa9"
+      }
+    ],
+    "relayStreamerCap": null,
+    "firesPerSecond": 4,
+    "streamerPolicy": {
+      "peer_message_interval_ms": 50,
+      "peer_message_burst": 40,
+      "ban_duration_ms": 20000
+    }
+  },
+  "ramp": [
+    {
+      "taps": 4,
+      "ms": 333,
+      "outcomes": {
+        "fired": 4
+      },
+      "linkGaps": [],
+      "maxInFlightToStreamer": 4,
+      "log": {
+        "overflowDisconnects": 0,
+        "bans": 0
+      }
+    },
+    {
+      "taps": 8,
+      "ms": 1066,
+      "outcomes": {
+        "fired": 8
+      },
+      "linkGaps": [],
+      "maxInFlightToStreamer": 8,
+      "log": {
+        "overflowDisconnects": 0,
+        "bans": 0
+      }
+    },
+    {
+      "taps": 16,
+      "ms": 3082,
+      "outcomes": {
+        "fired": 16
+      },
+      "linkGaps": [],
+      "maxInFlightToStreamer": 15,
+      "log": {
+        "overflowDisconnects": 0,
+        "bans": 0
+      }
+    },
+    {
+      "taps": 32,
+      "ms": 6381,
+      "outcomes": {
+        "fired": 29,
+        "released:busy": 3
+      },
+      "linkGaps": [
+        {
+          "fromMs": 260,
+          "ms": 1986
+        }
+      ],
+      "maxInFlightToStreamer": 31,
+      "log": {
+        "overflowDisconnects": 1,
+        "bans": 0
+      }
+    }
+  ],
+  "tripped": 32,
+  "admissionLog": {
+    "overflowDisconnects": 1,
+    "bans": 0
+  },
+  "C": {
+    "ms": 59,
+    "outcome": "fired"
+  },
+  "channels": {
+    "before": {
+      "ready": [
+        "0x28b9e7c83f624658954e1dc7cd6c38c1f964bc8069321facfdd1ea1106b140a0"
+      ],
+      "states": [
+        "ChannelReady"
+      ],
+      "live": 0
+    },
+    "after": {
+      "ready": [
+        "0x28b9e7c83f624658954e1dc7cd6c38c1f964bc8069321facfdd1ea1106b140a0"
+      ],
+      "states": [
+        "ChannelReady"
+      ],
+      "live": 0
+    },
+    "statesSeen": [
+      "ChannelReady"
+    ],
+    "linkGaps": [
+      {
+        "fromMs": 1797332960975,
+        "ms": 1986
+      }
+    ]
+  },
+  "relayAdmission": {
+    "streamerTapsRefused": 0,
+    "streamerPledgesRefused": 0
+  },
+  "totals": {
+    "taps": 61,
+    "outcomes": {
+      "fired": 58,
+      "released:busy": 3
+    }
+  },
+  "pass": true,
+  "durationMs": 26796,
+  "checks": [
+    {
+      "name": "each viewer has a ready channel to H with at least 30 CKB",
+      "ok": true,
+      "detail": "[\"779.355 CKB\",\"178.3175 CKB\",\"175.01 CKB\",\"170.39 CKB\"]"
+    },
+    {
+      "name": "H's channels to S are open with nothing in flight",
+      "ok": true,
+      "detail": "{\"ready\":[\"0x28b9e7c83f624658954e1dc7cd6c38c1f964bc8069321facfdd1ea1106b140a0\"],\"states\":[\"ChannelReady\"],\"live\":0}"
+    },
+    {
+      "name": "burst of 4: all 4 taps ended fired or not charged",
+      "ok": true,
+      "detail": "{\"fired\":4}"
+    },
+    {
+      "name": "burst of 4: no refused tap had an invoice to pay",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "burst of 8: all 8 taps ended fired or not charged",
+      "ok": true,
+      "detail": "{\"fired\":8}"
+    },
+    {
+      "name": "burst of 8: no refused tap had an invoice to pay",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "burst of 16: all 16 taps ended fired or not charged",
+      "ok": true,
+      "detail": "{\"fired\":16}"
+    },
+    {
+      "name": "burst of 16: no refused tap had an invoice to pay",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "burst of 32: all 32 taps ended fired or not charged",
+      "ok": true,
+      "detail": "{\"fired\":29,\"released:busy\":3}"
+    },
+    {
+      "name": "burst of 32: no refused tap had an invoice to pay",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "fnn's admission overflowed: S dropped H at a burst of 32 taps",
+      "ok": true,
+      "detail": "[{\"taps\":4,\"ms\":333,\"outcomes\":{\"fired\":4},\"linkGaps\":[],\"maxInFlightToStreamer\":4,\"log\":{\"overflowDisconnects\":0,\"bans\":0}},{\"taps\":8,\"ms\":1066,\"outcomes\":{\"fired\":8},\"linkGaps\":[],\"maxInFlightToStreamer\":8,\"log\":{\"overflowDisconnects\":0,\"bans\":0}},{\"taps\":16,\"ms\":3082,\"outcomes\":{\"fired\":16},\"linkGaps\":[],\"maxInFlightToStreamer\":15,\"log\":{\"overflowDisconnects\":0,\"bans\":0}},{\"taps\":32,\"ms\":6381,\"outcomes\":{\"fired\":29,\"released:busy\":3},\"linkGaps\":[{\"fromMs\":260,\"ms\":1986}],\"maxInFlightToStreamer\":31,\"log\":{\"overflowDisconnects\":1,\"bans\":0}}]"
+    },
+    {
+      "name": "S's fnn logged why: 1 disconnects for admission overflow, 0 for repeated violations",
+      "ok": true,
+      "detail": "{\"overflowDisconnects\":1,\"bans\":0}"
+    },
+    {
+      "name": "the next tap fires (59 ms)",
+      "ok": true,
+      "detail": "{\"outcome\":\"fired\"}"
+    },
+    {
+      "name": "H's channels to S are the same and open, with nothing in flight",
+      "ok": true,
+      "detail": "{\"ready\":[\"0x28b9e7c83f624658954e1dc7cd6c38c1f964bc8069321facfdd1ea1106b140a0\"],\"states\":[\"ChannelReady\"],\"live\":0}"
+    },
+    {
+      "name": "H's channels to S were ChannelReady in every sample",
+      "ok": true,
+      "detail": "[\"ChannelReady\"]"
+    },
+    {
+      "name": "each viewer was charged exactly for its fired taps, and nothing is held on their channels",
+      "ok": true,
+      "detail": "[{\"viewer\":\"viewer\",\"charged\":\"225750000\",\"fired\":\"225750000\"},{\"viewer\":\"crowd1\",\"charged\":\"231000000\",\"fired\":\"231000000\"},{\"viewer\":\"crowd2\",\"charged\":\"231000000\",\"fired\":\"231000000\"},{\"viewer\":\"crowd3\",\"charged\":\"199500000\",\"fired\":\"199500000\"}]"
+    },
+    {
+      "name": "VTube Studio ran exactly one effect per fired tap (58)",
+      "ok": true,
+      "detail": "{\"triggered\":58,\"fired\":58}"
+    },
+    {
+      "name": "the agent logged no anomaly",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

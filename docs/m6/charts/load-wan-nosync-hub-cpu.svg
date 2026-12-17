@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="c" viewBox="0 0 720 421" width="720" height="421" role="img" aria-label="The hosted hub's CPU over the run. fnn and the relay in one Railway service, % of one core, Railway's 30-second averages (samples Railway reported as exactly 0 are gaps, left out) · 50 viewers, 5 streamers, one hub · CKB testnet, over the public internet">
+<style>
+.c{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){.c{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;}}
+.bg{fill:var(--surface)}.t{fill:var(--ink);font-size:16px;font-weight:600}.st{fill:var(--ink2);font-size:13px}
+.tick{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink);font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}
+.ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}.reft{fill:var(--ink2);font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:var(--surface);stroke-width:2}
+.hit{fill:transparent}.hit:hover{fill:var(--ink2);fill-opacity:.15}
+</style>
+<rect class="bg" width="720" height="421" rx="8"/>
+<text class="t" x="64" y="26">The hosted hub's CPU over the run</text>
+<text class="st" x="64" y="45">fnn and the relay in one Railway service, % of one core, Railway's 30-second averages</text>
+<text class="st" x="64" y="64">(samples Railway reported as exactly 0 are gaps, left out)</text>
+<text class="st" x="64" y="83">50 viewers, 5 streamers, one hub · CKB testnet, over the public internet</text>
+<line class="axis" x1="64" x2="655.8" y1="369" y2="369"/><text class="tick" x="56" y="373" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="655.8" y1="316.2" y2="316.2"/><text class="tick" x="56" y="320.2" text-anchor="end">20</text>
+<line class="grid" x1="64" x2="655.8" y1="263.4" y2="263.4"/><text class="tick" x="56" y="267.4" text-anchor="end">40</text>
+<line class="grid" x1="64" x2="655.8" y1="210.6" y2="210.6"/><text class="tick" x="56" y="214.6" text-anchor="end">60</text>
+<line class="grid" x1="64" x2="655.8" y1="157.79999999999998" y2="157.79999999999998"/><text class="tick" x="56" y="161.79999999999998" text-anchor="end">80</text>
+<line class="grid" x1="64" x2="655.8" y1="105" y2="105"/><text class="tick" x="56" y="109" text-anchor="end">100</text>
+<text class="tick" x="64" y="387" text-anchor="middle">0</text>
+<text class="tick" x="182.36" y="387" text-anchor="middle">1</text>
+<text class="tick" x="300.72" y="387" text-anchor="middle">2</text>
+<text class="tick" x="419.08" y="387" text-anchor="middle">3</text>
+<text class="tick" x="537.44" y="387" text-anchor="middle">4</text>
+<text class="tick" x="655.8" y="387" text-anchor="middle">5</text>
+<text class="tick" x="359.9" y="411" text-anchor="middle">minutes since the run began</text>
+<text class="tick" transform="translate(16 237) rotate(-90)" text-anchor="middle">% of one core</text>
+<line class="ref" x1="229.70399999999998" x2="229.70399999999998" y1="105" y2="369"/>
+<line class="ref" x1="561.1120000000001" x2="561.1120000000001" y1="105" y2="369"/>
+<path class="ln" style="stroke:var(--s1)" d="M125.5 363.7L184.7 345.0L243.9 217.2L303.1 111.9L421.4 129.6L480.6 249.1L539.8 301.9L599.0 360.0"><title>Hub CPU</title></path>
+<circle class="dot" style="fill:var(--s1)" cx="125.5" cy="363.7" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="184.7" cy="345.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="243.9" cy="217.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="303.1" cy="111.9" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="421.4" cy="129.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="480.6" cy="249.1" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="539.8" cy="301.9" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="599.0" cy="360.0" r="4"/>
+<circle class="hit" cx="125.5" cy="363.7" r="9"><title>Hub CPU: 2% at 0.5 min</title></circle>
+<circle class="hit" cx="184.7" cy="345.0" r="9"><title>Hub CPU: 9.1% at 1 min</title></circle>
+<circle class="hit" cx="243.9" cy="217.2" r="9"><title>Hub CPU: 58% at 1.5 min</title></circle>
+<circle class="hit" cx="303.1" cy="111.9" r="9"><title>Hub CPU: 97% at 2 min</title></circle>
+<circle class="hit" cx="421.4" cy="129.6" r="9"><title>Hub CPU: 91% at 3 min</title></circle>
+<circle class="hit" cx="480.6" cy="249.1" r="9"><title>Hub CPU: 45% at 3.5 min</title></circle>
+<circle class="hit" cx="539.8" cy="301.9" r="9"><title>Hub CPU: 25% at 4 min</title></circle>
+<circle class="hit" cx="599.0" cy="360.0" r="9"><title>Hub CPU: 3.4% at 4.5 min</title></circle>
+<text class="reft" x="233.70399999999998" y="117">taps begin</text>
+<text class="reft" x="565.1120000000001" y="117">taps end</text>
+<text class="lab" x="665.8" y="364.024">Hub CPU</text>
+</svg>

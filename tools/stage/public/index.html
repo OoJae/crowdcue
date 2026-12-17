@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowdcue stage</title>
+<meta name="description" content="Tap an effect on your phone and watch it fire here. Paid over Fiber on CKB testnet, and charged only if it fires.">
+<style>
+:root {
+  --bg: #0b0a10; --bg-glow: #1b1530; --surface: #14121c; --raised: #1c1927;
+  --line: #2a2639; --line-strong: #3a3550;
+  --text: #f3f1fa; --muted: #a39db8; --faint: #6f6988;
+  --cue: #c6ff3a; --cue-ink: #131a00; --hold: #9b8cff; --miss: #ffb648;
+  --radius: 18px; --radius-s: 10px;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: dark; }
+body {
+  font-family: var(--font); color: var(--text); line-height: 1.45;
+  background: radial-gradient(1200px 600px at 20% -10%, var(--bg-glow), transparent 60%), var(--bg);
+  min-height: 100vh;
+}
+a { color: var(--cue); }
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1240px; margin: 0 auto; padding: 18px 20px 6px;
+}
+.brand { font-weight: 800; letter-spacing: -0.01em; font-size: 18px; color: var(--text); text-decoration: none; }
+.brand span { color: var(--faint); font-weight: 600; }
+.live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
+.live.on .dot { background: var(--cue); box-shadow: 0 0 0 4px rgba(198, 255, 58, 0.15); }
+.live.off .dot { background: var(--miss); }
+main {
+  max-width: 1240px; margin: 0 auto; padding: 10px 20px 32px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start;
+}
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+/* The stage */
+.stage {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background:
+    radial-gradient(60% 50% at 50% 112%, rgba(155, 140, 255, 0.28), transparent 70%),
+    radial-gradient(40% 60% at 15% 0%, rgba(198, 255, 58, 0.08), transparent 70%),
+    radial-gradient(40% 60% at 85% 0%, rgba(155, 140, 255, 0.12), transparent 70%),
+    linear-gradient(#17142a, #0e0c17);
+  transition: background 0.4s;
+}
+.stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s; z-index: 1;
+  background: radial-gradient(70% 70% at 50% 50%, transparent 45%, rgba(120, 0, 0, 0.75)),
+    repeating-linear-gradient(0deg, rgba(255, 40, 40, 0.07) 0 2px, transparent 2px 5px);
+}
+.stage.look-on::after { opacity: 1; }
+.stage.red { box-shadow: inset 0 0 0 9999px rgba(255, 30, 30, 0.18); }
+.stage.shake { animation: shake 0.18s linear infinite; }
+@keyframes shake {
+  0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-7px, 3px) rotate(-0.6deg); }
+  50% { transform: translate(6px, -4px) rotate(0.5deg); } 75% { transform: translate(-4px, -2px) rotate(-0.3deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+.floor { position: absolute; left: 50%; bottom: 7%; width: 40%; height: 9%; transform: translateX(-50%); transition: bottom 0.4s;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); }
+#cue { position: absolute; left: 50%; bottom: 8%; height: 72%; aspect-ratio: 1; transform: translateX(-50%); overflow: visible; transition: bottom 0.4s, height 0.4s; }
+.stage.has-goal #cue { bottom: 25%; height: 62%; }
+.stage.has-goal .floor { bottom: 24%; }
+#cue .all { transform-origin: 200px 350px; transition: transform 0.25s; }
+#cue.spin .all { animation: spin 0.9s cubic-bezier(0.5, 0, 0.3, 1); }
+@keyframes spin { 0% { transform: rotate(0) } 40% { transform: rotate(200deg) scale(0.92) } 100% { transform: rotate(360deg) } }
+/* Where VTube Studio's parameters put Cue: a turn shifts and leans it, a nod bobs and squashes it, a tilt rocks it on its base. */
+#lean { transform-origin: 200px 350px; transition: transform 60ms linear; }
+#armR { transform-origin: 312px 250px; transition: transform 0.2s; }
+#cue.wave #armR { animation: wave 1.3s ease-in-out; }
+@keyframes wave {
+  0% { transform: rotate(0) } 15% { transform: rotate(-130deg) } 30% { transform: rotate(-100deg) }
+  45% { transform: rotate(-135deg) } 60% { transform: rotate(-100deg) } 75% { transform: rotate(-130deg) } 100% { transform: rotate(0) }
+}
+#hat { transform-origin: 200px 106px; opacity: 0; transform: translateY(-60px); transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s; }
+#cue.hat #hat { opacity: 1; transform: translateY(0); }
+.cheek { opacity: 0; transition: opacity 0.3s; }
+#cue.blush .cheek { opacity: 0.85; }
+#brows { opacity: 0; transition: opacity 0.2s; }
+#cue.angry #brows { opacity: 1; }
+#cue.angry #mouth { d: path("M176 268 Q200 254 224 268"); }
+#cue.smile #mouth { d: path("M170 258 Q200 292 230 258"); }
+#mouth { transition: d 0.2s; }
+#splat { opacity: 0; transition: opacity 0.25s; }
+#splat.on { opacity: 1; }
+.eye { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1) } 96% { transform: scaleY(0.1) } }
+
+.item { position: absolute; font-size: clamp(28px, 6vw, 64px); line-height: 1; left: 50%; top: 40%;
+  transform: translate(-50%, -50%); transition-property: left, top, opacity, transform; transition-timing-function: cubic-bezier(0.3, 0.1, 0.4, 1); pointer-events: none; }
+.confetti { position: absolute; top: -4%; width: 9px; height: 14px; border-radius: 2px; pointer-events: none;
+  animation: fall var(--t, 2.4s) linear forwards; }
+@keyframes fall { to { transform: translate(var(--dx, 0), 115cqh) rotate(var(--r, 540deg)); } }
+.stage { container-type: size; }
+
+/* Alerts on the stage */
+.toasts { position: absolute; left: 2.5%; top: 4%; display: flex; flex-direction: column; gap: 6px; width: min(31%, 290px); pointer-events: none; z-index: 2; }
+.toast {
+  display: flex; gap: 9px; align-items: center; padding: 8px 10px; border-radius: 12px;
+  background: rgba(20, 18, 28, 0.88); border: 1px solid var(--line-strong); backdrop-filter: blur(6px);
+  animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); transition: opacity 0.5s, transform 0.5s;
+}
+.toast.fired { border-color: rgba(198, 255, 58, 0.55); }
+.toast.missed { border-color: rgba(255, 182, 72, 0.6); }
+.toast .em { font-size: 22px; line-height: 1; }
+.toast b { display: block; font-size: 13.5px; }
+.toast small { display: block; color: var(--muted); font-size: 12px; }
+.toast.fired small strong { color: var(--cue); font-weight: 600; }
+.toast.missed small strong { color: var(--miss); font-weight: 600; }
+.toast.gone { opacity: 0; transform: translateX(-12px); }
+@keyframes pop { from { transform: translateY(-10px) scale(0.96); opacity: 0; } }
+
+/* The goal on the stage */
+.goal { position: absolute; left: 3%; right: 3%; bottom: 4%; padding: 10px 14px; z-index: 2; border-radius: 14px;
+  background: rgba(20, 18, 28, 0.86); border: 1px solid var(--line-strong); backdrop-filter: blur(6px); }
+.goal[hidden] { display: none; }
+.goal .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.goal .title { font-weight: 700; }
+.goal .left { color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 10px; margin-top: 8px; border-radius: 99px; background: var(--raised); overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: var(--hold); transition: width 0.5s; }
+.goal.hit .bar i { background: var(--cue); }
+.goal.missed .bar i { background: var(--miss); }
+.goal .note { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+
+.offline { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 24px;
+  background: rgba(11, 10, 16, 0.72); color: var(--muted); font-size: 15px; }
+.offline[hidden] { display: none; }
+
+/* Below the stage */
+.under { margin-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: start; }
+@media (max-width: 640px) { .under { grid-template-columns: 1fr; } }
+.counts { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+.counts b { color: var(--text); font-variant-numeric: tabular-nums; }
+.taps { list-style: none; padding: 0; margin-top: 10px; font-size: 13.5px; }
+.taps li { display: grid; grid-template-columns: 26px 1fr auto auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.taps li:last-child { border-bottom: 0; }
+.taps .out { font-size: 12.5px; }
+.taps .out.fired { color: var(--cue); }
+.taps .out.not_charged { color: var(--miss); }
+.taps code { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.taps .ago { color: var(--faint); font-size: 12px; min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+.taps .empty { color: var(--faint); display: block; }
+.explain { margin-top: 18px; color: var(--muted); font-size: 14px; max-width: 75ch; }
+.explain p + p { margin-top: 8px; }
+.explain strong { color: var(--text); font-weight: 600; }
+
+/* The side */
+aside { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.card h2 { font-size: 16px; margin-bottom: 4px; }
+.card p { font-size: 13.5px; color: var(--muted); }
+.qr { display: block; width: 100%; max-width: 220px; margin: 12px auto 8px; border-radius: 12px; background: #fff; padding: 6px; aspect-ratio: 1; }
+.qr[hidden] { display: none; }
+.paylink { display: block; text-align: center; font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+.btn { display: block; text-align: center; margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-weight: 700; text-decoration: none;
+  background: var(--cue); color: var(--cue-ink); border: 0; font: inherit; font-weight: 700; cursor: pointer; width: 100%; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.effects { list-style: none; padding: 0; margin-top: 8px; }
+.effects li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.effects li:last-child { border-bottom: 0; }
+.effects small { display: block; color: var(--faint); font-size: 12px; }
+.effects .price { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+.armed { margin-top: 8px; font-size: 12.5px; color: var(--miss); }
+.armed[hidden] { display: none; }
+footer { max-width: 1240px; margin: 0 auto; padding: 0 20px 28px; color: var(--faint); font-size: 12.5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.mobile-pay { display: none; }
+@media (max-width: 640px) {
+  header { padding-top: 14px; } .live { font-size: 12.5px; text-align: right; }
+  .stage { aspect-ratio: 4 / 3; }
+  /* The taps list just below says what the alerts say. */
+  .toasts { display: none; }
+  .goal { padding: 7px 10px; } .goal .row { font-size: 12.5px; } .goal .note { display: none; } .bar { height: 7px; margin-top: 5px; }
+  .stage.has-goal #cue { bottom: 20%; height: 64%; } .stage.has-goal .floor { bottom: 19%; }
+  .mobile-pay { display: block; }
+  .counts { flex-wrap: wrap; gap: 4px 14px; }
+  .taps li { grid-template-columns: 22px 1fr auto; row-gap: 0; }
+  .taps li > :nth-child(3) { grid-column: 2; grid-row: 2; }
+  .taps li > :nth-child(4) { grid-column: 3; grid-row: 1 / span 2; }
+  .taps code { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage.shake, #cue.spin .all, #cue.wave #armR, .eye, .toast { animation: none !important; }
+  .confetti { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Crowdcue <span>stage</span></a>
+  <div class="live" id="live"><span class="dot"></span><span id="liveText">Connecting…</span></div>
+</header>
+<main>
+  <section aria-label="The stage">
+    <div class="stage" id="stage">
+      <div class="floor"></div>
+      <svg id="cue" viewBox="0 0 400 400" role="img" aria-label="Cue, the stage's avatar">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b9adff"/><stop offset="1" stop-color="#7a69f0"/>
+          </linearGradient>
+          <filter id="tint" x="-10%" y="-10%" width="120%" height="120%">
+            <feFlood id="tintFlood" flood-color="#ffffff" result="f"/>
+            <feComposite in="f" in2="SourceAlpha" operator="in" result="c"/>
+            <feBlend in="c" in2="SourceGraphic" mode="multiply"/>
+          </filter>
+        </defs>
+        <g class="all" filter="url(#tint)">
+         <g id="lean">
+          <g id="armL"><ellipse cx="82" cy="262" rx="20" ry="34" fill="#8a7af5" transform="rotate(25 82 262)"/></g>
+          <g id="armR"><ellipse cx="318" cy="262" rx="20" ry="34" fill="#8a7af5" transform="rotate(-25 318 262)"/></g>
+          <g class="head" id="body">
+            <path d="M200 92 C292 92 332 172 332 250 C332 322 282 352 200 352 C118 352 68 322 68 250 C68 172 108 92 200 92 Z" fill="url(#bodyGrad)"/>
+            <path d="M200 96 C196 74 206 58 226 50 C226 72 216 88 200 96 Z" fill="#c6ff3a"/>
+            <path d="M200 96 C190 80 176 74 160 76 C168 92 184 98 200 96 Z" fill="#a8e021"/>
+            <ellipse cx="200" cy="300" rx="78" ry="30" fill="#ffffff" opacity="0.08"/>
+            <g id="face">
+              <g class="eye"><ellipse cx="165" cy="214" rx="20" ry="24" fill="#fff"/><circle cx="168" cy="219" r="11" fill="#1a1530"/><circle cx="172" cy="214" r="4" fill="#fff"/></g>
+              <g class="eye"><ellipse cx="235" cy="214" rx="20" ry="24" fill="#fff"/><circle cx="232" cy="219" r="11" fill="#1a1530"/><circle cx="236" cy="214" r="4" fill="#fff"/></g>
+              <g id="brows" stroke="#1a1530" stroke-width="8" stroke-linecap="round"><path d="M140 180 L186 196"/><path d="M260 180 L214 196"/></g>
+              <ellipse class="cheek" cx="140" cy="256" rx="18" ry="10" fill="#ff7ab6"/>
+              <ellipse class="cheek" cx="260" cy="256" rx="18" ry="10" fill="#ff7ab6"/>
+              <path id="mouth" d="M176 262 Q200 282 224 262" stroke="#1a1530" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <g id="splat"><path d="M190 222 c14 -18 40 -10 38 8 c18 -2 24 24 6 30 c8 16 -14 30 -26 18 c-8 14 -34 6 -30 -10 c-18 0 -20 -24 -4 -28 c-6 -12 6 -22 16 -18 Z" fill="#e8312a" opacity="0.92"/><circle cx="246" cy="214" r="6" fill="#e8312a"/><circle cx="182" cy="270" r="5" fill="#e8312a"/></g>
+            </g>
+          </g>
+          <g id="hat" stroke="#f3f1fa" stroke-width="3" stroke-linejoin="round">
+            <rect x="150" y="34" width="100" height="72" rx="10" fill="#2e2747"/>
+            <rect x="150" y="80" width="100" height="14" fill="#c6ff3a" stroke="none"/>
+            <rect x="124" y="98" width="152" height="16" rx="8" fill="#2e2747"/>
+            <path d="M160 46 h18" stroke="#6a5fa0" stroke-width="6" stroke-linecap="round"/>
+          </g>
+         </g>
+        </g>
+      </svg>
+      <div class="toasts" id="toasts" aria-hidden="true"></div>
+      <div class="goal" id="goal" hidden>
+        <div class="row"><span class="title" id="goalTitle"></span><span class="left" id="goalLeft"></span></div>
+        <div class="bar"><i id="goalBar"></i></div>
+        <div class="note" id="goalNote"></div>
+      </div>
+      <div class="offline" id="offline" hidden></div>
+    </div>
+    <a class="btn mobile-pay" id="payBtn2" href="#">Tap an effect: open the pay page</a>
+    <div class="under">
+      <div>
+        <div class="counts" id="counts"></div>
+        <ul class="taps" id="taps" aria-label="Recent taps"></ul>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>Tap an effect on your phone and watch it fire here.</strong> Each tap is a Fiber payment from your own wallet in the browser, through the hub, to this streamer's node. The node holds it until this stage's overlay says the effect fired, and only then takes the money. If it doesn't fire, the payment is released and you aren't charged. Your first five taps are free.</p>
+      <p>A goal runs most of the time. Pledges are held, not spent: if the goal is reached, they're charged and Boss mode fires; if it isn't, every pledge is released.</p>
+      <p>This page stands in for a streamer's OBS and VTube Studio. A server runs the overlay's own code against the stand-ins used in Crowdcue's tests, so there's no streamer on camera. The payments, wallets, channels and nodes are real, on the CKB testnet, with test CKB that has no value. <a href="https://hub-production-eded20a3.up.railway.app/status">The hub's status page</a> shows the rest.</p>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>Tap to fire</h2>
+      <p>Scan with your phone, or open the link. You'll make a passkey; that's your wallet.</p>
+      <img class="qr" id="qr" alt="QR code for the pay page" hidden>
+      <a class="paylink" id="paylink" href="#"></a>
+      <a class="btn" id="payBtn" href="#">Open the pay page</a>
+    </div>
+    <div class="card">
+      <h2>Not charged, on purpose</h2>
+      <p>Make the stand-in VTube Studio refuse the next hotkey tap (Wave, Hat, Blush or Spin), as it does when its queue is full. Then tap one: it won't fire, and you won't be charged.</p>
+      <button class="btn ghost" id="refuse" type="button">Refuse the next hotkey</button>
+      <div class="armed" id="armed" hidden></div>
+    </div>
+    <div class="card">
+      <h2>Effects</h2>
+      <ul class="effects" id="effects"></ul>
+    </div>
+  </aside>
+</main>
+<footer>Crowdcue, an entry in the Fiber Network product hackathon. Test money only.</footer>
+<div class="sr" aria-live="polite" id="said"></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const cue = $("cue"), stage = $("stage");
+let state = null;
+let units = { symbol: "CKB", decimals: 8 };
+
+const REASONS = {
+  vts_queue_full: "VTube Studio's queue was full",
+  vts_cooldown: "VTube Studio's cooldown wasn't over",
+  vts_offline: "VTube Studio wasn't reachable",
+  vts_busy: "VTube Studio was busy",
+  obs_offline: "OBS wasn't reachable",
+  obs_busy: "OBS was busy",
+  no_overlay: "no overlay was connected",
+  off_air: "the overlay was off air",
+  ack_timeout: "the overlay didn't answer in time",
+};
+const reasonText = (r) => REASONS[r] || "it didn't fire";
+
+function amount(v) {
+  const a = BigInt(v), scale = 10n ** BigInt(units.decimals);
+  const whole = a / scale;
+  const shown = Math.min(units.decimals, whole >= 100n ? 0 : whole >= 1n ? 2 : 4);
+  const frac = ((a % scale) * 10n ** BigInt(shown)) / scale;
+  const f = shown ? frac.toString().padStart(shown, "0").replace(/0+$/, "") : "";
+  return `${whole.toLocaleString("en-US")}${f ? "." + f : ""} ${units.symbol}`;
+}
+const short = (h) => `${h.slice(0, 6)}…${h.slice(-4)}`;
+const ago = (t) => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 60 ? `${s} s ago` : s < 3600 ? `${Math.floor(s / 60)} min ago` : `${Math.floor(s / 3600)} h ago`; };
+const left = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+function render(s) {
+  state = s; units = s.units || units;
+  const live = s.connection === "live";
+  $("live").className = "live " + (live ? "on" : "off");
+  $("liveText").textContent = live ? `Live: ${s.streamer ? s.streamer.name : "the stage"} is taking taps` : s.connection === "connecting" ? "Connecting to the streamer's node…" : "The streamer's node is offline";
+  $("offline").hidden = live;
+  $("offline").textContent = live ? "" : s.connection === "replaced" ? "Another overlay took over this streamer's node." : "Waiting for the streamer's node. Taps on the pay page are refused until it's back, and nobody is charged.";
+  if (s.payUrl) {
+    const qr = $("qr");
+    if (qr.hidden) { qr.src = "/qr.svg"; qr.hidden = false; }
+    $("paylink").textContent = s.payUrl.replace(/^https?:\/\//, "");
+    $("paylink").href = s.payUrl; $("payBtn").href = s.payUrl; $("payBtn2").href = s.payUrl;
+  }
+  // The avatar: what VTube Studio was told to show.
+  const a = s.avatar;
+  cue.classList.toggle("hat", a.hat);
+  cue.classList.toggle("blush", a.blush);
+  cue.classList.toggle("angry", a.expressions.includes("Angry.exp3.json"));
+  cue.classList.toggle("smile", a.expressions.includes("Smile.exp3.json"));
+  $("tintFlood").setAttribute("flood-color", a.tint || "#ffffff");
+  stage.classList.toggle("look-on", !!a.look);
+  stage.classList.toggle("shake", s.obs.shake);
+  stage.classList.toggle("red", s.obs.red);
+  // Effects.
+  const list = $("effects"); list.replaceChildren();
+  for (const e of s.effects) {
+    const li = el("li");
+    li.append(el("span", "", e.emoji || "✨"));
+    const name = el("span", "", e.name);
+    if (e.description) name.append(el("small", "", e.description));
+    li.append(name, el("span", "price", amount(e.price)));
+    list.append(li);
+  }
+  if (!s.effects.length) list.append(el("li", "", "…"));
+  // Counts and recent taps.
+  const c = $("counts"); c.replaceChildren();
+  const fired = el("span"); fired.append(el("b", "", s.counts.fired.toLocaleString("en-US")), " fired");
+  const nc = el("span"); nc.append(el("b", "", s.counts.notCharged.toLocaleString("en-US")), " not charged");
+  const since = el("span", "", `since ${new Date(s.counts.since).toLocaleString([], { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}`);
+  c.append(fired, nc, since);
+  renderTaps();
+  // The refusal switch.
+  const armed = s.refuseNext && s.refuseNext.until > Date.now();
+  $("refuse").disabled = !!armed || !live;
+  $("armed").hidden = !armed;
+  if (armed) $("armed").textContent = "Armed: the next hotkey tap will be refused, and not charged.";
+  renderGoal();
+}
+
+function renderTaps() {
+  const ul = $("taps"); ul.replaceChildren();
+  if (!state || !state.taps.length) { const li = el("li"); li.append(el("span", "empty", "No taps yet. Be the first.")); li.style.display = "block"; ul.append(li); return; }
+  for (const t of state.taps.slice(0, 8)) {
+    const li = el("li");
+    li.append(el("span", "", t.emoji || "✨"));
+    li.append(el("span", "", `${t.name}, from ${t.viewerName || "a viewer"}`));
+    const out = el("span", "out " + t.outcome, t.outcome === "fired" ? "Fired, charged " : `Not charged: ${reasonText(t.reason)} `);
+    out.append(el("code", "", short(t.id)));
+    li.append(out, el("span", "ago", ago(t.at)));
+    ul.append(li);
+  }
+}
+
+function renderGoal() {
+  const g = state && state.goals[0];
+  const box = $("goal");
+  stage.classList.toggle("has-goal", !!g);
+  if (!g) { box.hidden = true; return; }
+  box.hidden = false;
+  const total = g.options.reduce((s, o) => s + BigInt(o.total), 0n);
+  const pledges = g.options.reduce((s, o) => s + o.pledges, 0);
+  const target = BigInt(g.target || "0");
+  const pct = target > 0n ? Math.min(100, Number((total * 1000n) / target) / 10) : 0;
+  $("goalTitle").textContent = `${g.options[0] && g.options[0].emoji ? g.options[0].emoji + " " : ""}${g.title}`;
+  $("goalBar").style.width = pct + "%";
+  box.className = "goal" + (g.result === "hit" ? " hit" : g.phase === "ended" ? " missed" : "");
+  const held = `${amount(total.toString())} of ${amount(target.toString())} held, ${pledges} ${pledges === 1 ? "pledge" : "pledges"}`;
+  if (g.phase === "open") {
+    $("goalLeft").textContent = left(g.endsAt - Date.now());
+    $("goalNote").textContent = `${held}. Pledge on the pay page: charged only if it's reached.`;
+  } else if (g.phase === "closing") {
+    $("goalLeft").textContent = "deciding…";
+    $("goalNote").textContent = held;
+  } else {
+    $("goalLeft").textContent = "ended";
+    $("goalNote").textContent = g.result === "hit"
+      ? `Reached: ${pledges} ${pledges === 1 ? "pledge" : "pledges"} charged, ${amount(g.charged || total.toString())}, and ${g.reward ? g.reward.name : "the reward"} fired. The next goal starts in a few minutes.`
+      : g.result === "cancelled" ? "Called off: every pledge released, nobody charged."
+      : `Not reached: every pledge released, nobody charged. The next goal starts in a few minutes.`;
+  }
+}
+
+function retrigger(node, cls) { node.classList.remove(cls); void node.getBoundingClientRect(); node.classList.add(cls); }
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function hotkey(name) {
+  if (name === "Wave") retrigger(cue, "wave");
+  if (name === "Spin") retrigger(cue, "spin");
+}
+
+const items = new Map();
+function item(e) {
+  if (e.phase === "load") {
+    const node = el("div", "item", e.fileName && e.fileName.startsWith("tomato") ? "🍅" : e.fileName && e.fileName.startsWith("heart") ? "💜" : "✨");
+    const side = (e.x || 0) < 0 ? -12 : 112;
+    node.style.left = side + "%"; node.style.top = "30%"; node.style.transitionDuration = "0s";
+    stage.append(node); items.set(e.instanceID, node);
+  } else if (e.phase === "move") {
+    const node = items.get(e.instanceID); if (!node) return;
+    const ms = Math.max(150, (e.seconds || 0.5) * 1000);
+    node.style.transitionDuration = ms + "ms";
+    // VTube Studio's coordinates run from -1 to 1 across the screen; the face is near the middle.
+    const x = 50 + Math.max(-1.2, Math.min(1.2, e.x || 0)) * 50, y = 50 - Math.max(-1.2, Math.min(1.2, e.y || 0)) * 50;
+    requestAnimationFrame(() => { node.style.left = x + "%"; node.style.top = y + "%"; });
+    if (Math.abs(e.x || 0) < 0.6) setTimeout(() => { if (node.textContent === "🍅") { $("splat").classList.add("on"); node.style.opacity = "0"; } }, ms);
+  } else {
+    const node = items.get(e.instanceID); items.delete(e.instanceID);
+    if (node) { node.style.transitionDuration = "300ms"; node.style.opacity = "0"; setTimeout(() => node.remove(), 320); }
+    if (![...items.values()].some((n) => n.textContent === "🍅")) setTimeout(() => $("splat").classList.remove("on"), 400);
+  }
+}
+
+function confetti() {
+  if (reduced) return;
+  const colors = ["#c6ff3a", "#9b8cff", "#ff7ab6", "#ffb648", "#7fe7ff", "#ffffff"];
+  for (let i = 0; i < 90; i++) {
+    const p = el("div", "confetti");
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty("--t", (1.6 + Math.random() * 1.4).toFixed(2) + "s");
+    p.style.setProperty("--dx", (Math.random() * 120 - 60).toFixed(0) + "px");
+    p.style.setProperty("--r", (Math.random() * 900 - 450).toFixed(0) + "deg");
+    p.style.animationDelay = (Math.random() * 0.5).toFixed(2) + "s";
+    stage.append(p);
+    setTimeout(() => p.remove(), 3600);
+  }
+}
+
+function toast(t) {
+  const box = $("toasts");
+  const node = el("div", "toast " + (t.outcome === "fired" ? "fired" : "missed"));
+  node.append(el("span", "em", t.emoji || "✨"));
+  const body = el("div");
+  body.append(el("b", "", `${t.name}, from ${t.viewerName || "a viewer"}`));
+  const small = el("small");
+  if (t.outcome === "fired") { small.append(el("strong", "", "Fired"), ", so it was charged"); }
+  else { small.append(el("strong", "", "Not charged"), `: ${reasonText(t.reason)}`); }
+  body.append(small); node.append(body);
+  box.prepend(node);
+  while (box.children.length > 3) box.lastChild.remove();
+  setTimeout(() => node.classList.add("gone"), 4200);
+  setTimeout(() => node.remove(), 4800);
+  $("said").textContent = t.outcome === "fired" ? `${t.name} fired.` : `${t.name} didn't fire. Not charged.`;
+}
+
+function connect() {
+  const es = new EventSource("/events");
+  es.addEventListener("state", (m) => render(JSON.parse(m.data)));
+  es.addEventListener("hotkey", (m) => hotkey(JSON.parse(m.data).name));
+  es.addEventListener("item", (m) => item(JSON.parse(m.data)));
+  const lean = document.getElementById("lean");
+  es.addEventListener("pose", (m) => {
+    const p = JSON.parse(m.data).pose;
+    // Up is up for both a raised head (FaceAngleY) and a raised position (FacePositionY); looking down squashes.
+    const x = p.posX * 10 + p.angleX * 1.2, y = -(p.posY * 10 + p.angleY * 0.6);
+    lean.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(p.angleZ + p.angleX * 0.35).toFixed(2)}deg) scaleY(${(1 - Math.max(0, -p.angleY) * 0.004).toFixed(3)})`;
+  });
+  es.addEventListener("obs", (m) => { const a = JSON.parse(m.data).action; if (a.type === "item" && a.source === "Confetti" && a.enabled) confetti(); });
+  es.addEventListener("tap", (m) => toast(JSON.parse(m.data).tap));
+  es.onerror = () => { if (state) render({ ...state, connection: "connecting" }); };
+}
+
+$("refuse").addEventListener("click", async () => {
+  $("refuse").disabled = true;
+  try { await fetch("/api/refuse", { method: "POST" }); } catch {}
+});
+setInterval(() => { if (state) { renderTaps(); renderGoal(); } }, 1000);
+connect();
+</script>
+</body>
+</html>

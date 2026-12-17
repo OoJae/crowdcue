@@ -1,0 +1,170 @@
+{
+  "startedAt": "2026-12-17T06:20:20.657Z",
+  "chain": "devnet",
+  "caps": {
+    "maxChannel": "30000000000",
+    "maxPrice": "30000000",
+    "perViewerPerDay": "35000000",
+    "perStreamerPerDay": "10000000000"
+  },
+  "openMs": 12171,
+  "channel": {
+    "id": "0x842beb6ed73eb941d46e0099e9ac6c2742f211e29256094efa40306f0e8c8d65",
+    "balance": "20000000000"
+  },
+  "publicStatus": {
+    "maxChannelCkb": "300",
+    "maxPriceCkb": "0.3",
+    "perViewerPerDayCkb": "0.35",
+    "perStreamerPerDayCkb": "100",
+    "today": {
+      "spentCkb": "0.315",
+      "takenCkb": "0.3",
+      "wallets": 1,
+      "resetsAt": 1797552000000
+    }
+  },
+  "hubListsAfterViewerAbandons": true,
+  "withdrawMs": 2406,
+  "l1After": "49968498998",
+  "finishedAt": "2026-12-17T06:20:44.876Z",
+  "durationMs": 24219,
+  "checks": [
+    {
+      "name": "the wallet's address holds 500 CKB",
+      "ok": true,
+      "detail": "{\"fundTx\":\"0x8beb562c5bcaca9b752d67d098ee4f6a7cf32567d0f13c32a19d8395af241000\"}"
+    },
+    {
+      "name": "the relay runs with no treasury and no free taps",
+      "ok": true,
+      "detail": "{\"treasury\":null,\"sponsor\":{\"enabled\":false,\"inFlight\":0,\"started\":0,\"fired\":0,\"notFired\":0,\"sendFailed\":0}}"
+    },
+    {
+      "name": "the page knows the hub's caps",
+      "ok": true,
+      "detail": "{\"maxChannel\":\"30000000000\",\"maxPrice\":\"30000000\",\"perViewerPerDay\":\"35000000\",\"perStreamerPerDay\":\"10000000000\"}"
+    },
+    {
+      "name": "it shows the real-money card",
+      "ok": true
+    },
+    {
+      "name": "the card names each cap",
+      "ok": true,
+      "detail": "Real-money caps, on a test chain\n\nThis hub runs with the caps it would have on mainnet, with test CKB that has no value.\n\nOne channel holds at most 300 CKB, its 100 CKB deposit included.\nAn effect or a pledge costs at most 0.3 CKB.\nYour wallet can spend at most 0.35 CKB a day here, the hub's fee included.\nA stream takes at most 100 CKB a day; this one has taken 0 CKB today (the day ends at midnight UTC, in 17 h).\n\nNobody is given CKB here: no free taps, no funded channels. A payment is held until the effect fires and released if it doesn't. Your channel is yours; if it is ever closed by force, the operator's watchtower takes your share and sends it back to your wallet's address. Not offered in Indonesia, Nigeria or the Philippines.\n\nI'm 18 or over, an adult where I live, and not in Indonesia, Nigeria or the Philippines.\nContinue"
+    },
+    {
+      "name": "it says nobody is given CKB, payments are held until fired, and where it isn't offered",
+      "ok": true,
+      "detail": "Real-money caps, on a test chain\n\nThis hub runs with the caps it would have on mainnet, with test CKB that has no value.\n\nOne channel holds at most 300 CKB, its 100 CKB deposit included.\nAn effect or a pledge costs at most 0.3 CKB.\nYour wallet can spend at most 0.35 CKB a day here, the hub's fee included.\nA stream takes at most 100 CKB a day; this one has taken 0 CKB today (the day ends at midnight UTC, in 17 h).\n\nNobody is given CKB here: no free taps, no funded channels. A payment is held until the effect fires and released if it doesn't. Your channel is yours; if it is ever closed by force, the operator's watchtower takes your share and sends it back to your wallet's address. Not offered in Indonesia, Nigeria or the Philippines.\n\nI'm 18 or over, an adult where I live, and not in Indonesia, Nigeria or the Philippines.\nContinue"
+    },
+    {
+      "name": "there's no wallet card until the viewer agrees",
+      "ok": true
+    },
+    {
+      "name": "a card says to read the terms first",
+      "ok": true,
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB\nRead the terms first"
+    },
+    {
+      "name": "the 0.5 CKB effect is above the hub's limit",
+      "ok": true,
+      "detail": "👹\nBoss mode\nA red tint, the Boss preset and an angry face\n0.5 CKB\nAbove this hub's limit"
+    },
+    {
+      "name": "Continue waits for the box to be ticked",
+      "ok": true
+    },
+    {
+      "name": "the page remembers the agreement",
+      "ok": true
+    },
+    {
+      "name": "a short line keeps the caps in view",
+      "ok": true,
+      "detail": "Real-money caps · up to 0.35 CKB a day from your wallet, 0.3 CKB a tap. This stream: 0 CKB of 100 CKB today."
+    },
+    {
+      "name": "the most the wallet can bring is the cap, 300 CKB, though it holds 500",
+      "ok": true,
+      "detail": "300"
+    },
+    {
+      "name": "the hub accepted it: 300 CKB of the viewer's own, in CKB",
+      "ok": true,
+      "detail": "{\"remote\":\"20000000000\",\"udt\":null}"
+    },
+    {
+      "name": "the 0.5 CKB effect stays above the limit, and can't be tapped",
+      "ok": true,
+      "detail": "👹\nBoss mode\nA red tint, the Boss preset and an angry face\n0.5 CKB\nAbove this hub's limit"
+    },
+    {
+      "name": "three taps fire",
+      "ok": true,
+      "detail": "[\"fired\",\"fired\",\"fired\"]"
+    },
+    {
+      "name": "the fourth isn't charged: the relay refused it under the wallet's day cap",
+      "ok": true,
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"why\":{\"kind\":\"refused\",\"error\":\"spend_cap\",\"message\":\"This wallet may spend 0.35 CKB a day here, and has 0.315 CKB of it spent or held\",\"cap\":\"viewer\"}}"
+    },
+    {
+      "name": "the card says what the cap is, what's used, and when it starts again",
+      "ok": true,
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB\nNot charged\nThis wallet may spend 0.35 CKB a day here, and has 0.315 CKB of it spent or held. It starts again at midnight UTC"
+    },
+    {
+      "name": "the channel paid for three taps and no more",
+      "ok": true,
+      "detail": "{\"before\":\"20000000000\",\"after\":\"19968500000\",\"paid\":\"31500000\"}"
+    },
+    {
+      "name": "the public status shows the caps and the day: 0.315 CKB spent, 0.3 CKB taken, one wallet",
+      "ok": true,
+      "detail": "{\"maxChannelCkb\":\"300\",\"maxPriceCkb\":\"0.3\",\"perViewerPerDayCkb\":\"0.35\",\"perStreamerPerDayCkb\":\"100\",\"today\":{\"spentCkb\":\"0.315\",\"takenCkb\":\"0.3\",\"wallets\":1,\"resetsAt\":1797552000000}}"
+    },
+    {
+      "name": "its health counts the refusal and holds nothing",
+      "ok": true,
+      "detail": "{\"maxChannel\":\"30000000000\",\"maxPrice\":\"30000000\",\"perViewerPerDay\":\"35000000\",\"perStreamerPerDay\":\"10000000000\",\"today\":{\"spent\":\"31500000\",\"taken\":\"30000000\",\"wallets\":1,\"resetsAt\":1797552000000},\"holds\":0,\"held\":3,\"spent\":3,\"released\":0,\"refusedViewer\":1,\"refusedStreamer\":0,\"refusedPrice\":0,\"refusedAsset\":0}"
+    },
+    {
+      "name": "the hub didn't accept it: it still waits, 300 CKB listed plus the 100 CKB reserve",
+      "ok": true,
+      "detail": "{\"state\":\"NegotiatingFunding\",\"local\":\"0x0\",\"remote\":\"0x6fc23ac00\"}"
+    },
+    {
+      "name": "the relay counted it and said why once, without trying to abandon it",
+      "ok": true,
+      "detail": "{\"said\":[{\"channel\":\"0x8a8865aca66ddb0abf2782943b3af8622a68058292fe683c02355e9acdcf7255\",\"peer\":\"02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb\",\"funding\":\"40000000000\",\"cap\":\"30000000000\"}],\"overCapRefused\":1,\"ghostOpens\":0}"
+    },
+    {
+      "name": "the viewer's node gives up on its own open",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "once the viewer's node disconnects, the hub forgets it",
+      "ok": true,
+      "detail": "{\"listedAfterAbandon\":true}"
+    },
+    {
+      "name": "the address holds its 500 CKB less the 0.315 CKB of taps and the fees",
+      "ok": true,
+      "detail": "{\"back\":\"49968498998\",\"wallet\":\"50000000000\",\"spent\":\"31500000\",\"left\":\"19968500000\"}"
+    },
+    {
+      "name": "the page still remembers the agreement",
+      "ok": true
+    },
+    {
+      "name": "the browser blocked nothing and no page threw",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": true
+}

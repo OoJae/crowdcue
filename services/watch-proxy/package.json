@@ -1,0 +1,38 @@
+{
+  "name": "@crowdcue/watch-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sits in front of the operator's watchtower W. Viewers' browser nodes register their channels through it; it writes each call down before answering and passes it on to W, retrying across W restarts.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "crowdcue-watch-proxy": "./dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@crowdcue/ckb": "workspace:*",
+    "@crowdcue/keys": "workspace:*",
+    "ws": "^8.18.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

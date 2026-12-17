@@ -1,0 +1,148 @@
+{
+  "startedAt": "2026-12-17T00:25:50.964Z",
+  "chain": "testnet",
+  "relay": "https://hub-production-eded20a3.up.railway.app",
+  "streamer": "demo",
+  "stage": "https://stage-production-c713218c.up.railway.app",
+  "checks": [
+    {
+      "name": "the stage is connected to the streamer's node as its overlay",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "overlay": "live",
+        "streamer": "demo"
+      }
+    },
+    {
+      "name": "the wallet, from the passkey, was funded by the treasury",
+      "ok": true,
+      "detail": {
+        "balance": "5000000000"
+      }
+    },
+    {
+      "name": "the stage has a refundable goal open: “Boss mode for everyone”, 2 CKB",
+      "ok": true,
+      "detail": {
+        "id": "gmxqtmua4",
+        "target": "200000000",
+        "endsAt": 1797467622316
+      }
+    },
+    {
+      "name": "the pledge of 2 CKB is held in the viewer's channel, not spent (517 ms)",
+      "ok": true,
+      "detail": {
+        "heldInGoals": "210000000"
+      }
+    },
+    {
+      "name": "the streamer's controls close it now",
+      "ok": true
+    },
+    {
+      "name": "it was reached, and the pledge was charged",
+      "ok": true,
+      "detail": {
+        "result": "hit",
+        "charged": "200000000"
+      }
+    },
+    {
+      "name": "Boss mode, the reward, fired on the stage",
+      "ok": true,
+      "detail": {
+        "id": "0x172a872522b36d32b19d1f009da376cf36b2197c79bc5ed6fc1f850ad954a890",
+        "effectId": "boss",
+        "name": "Boss mode",
+        "emoji": "👹",
+        "at": 1797467326453,
+        "outcome": "fired"
+      }
+    },
+    {
+      "name": "the wallet paid the pledge plus the hub's 5%, to the shannon",
+      "ok": true,
+      "detail": {
+        "goal": "gmxqtmua4",
+        "pledged": "200000000",
+        "fee": "10000000",
+        "before": "5000000000",
+        "after": "4790000000"
+      }
+    },
+    {
+      "name": "the page checked the goal's signed record: the streamer signed it, the hub's own count matches, the pledge is in it",
+      "ok": true,
+      "detail": "Signed by the streamer's node, counted by the hub; your pledge is in it, as your wallet saw.\nThe record"
+    },
+    {
+      "name": "a pledge of 0.5 CKB to the next goal is held",
+      "ok": true
+    },
+    {
+      "name": "the streamer's controls close it short of its target",
+      "ok": true
+    },
+    {
+      "name": "it missed, and the pledge was released, not charged",
+      "ok": false,
+      "detail": {
+        "result": "missed",
+        "pledge": {
+          "phase": "not_charged",
+          "effectId": "gmxqtrcbd",
+          "sponsored": false,
+          "goalId": "gmxqtrcbd",
+          "why": {
+            "kind": "pledge_released",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "name": "the balance is back where it was, to the shannon",
+      "ok": true,
+      "detail": {
+        "goal": "gmxqtrcbd",
+        "pledged": "50000000",
+        "before": "4790000000",
+        "after": "4790000000"
+      }
+    },
+    {
+      "name": "the balance and the deposit went back to the treasury",
+      "ok": true,
+      "detail": {
+        "channelLeft": "4790000000",
+        "arrived": "14789999462"
+      }
+    }
+  ],
+  "timings": {
+    "fundedOpenMs": 114368,
+    "pledgeToHeldMs": 517,
+    "closeToChargedMs": 724
+  },
+  "reached": {
+    "goal": "gmxqtmua4",
+    "pledged": "200000000",
+    "fee": "10000000",
+    "before": "5000000000",
+    "after": "4790000000"
+  },
+  "missed": {
+    "goal": "gmxqtrcbd",
+    "pledged": "50000000",
+    "before": "4790000000",
+    "after": "4790000000"
+  },
+  "withdrawal": {
+    "channelLeft": "4790000000",
+    "arrived": "14789999462"
+  },
+  "durationMs": 413256,
+  "pass": false
+}

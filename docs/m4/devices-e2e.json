@@ -1,0 +1,150 @@
+{
+  "startedAt": "2026-12-17T03:09:54.647Z",
+  "chain": "devnet",
+  "deviceA": {
+    "node": "037a96df861554aef092097693362df2ed3f7df214275ede45ef862c39bf382501",
+    "channel": "0xd35364803ecab2e30cb34e7eddc8ea2adb468556bc30aefea5b205eed5838cf7",
+    "balance": "19989500000"
+  },
+  "coopCloseToL1Ms": 6805,
+  "coop": {
+    "returned": "29989500000",
+    "msToL1": 6805
+  },
+  "deviceB": {
+    "node": "02077fc06dffba67c293f25803049c2d1df947f7de732356e93c571c7643783f8d",
+    "channel": "0x843d76d4924ee9214cd2e0787531dbb518297072fcdd532b910770e950b61a47",
+    "balance": "19989500000"
+  },
+  "forceCloseToClosedMs": 8228,
+  "forceCloseToReturnedMs": 20297,
+  "force": {
+    "returned": "29989498315",
+    "lostToFees": "1685",
+    "msToClosed": 8228,
+    "msToReturned": 20297
+  },
+  "relayDevices": {
+    "listed": 5,
+    "coopClosed": 1,
+    "forceClosed": 1,
+    "refused": 0,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "a tap from device A fires",
+      "ok": true,
+      "detail": "fired"
+    },
+    {
+      "name": "device A shows nothing on another device: it is the only one so far",
+      "ok": true,
+      "detail": "{\"channels\":[],\"force\":true,\"returning\":[],\"busy\":null,\"error\":null}"
+    },
+    {
+      "name": "device B is the same wallet (same address) with a node of its own",
+      "ok": true,
+      "detail": "{\"a\":[\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0mfz24edkazhks8euf7tsr6s360lg9ayshgqlpc\",\"037a96df861554aef092097693362df2ed3f7df214275ede45ef862c39bf382501\"],\"b\":[\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0mfz24edkazhks8euf7tsr6s360lg9ayshgqlpc\",\"02077fc06dffba67c293f25803049c2d1df947f7de732356e93c571c7643783f8d\"]}"
+    },
+    {
+      "name": "device B has no channel of its own yet",
+      "ok": true,
+      "detail": "setup"
+    },
+    {
+      "name": "it lists A's channel, with A's balance, and A online",
+      "ok": true,
+      "detail": "{\"channels\":[{\"channelId\":\"0xd35364803ecab2e30cb34e7eddc8ea2adb468556bc30aefea5b205eed5838cf7\",\"node\":\"037a96df861554aef092097693362df2ed3f7df214275ede45ef862c39bf382501\",\"balance\":\"19989500000\",\"state\":\"ready\",\"online\":true}],\"force\":true,\"returning\":[],\"busy\":null,\"error\":null}"
+    },
+    {
+      "name": "the page says what's there and that the hub closes it together with the other device",
+      "ok": true,
+      "detail": "199.89 CKB is in this wallet's channel on another device you used.\n\nThat device is online now: the hub closes its channel together with it, and the money comes to this wallet's address in a minute or so.\n\nBring it here"
+    },
+    {
+      "name": "the hub closed it together with device A",
+      "ok": true,
+      "detail": "{\"channels\":[],\"force\":true,\"returning\":[{\"channelId\":\"0xd35364803ecab2e30cb34e7eddc8ea2adb468556bc30aefea5b205eed5838cf7\",\"how\":\"cooperative\",\"amount\":\"29989500000\",\"base\":\"9728252985266\"}],\"busy\":null,\"error\":null}"
+    },
+    {
+      "name": "the row says the money is on its way back to this wallet's address",
+      "ok": true,
+      "detail": "299.89 CKB is on its way back from your other device to this wallet's address.\n\nIt arrives in a minute or so. Then open your wallet here with it."
+    },
+    {
+      "name": "with the channel closed, the note stays until the page sees the money at the address",
+      "ok": true,
+      "detail": "{\"l1\":\"9758242485266\",\"note\":0,\"listed\":0}"
+    },
+    {
+      "name": "device A's page sees its channel closed and goes back to setup",
+      "ok": true
+    },
+    {
+      "name": "A's balance and its 100 CKB deposit came back to the wallet's address",
+      "ok": true,
+      "detail": "{\"back\":\"29989500000\",\"expectedAbout\":\"29989500000\"}"
+    },
+    {
+      "name": "device B shows the new L1 balance and no longer lists A's channel",
+      "ok": true
+    },
+    {
+      "name": "device B opens its own channel from the wallet and its tap fires",
+      "ok": true,
+      "detail": "fired"
+    },
+    {
+      "name": "device C lists B's channel, with B offline, and says the hub can close it without B",
+      "ok": true,
+      "detail": "{\"channels\":[{\"channelId\":\"0x843d76d4924ee9214cd2e0787531dbb518297072fcdd532b910770e950b61a47\",\"node\":\"02077fc06dffba67c293f25803049c2d1df947f7de732356e93c571c7643783f8d\",\"balance\":\"19989500000\",\"state\":\"ready\",\"online\":false}],\"force\":true,\"returning\":[],\"busy\":null,\"error\":null}"
+    },
+    {
+      "name": "A's closed channel isn't listed",
+      "ok": true,
+      "detail": "{\"channels\":[{\"channelId\":\"0x843d76d4924ee9214cd2e0787531dbb518297072fcdd532b910770e950b61a47\",\"node\":\"02077fc06dffba67c293f25803049c2d1df947f7de732356e93c571c7643783f8d\",\"balance\":\"19989500000\",\"state\":\"ready\",\"online\":false}],\"force\":true,\"returning\":[],\"busy\":null,\"error\":null}"
+    },
+    {
+      "name": "the page says the device is offline and the watchtower sends the money after the waiting period",
+      "ok": true,
+      "detail": "199.89 CKB is in this wallet's channel on another device you used.\n\nThat device is offline: the hub closes its channel without it, and the watchtower sends your money to this wallet's address after the network's waiting period (under a minute on this local network).\n\nBring it here"
+    },
+    {
+      "name": "the hub closed it without device B",
+      "ok": true,
+      "detail": "{\"channels\":[],\"force\":true,\"returning\":[{\"channelId\":\"0x843d76d4924ee9214cd2e0787531dbb518297072fcdd532b910770e950b61a47\",\"how\":\"force\",\"amount\":\"29989500000\",\"base\":\"9728242484750\"}],\"busy\":null,\"error\":null}"
+    },
+    {
+      "name": "the row says the watchtower sends the money once the waiting period is over",
+      "ok": true,
+      "detail": "299.89 CKB is on its way back from your other device to this wallet's address.\n\nThat device was offline, so the hub closed the channel without it. The watchtower sends the money here once the network's waiting period is over: under a minute on this local network."
+    },
+    {
+      "name": "W settled B's side and the sweep paid it to the wallet's address: the balance and deposit, less two transaction fees",
+      "ok": true,
+      "detail": "{\"got\":\"29989498315\",\"side\":\"29989500000\",\"lost\":\"1685\",\"sweep\":{\"settlementTx\":\"0x5706a98c370bd3bb4796283e2ed1180f0fec59cf35b895888b688a81adc66414\",\"block\":103712,\"channelId\":\"0x843d76d4924ee9214cd2e0787531dbb518297072fcdd532b910770e950b61a47\",\"payTo\":\"0xfb48955cb6dd15ed03e789f2e03d423a7fd05e92\",\"amount\":\"29989499215\",\"status\":\"returned\",\"sweepTx\":\"0x4891c74949075213dab277fad3a89ed505c7195bff183da547d0d626323090e3\",\"returnedAt\":1797477043019}}"
+    },
+    {
+      "name": "device C shows the new L1 balance and no longer lists B's channel",
+      "ok": true
+    },
+    {
+      "name": "the relay closed one channel with its device and one without, and refused nothing",
+      "ok": true,
+      "detail": "{\"listed\":5,\"coopClosed\":1,\"forceClosed\":1,\"refused\":0,\"failed\":0}"
+    },
+    {
+      "name": "the browser blocked nothing and no page threw",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no charged-without-fire and no fire-without-charge",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": true,
+  "durationMs": 49692
+}

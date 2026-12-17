@@ -1,0 +1,34 @@
+{
+  "name": "@crowdcue/loadgen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Load runs: many viewer nodes paying many streamers through one hub, with every tap timed from the viewer's press to the effect on screen. Writes raw JSON and charts to docs/m6.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "local": "tsx src/local.ts",
+    "charts": "tsx src/charts-cli.ts",
+    "send": "tsx src/send.ts",
+    "wan": "tsx src/wan.ts",
+    "resummarize": "tsx src/resummarize.ts",
+    "railway-metrics": "tsx src/railway-metrics.ts"
+  },
+  "dependencies": {
+    "@crowdcue/agent": "workspace:*",
+    "@crowdcue/ckb": "workspace:*",
+    "@crowdcue/e2e": "workspace:*",
+    "@crowdcue/fiber-rpc": "workspace:*",
+    "@crowdcue/mock-vts": "workspace:*",
+    "@crowdcue/protocol": "workspace:*",
+    "@crowdcue/relay": "workspace:*",
+    "@crowdcue/viewer": "workspace:*",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "drill": "overflow",
+  "startedAt": "2026-12-17T00:10:44.494Z",
+  "chain": "devnet",
+  "setup": {
+    "viewers": [
+      {
+        "name": "viewer",
+        "node": "02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb"
+      },
+      {
+        "name": "crowd1",
+        "node": "0201956e5bf8859d9a77ba77b2a44414a8add4203e54285aa66a75b7e6ab7b6c15"
+      },
+      {
+        "name": "crowd2",
+        "node": "02e2f62983f7e04cff20e6f8baaa994d30d21020f2d7fb2db83fdf761baeb80437"
+      },
+      {
+        "name": "crowd3",
+        "node": "0332146f98adb2a0b58b72f075aab7afe2d29bea476ca6e79bb80970c2e8b85fa9"
+      }
+    ],
+    "relayStreamerCap": {
+      "perSecond": 4,
+      "burst": 16
+    },
+    "firesPerSecond": 4
+  },
+  "A": {
+    "taps": 80,
+    "ms": 3104,
+    "outcomes": {
+      "fired": 16,
+      "refused:busy": 64
+    },
+    "peakFiresPerSecond": 7,
+    "maxInFlightToStreamer": 13
+  },
+  "B": {
+    "taps": 160,
+    "ms": 12843,
+    "outcomes": {
+      "fired": 55,
+      "refused:busy": 105
+    },
+    "peakFiresPerSecond": 7,
+    "maxInFlightToStreamer": 13
+  },
+  "C": {
+    "ms": 58,
+    "outcome": "fired"
+  },
+  "channels": {
+    "before": {
+      "ready": [
+        "0x4f68b815b5633486dcfb0b4148f86a95cc0d93aca1d300cdd7786ecdefa14549"
+      ],
+      "states": [
+        "ChannelReady"
+      ],
+      "live": 0
+    },
+    "after": {
+      "ready": [
+        "0x4f68b815b5633486dcfb0b4148f86a95cc0d93aca1d300cdd7786ecdefa14549"
+      ],
+      "states": [
+        "ChannelReady"
+      ],
+      "live": 0
+    },
+    "statesSeen": [
+      "ChannelReady"
+    ],
+    "linkGaps": []
+  },
+  "relayAdmission": {
+    "streamerTapsRefused": 169,
+    "streamerPledgesRefused": 0
+  },
+  "totals": {
+    "taps": 241,
+    "outcomes": {
+      "refused:busy": 169,
+      "fired": 72
+    }
+  },
+  "pass": true,
+  "durationMs": 23311,
+  "checks": [
+    {
+      "name": "each viewer has a ready channel to H with at least 30 CKB",
+      "ok": true,
+      "detail": "[\"616.2375 CKB\",\"140.99 CKB\",\"133.1675 CKB\",\"121.985 CKB\"]"
+    },
+    {
+      "name": "H's channels to S are open with nothing in flight",
+      "ok": true,
+      "detail": "{\"ready\":[\"0x4f68b815b5633486dcfb0b4148f86a95cc0d93aca1d300cdd7786ecdefa14549\"],\"states\":[\"ChannelReady\"],\"live\":0}"
+    },
+    {
+      "name": "A: all 80 taps ended fired or not charged",
+      "ok": true,
+      "detail": "{\"fired\":16,\"refused:busy\":64}"
+    },
+    {
+      "name": "A: no refused tap had an invoice to pay",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A: the relay let 16 through and refused 64 as busy, before any money moved (cap: 16 at once, 4/s)",
+      "ok": true,
+      "detail": "{\"fired\":16,\"refused:busy\":64}"
+    },
+    {
+      "name": "A: VTube Studio ran at most 7 effects in any second (the agent's limit: 8)",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "B: all 160 taps ended fired or not charged",
+      "ok": true,
+      "detail": "{\"fired\":55,\"refused:busy\":105}"
+    },
+    {
+      "name": "B: no refused tap had an invoice to pay",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B: the relay let 55 of 160 through, inside its cap (at most 67 in 12.8 s)",
+      "ok": true,
+      "detail": "{\"fired\":55,\"refused:busy\":105}"
+    },
+    {
+      "name": "B: 55 of the 55 taps let through fired",
+      "ok": true,
+      "detail": "{\"fired\":55,\"refused:busy\":105}"
+    },
+    {
+      "name": "B: VTube Studio ran at most 7 effects in any second",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "the next tap fires (58 ms)",
+      "ok": true,
+      "detail": "{\"outcome\":\"fired\"}"
+    },
+    {
+      "name": "S's link to H never dropped",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "H's channels to S are the same and open, with nothing in flight",
+      "ok": true,
+      "detail": "{\"ready\":[\"0x4f68b815b5633486dcfb0b4148f86a95cc0d93aca1d300cdd7786ecdefa14549\"],\"states\":[\"ChannelReady\"],\"live\":0}"
+    },
+    {
+      "name": "H's channels to S were ChannelReady in every sample",
+      "ok": true,
+      "detail": "[\"ChannelReady\"]"
+    },
+    {
+      "name": "each viewer was charged exactly for its fired taps, and nothing is held on their channels",
+      "ok": true,
+      "detail": "[{\"viewer\":\"viewer\",\"charged\":\"787500000\",\"fired\":\"787500000\"},{\"viewer\":\"crowd1\",\"charged\":\"120750000\",\"fired\":\"120750000\"},{\"viewer\":\"crowd2\",\"charged\":\"110250000\",\"fired\":\"110250000\"},{\"viewer\":\"crowd3\",\"charged\":\"99750000\",\"fired\":\"99750000\"}]"
+    },
+    {
+      "name": "VTube Studio ran exactly one effect per fired tap (72)",
+      "ok": true,
+      "detail": "{\"triggered\":72,\"fired\":72}"
+    },
+    {
+      "name": "the agent logged no anomaly",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

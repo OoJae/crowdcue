@@ -1,0 +1,80 @@
+{
+  "drill": "cut-streamer",
+  "startedAt": "2026-12-17T00:08:35.656Z",
+  "chain": "devnet",
+  "A": {
+    "tapDuringCut": {
+      "phase": "not_charged",
+      "effectId": "wave",
+      "goalId": null,
+      "hash": "0xad82890dd9f9535e65ed695422b876dfa5bada77b695f9d7e83aed39d1f861a0",
+      "why": "unroutable",
+      "slow": false,
+      "ms": 1810
+    }
+  },
+  "B": {
+    "frozenMs": 20218,
+    "tapEnded": "fired",
+    "tapMs": 20714,
+    "endedAfterThawMs": 111
+  },
+  "pass": true,
+  "durationMs": 50951,
+  "checks": [
+    {
+      "name": "a tap fires",
+      "ok": true
+    },
+    {
+      "name": "H has its channels to S, nothing pending",
+      "ok": true,
+      "detail": "{\"ids\":[\"0x4f68b815b5633486dcfb0b4148f86a95cc0d93aca1d300cdd7786ecdefa14549\"],\"states\":[\"ChannelReady\"],\"pending\":0}"
+    },
+    {
+      "name": "a tap tried during the cut ends not charged, in 1810 ms",
+      "ok": true,
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"goalId\":null,\"hash\":\"0xad82890dd9f9535e65ed695422b876dfa5bada77b695f9d7e83aed39d1f861a0\",\"why\":\"unroutable\",\"slow\":false,\"ms\":1810}"
+    },
+    {
+      "name": "back, the next tap fires (217 ms)",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"goalId\":null,\"hash\":\"0x97584df6f652441cf53c51fe06837b712fc1d48ce6117c42bc08ba1ea47e5064\",\"why\":null,\"slow\":false,\"ms\":217}"
+    },
+    {
+      "name": "H's channels to S are the same and open, nothing pending",
+      "ok": true,
+      "detail": "{\"ids\":[\"0x4f68b815b5633486dcfb0b4148f86a95cc0d93aca1d300cdd7786ecdefa14549\"],\"states\":[\"ChannelReady\"],\"pending\":0}"
+    },
+    {
+      "name": "S was frozen 20.2 s, and H's channels to S stayed open meanwhile",
+      "ok": true,
+      "detail": "[\"ChannelReady\"]"
+    },
+    {
+      "name": "the tap made as S froze ended fired, 0.1 s after S thawed",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"goalId\":null,\"hash\":\"0x35c87d10690feeb0de0baee47307f245120662fce4c9e55316c26d8f669394fc\",\"why\":null,\"slow\":false}"
+    },
+    {
+      "name": "the next tap fires (498 ms)",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"goalId\":null,\"hash\":\"0x080ca55995afcfc919ab2ed72f2211863bcbb2cf9b21191f2dcaac9b6472a533\",\"why\":null,\"slow\":false,\"ms\":498}"
+    },
+    {
+      "name": "H's channels to S are the same, open, with nothing pending",
+      "ok": true,
+      "detail": "{\"ids\":[\"0x4f68b815b5633486dcfb0b4148f86a95cc0d93aca1d300cdd7786ecdefa14549\"],\"states\":[\"ChannelReady\"],\"pending\":0}"
+    },
+    {
+      "name": "VTube Studio ran exactly one effect per fired tap",
+      "ok": true,
+      "detail": "{\"triggered\":4,\"firedTaps\":4}"
+    },
+    {
+      "name": "the agent logged no anomaly",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

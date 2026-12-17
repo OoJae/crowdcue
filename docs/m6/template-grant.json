@@ -1,0 +1,138 @@
+{
+  "startedAt": "2026-12-16T23:44:52.512Z",
+  "chain": "testnet",
+  "template": "MxXpWD",
+  "slug": "demo",
+  "checks": [
+    {
+      "name": "the template has one service, from an image",
+      "ok": true,
+      "detail": {
+        "services": 1,
+        "image": "ghcr.io/oojae/crowdcue-streamer:0.1.0"
+      }
+    },
+    {
+      "name": "the template generates the seed, the key password and both tokens",
+      "ok": true,
+      "detail": {
+        "generated": [
+          "CROWDCUE_SEED",
+          "FIBER_SECRET_KEY_PASSWORD",
+          "CROWDCUE_CONTROL_TOKEN",
+          "CROWDCUE_OVERLAY_TOKEN"
+        ]
+      }
+    },
+    {
+      "name": "Railway's deploy succeeded, healthcheck included",
+      "ok": true,
+      "detail": {
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "name": "the node answers on its domain and reached the relay",
+      "ok": true,
+      "detail": {
+        "slug": "demo"
+      }
+    },
+    {
+      "name": "each generated secret is random hex of the right length",
+      "ok": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "name": "the studio signs in with the generated setup code",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "the studio shows the node's wallet: empty, or with the operator's grant",
+      "ok": true,
+      "detail": {
+        "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqwvz9ygp2z94uuft2wx2m47nsenw2ankds7qkl9m",
+        "spendable": "0",
+        "needed": "16200000000",
+        "grant": {
+          "amount": "27000000000",
+          "txHash": "0x451957d3afafff20537e7e1d766c323f423489ae3229a0dddcee9526b63a5690",
+          "state": "sent",
+          "link": "https://testnet.explorer.nervos.org/transaction/0x451957d3afafff20537e7e1d766c323f423489ae3229a0dddcee9526b63a5690"
+        }
+      }
+    },
+    {
+      "name": "the hub sends new streamers a start-up grant",
+      "ok": true,
+      "detail": {
+        "hub": "https://hub-production-eded20a3.up.railway.app",
+        "grant": "27000000000"
+      }
+    },
+    {
+      "name": "the operator's grant reached the wallet, with nobody touching the node",
+      "ok": true,
+      "detail": {
+        "spendable": "27000000000",
+        "needed": "16200000000",
+        "grant": "27000000000"
+      }
+    },
+    {
+      "name": "the hub's channel to the node is ready",
+      "ok": true,
+      "detail": {
+        "pubkey": "02348927b38973456e01f3e1ce83bec64d585c17ce4d2d09df24cd8c140aac9ea6",
+        "connected": true,
+        "ready": 1,
+        "opening": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "name": "a new viewer's taps fire and settle on the new node (docs/m6/template-grant-hosted.json)",
+      "ok": true,
+      "detail": {
+        "record": "docs/m6/template-grant-hosted.json",
+        "exitCode": 0
+      }
+    }
+  ],
+  "timings": {
+    "deploySuccessMs": 39585,
+    "relayConnectedMs": 40713,
+    "studioMs": 42925,
+    "fundedOnChainMs": 19117,
+    "hubReadyAfterFundingMs": 110133,
+    "hubReadyMs": 153907
+  },
+  "image": "ghcr.io/oojae/crowdcue-streamer:0.1.0",
+  "projectId": "f1fdba36-717c-4f38-ab8f-860148f6e9d9",
+  "domain": "streamer-production-8f3d64b3.up.railway.app",
+  "funding": {
+    "kind": "grant",
+    "ckb": "270",
+    "shannons": "27000000000",
+    "txHash": "0x451957d3afafff20537e7e1d766c323f423489ae3229a0dddcee9526b63a5690",
+    "link": "https://testnet.explorer.nervos.org/transaction/0x451957d3afafff20537e7e1d766c323f423489ae3229a0dddcee9526b63a5690"
+  },
+  "hub": {
+    "pubkey": "02348927b38973456e01f3e1ce83bec64d585c17ce4d2d09df24cd8c140aac9ea6",
+    "connected": true,
+    "ready": 1,
+    "opening": 0,
+    "accepted": 1
+  },
+  "tap": {
+    "record": "docs/m6/template-grant-hosted.json",
+    "exitCode": 0
+  },
+  "durationMs": 326587,
+  "pass": true
+}

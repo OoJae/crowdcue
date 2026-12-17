@@ -1,0 +1,23 @@
+{
+  "name": "@crowdcue/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The streamer's studio, served by their own cue agent: passkey sign-in, the live view, messages and songs to approve, goals and votes, and the OBS dock.",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crowdcue/keys": "workspace:*",
+    "@crowdcue/protocol": "workspace:*",
+    "preact": "^10.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

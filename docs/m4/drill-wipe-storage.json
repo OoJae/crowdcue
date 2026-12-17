@@ -1,0 +1,64 @@
+{
+  "drill": "wipe-storage",
+  "startedAt": "2026-12-17T00:09:27.210Z",
+  "chain": "devnet",
+  "leftoversReturned": 8,
+  "channel": {
+    "id": "0xe39021b9b71f5a529464b2ade174f6d546eadbf5fc67b5916e60b3755973a457",
+    "viewerBalance": "19973750000"
+  },
+  "hubSeesClosedMs": 7058,
+  "closeToSettlementFoundMs": 19898,
+  "closeToReturnedMs": 22912,
+  "recovery": {
+    "settlementTx": "0x66934297c943518b8b9de7e908d63bac75da4cd5cb1455cfe4a11c35642195ab",
+    "sweepTx": "0xe5a7fc7303d0a4286db8a4dd97eaf60e020273c3261802a698329e491926cce4",
+    "owed": "29973748905",
+    "paid": "29973748005",
+    "sweepFee": "900",
+    "viewerGot": "29973748005",
+    "lostToFees": "1995"
+  },
+  "pass": true,
+  "durationMs": 37514,
+  "checks": [
+    {
+      "name": "three taps fired",
+      "ok": true,
+      "detail": "[\"fired\",\"fired\",\"fired\"]"
+    },
+    {
+      "name": "the channel is registered with W through the proxy, and W has every update",
+      "ok": true,
+      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":27,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":31}"
+    },
+    {
+      "name": "the wallet's profile, IndexedDB and all, is gone",
+      "ok": true
+    },
+    {
+      "name": "W settled the viewer's whole side: their balance plus their 100 CKB deposit, less W's fee",
+      "ok": true,
+      "detail": "{\"owed\":\"29973748905\",\"side\":\"29973750000\"}"
+    },
+    {
+      "name": "the sweep paid it to the viewer's own lock, with no one doing anything",
+      "ok": true,
+      "detail": "{\"got\":\"29973748005\",\"sweep\":{\"sweepTx\":\"0xe5a7fc7303d0a4286db8a4dd97eaf60e020273c3261802a698329e491926cce4\",\"payTo\":\"0xa53de2ae11514d86b96571a449aad540c7b49571\",\"paid\":\"29973748005\",\"fee\":\"900\",\"topUp\":\"0\",\"settlements\":[\"0x66934297c943518b8b9de7e908d63bac75da4cd5cb1455cfe4a11c35642195ab\"],\"status\":\"done\"}}"
+    },
+    {
+      "name": "the viewer lost only the two transaction fees, under 0.0001 CKB",
+      "ok": true,
+      "detail": "{\"lost\":\"1995\"}"
+    },
+    {
+      "name": "W's own float is just as it was",
+      "ok": true,
+      "detail": "{\"before\":\"10000000000000\",\"after\":\"10000000000000\"}"
+    },
+    {
+      "name": "the public log shows the settlement, the sweep and where it went",
+      "ok": true
+    }
+  ]
+}

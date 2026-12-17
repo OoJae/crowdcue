@@ -1,0 +1,223 @@
+{
+  "startedAt": "2026-12-17T04:50:55.550Z",
+  "chain": "devnet",
+  "connectMs": 1201,
+  "linkMs": 2843,
+  "kickLinkMs": 2969,
+  "youtubeUnitsUsed": 450,
+  "finishedAt": "2026-12-17T04:51:18.221Z",
+  "ms": 22671,
+  "checks": [
+    {
+      "name": "the studio shows a chat bot panel: Twitch, YouTube and Kick (through the relay) not connected",
+      "ok": true
+    },
+    {
+      "name": "the relay doesn't offer claim codes while no chat is read",
+      "ok": true
+    },
+    {
+      "name": "Connect shows Twitch's code to type, and links Twitch's activate page",
+      "ok": true,
+      "detail": "{\"shownCode\":\"ABCDEFGH\",\"activate\":\"https://www.twitch.tv/activate?device-code=ABCDEFGH\"}"
+    },
+    {
+      "name": "stream-safe hides the code",
+      "ok": true
+    },
+    {
+      "name": "once the code is typed, the studio shows the bot reading chat as the streamer's account",
+      "ok": true
+    },
+    {
+      "name": "the bot subscribed to the streamer's own chat, as the streamer",
+      "ok": true,
+      "detail": "[{\"session\":\"session-1\",\"condition\":{\"broadcaster_user_id\":\"1001\",\"user_id\":\"1001\"},\"type\":\"channel.chat.message\"}]"
+    },
+    {
+      "name": "the relay now offers claim codes on the pay page",
+      "ok": true
+    },
+    {
+      "name": "the studio is never sent a token",
+      "ok": true,
+      "detail": "{\"listening\":true,\"simulcast\":false,\"platforms\":[{\"platform\":\"twitch\",\"state\":\"listening\",\"account\":\"streamer\",\"device\":null,\"problem\":null},{\"platform\":\"youtube\",\"state\":\"off\",\"account\":null,\"device\":null,\"problem\":null},{\"platform\":\"kick\",\"state\":\"off\",\"account\":null,\"device\":null,\"authorize\":null,\"problem\":null}]}"
+    },
+    {
+      "name": "the tokens are kept in the agent's data folder, readable by the agent alone",
+      "ok": true
+    },
+    {
+      "name": "YouTube's Connect shows Google's code and device page",
+      "ok": true
+    },
+    {
+      "name": "connected to YouTube, the bot waits for a live stream there",
+      "ok": true
+    },
+    {
+      "name": "once live there, it reads the YouTube chat too",
+      "ok": true
+    },
+    {
+      "name": "Kick's Connect links Kick's sign-in page, asking for chat with PKCE",
+      "ok": true,
+      "detail": "http://127.0.0.1:63067/oauth/authorize?response_type=code&client_id=kick-client-id&redirect_uri=http%3A%2F%2Flocalhost%3A63079%2Fkick%2Fcallback&scope=user%3Aread+chat%3Awrite+events%3Asubscribe&state=whndyq0Mq8BDZeWSSxceFwje3HzUBTft&code_challenge=msNGjsR4Bhc92B7aQwopr0LGP19jNMs8Syy7BjIsGQo&code_challenge_method=S256"
+    },
+    {
+      "name": "stream-safe hides Kick's link too",
+      "ok": true
+    },
+    {
+      "name": "the streamer lands on the relay's page: Kick is connected",
+      "ok": true,
+      "detail": "Kick is connected\n\nCrowdcue answers !cue in NovaOnKick's chat. You can close this tab."
+    },
+    {
+      "name": "the studio shows the bot reading Kick chat as the streamer's Kick account",
+      "ok": true
+    },
+    {
+      "name": "the relay subscribed to the streamer's own Kick chat, and nothing else",
+      "ok": true,
+      "detail": "[{\"broadcaster_user_id\":4242,\"event\":\"chat.message.sent\"}]"
+    },
+    {
+      "name": "the studio is never sent Kick's token either",
+      "ok": true
+    },
+    {
+      "name": "the pay page shows the card: taps show as “a viewer” until a name is linked",
+      "ok": true
+    },
+    {
+      "name": "the card names no platform",
+      "ok": true,
+      "detail": "Your name on stream\n\nYour taps show as a viewer. To show your chat name instead, get a code and type it in the stream's chat.\n\nGet a code"
+    },
+    {
+      "name": "Get a code shows a message to type: !cue and four characters",
+      "ok": true,
+      "detail": "!cue HBAB"
+    },
+    {
+      "name": "a wrong code is answered in chat, in plain words",
+      "ok": true,
+      "detail": "{\"broadcaster_id\":\"1001\",\"sender_id\":\"1001\",\"message\":\"@Bo that code didn't work. Get a new one on the page you got it from.\",\"reply_parent_message_id\":\"chat-2\"}"
+    },
+    {
+      "name": "the code links the chatter's name: the page says taps now show as Ann",
+      "ok": true,
+      "detail": "{\"state\":\"linked\",\"name\":\"Ann\",\"platform\":\"twitch\"}"
+    },
+    {
+      "name": "the bot answers Ann in chat, as a reply to her message",
+      "ok": true,
+      "detail": "{\"broadcaster_id\":\"1001\",\"sender_id\":\"1001\",\"message\":\"@Ann you're linked: your taps now show as Ann.\",\"reply_parent_message_id\":\"chat-4\"}"
+    },
+    {
+      "name": "linked in 2843 ms from the chat message (the page checks every 3 s)",
+      "ok": true
+    },
+    {
+      "name": "!cue alone is answered with the streamer's pay page",
+      "ok": true,
+      "detail": "@Cy tap for effects on stream, charged only if they fire: http://localhost:63079/s/demo"
+    },
+    {
+      "name": "the tap fires on the overlay under the viewer's chat name",
+      "ok": true,
+      "detail": "{\"effectId\":\"cheer\",\"viewerName\":\"Ann\"}"
+    },
+    {
+      "name": "Unlink puts the card back to “a viewer”",
+      "ok": true
+    },
+    {
+      "name": "after unlinking, the next tap fires with no name",
+      "ok": true
+    },
+    {
+      "name": "the code typed in YouTube chat links the YouTube name, without its @",
+      "ok": true,
+      "detail": "{\"state\":\"linked\",\"name\":\"ann_yt\",\"platform\":\"youtube\"}"
+    },
+    {
+      "name": "the bot answers in YouTube chat",
+      "ok": true
+    },
+    {
+      "name": "the tap fires under the YouTube name, with nothing saying which platform",
+      "ok": true,
+      "detail": "{\"type\":\"fire\",\"id\":\"0x4e21a47fc48a65837736c3f5caae4355c5b592d3a3dc0836e4596701a1b3298a\",\"effectId\":\"cheer\",\"name\":\"Cheer\",\"emoji\":\"🎉\",\"target\":{\"kind\":\"overlay.alert\"},\"alert\":{\"text\":\"Cheers!\",\"durationMs\":4000},\"viewerName\":\"ann_yt\",\"deadline\":1797483078967,\"ttlMs\":10000}"
+    },
+    {
+      "name": "the relay refuses a webhook Kick didn't sign",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "the code typed in Kick chat links the Kick name",
+      "ok": true,
+      "detail": "{\"state\":\"linked\",\"name\":\"AnnOnKick\",\"platform\":\"kick\"}"
+    },
+    {
+      "name": "the bot answers in Kick chat as the streamer, replying to that message",
+      "ok": true,
+      "detail": "{\"type\":\"user\",\"content\":\"@AnnOnKick you're linked: your taps now show as AnnOnKick.\",\"broadcaster_user_id\":4242,\"reply_to_message_id\":\"8c2d0e7a-5b1f-4c3e-9a6d-2f4b8e1c7d90\"}"
+    },
+    {
+      "name": "the tap fires under the Kick name, with nothing saying which platform",
+      "ok": true,
+      "detail": "{\"type\":\"fire\",\"id\":\"0xab1054b361f9e5803a1bf122ee934d18244f0275833cc9a52409aa2c73818b28\",\"effectId\":\"cheer\",\"name\":\"Cheer\",\"emoji\":\"🎉\",\"target\":{\"kind\":\"overlay.alert\"},\"alert\":{\"text\":\"Cheers!\",\"durationMs\":4000},\"viewerName\":\"AnnOnKick\",\"deadline\":1797483082232,\"ttlMs\":10000}"
+    },
+    {
+      "name": "the chat panel asks whether the stream goes to Twitch and elsewhere at once, unticked",
+      "ok": true
+    },
+    {
+      "name": "ticked, the studio says only names linked from Twitch show on stream",
+      "ok": true
+    },
+    {
+      "name": "on the simulcast, the viewer linked on Kick fires as “a viewer”",
+      "ok": true
+    },
+    {
+      "name": "a name linked from Twitch still shows on the simulcast",
+      "ok": true,
+      "detail": "Ann"
+    },
+    {
+      "name": "unticked, the setting is off again on the agent",
+      "ok": true
+    },
+    {
+      "name": "Disconnect revokes the token at Twitch and forgets it",
+      "ok": true
+    },
+    {
+      "name": "with YouTube still read, claim codes are still offered",
+      "ok": true
+    },
+    {
+      "name": "Kick's Disconnect ends the relay's subscription and gives both tokens back",
+      "ok": true
+    },
+    {
+      "name": "Disconnect revokes YouTube's token too",
+      "ok": true
+    },
+    {
+      "name": "the relay stops offering claim codes, and the pay page's card goes away",
+      "ok": true
+    },
+    {
+      "name": "the agent logged no anomaly",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "passed": 47,
+  "total": 47
+}

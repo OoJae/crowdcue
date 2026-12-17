@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="c" viewBox="0 0 720 426" width="720" height="426" role="img" aria-label="Press to “Fired”, with every limit as deployed. Share of fired taps at or below each time · 50 viewers, 5 streamers, one hub · CKB testnet, over the public internet">
+<style>
+.c{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){.c{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+.bg{fill:var(--surface)}.t{fill:var(--ink);font-size:16px;font-weight:600}.st{fill:var(--ink2);font-size:13px}
+.tick{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink);font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}
+.ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}.reft{fill:var(--ink2);font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:var(--surface);stroke-width:2}
+.hit{fill:transparent}.hit:hover{fill:var(--ink2);fill-opacity:.15}
+</style>
+<rect class="bg" width="720" height="426" rx="8"/>
+<text class="t" x="64" y="26">Press to “Fired”, with every limit as deployed</text>
+<text class="st" x="64" y="45">Share of fired taps at or below each time · 50 viewers, 5 streamers, one hub</text>
+<text class="st" x="64" y="64">CKB testnet, over the public internet</text>
+<line x1="64" x2="80" y1="84" y2="84" style="stroke:var(--s1)" class="ln"/>
+<text class="st" x="86" y="88">Steady</text>
+<line x1="139.4" x2="155.4" y1="84" y2="84" style="stroke:var(--s2)" class="ln"/>
+<text class="st" x="161.4" y="88">1 tap each at once</text>
+<line x1="297.6" x2="313.6" y1="84" y2="84" style="stroke:var(--s3)" class="ln"/>
+<text class="st" x="319.6" y="88">3 taps each at once</text>
+<line class="axis" x1="64" x2="576.6" y1="374" y2="374"/><text class="tick" x="56" y="378" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="576.6" y1="321.2" y2="321.2"/><text class="tick" x="56" y="325.2" text-anchor="end">20</text>
+<line class="grid" x1="64" x2="576.6" y1="268.4" y2="268.4"/><text class="tick" x="56" y="272.4" text-anchor="end">40</text>
+<line class="grid" x1="64" x2="576.6" y1="215.6" y2="215.6"/><text class="tick" x="56" y="219.6" text-anchor="end">60</text>
+<line class="grid" x1="64" x2="576.6" y1="162.79999999999998" y2="162.79999999999998"/><text class="tick" x="56" y="166.79999999999998" text-anchor="end">80</text>
+<line class="grid" x1="64" x2="576.6" y1="110" y2="110"/><text class="tick" x="56" y="114" text-anchor="end">100</text>
+<text class="tick" x="64" y="392" text-anchor="middle">0</text>
+<text class="tick" x="166.52" y="392" text-anchor="middle">5,000</text>
+<text class="tick" x="269.04" y="392" text-anchor="middle">10,000</text>
+<text class="tick" x="371.56" y="392" text-anchor="middle">15,000</text>
+<text class="tick" x="474.08000000000004" y="392" text-anchor="middle">20,000</text>
+<text class="tick" x="576.6" y="392" text-anchor="middle">25,000</text>
+<text class="tick" x="320.3" y="416" text-anchor="middle">milliseconds from the press</text>
+<text class="tick" transform="translate(16 242) rotate(-90)" text-anchor="middle">% of fired taps</text>
+<line class="ref" x1="105.00800000000001" x2="105.00800000000001" y1="110" y2="374"/>
+<path class="ln" style="stroke:var(--s1)" d="M64.0 374.0L77.2 373.8L78.6 372.5L79.1 371.3L79.3 370.1L79.4 368.9L79.6 367.6L79.6 366.4L79.7 365.2L79.9 364.0L80.1 362.7L80.3 361.5L80.4 360.3L80.5 359.1L80.6 357.8L80.6 356.6L80.7 355.4L80.8 354.2L80.8 352.9L80.9 351.7L81.0 350.5L81.1 349.3L81.3 348.0L81.4 346.8L81.5 345.6L81.6 344.4L81.7 343.1L81.8 341.9L81.9 340.7L82.0 339.5L82.1 338.2L82.4 337.0L82.4 335.8L82.5 334.6L82.6 333.3L82.6 332.1L82.7 330.9L82.8 329.7L82.9 328.4L83.1 327.2L83.2 326.0L83.4 324.8L83.5 323.6L83.6 322.3L83.6 321.1L83.6 319.9L83.7 318.7L83.8 317.4L83.8 316.2L83.9 315.0L84.0 313.8L84.1 312.5L84.1 311.3L84.3 310.1L84.5 308.9L84.7 307.6L84.8 306.4L84.9 305.2L85.0 304.0L85.1 302.7L85.2 301.5L85.3 300.3L85.5 299.1L85.6 297.8L85.7 296.6L85.9 295.4L86.0 294.2L86.2 292.9L86.4 291.7L86.6 290.5L86.6 289.3L86.7 288.0L86.8 286.8L86.8 285.6L87.0 284.4L87.1 283.1L87.3 281.9L87.4 280.7L87.5 279.5L87.7 278.2L88.0 277.0L88.4 275.8L88.5 274.6L88.7 273.3L88.9 272.1L89.3 270.9L89.5 269.7L89.6 268.4L89.7 267.2L90.3 266.0L90.5 264.8L90.9 263.6L91.0 262.3L91.4 261.1L91.6 259.9L91.6 258.7L91.8 257.4L91.8 256.2L92.2 255.0L92.4 253.8L92.6 252.5L92.8 251.3L92.9 250.1L93.0 248.9L93.3 247.6L93.4 246.4L93.5 245.2L93.7 244.0L93.7 242.7L93.7 241.5L93.8 240.3L93.9 239.1L94.0 237.8L94.0 236.6L94.2 235.4L94.5 234.2L94.6 232.9L94.7 231.7L94.7 230.5L95.0 229.3L95.1 228.0L95.1 226.8L95.2 225.6L95.6 224.4L95.7 223.1L95.7 221.9L95.8 220.7L95.9 219.5L96.1 218.2L96.4 217.0L96.7 215.8L96.8 214.6L97.0 213.3L97.1 212.1L97.2 210.9L97.6 209.7L97.7 208.4L97.9 207.2L98.0 206.0L98.2 204.8L98.2 203.6L98.7 202.3L98.9 201.1L99.0 199.9L99.1 198.7L99.3 197.4L99.5 196.2L100.0 195.0L100.2 193.8L100.5 192.5L100.8 191.3L101.0 190.1L101.5 188.9L101.9 187.6L102.0 186.4L102.3 185.2L103.1 184.0L103.6 182.7L104.3 181.5L104.4 180.3L105.2 179.1L106.2 177.8L107.2 176.6L107.5 175.4L108.5 174.2L109.3 172.9L109.7 171.7L111.6 170.5L113.5 169.3L114.2 168.0L116.0 166.8L117.6 165.6L119.3 164.4L121.2 163.1L121.7 161.9L123.7 160.7L126.7 159.5L128.5 158.2L133.5 157.0L135.5 155.8L139.4 154.6L143.6 153.3L144.7 152.1L148.7 150.9L151.0 149.7L152.7 148.4L159.8 147.2L167.7 146.0L173.2 144.8L175.3 143.6L181.1 142.3L185.1 141.1L195.8 139.9L206.0 138.7L211.3 137.4L225.0 136.2L229.6 135.0L230.8 133.8L239.7 132.5L245.3 131.3L256.3 130.1L260.9 128.9L268.0 127.6L274.4 126.4L280.4 125.2L286.4 124.0L295.1 122.7L300.0 121.5L308.5 120.3L314.5 119.1L325.1 117.8L355.8 116.6L399.3 115.4L417.5 114.2L439.5 112.9L441.4 111.7L522.4 110.5L564.0 110.0"><title>Steady</title></path>
+<circle class="dot" style="fill:var(--s1)" cx="564.0" cy="110.0" r="4"/>
+<circle class="hit" cx="64.0" cy="374.0" r="9"><title>Steady: 0% at 0 ms</title></circle>
+<circle class="hit" cx="77.2" cy="373.8" r="9"><title>Steady: 0.1% at 646 ms</title></circle>
+<circle class="hit" cx="78.6" cy="372.5" r="9"><title>Steady: 0.6% at 714 ms</title></circle>
+<circle class="hit" cx="79.1" cy="371.3" r="9"><title>Steady: 1% at 738 ms</title></circle>
+<circle class="hit" cx="79.3" cy="370.1" r="9"><title>Steady: 1.5% at 746 ms</title></circle>
+<circle class="hit" cx="79.4" cy="368.9" r="9"><title>Steady: 1.9% at 751 ms</title></circle>
+<circle class="hit" cx="79.6" cy="367.6" r="9"><title>Steady: 2.4% at 760 ms</title></circle>
+<circle class="hit" cx="79.6" cy="366.4" r="9"><title>Steady: 2.9% at 763 ms</title></circle>
+<circle class="hit" cx="79.7" cy="365.2" r="9"><title>Steady: 3.3% at 765 ms</title></circle>
+<circle class="hit" cx="79.9" cy="364.0" r="9"><title>Steady: 3.8% at 774 ms</title></circle>
+<circle class="hit" cx="80.1" cy="362.7" r="9"><title>Steady: 4.3% at 784 ms</title></circle>
+<circle class="hit" cx="80.3" cy="361.5" r="9"><title>Steady: 4.7% at 793 ms</title></circle>
+<circle class="hit" cx="80.4" cy="360.3" r="9"><title>Steady: 5.2% at 800 ms</title></circle>
+<circle class="hit" cx="80.5" cy="359.1" r="9"><title>Steady: 5.7% at 804 ms</title></circle>
+<circle class="hit" cx="80.6" cy="357.8" r="9"><title>Steady: 6.1% at 809 ms</title></circle>
+<circle class="hit" cx="80.6" cy="356.6" r="9"><title>Steady: 6.6% at 811 ms</title></circle>
+<circle class="hit" cx="80.7" cy="355.4" r="9"><title>Steady: 7.1% at 814 ms</title></circle>
+<circle class="hit" cx="80.8" cy="354.2" r="9"><title>Steady: 7.5% at 819 ms</title></circle>
+<circle class="hit" cx="80.8" cy="352.9" r="9"><title>Steady: 8% at 820 ms</title></circle>
+<circle class="hit" cx="80.9" cy="351.7" r="9"><title>Steady: 8.4% at 823 ms</title></circle>
+<circle class="hit" cx="81.0" cy="350.5" r="9"><title>Steady: 8.9% at 829 ms</title></circle>
+<circle class="hit" cx="81.1" cy="349.3" r="9"><title>Steady: 9.4% at 832 ms</title></circle>
+<circle class="hit" cx="81.3" cy="348.0" r="9"><title>Steady: 9.8% at 842 ms</title></circle>
+<circle class="hit" cx="81.4" cy="346.8" r="9"><title>Steady: 10% at 850 ms</title></circle>
+<circle class="hit" cx="81.5" cy="345.6" r="9"><title>Steady: 11% at 852 ms</title></circle>
+<circle class="hit" cx="81.6" cy="344.4" r="9"><title>Steady: 11% at 856 ms</title></circle>
+<circle class="hit" cx="81.7" cy="343.1" r="9"><title>Steady: 12% at 865 ms</title></circle>
+<circle class="hit" cx="81.8" cy="341.9" r="9"><title>Steady: 12% at 869 ms</title></circle>
+<circle class="hit" cx="81.9" cy="340.7" r="9"><title>Steady: 13% at 875 ms</title></circle>
+<circle class="hit" cx="82.0" cy="339.5" r="9"><title>Steady: 13% at 880 ms</title></circle>
+<circle class="hit" cx="82.1" cy="338.2" r="9"><title>Steady: 14% at 885 ms</title></circle>
+<circle class="hit" cx="82.4" cy="337.0" r="9"><title>Steady: 14% at 895 ms</title></circle>
+<circle class="hit" cx="82.4" cy="335.8" r="9"><title>Steady: 14% at 898 ms</title></circle>
+<circle class="hit" cx="82.5" cy="334.6" r="9"><title>Steady: 15% at 902 ms</title></circle>
+<circle class="hit" cx="82.6" cy="333.3" r="9"><title>Steady: 15% at 906 ms</title></circle>
+<circle class="hit" cx="82.6" cy="332.1" r="9"><title>Steady: 16% at 909 ms</title></circle>
+<circle class="hit" cx="82.7" cy="330.9" r="9"><title>Steady: 16% at 912 ms</title></circle>
+<circle class="hit" cx="82.8" cy="329.7" r="9"><title>Steady: 17% at 918 ms</title></circle>
+<circle class="hit" cx="82.9" cy="328.4" r="9"><title>Steady: 17% at 923 ms</title></circle>
+<circle class="hit" cx="83.1" cy="327.2" r="9"><title>Steady: 18% at 932 ms</title></circle>
+<circle class="hit" cx="83.2" cy="326.0" r="9"><title>Steady: 18% at 935 ms</title></circle>
+<circle class="hit" cx="83.4" cy="324.8" r="9"><title>Steady: 19% at 945 ms</title></circle>
+<circle class="hit" cx="83.5" cy="323.6" r="9"><title>Steady: 19% at 951 ms</title></circle>
+<circle class="hit" cx="83.6" cy="322.3" r="9"><title>Steady: 20% at 956 ms</title></circle>
+<circle class="hit" cx="83.6" cy="321.1" r="9"><title>Steady: 20% at 956 ms</title></circle>
+<circle class="hit" cx="83.6" cy="319.9" r="9"><title>Steady: 21% at 958 ms</title></circle>
+<circle class="hit" cx="83.7" cy="318.7" r="9"><title>Steady: 21% at 960 ms</title></circle>
+<circle class="hit" cx="83.8" cy="317.4" r="9"><title>Steady: 21% at 965 ms</title></circle>
+<circle class="hit" cx="83.8" cy="316.2" r="9"><title>Steady: 22% at 966 ms</title></circle>
+<circle class="hit" cx="83.9" cy="315.0" r="9"><title>Steady: 22% at 969 ms</title></circle>
+<circle class="hit" cx="84.0" cy="313.8" r="9"><title>Steady: 23% at 975 ms</title></circle>
+<circle class="hit" cx="84.1" cy="312.5" r="9"><title>Steady: 23% at 978 ms</title></circle>
+<circle class="hit" cx="84.1" cy="311.3" r="9"><title>Steady: 24% at 980 ms</title></circle>
+<circle class="hit" cx="84.3" cy="310.1" r="9"><title>Steady: 24% at 990 ms</title></circle>
+<circle class="hit" cx="84.5" cy="308.9" r="9"><title>Steady: 25% at 1,000 ms</title></circle>
+<circle class="hit" cx="84.7" cy="307.6" r="9"><title>Steady: 25% at 1,010 ms</title></circle>
+<circle class="hit" cx="84.8" cy="306.4" r="9"><title>Steady: 26% at 1,013 ms</title></circle>
+<circle class="hit" cx="84.9" cy="305.2" r="9"><title>Steady: 26% at 1,019 ms</title></circle>
+<circle class="hit" cx="85.0" cy="304.0" r="9"><title>Steady: 27% at 1,024 ms</title></circle>
+<circle class="hit" cx="85.1" cy="302.7" r="9"><title>Steady: 27% at 1,030 ms</title></circle>
+<circle class="hit" cx="85.2" cy="301.5" r="9"><title>Steady: 27% at 1,035 ms</title></circle>
+<circle class="hit" cx="85.3" cy="300.3" r="9"><title>Steady: 28% at 1,039 ms</title></circle>
+<circle class="hit" cx="85.5" cy="299.1" r="9"><title>Steady: 28% at 1,047 ms</title></circle>
+<circle class="hit" cx="85.6" cy="297.8" r="9"><title>Steady: 29% at 1,052 ms</title></circle>
+<circle class="hit" cx="85.7" cy="296.6" r="9"><title>Steady: 29% at 1,058 ms</title></circle>
+<circle class="hit" cx="85.9" cy="295.4" r="9"><title>Steady: 30% at 1,068 ms</title></circle>
+<circle class="hit" cx="86.0" cy="294.2" r="9"><title>Steady: 30% at 1,073 ms</title></circle>
+<circle class="hit" cx="86.2" cy="292.9" r="9"><title>Steady: 31% at 1,084 ms</title></circle>
+<circle class="hit" cx="86.4" cy="291.7" r="9"><title>Steady: 31% at 1,092 ms</title></circle>
+<circle class="hit" cx="86.6" cy="290.5" r="9"><title>Steady: 32% at 1,100 ms</title></circle>
+<circle class="hit" cx="86.6" cy="289.3" r="9"><title>Steady: 32% at 1,104 ms</title></circle>
+<circle class="hit" cx="86.7" cy="288.0" r="9"><title>Steady: 33% at 1,106 ms</title></circle>
+<circle class="hit" cx="86.8" cy="286.8" r="9"><title>Steady: 33% at 1,111 ms</title></circle>
+<circle class="hit" cx="86.8" cy="285.6" r="9"><title>Steady: 33% at 1,114 ms</title></circle>
+<circle class="hit" cx="87.0" cy="284.4" r="9"><title>Steady: 34% at 1,120 ms</title></circle>
+<circle class="hit" cx="87.1" cy="283.1" r="9"><title>Steady: 34% at 1,126 ms</title></circle>
+<circle class="hit" cx="87.3" cy="281.9" r="9"><title>Steady: 35% at 1,136 ms</title></circle>
+<circle class="hit" cx="87.4" cy="280.7" r="9"><title>Steady: 35% at 1,141 ms</title></circle>
+<circle class="hit" cx="87.5" cy="279.5" r="9"><title>Steady: 36% at 1,147 ms</title></circle>
+<circle class="hit" cx="87.7" cy="278.2" r="9"><title>Steady: 36% at 1,157 ms</title></circle>
+<circle class="hit" cx="88.0" cy="277.0" r="9"><title>Steady: 37% at 1,171 ms</title></circle>
+<circle class="hit" cx="88.4" cy="275.8" r="9"><title>Steady: 37% at 1,191 ms</title></circle>
+<circle class="hit" cx="88.5" cy="274.6" r="9"><title>Steady: 38% at 1,196 ms</title></circle>
+<circle class="hit" cx="88.7" cy="273.3" r="9"><title>Steady: 38% at 1,206 ms</title></circle>
+<circle class="hit" cx="88.9" cy="272.1" r="9"><title>Steady: 39% at 1,216 ms</title></circle>
+<circle class="hit" cx="89.3" cy="270.9" r="9"><title>Steady: 39% at 1,234 ms</title></circle>
+<circle class="hit" cx="89.5" cy="269.7" r="9"><title>Steady: 40% at 1,242 ms</title></circle>
+<circle class="hit" cx="89.6" cy="268.4" r="9"><title>Steady: 40% at 1,247 ms</title></circle>
+<circle class="hit" cx="89.7" cy="267.2" r="9"><title>Steady: 40% at 1,251 ms</title></circle>
+<circle class="hit" cx="90.3" cy="266.0" r="9"><title>Steady: 41% at 1,282 ms</title></circle>
+<circle class="hit" cx="90.5" cy="264.8" r="9"><title>Steady: 41% at 1,293 ms</title></circle>
+<circle class="hit" cx="90.9" cy="263.6" r="9"><title>Steady: 42% at 1,311 ms</title></circle>
+<circle class="hit" cx="91.0" cy="262.3" r="9"><title>Steady: 42% at 1,316 ms</title></circle>
+<circle class="hit" cx="91.4" cy="261.1" r="9"><title>Steady: 43% at 1,337 ms</title></circle>
+<circle class="hit" cx="91.6" cy="259.9" r="9"><title>Steady: 43% at 1,344 ms</title></circle>
+<circle class="hit" cx="91.6" cy="258.7" r="9"><title>Steady: 44% at 1,347 ms</title></circle>
+<circle class="hit" cx="91.8" cy="257.4" r="9"><title>Steady: 44% at 1,355 ms</title></circle>
+<circle class="hit" cx="91.8" cy="256.2" r="9"><title>Steady: 45% at 1,358 ms</title></circle>
+<circle class="hit" cx="92.2" cy="255.0" r="9"><title>Steady: 45% at 1,376 ms</title></circle>
+<circle class="hit" cx="92.4" cy="253.8" r="9"><title>Steady: 46% at 1,386 ms</title></circle>
+<circle class="hit" cx="92.6" cy="252.5" r="9"><title>Steady: 46% at 1,394 ms</title></circle>
+<circle class="hit" cx="92.8" cy="251.3" r="9"><title>Steady: 46% at 1,404 ms</title></circle>
+<circle class="hit" cx="92.9" cy="250.1" r="9"><title>Steady: 47% at 1,408 ms</title></circle>
+<circle class="hit" cx="93.0" cy="248.9" r="9"><title>Steady: 47% at 1,416 ms</title></circle>
+<circle class="hit" cx="93.3" cy="247.6" r="9"><title>Steady: 48% at 1,427 ms</title></circle>
+<circle class="hit" cx="93.4" cy="246.4" r="9"><title>Steady: 48% at 1,436 ms</title></circle>
+<circle class="hit" cx="93.5" cy="245.2" r="9"><title>Steady: 49% at 1,441 ms</title></circle>
+<circle class="hit" cx="93.7" cy="244.0" r="9"><title>Steady: 49% at 1,447 ms</title></circle>
+<circle class="hit" cx="93.7" cy="242.7" r="9"><title>Steady: 50% at 1,448 ms</title></circle>
+<circle class="hit" cx="93.7" cy="241.5" r="9"><title>Steady: 50% at 1,450 ms</title></circle>
+<circle class="hit" cx="93.8" cy="240.3" r="9"><title>Steady: 51% at 1,455 ms</title></circle>
+<circle class="hit" cx="93.9" cy="239.1" r="9"><title>Steady: 51% at 1,458 ms</title></circle>
+<circle class="hit" cx="94.0" cy="237.8" r="9"><title>Steady: 52% at 1,462 ms</title></circle>
+<circle class="hit" cx="94.0" cy="236.6" r="9"><title>Steady: 52% at 1,465 ms</title></circle>
+<circle class="hit" cx="94.2" cy="235.4" r="9"><title>Steady: 53% at 1,472 ms</title></circle>
+<circle class="hit" cx="94.5" cy="234.2" r="9"><title>Steady: 53% at 1,486 ms</title></circle>
+<circle class="hit" cx="94.6" cy="232.9" r="9"><title>Steady: 53% at 1,492 ms</title></circle>
+<circle class="hit" cx="94.7" cy="231.7" r="9"><title>Steady: 54% at 1,496 ms</title></circle>
+<circle class="hit" cx="94.7" cy="230.5" r="9"><title>Steady: 54% at 1,499 ms</title></circle>
+<circle class="hit" cx="95.0" cy="229.3" r="9"><title>Steady: 55% at 1,510 ms</title></circle>
+<circle class="hit" cx="95.1" cy="228.0" r="9"><title>Steady: 55% at 1,515 ms</title></circle>
+<circle class="hit" cx="95.1" cy="226.8" r="9"><title>Steady: 56% at 1,518 ms</title></circle>
+<circle class="hit" cx="95.2" cy="225.6" r="9"><title>Steady: 56% at 1,524 ms</title></circle>
+<circle class="hit" cx="95.6" cy="224.4" r="9"><title>Steady: 57% at 1,541 ms</title></circle>
+<circle class="hit" cx="95.7" cy="223.1" r="9"><title>Steady: 57% at 1,544 ms</title></circle>
+<circle class="hit" cx="95.7" cy="221.9" r="9"><title>Steady: 58% at 1,548 ms</title></circle>
+<circle class="hit" cx="95.8" cy="220.7" r="9"><title>Steady: 58% at 1,552 ms</title></circle>
+<circle class="hit" cx="95.9" cy="219.5" r="9"><title>Steady: 59% at 1,556 ms</title></circle>
+<circle class="hit" cx="96.1" cy="218.2" r="9"><title>Steady: 59% at 1,564 ms</title></circle>
+<circle class="hit" cx="96.4" cy="217.0" r="9"><title>Steady: 59% at 1,580 ms</title></circle>
+<circle class="hit" cx="96.7" cy="215.8" r="9"><title>Steady: 60% at 1,593 ms</title></circle>
+<circle class="hit" cx="96.8" cy="214.6" r="9"><title>Steady: 60% at 1,602 ms</title></circle>
+<circle class="hit" cx="97.0" cy="213.3" r="9"><title>Steady: 61% at 1,611 ms</title></circle>
+<circle class="hit" cx="97.1" cy="212.1" r="9"><title>Steady: 61% at 1,615 ms</title></circle>
+<circle class="hit" cx="97.2" cy="210.9" r="9"><title>Steady: 62% at 1,620 ms</title></circle>
+<circle class="hit" cx="97.6" cy="209.7" r="9"><title>Steady: 62% at 1,640 ms</title></circle>
+<circle class="hit" cx="97.7" cy="208.4" r="9"><title>Steady: 63% at 1,646 ms</title></circle>
+<circle class="hit" cx="97.9" cy="207.2" r="9"><title>Steady: 63% at 1,653 ms</title></circle>
+<circle class="hit" cx="98.0" cy="206.0" r="9"><title>Steady: 64% at 1,656 ms</title></circle>
+<circle class="hit" cx="98.2" cy="204.8" r="9"><title>Steady: 64% at 1,666 ms</title></circle>
+<circle class="hit" cx="98.2" cy="203.6" r="9"><title>Steady: 65% at 1,670 ms</title></circle>
+<circle class="hit" cx="98.7" cy="202.3" r="9"><title>Steady: 65% at 1,694 ms</title></circle>
+<circle class="hit" cx="98.9" cy="201.1" r="9"><title>Steady: 65% at 1,702 ms</title></circle>
+<circle class="hit" cx="99.0" cy="199.9" r="9"><title>Steady: 66% at 1,705 ms</title></circle>
+<circle class="hit" cx="99.1" cy="198.7" r="9"><title>Steady: 66% at 1,714 ms</title></circle>
+<circle class="hit" cx="99.3" cy="197.4" r="9"><title>Steady: 67% at 1,724 ms</title></circle>
+<circle class="hit" cx="99.5" cy="196.2" r="9"><title>Steady: 67% at 1,731 ms</title></circle>
+<circle class="hit" cx="100.0" cy="195.0" r="9"><title>Steady: 68% at 1,755 ms</title></circle>
+<circle class="hit" cx="100.2" cy="193.8" r="9"><title>Steady: 68% at 1,767 ms</title></circle>
+<circle class="hit" cx="100.5" cy="192.5" r="9"><title>Steady: 69% at 1,781 ms</title></circle>
+<circle class="hit" cx="100.8" cy="191.3" r="9"><title>Steady: 69% at 1,797 ms</title></circle>
+<circle class="hit" cx="101.0" cy="190.1" r="9"><title>Steady: 70% at 1,804 ms</title></circle>
+<circle class="hit" cx="101.5" cy="188.9" r="9"><title>Steady: 70% at 1,831 ms</title></circle>
+<circle class="hit" cx="101.9" cy="187.6" r="9"><title>Steady: 71% at 1,847 ms</title></circle>
+<circle class="hit" cx="102.0" cy="186.4" r="9"><title>Steady: 71% at 1,853 ms</title></circle>
+<circle class="hit" cx="102.3" cy="185.2" r="9"><title>Steady: 72% at 1,866 ms</title></circle>
+<circle class="hit" cx="103.1" cy="184.0" r="9"><title>Steady: 72% at 1,907 ms</title></circle>
+<circle class="hit" cx="103.6" cy="182.7" r="9"><title>Steady: 72% at 1,930 ms</title></circle>
+<circle class="hit" cx="104.3" cy="181.5" r="9"><title>Steady: 73% at 1,964 ms</title></circle>
+<circle class="hit" cx="104.4" cy="180.3" r="9"><title>Steady: 73% at 1,972 ms</title></circle>
+<circle class="hit" cx="105.2" cy="179.1" r="9"><title>Steady: 74% at 2,011 ms</title></circle>
+<circle class="hit" cx="106.2" cy="177.8" r="9"><title>Steady: 74% at 2,056 ms</title></circle>
+<circle class="hit" cx="107.2" cy="176.6" r="9"><title>Steady: 75% at 2,108 ms</title></circle>
+<circle class="hit" cx="107.5" cy="175.4" r="9"><title>Steady: 75% at 2,123 ms</title></circle>
+<circle class="hit" cx="108.5" cy="174.2" r="9"><title>Steady: 76% at 2,172 ms</title></circle>
+<circle class="hit" cx="109.3" cy="172.9" r="9"><title>Steady: 76% at 2,208 ms</title></circle>
+<circle class="hit" cx="109.7" cy="171.7" r="9"><title>Steady: 77% at 2,230 ms</title></circle>
+<circle class="hit" cx="111.6" cy="170.5" r="9"><title>Steady: 77% at 2,323 ms</title></circle>
+<circle class="hit" cx="113.5" cy="169.3" r="9"><title>Steady: 78% at 2,414 ms</title></circle>
+<circle class="hit" cx="114.2" cy="168.0" r="9"><title>Steady: 78% at 2,447 ms</title></circle>
+<circle class="hit" cx="116.0" cy="166.8" r="9"><title>Steady: 78% at 2,538 ms</title></circle>
+<circle class="hit" cx="117.6" cy="165.6" r="9"><title>Steady: 79% at 2,616 ms</title></circle>
+<circle class="hit" cx="119.3" cy="164.4" r="9"><title>Steady: 79% at 2,695 ms</title></circle>
+<circle class="hit" cx="121.2" cy="163.1" r="9"><title>Steady: 80% at 2,788 ms</title></circle>
+<circle class="hit" cx="121.7" cy="161.9" r="9"><title>Steady: 80% at 2,815 ms</title></circle>
+<circle class="hit" cx="123.7" cy="160.7" r="9"><title>Steady: 81% at 2,910 ms</title></circle>
+<circle class="hit" cx="126.7" cy="159.5" r="9"><title>Steady: 81% at 3,059 ms</title></circle>
+<circle class="hit" cx="128.5" cy="158.2" r="9"><title>Steady: 82% at 3,145 ms</title></circle>
+<circle class="hit" cx="133.5" cy="157.0" r="9"><title>Steady: 82% at 3,389 ms</title></circle>
+<circle class="hit" cx="135.5" cy="155.8" r="9"><title>Steady: 83% at 3,489 ms</title></circle>
+<circle class="hit" cx="139.4" cy="154.6" r="9"><title>Steady: 83% at 3,677 ms</title></circle>
+<circle class="hit" cx="143.6" cy="153.3" r="9"><title>Steady: 84% at 3,880 ms</title></circle>
+<circle class="hit" cx="144.7" cy="152.1" r="9"><title>Steady: 84% at 3,934 ms</title></circle>
+<circle class="hit" cx="148.7" cy="150.9" r="9"><title>Steady: 85% at 4,130 ms</title></circle>
+<circle class="hit" cx="151.0" cy="149.7" r="9"><title>Steady: 85% at 4,245 ms</title></circle>
+<circle class="hit" cx="152.7" cy="148.4" r="9"><title>Steady: 85% at 4,327 ms</title></circle>
+<circle class="hit" cx="159.8" cy="147.2" r="9"><title>Steady: 86% at 4,673 ms</title></circle>
+<circle class="hit" cx="167.7" cy="146.0" r="9"><title>Steady: 86% at 5,056 ms</title></circle>
+<circle class="hit" cx="173.2" cy="144.8" r="9"><title>Steady: 87% at 5,327 ms</title></circle>
+<circle class="hit" cx="175.3" cy="143.6" r="9"><title>Steady: 87% at 5,428 ms</title></circle>
+<circle class="hit" cx="181.1" cy="142.3" r="9"><title>Steady: 88% at 5,709 ms</title></circle>
+<circle class="hit" cx="185.1" cy="141.1" r="9"><title>Steady: 88% at 5,904 ms</title></circle>
+<circle class="hit" cx="195.8" cy="139.9" r="9"><title>Steady: 89% at 6,426 ms</title></circle>
+<circle class="hit" cx="206.0" cy="138.7" r="9"><title>Steady: 89% at 6,924 ms</title></circle>
+<circle class="hit" cx="211.3" cy="137.4" r="9"><title>Steady: 90% at 7,185 ms</title></circle>
+<circle class="hit" cx="225.0" cy="136.2" r="9"><title>Steady: 90% at 7,852 ms</title></circle>
+<circle class="hit" cx="229.6" cy="135.0" r="9"><title>Steady: 91% at 8,076 ms</title></circle>
+<circle class="hit" cx="230.8" cy="133.8" r="9"><title>Steady: 91% at 8,133 ms</title></circle>
+<circle class="hit" cx="239.7" cy="132.5" r="9"><title>Steady: 91% at 8,568 ms</title></circle>
+<circle class="hit" cx="245.3" cy="131.3" r="9"><title>Steady: 92% at 8,842 ms</title></circle>
+<circle class="hit" cx="256.3" cy="130.1" r="9"><title>Steady: 92% at 9,380 ms</title></circle>
+<circle class="hit" cx="260.9" cy="128.9" r="9"><title>Steady: 93% at 9,602 ms</title></circle>
+<circle class="hit" cx="268.0" cy="127.6" r="9"><title>Steady: 93% at 9,949 ms</title></circle>
+<circle class="hit" cx="274.4" cy="126.4" r="9"><title>Steady: 94% at 10,262 ms</title></circle>
+<circle class="hit" cx="280.4" cy="125.2" r="9"><title>Steady: 94% at 10,553 ms</title></circle>
+<circle class="hit" cx="286.4" cy="124.0" r="9"><title>Steady: 95% at 10,849 ms</title></circle>
+<circle class="hit" cx="295.1" cy="122.7" r="9"><title>Steady: 95% at 11,272 ms</title></circle>
+<circle class="hit" cx="300.0" cy="121.5" r="9"><title>Steady: 96% at 11,510 ms</title></circle>
+<circle class="hit" cx="308.5" cy="120.3" r="9"><title>Steady: 96% at 11,926 ms</title></circle>
+<circle class="hit" cx="314.5" cy="119.1" r="9"><title>Steady: 97% at 12,218 ms</title></circle>
+<circle class="hit" cx="325.1" cy="117.8" r="9"><title>Steady: 97% at 12,732 ms</title></circle>
+<circle class="hit" cx="355.8" cy="116.6" r="9"><title>Steady: 97% at 14,230 ms</title></circle>
+<circle class="hit" cx="399.3" cy="115.4" r="9"><title>Steady: 98% at 16,354 ms</title></circle>
+<circle class="hit" cx="417.5" cy="114.2" r="9"><title>Steady: 98% at 17,239 ms</title></circle>
+<circle class="hit" cx="439.5" cy="112.9" r="9"><title>Steady: 99% at 18,315 ms</title></circle>
+<circle class="hit" cx="441.4" cy="111.7" r="9"><title>Steady: 99% at 18,408 ms</title></circle>
+<circle class="hit" cx="522.4" cy="110.5" r="9"><title>Steady: 100% at 22,359 ms</title></circle>
+<circle class="hit" cx="564.0" cy="110.0" r="9"><title>Steady: 100% at 24,386 ms</title></circle>
+<path class="ln" style="stroke:var(--s2)" d="M64.0 374.0L93.3 368.7L94.5 363.4L97.5 358.2L97.5 352.9L98.7 347.6L102.5 342.3L104.6 337.0L105.7 331.8L106.6 326.5L107.2 321.2L107.7 315.9L108.1 310.6L109.2 305.4L109.2 300.1L111.8 294.8L111.8 289.5L115.4 284.2L115.6 279.0L122.1 273.7L122.9 268.4L123.0 263.1L123.8 257.8L123.8 252.6L126.0 247.3L126.0 242.0L126.2 236.7L126.5 231.4L126.6 226.2L127.0 220.9L128.5 215.6L128.6 210.3L128.7 205.0L129.6 199.8L129.6 194.5L131.1 189.2L131.6 183.9L131.7 178.6L132.1 173.4L132.6 168.1L132.8 162.8L133.2 157.5L133.8 152.2L137.8 147.0L138.2 141.7L139.4 136.4L142.2 131.1L143.9 125.8L159.0 120.6L159.8 115.3L164.0 110.0L164.0 110.0"><title>1 tap each at once</title></path>
+<circle class="dot" style="fill:var(--s2)" cx="164.0" cy="110.0" r="4"/>
+<circle class="hit" cx="64.0" cy="374.0" r="9"><title>1 tap each at once: 0% at 0 ms</title></circle>
+<circle class="hit" cx="93.3" cy="368.7" r="9"><title>1 tap each at once: 2% at 1,431 ms</title></circle>
+<circle class="hit" cx="94.5" cy="363.4" r="9"><title>1 tap each at once: 4% at 1,487 ms</title></circle>
+<circle class="hit" cx="97.5" cy="358.2" r="9"><title>1 tap each at once: 6% at 1,634 ms</title></circle>
+<circle class="hit" cx="97.5" cy="352.9" r="9"><title>1 tap each at once: 8% at 1,635 ms</title></circle>
+<circle class="hit" cx="98.7" cy="347.6" r="9"><title>1 tap each at once: 10% at 1,690 ms</title></circle>
+<circle class="hit" cx="102.5" cy="342.3" r="9"><title>1 tap each at once: 12% at 1,877 ms</title></circle>
+<circle class="hit" cx="104.6" cy="337.0" r="9"><title>1 tap each at once: 14% at 1,981 ms</title></circle>
+<circle class="hit" cx="105.7" cy="331.8" r="9"><title>1 tap each at once: 16% at 2,032 ms</title></circle>
+<circle class="hit" cx="106.6" cy="326.5" r="9"><title>1 tap each at once: 18% at 2,077 ms</title></circle>
+<circle class="hit" cx="107.2" cy="321.2" r="9"><title>1 tap each at once: 20% at 2,106 ms</title></circle>
+<circle class="hit" cx="107.7" cy="315.9" r="9"><title>1 tap each at once: 22% at 2,129 ms</title></circle>
+<circle class="hit" cx="108.1" cy="310.6" r="9"><title>1 tap each at once: 24% at 2,152 ms</title></circle>
+<circle class="hit" cx="109.2" cy="305.4" r="9"><title>1 tap each at once: 26% at 2,204 ms</title></circle>
+<circle class="hit" cx="109.2" cy="300.1" r="9"><title>1 tap each at once: 28% at 2,204 ms</title></circle>
+<circle class="hit" cx="111.8" cy="294.8" r="9"><title>1 tap each at once: 30% at 2,330 ms</title></circle>
+<circle class="hit" cx="111.8" cy="289.5" r="9"><title>1 tap each at once: 32% at 2,331 ms</title></circle>
+<circle class="hit" cx="115.4" cy="284.2" r="9"><title>1 tap each at once: 34% at 2,507 ms</title></circle>
+<circle class="hit" cx="115.6" cy="279.0" r="9"><title>1 tap each at once: 36% at 2,515 ms</title></circle>
+<circle class="hit" cx="122.1" cy="273.7" r="9"><title>1 tap each at once: 38% at 2,835 ms</title></circle>
+<circle class="hit" cx="122.9" cy="268.4" r="9"><title>1 tap each at once: 40% at 2,871 ms</title></circle>
+<circle class="hit" cx="123.0" cy="263.1" r="9"><title>1 tap each at once: 42% at 2,879 ms</title></circle>
+<circle class="hit" cx="123.8" cy="257.8" r="9"><title>1 tap each at once: 44% at 2,917 ms</title></circle>
+<circle class="hit" cx="123.8" cy="252.6" r="9"><title>1 tap each at once: 46% at 2,918 ms</title></circle>
+<circle class="hit" cx="126.0" cy="247.3" r="9"><title>1 tap each at once: 48% at 3,026 ms</title></circle>
+<circle class="hit" cx="126.0" cy="242.0" r="9"><title>1 tap each at once: 50% at 3,026 ms</title></circle>
+<circle class="hit" cx="126.2" cy="236.7" r="9"><title>1 tap each at once: 52% at 3,035 ms</title></circle>
+<circle class="hit" cx="126.5" cy="231.4" r="9"><title>1 tap each at once: 54% at 3,048 ms</title></circle>
+<circle class="hit" cx="126.6" cy="226.2" r="9"><title>1 tap each at once: 56% at 3,054 ms</title></circle>
+<circle class="hit" cx="127.0" cy="220.9" r="9"><title>1 tap each at once: 58% at 3,075 ms</title></circle>
+<circle class="hit" cx="128.5" cy="215.6" r="9"><title>1 tap each at once: 60% at 3,145 ms</title></circle>
+<circle class="hit" cx="128.6" cy="210.3" r="9"><title>1 tap each at once: 62% at 3,151 ms</title></circle>
+<circle class="hit" cx="128.7" cy="205.0" r="9"><title>1 tap each at once: 64% at 3,154 ms</title></circle>
+<circle class="hit" cx="129.6" cy="199.8" r="9"><title>1 tap each at once: 66% at 3,197 ms</title></circle>
+<circle class="hit" cx="129.6" cy="194.5" r="9"><title>1 tap each at once: 68% at 3,201 ms</title></circle>
+<circle class="hit" cx="131.1" cy="189.2" r="9"><title>1 tap each at once: 70% at 3,274 ms</title></circle>
+<circle class="hit" cx="131.6" cy="183.9" r="9"><title>1 tap each at once: 72% at 3,297 ms</title></circle>
+<circle class="hit" cx="131.7" cy="178.6" r="9"><title>1 tap each at once: 74% at 3,301 ms</title></circle>
+<circle class="hit" cx="132.1" cy="173.4" r="9"><title>1 tap each at once: 76% at 3,323 ms</title></circle>
+<circle class="hit" cx="132.6" cy="168.1" r="9"><title>1 tap each at once: 78% at 3,346 ms</title></circle>
+<circle class="hit" cx="132.8" cy="162.8" r="9"><title>1 tap each at once: 80% at 3,355 ms</title></circle>
+<circle class="hit" cx="133.2" cy="157.5" r="9"><title>1 tap each at once: 82% at 3,375 ms</title></circle>
+<circle class="hit" cx="133.8" cy="152.2" r="9"><title>1 tap each at once: 84% at 3,405 ms</title></circle>
+<circle class="hit" cx="137.8" cy="147.0" r="9"><title>1 tap each at once: 86% at 3,598 ms</title></circle>
+<circle class="hit" cx="138.2" cy="141.7" r="9"><title>1 tap each at once: 88% at 3,619 ms</title></circle>
+<circle class="hit" cx="139.4" cy="136.4" r="9"><title>1 tap each at once: 90% at 3,679 ms</title></circle>
+<circle class="hit" cx="142.2" cy="131.1" r="9"><title>1 tap each at once: 92% at 3,816 ms</title></circle>
+<circle class="hit" cx="143.9" cy="125.8" r="9"><title>1 tap each at once: 94% at 3,896 ms</title></circle>
+<circle class="hit" cx="159.0" cy="120.6" r="9"><title>1 tap each at once: 96% at 4,631 ms</title></circle>
+<circle class="hit" cx="159.8" cy="115.3" r="9"><title>1 tap each at once: 98% at 4,673 ms</title></circle>
+<circle class="hit" cx="164.0" cy="110.0" r="9"><title>1 tap each at once: 100% at 4,877 ms</title></circle>
+<circle class="hit" cx="164.0" cy="110.0" r="9"><title>1 tap each at once: 100% at 4,877 ms</title></circle>
+<path class="ln" style="stroke:var(--s3)" d="M64.0 374.0L95.9 370.7L96.2 367.4L97.0 364.1L103.2 360.8L110.5 357.5L110.8 354.2L117.7 350.9L117.7 347.6L118.2 344.3L118.4 341.0L122.9 337.7L123.3 334.4L123.3 331.1L124.0 327.8L124.3 324.5L127.4 321.2L128.1 317.9L129.1 314.6L129.2 311.3L129.2 308.0L133.2 304.7L133.3 301.4L133.3 298.1L133.8 294.8L134.3 291.5L134.3 288.2L134.3 284.9L134.6 281.6L134.7 278.3L138.7 275.0L143.3 271.7L143.6 268.4L144.8 265.1L144.8 261.8L149.2 258.5L149.9 255.2L153.8 251.9L154.4 248.6L155.1 245.3L155.3 242.0L155.7 238.7L155.7 235.4L155.7 232.1L155.7 228.8L155.7 225.5L155.7 222.2L157.2 218.9L157.8 215.6L157.8 212.3L157.8 209.0L158.2 205.7L158.6 202.4L160.5 199.1L160.9 195.8L160.9 192.5L160.9 189.2L162.4 185.9L166.0 182.6L168.2 179.3L169.6 176.0L169.8 172.7L170.8 169.4L170.9 166.1L175.2 162.8L175.2 159.5L176.0 156.2L176.0 152.9L177.9 149.6L179.2 146.3L179.7 143.0L181.2 139.7L181.2 136.4L187.1 133.1L188.2 129.8L189.2 126.5L189.4 123.2L189.6 119.9L190.0 116.6L193.4 113.3L200.1 110.0L200.1 110.0"><title>3 taps each at once</title></path>
+<circle class="dot" style="fill:var(--s3)" cx="200.1" cy="110.0" r="4"/>
+<circle class="hit" cx="64.0" cy="374.0" r="9"><title>3 taps each at once: 0% at 0 ms</title></circle>
+<circle class="hit" cx="95.9" cy="370.7" r="9"><title>3 taps each at once: 1.3% at 1,557 ms</title></circle>
+<circle class="hit" cx="96.2" cy="367.4" r="9"><title>3 taps each at once: 2.5% at 1,572 ms</title></circle>
+<circle class="hit" cx="97.0" cy="364.1" r="9"><title>3 taps each at once: 3.8% at 1,608 ms</title></circle>
+<circle class="hit" cx="103.2" cy="360.8" r="9"><title>3 taps each at once: 5% at 1,914 ms</title></circle>
+<circle class="hit" cx="110.5" cy="357.5" r="9"><title>3 taps each at once: 6.3% at 2,269 ms</title></circle>
+<circle class="hit" cx="110.8" cy="354.2" r="9"><title>3 taps each at once: 7.5% at 2,283 ms</title></circle>
+<circle class="hit" cx="117.7" cy="350.9" r="9"><title>3 taps each at once: 8.8% at 2,619 ms</title></circle>
+<circle class="hit" cx="117.7" cy="347.6" r="9"><title>3 taps each at once: 10% at 2,620 ms</title></circle>
+<circle class="hit" cx="118.2" cy="344.3" r="9"><title>3 taps each at once: 11% at 2,642 ms</title></circle>
+<circle class="hit" cx="118.4" cy="341.0" r="9"><title>3 taps each at once: 13% at 2,651 ms</title></circle>
+<circle class="hit" cx="122.9" cy="337.7" r="9"><title>3 taps each at once: 14% at 2,871 ms</title></circle>
+<circle class="hit" cx="123.3" cy="334.4" r="9"><title>3 taps each at once: 15% at 2,890 ms</title></circle>
+<circle class="hit" cx="123.3" cy="331.1" r="9"><title>3 taps each at once: 16% at 2,890 ms</title></circle>
+<circle class="hit" cx="124.0" cy="327.8" r="9"><title>3 taps each at once: 18% at 2,927 ms</title></circle>
+<circle class="hit" cx="124.3" cy="324.5" r="9"><title>3 taps each at once: 19% at 2,943 ms</title></circle>
+<circle class="hit" cx="127.4" cy="321.2" r="9"><title>3 taps each at once: 20% at 3,093 ms</title></circle>
+<circle class="hit" cx="128.1" cy="317.9" r="9"><title>3 taps each at once: 21% at 3,124 ms</title></circle>
+<circle class="hit" cx="129.1" cy="314.6" r="9"><title>3 taps each at once: 23% at 3,177 ms</title></circle>
+<circle class="hit" cx="129.2" cy="311.3" r="9"><title>3 taps each at once: 24% at 3,178 ms</title></circle>
+<circle class="hit" cx="129.2" cy="308.0" r="9"><title>3 taps each at once: 25% at 3,178 ms</title></circle>
+<circle class="hit" cx="133.2" cy="304.7" r="9"><title>3 taps each at once: 26% at 3,375 ms</title></circle>
+<circle class="hit" cx="133.3" cy="301.4" r="9"><title>3 taps each at once: 28% at 3,380 ms</title></circle>
+<circle class="hit" cx="133.3" cy="298.1" r="9"><title>3 taps each at once: 29% at 3,382 ms</title></circle>
+<circle class="hit" cx="133.8" cy="294.8" r="9"><title>3 taps each at once: 30% at 3,403 ms</title></circle>
+<circle class="hit" cx="134.3" cy="291.5" r="9"><title>3 taps each at once: 31% at 3,428 ms</title></circle>
+<circle class="hit" cx="134.3" cy="288.2" r="9"><title>3 taps each at once: 33% at 3,429 ms</title></circle>
+<circle class="hit" cx="134.3" cy="284.9" r="9"><title>3 taps each at once: 34% at 3,430 ms</title></circle>
+<circle class="hit" cx="134.6" cy="281.6" r="9"><title>3 taps each at once: 35% at 3,445 ms</title></circle>
+<circle class="hit" cx="134.7" cy="278.3" r="9"><title>3 taps each at once: 36% at 3,448 ms</title></circle>
+<circle class="hit" cx="138.7" cy="275.0" r="9"><title>3 taps each at once: 38% at 3,644 ms</title></circle>
+<circle class="hit" cx="143.3" cy="271.7" r="9"><title>3 taps each at once: 39% at 3,866 ms</title></circle>
+<circle class="hit" cx="143.6" cy="268.4" r="9"><title>3 taps each at once: 40% at 3,883 ms</title></circle>
+<circle class="hit" cx="144.8" cy="265.1" r="9"><title>3 taps each at once: 41% at 3,940 ms</title></circle>
+<circle class="hit" cx="144.8" cy="261.8" r="9"><title>3 taps each at once: 43% at 3,941 ms</title></circle>
+<circle class="hit" cx="149.2" cy="258.5" r="9"><title>3 taps each at once: 44% at 4,155 ms</title></circle>
+<circle class="hit" cx="149.9" cy="255.2" r="9"><title>3 taps each at once: 45% at 4,191 ms</title></circle>
+<circle class="hit" cx="153.8" cy="251.9" r="9"><title>3 taps each at once: 46% at 4,382 ms</title></circle>
+<circle class="hit" cx="154.4" cy="248.6" r="9"><title>3 taps each at once: 48% at 4,407 ms</title></circle>
+<circle class="hit" cx="155.1" cy="245.3" r="9"><title>3 taps each at once: 49% at 4,441 ms</title></circle>
+<circle class="hit" cx="155.3" cy="242.0" r="9"><title>3 taps each at once: 50% at 4,452 ms</title></circle>
+<circle class="hit" cx="155.7" cy="238.7" r="9"><title>3 taps each at once: 51% at 4,471 ms</title></circle>
+<circle class="hit" cx="155.7" cy="235.4" r="9"><title>3 taps each at once: 53% at 4,471 ms</title></circle>
+<circle class="hit" cx="155.7" cy="232.1" r="9"><title>3 taps each at once: 54% at 4,472 ms</title></circle>
+<circle class="hit" cx="155.7" cy="228.8" r="9"><title>3 taps each at once: 55% at 4,472 ms</title></circle>
+<circle class="hit" cx="155.7" cy="225.5" r="9"><title>3 taps each at once: 56% at 4,473 ms</title></circle>
+<circle class="hit" cx="155.7" cy="222.2" r="9"><title>3 taps each at once: 57% at 4,474 ms</title></circle>
+<circle class="hit" cx="157.2" cy="218.9" r="9"><title>3 taps each at once: 59% at 4,545 ms</title></circle>
+<circle class="hit" cx="157.8" cy="215.6" r="9"><title>3 taps each at once: 60% at 4,577 ms</title></circle>
+<circle class="hit" cx="157.8" cy="212.3" r="9"><title>3 taps each at once: 61% at 4,577 ms</title></circle>
+<circle class="hit" cx="157.8" cy="209.0" r="9"><title>3 taps each at once: 63% at 4,577 ms</title></circle>
+<circle class="hit" cx="158.2" cy="205.7" r="9"><title>3 taps each at once: 64% at 4,596 ms</title></circle>
+<circle class="hit" cx="158.6" cy="202.4" r="9"><title>3 taps each at once: 65% at 4,613 ms</title></circle>
+<circle class="hit" cx="160.5" cy="199.1" r="9"><title>3 taps each at once: 66% at 4,704 ms</title></circle>
+<circle class="hit" cx="160.9" cy="195.8" r="9"><title>3 taps each at once: 68% at 4,725 ms</title></circle>
+<circle class="hit" cx="160.9" cy="192.5" r="9"><title>3 taps each at once: 69% at 4,725 ms</title></circle>
+<circle class="hit" cx="160.9" cy="189.2" r="9"><title>3 taps each at once: 70% at 4,727 ms</title></circle>
+<circle class="hit" cx="162.4" cy="185.9" r="9"><title>3 taps each at once: 71% at 4,799 ms</title></circle>
+<circle class="hit" cx="166.0" cy="182.6" r="9"><title>3 taps each at once: 73% at 4,973 ms</title></circle>
+<circle class="hit" cx="168.2" cy="179.3" r="9"><title>3 taps each at once: 74% at 5,084 ms</title></circle>
+<circle class="hit" cx="169.6" cy="176.0" r="9"><title>3 taps each at once: 75% at 5,150 ms</title></circle>
+<circle class="hit" cx="169.8" cy="172.7" r="9"><title>3 taps each at once: 76% at 5,159 ms</title></circle>
+<circle class="hit" cx="170.8" cy="169.4" r="9"><title>3 taps each at once: 78% at 5,210 ms</title></circle>
+<circle class="hit" cx="170.9" cy="166.1" r="9"><title>3 taps each at once: 79% at 5,212 ms</title></circle>
+<circle class="hit" cx="175.2" cy="162.8" r="9"><title>3 taps each at once: 80% at 5,422 ms</title></circle>
+<circle class="hit" cx="175.2" cy="159.5" r="9"><title>3 taps each at once: 81% at 5,423 ms</title></circle>
+<circle class="hit" cx="176.0" cy="156.2" r="9"><title>3 taps each at once: 83% at 5,462 ms</title></circle>
+<circle class="hit" cx="176.0" cy="152.9" r="9"><title>3 taps each at once: 84% at 5,462 ms</title></circle>
+<circle class="hit" cx="177.9" cy="149.6" r="9"><title>3 taps each at once: 85% at 5,553 ms</title></circle>
+<circle class="hit" cx="179.2" cy="146.3" r="9"><title>3 taps each at once: 86% at 5,618 ms</title></circle>
+<circle class="hit" cx="179.7" cy="143.0" r="9"><title>3 taps each at once: 88% at 5,644 ms</title></circle>
+<circle class="hit" cx="181.2" cy="139.7" r="9"><title>3 taps each at once: 89% at 5,714 ms</title></circle>
+<circle class="hit" cx="181.2" cy="136.4" r="9"><title>3 taps each at once: 90% at 5,714 ms</title></circle>
+<circle class="hit" cx="187.1" cy="133.1" r="9"><title>3 taps each at once: 91% at 6,006 ms</title></circle>
+<circle class="hit" cx="188.2" cy="129.8" r="9"><title>3 taps each at once: 93% at 6,059 ms</title></circle>
+<circle class="hit" cx="189.2" cy="126.5" r="9"><title>3 taps each at once: 94% at 6,107 ms</title></circle>
+<circle class="hit" cx="189.4" cy="123.2" r="9"><title>3 taps each at once: 95% at 6,115 ms</title></circle>
+<circle class="hit" cx="189.6" cy="119.9" r="9"><title>3 taps each at once: 96% at 6,127 ms</title></circle>
+<circle class="hit" cx="190.0" cy="116.6" r="9"><title>3 taps each at once: 98% at 6,144 ms</title></circle>
+<circle class="hit" cx="193.4" cy="113.3" r="9"><title>3 taps each at once: 99% at 6,312 ms</title></circle>
+<circle class="hit" cx="200.1" cy="110.0" r="9"><title>3 taps each at once: 100% at 6,637 ms</title></circle>
+<circle class="hit" cx="200.1" cy="110.0" r="9"><title>3 taps each at once: 100% at 6,637 ms</title></circle>
+<text class="reft" x="109.00800000000001" y="122">target p95: 2,000 ms</text>
+</svg>

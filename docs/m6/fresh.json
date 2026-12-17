@@ -1,0 +1,221 @@
+{
+  "startedAt": "2026-12-16T23:37:27Z",
+  "mode": "quick",
+  "machine": {
+    "image": "node@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31",
+    "platform": "native",
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "arch": "aarch64",
+    "cpus": 10,
+    "memoryGiB": 7.7,
+    "node": "v22.24.0",
+    "pnpm": "11.1.2",
+    "user": "a normal user who can sudo"
+  },
+  "checkout": {
+    "files": 566
+  },
+  "durationMs": 402022,
+  "steps": [
+    {
+      "id": "pnpm",
+      "command": "sudo corepack enable && pnpm --version",
+      "exit": 0,
+      "ms": 4267,
+      "log": "01-pnpm.log",
+      "ok": true,
+      "tail": [
+        "11.1.2"
+      ]
+    },
+    {
+      "id": "install",
+      "command": "pnpm install",
+      "exit": 0,
+      "ms": 38877,
+      "log": "02-install.log",
+      "ok": true,
+      "tail": [
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/loadgen/node_modules/.bin/mock-vts. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/mock-vts/dist/cli.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/apps/overlay/node_modules/.bin/mock-vts. ENOENT: no such file or directory, open '/home/reader/crowdcue/apps/overlay/node_modules/@crowdcue/mock-vts/dist/cli.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/apps/overlay/node_modules/.bin/mock-obs. ENOENT: no such file or directory, open '/home/reader/crowdcue/apps/overlay/node_modules/@crowdcue/mock-obs/dist/cli.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/e2e/node_modules/.bin/crowdcue-agent. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/e2e/node_modules/@crowdcue/agent/dist/main.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/e2e/node_modules/.bin/mock-obs. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/e2e/node_modules/@crowdcue/mock-obs/dist/cli.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/e2e/node_modules/.bin/mock-vts. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/e2e/node_modules/@crowdcue/mock-vts/dist/cli.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/e2e/node_modules/.bin/crowdcue-relay. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/e2e/node_modules/@crowdcue/relay/dist/main.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/e2e/node_modules/.bin/crowdcue-watch-proxy. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/e2e/node_modules/@crowdcue/watch-proxy/dist/main.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/loadgen/node_modules/.bin/crowdcue-agent. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/loadgen/node_modules/@crowdcue/agent/dist/main.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/loadgen/node_modules/.bin/mock-vts. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/loadgen/node_modules/@crowdcue/mock-vts/dist/cli.js'",
+        "[WARN] Failed to create bin at /home/reader/crowdcue/tools/loadgen/node_modules/.bin/crowdcue-relay. ENOENT: no such file or directory, open '/home/reader/crowdcue/tools/loadgen/node_modules/@crowdcue/relay/dist/main.js'",
+        "Done in 38.8s using pnpm v11.1.2"
+      ]
+    },
+    {
+      "id": "build",
+      "command": "pnpm build",
+      "exit": 0,
+      "ms": 3930,
+      "log": "03-build.log",
+      "ok": true,
+      "tail": [
+        "apps/overlay build: overlay built to /home/reader/crowdcue/apps/overlay/dist",
+        "apps/overlay build: Done",
+        "apps/pay build:   evidence/  8 load runs, 7 drills, the fresh-checkout run",
+        "apps/pay build:   assets/chunk-OOJM4CTU.js  0.6 KB",
+        "apps/pay build:   assets/chunk-VTUVFTBY.js  97.0 KB",
+        "apps/pay build:   assets/dist-SA6DCBSX.js  16221 KB",
+        "apps/pay build:   assets/pay-5QST3K4L.css  18.9 KB",
+        "apps/pay build:   assets/pay-UPEUSH4S.js  169.4 KB",
+        "apps/pay build:   assets/status-PTGER5NB.js  19.7 KB",
+        "apps/pay build:   assets/status-PX7GYGEA.css  22.0 KB",
+        "apps/pay build: pay page built to /home/reader/crowdcue/apps/pay/dist",
+        "apps/pay build: Done"
+      ]
+    },
+    {
+      "id": "devnet-setup",
+      "command": "pnpm devnet:setup",
+      "exit": 0,
+      "ms": 50365,
+      "log": "04-devnet-setup.log",
+      "ok": true,
+      "tail": [
+        "$ ./infra/devnet/setup.sh",
+        "ckb 0.202.0 (d0a6c95 2025-06-11)",
+        "fnn Fiber v0.10.1 (d9b6bbd 2026-11-14)"
+      ]
+    },
+    {
+      "id": "devnet-init",
+      "command": "pnpm devnet:b:init",
+      "exit": 0,
+      "ms": 15060,
+      "log": "05-devnet-init.log",
+      "ok": true,
+      "tail": [
+        "$ CROWDCUE_DEVNET=.devnet-b CROWDCUE_PORT_SHIFT=100 ./infra/devnet/init.sh",
+        "genesis: 10 funded keys, spec /home/reader/crowdcue/.devnet-b/chain/specs/dev.toml",
+        "deploy: contracts in 0xf33c8d918ad8600bb95cb6c77e160904d5afd86ef30124187a0f942f68293705",
+        "deploy: test-USD minted to 8 holders in 0x59d566fbf0ec0db1f7050a4a141440188a94f061abc06617e0b9833e75cec812",
+        "deploy: wrote deployment.json, udt.json and node configs in /home/reader/crowdcue/.devnet-b for viewer, hub, streamer, watchtower",
+        "viewer: running (pid 2947)",
+        "hub: running (pid 2949)",
+        "streamer: running (pid 2951)",
+        "watchtower: running (pid 2953)",
+        "devnet ready: ckb http://127.0.0.1:8214, nodes in /home/reader/crowdcue/.devnet-b/nodes, deployment in /home/reader/crowdcue/.devnet-b/deployment.json"
+      ]
+    },
+    {
+      "id": "browsers",
+      "command": "pnpm --filter @crowdcue/e2e exec playwright install --with-deps chromium-headless-shell",
+      "exit": 0,
+      "ms": 221377,
+      "log": "06-browsers.log",
+      "ok": true,
+      "tail": [
+        "|                                                                                |   0% of 1.9 MiB",
+        "|■■■■■■■■                                                                        |  10% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■                                                                |  20% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.9 MiB",
+        "|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.9 MiB",
+        "FFmpeg (playwright ffmpeg v1013) downloaded to /home/reader/.cache/ms-playwright/ffmpeg-1013"
+      ]
+    },
+    {
+      "id": "demo",
+      "command": "pnpm e2e:demo",
+      "exit": 0,
+      "ms": 28771,
+      "log": "07-demo.log",
+      "ok": true,
+      "tail": [
+        "  ok   the overlay showed the alert",
+        "  ok   after `fail`, the tap ends not charged",
+        "  ok   the terminal printed it as not charged",
+        "  ok   the local treasury funded the wallet's channel",
+        "  ok   the viewer chose a spending limit",
+        "  ok   the free taps ran out",
+        "  ok   a paid tap fired",
+        "  ok   the wallet's channel paid for it",
+        "  ok   the terminal printed it as FIRED, with the price",
+        "  ok   `status` counts the taps the page saw",
+        "  ok   `quit` stopped the demo cleanly",
+        "PASS: 16/16 checks in 27.9 s. Wrote /work/out/demo.json"
+      ],
+      "verdicts": [
+        "PASS: 16/16 checks in 27.9 s. Wrote /work/out/demo.json"
+      ]
+    },
+    {
+      "id": "test",
+      "command": "pnpm test",
+      "exit": 0,
+      "ms": 30761,
+      "log": "08-test.log",
+      "ok": true,
+      "tail": [
+        "apps/pay test:       Tests  87 passed (87)",
+        "apps/pay test:    Start at  23:43:49",
+        "apps/pay test:    Duration  11.11s (transform 785ms, setup 0ms, collect 2.04s, tests 10.78s, environment 0ms, prepare 742ms)",
+        "apps/pay test: Done",
+        "tools/loadgen test$ vitest run",
+        "tools/loadgen test:  RUN  v3.2.7 /home/reader/crowdcue/tools/loadgen",
+        "tools/loadgen test:  ✓ test/stats.test.ts (9 tests) 3ms",
+        "tools/loadgen test:  Test Files  1 passed (1)",
+        "tools/loadgen test:       Tests  9 passed (9)",
+        "tools/loadgen test:    Start at  23:44:00",
+        "tools/loadgen test:    Duration  163ms (transform 32ms, setup 0ms, collect 31ms, tests 3ms, environment 0ms, prepare 28ms)",
+        "tools/loadgen test: Done"
+      ],
+      "tests": {
+        "packages": 15,
+        "passed": 850,
+        "failed": 0
+      }
+    },
+    {
+      "id": "typecheck",
+      "command": "pnpm typecheck",
+      "exit": 0,
+      "ms": 8471,
+      "log": "09-typecheck.log",
+      "ok": true,
+      "tail": [
+        "services/relay typecheck: Done",
+        "tools/spikes typecheck: Done",
+        "apps/overlay typecheck$ tsc -p tsconfig.test.json --noEmit",
+        "apps/pay typecheck$ tsc -p tsconfig.test.json --noEmit",
+        "apps/overlay typecheck: Done",
+        "apps/pay typecheck: Done",
+        "tools/e2e typecheck$ tsc --noEmit -p tsconfig.json",
+        "tools/e2e typecheck: Done",
+        "tools/drills typecheck$ tsc --noEmit -p tsconfig.json",
+        "tools/loadgen typecheck$ tsc --noEmit -p tsconfig.json",
+        "tools/drills typecheck: Done",
+        "tools/loadgen typecheck: Done"
+      ]
+    }
+  ],
+  "demo": {
+    "pass": true,
+    "checks": {
+      "passed": 16,
+      "total": 16
+    },
+    "timings": {
+      "startToLinksMs": 12719,
+      "firstTapToFiredMs": 244,
+      "pageToFirstFireMs": 2370,
+      "channelReadyMs": 9094,
+      "pageToFundedWalletMs": 12047,
+      "paidTapToFiredMs": 242
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,59 @@
+{
+  "drill": "watchtower-down",
+  "startedAt": "2026-12-17T00:10:05.354Z",
+  "chain": "devnet",
+  "catchUpMs": 3155,
+  "closeToReturnedMs": 23638,
+  "recovery": {
+    "owed": "29973748905",
+    "viewerGot": "29973748005",
+    "lostToFees": "1995",
+    "sweepTx": "0x519d5e8bfe07a808b984f4395eca7521b776236dfbd25d95f20171f5ea457c7e"
+  },
+  "pass": true,
+  "durationMs": 38722,
+  "checks": [
+    {
+      "name": "W is down",
+      "ok": true
+    },
+    {
+      "name": "three taps fired, with W down the whole time",
+      "ok": true,
+      "detail": "[\"fired\",\"fired\",\"fired\"]"
+    },
+    {
+      "name": "the page's protection is on: its socket to the proxy is up",
+      "ok": true
+    },
+    {
+      "name": "the proxy holds the channel's updates for W (27 waiting) and W has none of them",
+      "ok": true,
+      "detail": "{\"upstream\":\"down\",\"queued\":27,\"forwarded\":0,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":32}"
+    },
+    {
+      "name": "3155 ms after W started, it has every update (27 forwarded)",
+      "ok": true,
+      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":27,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":32}"
+    },
+    {
+      "name": "the wallet's profile, IndexedDB and all, is gone",
+      "ok": true
+    },
+    {
+      "name": "W settled the viewer's latest balance, from after all three taps, and it was back on their lock 23.638 s after the close",
+      "ok": true,
+      "detail": "{\"owed\":\"29973748905\",\"side\":\"29973750000\"}"
+    },
+    {
+      "name": "the viewer lost only transaction fees, under 0.0001 CKB",
+      "ok": true,
+      "detail": "{\"lost\":\"1995\"}"
+    },
+    {
+      "name": "W's own float is just as it was",
+      "ok": true,
+      "detail": "{\"before\":\"10000000000000\",\"after\":\"10000000000000\"}"
+    }
+  ]
+}

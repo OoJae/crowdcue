@@ -1,0 +1,290 @@
+{
+  "startedAt": "2026-12-17T05:22:09.849Z",
+  "chain": "devnet",
+  "decimals": 6,
+  "hubChannel": {
+    "id": "0x9610ca54528b698aa56385c9fbead63f7677416a9cceb1d3c7a98c477bb9e00d",
+    "local": "494350000"
+  },
+  "l1Before": {
+    "usd": "999991115000",
+    "ckb": "9589957962235"
+  },
+  "openMs": 12218,
+  "taps": {
+    "paid": [
+      {
+        "id": "wave",
+        "amount": "100000",
+        "fee": "5000"
+      },
+      {
+        "id": "hat",
+        "amount": "250000",
+        "fee": "12500"
+      },
+      {
+        "id": "cheer",
+        "amount": "50000",
+        "fee": "2500"
+      }
+    ],
+    "spent": "420000",
+    "streamerGot": "500000"
+  },
+  "withdrawMs": 2927,
+  "l1After": {
+    "usd": "999990695000",
+    "ckb": "9589957960537",
+    "usdPaid": "420000",
+    "ckbLostToFees": "1698"
+  },
+  "forceToReturnedMs": 19782,
+  "force": {
+    "balance": "4895000",
+    "usdReturned": "4895000",
+    "ckbReturned": "18199997670",
+    "msToReturned": 19782
+  },
+  "activity": {
+    "events": 11,
+    "byKind": {
+      "start": 1,
+      "live": 1,
+      "visit": 1,
+      "signin": 1,
+      "tap": 5,
+      "channel": 2
+    }
+  },
+  "checks": [
+    {
+      "name": "the hub has a ready token channel to the streamer, in test-USD, with room",
+      "ok": true,
+      "detail": "[{\"id\":\"0x9610ca54528b698aa56385c9fbead63f7677416a9cceb1d3c7a98c477bb9e00d\",\"local\":\"494350000\"}]"
+    },
+    {
+      "name": "the wallet holds test dollars and CKB on L1",
+      "ok": true,
+      "detail": "{\"usdBefore\":\"999991115000\",\"ckbBefore\":\"9589957962235\"}"
+    },
+    {
+      "name": "the cards show prices in dollars",
+      "ok": true,
+      "detail": "{\"waveText\":\"👋\\nWave\\nMake the avatar wave\\n$0.10\",\"hatText\":\"🎩\\nHat\\nPut a hat on\\n$0.25\"}"
+    },
+    {
+      "name": "a new wallet: no channel yet",
+      "ok": true,
+      "detail": "{\"stage\":\"setup\",\"problem\":null}"
+    },
+    {
+      "name": "the page reads the wallet's test dollars and CKB from the chain",
+      "ok": true,
+      "detail": "{\"page\":[\"999991115000\",\"9589957962235\"],\"chain\":[\"999991115000\",\"9589957962235\"]}"
+    },
+    {
+      "name": "the setup is the one for a streamer in dollars",
+      "ok": true
+    },
+    {
+      "name": "it says what the wallet holds, in dollars and CKB",
+      "ok": true,
+      "detail": "It holds $999,991.11 and 95,899.57 CKB."
+    },
+    {
+      "name": "it says the 181 CKB deposit comes back, and that test dollars have no value",
+      "ok": true,
+      "detail": "Set up your wallet\n\n1 free tap left: tap any effect up to $0.15 meanwhile. Crowdcue pays for them, and they're used up only when the effect fires.\n\nThis streamer's prices are in test dollars. Your money stays in your own wallet, in this browser: you bring some once, then every tap is instant.\n\nSend test dollars and some CKB to your wallet\nckt1qzda0cr08m…28fgewx9a5\nCOPY\n\nIt holds $999,991.11 and 95,899.57 CKB.\n\n2\nChoose how much to bring\n\n$20.00 to spend\n+ 181 CKB deposit, returned when you withdraw\n\nOpen my wallet\n\nTest build: these dollars are a token minted for testing, with no value."
+    },
+    {
+      "name": "the viewer has a free tap",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "the free tap fired, paid by the hub",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":true,\"amount\":\"100000\",\"fee\":\"0\"}"
+    },
+    {
+      "name": "the channel holds $20",
+      "ok": true,
+      "detail": "20000000"
+    },
+    {
+      "name": "the page shows the balance in dollars",
+      "ok": true,
+      "detail": "$20.00"
+    },
+    {
+      "name": "the spending limit is what the viewer brought",
+      "ok": true,
+      "detail": "{\"limit\":\"20000000\",\"spent\":\"0\"}"
+    },
+    {
+      "name": "on the hub, the viewer's channel is in test-USD",
+      "ok": true,
+      "detail": "{\"id\":\"0xbe223f59c5a65c630c9ad8063217461fd68f9d6df5fea83cf2e4b9d664c77f65\",\"udt\":{\"code_hash\":\"0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95\",\"hash_type\":\"data2\",\"args\":\"0x4c11911335ac64860a6478a8f73c31fce437175625fba22df2389b514c9d882d\"}}"
+    },
+    {
+      "name": "$20 left the wallet's address for the channel",
+      "ok": true,
+      "detail": "{\"left\":\"20000000\"}"
+    },
+    {
+      "name": "so did the channel's 181 CKB deposit, and a small fee",
+      "ok": true,
+      "detail": "{\"left\":\"18100000916\"}"
+    },
+    {
+      "name": "a paid wave fires, charged its price and the hub's 5% in dollars",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":false,\"amount\":\"100000\",\"fee\":\"5000\"}"
+    },
+    {
+      "name": "a paid hat fires, charged its price and the hub's 5% in dollars",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"hat\",\"sponsored\":false,\"amount\":\"250000\",\"fee\":\"12500\"}"
+    },
+    {
+      "name": "a paid cheer fires, charged its price and the hub's 5% in dollars",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"cheer\",\"sponsored\":false,\"amount\":\"50000\",\"fee\":\"2500\"}"
+    },
+    {
+      "name": "the balance went down by exactly what the taps cost",
+      "ok": true,
+      "detail": "{\"balance\":\"19580000\",\"expected\":\"19580000\"}"
+    },
+    {
+      "name": "the receipt shows the tap's cost in dollars, to the half cent",
+      "ok": true,
+      "detail": "−$0.0525"
+    },
+    {
+      "name": "the hat's receipt reads $0.2625 and the free tap reads free",
+      "ok": true,
+      "detail": "[\"−$0.0525\",\"−$0.2625\",\"−$0.105\",\"free\"]"
+    },
+    {
+      "name": "the balance line shows what's left in dollars",
+      "ok": true,
+      "detail": "$19.58"
+    },
+    {
+      "name": "the streamer's node received the prices, in the token, the free tap's too",
+      "ok": true,
+      "detail": "{\"got\":\"500000\",\"prices\":\"500000\"}"
+    },
+    {
+      "name": "the dollars left in the channel came back, to the unit",
+      "ok": true,
+      "detail": "{\"back\":\"19580000\",\"left\":\"19580000\"}"
+    },
+    {
+      "name": "in all, the wallet paid exactly the taps' cost in dollars",
+      "ok": true,
+      "detail": "{\"paid\":\"420000\",\"spent\":\"420000\"}"
+    },
+    {
+      "name": "the 181 CKB deposit came back: the wallet's CKB is down by only the two transaction fees",
+      "ok": true,
+      "detail": "{\"lost\":\"1698\"}"
+    },
+    {
+      "name": "the page shows the new balances",
+      "ok": true
+    },
+    {
+      "name": "device A opens a $5 channel of its own",
+      "ok": true,
+      "detail": "5000000"
+    },
+    {
+      "name": "a tap on device A fires",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":false,\"amount\":\"100000\",\"fee\":\"5000\"}"
+    },
+    {
+      "name": "it lists A's channel: in test-USD, its dollars, offline, and closable without A",
+      "ok": true,
+      "detail": "{\"channels\":[{\"channelId\":\"0xf1bf13e492334731d5002a3937a150d9302e48fa7be4c6d0433270766f21068c\",\"node\":\"026034106b070c366319765424f20d080b9281410a64ad35dfff7d831ca80975e5\",\"balance\":\"4895000\",\"state\":\"ready\",\"online\":false,\"udt\":{\"code_hash\":\"0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95\",\"hash_type\":\"data2\",\"args\":\"0x4c11911335ac64860a6478a8f73c31fce437175625fba22df2389b514c9d882d\"}}],\"force\":true,\"returning\":[],\"busy\":null,\"error\":null}"
+    },
+    {
+      "name": "the page shows it in dollars, and says the watchtower sends it after the waiting period",
+      "ok": true,
+      "detail": "$4.89 is in this wallet's channel on another device you used.\n\nThat device is offline: the hub closes its channel without it, and the watchtower sends your money to this wallet's address after the network's waiting period (under a minute on this local network).\n\nBring it here"
+    },
+    {
+      "name": "the hub closed it without device A, and the page waits for the dollars",
+      "ok": true,
+      "detail": "{\"channels\":[],\"force\":true,\"returning\":[{\"channelId\":\"0xf1bf13e492334731d5002a3937a150d9302e48fa7be4c6d0433270766f21068c\",\"how\":\"force\",\"amount\":\"4895000\",\"base\":\"999985695000\",\"in\":\"token\"}],\"busy\":null,\"error\":null}"
+    },
+    {
+      "name": "the row says the dollars are on their way back, with the deposit",
+      "ok": true,
+      "detail": "$4.89 is on its way back from your other device to this wallet's address, with the channel's CKB deposit.\n\nThat device was offline, so the hub closed the channel without it. The watchtower sends the money here once the network's waiting period is over: under a minute on this local network."
+    },
+    {
+      "name": "W settled A's dollars and the sweep returned every one of them",
+      "ok": true,
+      "detail": "{\"got\":\"4895000\",\"balance\":\"4895000\",\"sweep\":{\"settlementTx\":\"0xfd3d929f4c5b3ee1bedaeed9c491479a9dce9bb535abc4c7c8edf3a04d4ece77\",\"block\":111487,\"channelId\":\"0xf1bf13e492334731d5002a3937a150d9302e48fa7be4c6d0433270766f21068c\",\"payTo\":\"0x17a8b4806491cec8ccd2e22cec8ec100862ca3a5\",\"amount\":\"18199998272\",\"token\":{\"script\":{\"codeHash\":\"0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95\",\"hashType\":\"data2\",\"args\":\"0x4c11911335ac64860a6478a8f73c31fce437175625fba22df2389b514c9d882d\"},\"amount\":\"4895000\"},\"status\":\"returned\",\"sweepTx\":\"0x6aa8cd4124c300871b9aafa8e03b19447436458c7eea412ff0f2194905155b5e\",\"returnedAt\":1797485006429}}"
+    },
+    {
+      "name": "CKB came back with them in the token cell: the channel's deposit, less the fees",
+      "ok": true,
+      "detail": "{\"got\":\"18199997670\"}"
+    },
+    {
+      "name": "the page shows the new balance and no longer lists A's channel",
+      "ok": true
+    },
+    {
+      "name": "the relay kept an activity record of the run, every line readable",
+      "ok": true,
+      "detail": "{\"events\":11,\"skipped\":0}"
+    },
+    {
+      "name": "it has the stream going live, priced in USD with 6 decimals",
+      "ok": true,
+      "detail": "{\"t\":1797484930385,\"e\":\"live\",\"slug\":\"demo\",\"live\":true,\"symbol\":\"USD\",\"decimals\":6}"
+    },
+    {
+      "name": "it has the free tap as free and the four paid taps as paid, each once, all fired",
+      "ok": true,
+      "detail": "{\"free\":1,\"paidFired\":4,\"taps\":5}"
+    },
+    {
+      "name": "it has the hub's two channels in dollars, one from each device",
+      "ok": true,
+      "detail": "[{\"t\":1797484931850,\"e\":\"channel\",\"who\":\"v1qKQAdgLTRvalm6N\",\"asset\":\"udt\"},{\"t\":1797484977450,\"e\":\"channel\",\"who\":\"v1qKQAdgLTRvalm6N\",\"asset\":\"udt\"}]"
+    },
+    {
+      "name": "both devices of the wallet are one viewer in it, by a pseudonym made from the wallet",
+      "ok": true,
+      "detail": "[\"v1qKQAdgLTRvalm6N\"]"
+    },
+    {
+      "name": "neither device's node key nor the wallet's address is in it",
+      "ok": true
+    },
+    {
+      "name": "the pilot report counts the run: one viewer, five taps fired (one free), the paid ones' prices charged, and the builder's stream left out of the targets",
+      "ok": true,
+      "detail": "{\"slug\":\"demo\",\"builder\":true,\"symbol\":\"USD\",\"decimals\":6,\"sessions\":[{\"start\":1797484930385,\"end\":1797484985585,\"taps\":5}],\"opened\":1,\"tappers\":1,\"paidTappers\":1,\"tapsFired\":5,\"paidFired\":4,\"freeFired\":1,\"notCharged\":0,\"charged\":\"500000\",\"goals\":0,\"goalsHit\":0}"
+    },
+    {
+      "name": "the browser blocked nothing and no page threw",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no charged-without-fire and no fire-without-charge",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": true,
+  "durationMs": 78417
+}

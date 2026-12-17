@@ -1,0 +1,25 @@
+{
+  "name": "@crowdcue/mock-obs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A stand-in for OBS's obs-websocket 5 server (ws://localhost:4455): password sign-in, scenes, scene items, filters, media sources, and the events OBS sends when they change. For tests and for demos on a machine without OBS.",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "mock-obs": "./dist/cli.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "tsx src/cli.ts"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

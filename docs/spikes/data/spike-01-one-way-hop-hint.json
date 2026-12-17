@@ -1,0 +1,748 @@
+{
+  "summary": {
+    "spike": 1,
+    "asset": "CKB",
+    "date": "2026-12-13T18:55:49.658Z",
+    "network": "local devnet (ckb 0.202.0, fnn 0.10.1 release, block every 1 s)",
+    "channels": {
+      "vh": {
+        "id": "0x609b59dbf67054baf8b82f41f596546b82cf32b63f1695cbbad81a319e08f4eb",
+        "one_way": false,
+        "public": false
+      },
+      "hs": {
+        "id": "0x77eec6096539e8b66650fa6b256b9e4cd955467a35fcdc1de86c866b58f56828",
+        "one_way": true,
+        "public": false
+      }
+    },
+    "amountShannons": "100000000",
+    "dryRunFee": "5000000",
+    "expectedFee": "5000000",
+    "successes": "50/50",
+    "preimageAlwaysMatches": true,
+    "feesSeen": [
+      "5000000"
+    ],
+    "latencyMs": {
+      "payToReceived": {
+        "n": 50,
+        "p50": 23.453125,
+        "p95": 24.14916699999958,
+        "max": 26.927666000003228,
+        "min": 22.391833000001498
+      },
+      "settleToSuccess": {
+        "n": 50,
+        "p50": 22.14879099999962,
+        "p95": 23.053374999999505,
+        "max": 24.29424999999901,
+        "min": 21.28583399999843
+      },
+      "total": {
+        "n": 50,
+        "p50": 45.99812500000189,
+        "p95": 47.7511250000025,
+        "max": 59.14662500000122,
+        "min": 44.64116700000159
+      }
+    },
+    "heldExpiryHours": [
+      {
+        "vh": [
+          11.999993055555555
+        ],
+        "hs": [
+          7.999993055555556
+        ]
+      },
+      {
+        "vh": [
+          11.999993611111112
+        ],
+        "hs": [
+          7.999993611111111
+        ]
+      },
+      {
+        "vh": [
+          11.999993611111112
+        ],
+        "hs": [
+          7.999993611111111
+        ]
+      }
+    ],
+    "failures": []
+  },
+  "results": [
+    {
+      "i": 0,
+      "hash": "0xdfec7dfc5f146b281577837ea0365db727e66b8f129218b7614ce320da5949e3",
+      "expiryHoursVH": [
+        11.999993055555555
+      ],
+      "expiryHoursHS": [
+        7.999993055555556
+      ],
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 7.924708999998984,
+        "payToReceived": 26.927666000003228,
+        "settleToSuccess": 24.29424999999901,
+        "total": 59.14662500000122
+      }
+    },
+    {
+      "i": 1,
+      "hash": "0x34a4401ca7d174fe78c4709e571cfd388ad6b16d13fd0efdeba5df0f9e503e08",
+      "expiryHoursVH": [
+        11.999993611111112
+      ],
+      "expiryHoursHS": [
+        7.999993611111111
+      ],
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.6588750000009895,
+        "payToReceived": 23.985124999999243,
+        "settleToSuccess": 22.504666000000725,
+        "total": 47.14866600000096
+      }
+    },
+    {
+      "i": 2,
+      "hash": "0x9dff430d3e38e57ecea7803774145d06d9ac15026a2d6527e60a4c5a3956b08c",
+      "expiryHoursVH": [
+        11.999993611111112
+      ],
+      "expiryHoursHS": [
+        7.999993611111111
+      ],
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.7324999999982538,
+        "payToReceived": 23.931666000000405,
+        "settleToSuccess": 23.053374999999505,
+        "total": 47.717540999998164
+      }
+    },
+    {
+      "i": 3,
+      "hash": "0x24b544f621db582dd9c067c77b4c3ed12badbde7136f63ab6248234de580a7f2",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.7273330000025453,
+        "payToReceived": 23.89483299999847,
+        "settleToSuccess": 22.91675000000032,
+        "total": 47.538916000001336
+      }
+    },
+    {
+      "i": 4,
+      "hash": "0x4fa3cafefd0fe55f5319e870724d0f4b77f65e7e11be1c43cf006c47184762c9",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.603000000002794,
+        "payToReceived": 24.79099999999744,
+        "settleToSuccess": 22.35712500000227,
+        "total": 47.7511250000025
+      }
+    },
+    {
+      "i": 5,
+      "hash": "0x7a98398d8c745cc9ec995142115b66716e687e38d6bf41964a3776285784016d",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.49920899999779067,
+        "payToReceived": 23.064041000001453,
+        "settleToSuccess": 22.2489170000008,
+        "total": 45.812167000000045
+      }
+    },
+    {
+      "i": 6,
+      "hash": "0x8f5962981065c39cbecd2683970fe62446407611e8502f32c8aaed78b231d4a9",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.414042000000336,
+        "payToReceived": 23.41412500000297,
+        "settleToSuccess": 23.07291599999735,
+        "total": 46.901083000000654
+      }
+    },
+    {
+      "i": 7,
+      "hash": "0xefcd88db4aa3b2cfe3b7a195ae82fe5082c83ee78dbdaba88ae3e5bacf11e014",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4722920000021986,
+        "payToReceived": 23.17833299999984,
+        "settleToSuccess": 22.106416999999055,
+        "total": 45.75704200000109
+      }
+    },
+    {
+      "i": 8,
+      "hash": "0x9e3df6c19850a32dce569cb17d3fca28e2dfff75a5e37bba3c0e04bbc3c7ffef",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.3848330000000715,
+        "payToReceived": 23.348500000000058,
+        "settleToSuccess": 22.173750000001746,
+        "total": 45.907083000001876
+      }
+    },
+    {
+      "i": 9,
+      "hash": "0x6d9bacc8cee5f866902cde28a2c664ed098f74e916037ffc1019d4fe3248ba23",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.3564170000026934,
+        "payToReceived": 23.453125,
+        "settleToSuccess": 22.1976250000007,
+        "total": 46.00716700000339
+      }
+    },
+    {
+      "i": 10,
+      "hash": "0xa89e3ee8fab40104338066df1249be04562f10073526ff619c5fb0a98168caa5",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.3990419999972801,
+        "payToReceived": 23.94233300000269,
+        "settleToSuccess": 22.025832999999693,
+        "total": 46.367207999999664
+      }
+    },
+    {
+      "i": 11,
+      "hash": "0x71bf8fcf6d3e947bd2f3cd1d11e2466faec3548197843d015b0299053ab28219",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4141249999993306,
+        "payToReceived": 23.367583999999624,
+        "settleToSuccess": 22.23620800000208,
+        "total": 46.017917000001034
+      }
+    },
+    {
+      "i": 12,
+      "hash": "0x63f0d709c7efec75674ddff87a288c8034dbcf020b141041ba1d3aed82c2862f",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4546669999981532,
+        "payToReceived": 23.417625000001863,
+        "settleToSuccess": 22.11333299999751,
+        "total": 45.985624999997526
+      }
+    },
+    {
+      "i": 13,
+      "hash": "0x2816b87f3a1a4ee58d5670aeb458a331903215079e50b5439152e503f4616f8e",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4061250000013388,
+        "payToReceived": 23.461124999997992,
+        "settleToSuccess": 22.322041000003082,
+        "total": 46.18929100000241
+      }
+    },
+    {
+      "i": 14,
+      "hash": "0x30b55e3866a71f24e829dab8678f4d18860ac96b500c450f1bf9b13214db36b4",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4579169999997248,
+        "payToReceived": 23.4587500000016,
+        "settleToSuccess": 21.35766700000022,
+        "total": 45.274334000001545
+      }
+    },
+    {
+      "i": 15,
+      "hash": "0xd2468cd8496276f8d0ad123fd009d827795aee474ea9353774c9a2bf1e9d7a45",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 3.756874999999127,
+        "payToReceived": 23.435291000001598,
+        "settleToSuccess": 22.232334000000264,
+        "total": 49.42450000000099
+      }
+    },
+    {
+      "i": 16,
+      "hash": "0x9f579bd810700200a851c39ae65dcea7396b8f6320c69ed85cecd8d515abe595",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.3924589999987802,
+        "payToReceived": 23.53608300000269,
+        "settleToSuccess": 22.1628329999985,
+        "total": 46.09137499999997
+      }
+    },
+    {
+      "i": 17,
+      "hash": "0xf228b92da9e47d57c3df43e89f4ddaf4eb3b4b559d74f118c55985ce744f6137",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.38129099999787286,
+        "payToReceived": 23.235000000000582,
+        "settleToSuccess": 22.14545899999939,
+        "total": 45.761749999997846
+      }
+    },
+    {
+      "i": 18,
+      "hash": "0x581ca5d9edf9f39cb334a82d9cddb1b36ccb58c8fdd1acdf894c4eb48a4a1774",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.45070900000064285,
+        "payToReceived": 23.145708000000013,
+        "settleToSuccess": 21.970541999999114,
+        "total": 45.56695899999977
+      }
+    },
+    {
+      "i": 19,
+      "hash": "0xb209b779bb79c5ccd6ef0bf60a9673362570c6e0937ad475389a713ba59696f8",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.3712919999998121,
+        "payToReceived": 23.267125000002125,
+        "settleToSuccess": 21.583957999999257,
+        "total": 45.22237500000119
+      }
+    },
+    {
+      "i": 20,
+      "hash": "0x73d6615d565739dfb972b13fb1a4d127ff876381954ea39139dc88d79d297378",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4779580000031274,
+        "payToReceived": 23.494416999998066,
+        "settleToSuccess": 21.97845800000141,
+        "total": 45.9508330000026
+      }
+    },
+    {
+      "i": 21,
+      "hash": "0x3dbb55a21c8d208128bbe1f55ff34a719a09304825e81155c09d86590e086151",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.370082999997976,
+        "payToReceived": 23.21754200000214,
+        "settleToSuccess": 22.15812499999811,
+        "total": 45.745749999998225
+      }
+    },
+    {
+      "i": 22,
+      "hash": "0xa2c96984068bf8c617926e0fb968716647b6c1991ea47868e245270b35d62f24",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.39266700000007404,
+        "payToReceived": 23.627042000000074,
+        "settleToSuccess": 22.26470799999879,
+        "total": 46.28441699999894
+      }
+    },
+    {
+      "i": 23,
+      "hash": "0x390dee7cf7b1af6385c81149c8d35db451e3c31de417141d2b969ef66a4686a2",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4715839999989839,
+        "payToReceived": 23.56787500000064,
+        "settleToSuccess": 22.180499999998574,
+        "total": 46.2199589999982
+      }
+    },
+    {
+      "i": 24,
+      "hash": "0x777817003f7105c9bae4542c9d0f872889d8d079fa1b5e968fc45abd4d642c51",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.46983300000283634,
+        "payToReceived": 23.47820800000045,
+        "settleToSuccess": 21.28583399999843,
+        "total": 45.23387500000172
+      }
+    },
+    {
+      "i": 25,
+      "hash": "0x3a8a3f8fe06fded68b77b91b6d4d6373a50f0b49cf6c0ac2c281ee444026ee16",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.6071669999982987,
+        "payToReceived": 23.589082999998936,
+        "settleToSuccess": 22.211459000001923,
+        "total": 46.40770899999916
+      }
+    },
+    {
+      "i": 26,
+      "hash": "0x519a0af567f0a5b426f93627ed0aebfbed4f81dd2e428b29b9f0dd10f603a1ed",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.44320800000059535,
+        "payToReceived": 24.041124999999738,
+        "settleToSuccess": 22.014374999998836,
+        "total": 46.49870799999917
+      }
+    },
+    {
+      "i": 27,
+      "hash": "0x9db7f331e44b45530a677208845210351dcb235564057f80c5db795156b6a58b",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4349579999980051,
+        "payToReceived": 23.372917000000598,
+        "settleToSuccess": 22.24945800000205,
+        "total": 46.057333000000654
+      }
+    },
+    {
+      "i": 28,
+      "hash": "0x62afda507273ec5bc3d4d39aa889c2a69d1f6ffdb056437d22930d0085fe97a1",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.47020899999915855,
+        "payToReceived": 23.51774999999907,
+        "settleToSuccess": 22.14879099999962,
+        "total": 46.136749999997846
+      }
+    },
+    {
+      "i": 29,
+      "hash": "0xfae1c0ad326906c62931fe6109ae3e63c4b280c99b11ca541a102a2694ebbfbf",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4112089999980526,
+        "payToReceived": 23.669000000001688,
+        "settleToSuccess": 21.651832999999897,
+        "total": 45.73204199999964
+      }
+    },
+    {
+      "i": 30,
+      "hash": "0xc787db0d5fe4833d60a61042fe47eec8d0898633316db07791e7625d9dfccc52",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.5243749999972351,
+        "payToReceived": 23.569375000002765,
+        "settleToSuccess": 22.255583999998635,
+        "total": 46.349333999998635
+      }
+    },
+    {
+      "i": 31,
+      "hash": "0x1f560a31c5d477ef1105787ad4b34b05e6b2fe598f17ff990dadd0f1199576c2",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.41062500000043656,
+        "payToReceived": 23.799874999996973,
+        "settleToSuccess": 22.227375000002212,
+        "total": 46.43787499999962
+      }
+    },
+    {
+      "i": 32,
+      "hash": "0xb4a8c422d89d0e19f9831df5801b2e3159bde3c12fcbc017e1640cde552bf2b1",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4788750000006985,
+        "payToReceived": 23.506666999997833,
+        "settleToSuccess": 21.68933300000208,
+        "total": 45.67487500000061
+      }
+    },
+    {
+      "i": 33,
+      "hash": "0x5a154aa05b103dd6b097d5b8993e9c85e98f7e6ce79642dc0f92b606f3b2a51c",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4306670000005397,
+        "payToReceived": 23.319916000000376,
+        "settleToSuccess": 21.975083999997878,
+        "total": 45.72566699999879
+      }
+    },
+    {
+      "i": 34,
+      "hash": "0x6d8222c136b0338b7f37642e72a5b66c6101ecdd71adcbb0a1133a7428f4ff7a",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.3508330000004207,
+        "payToReceived": 23.412584000001516,
+        "settleToSuccess": 22.234707999999955,
+        "total": 45.99812500000189
+      }
+    },
+    {
+      "i": 35,
+      "hash": "0x50972fe82a12bb28806d076e63e350e672eaeb3c2f49e99d0c53ed50cc1cb3f0",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.42512499999793363,
+        "payToReceived": 23.38679200000115,
+        "settleToSuccess": 21.57629199999792,
+        "total": 45.388208999997005
+      }
+    },
+    {
+      "i": 36,
+      "hash": "0x7843c07d3bdbdd9a2c08c3e75a12a389060eb9a61d3d5164d446b498f4993ddf",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.38895899999988615,
+        "payToReceived": 23.251541000001453,
+        "settleToSuccess": 21.993083999997907,
+        "total": 45.633583999999246
+      }
+    },
+    {
+      "i": 37,
+      "hash": "0x0af1eecfb8599e4c56cbfd6d6d5b553db30072705844b92431c8524beb64faec",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.35591700000077253,
+        "payToReceived": 22.391833000001498,
+        "settleToSuccess": 21.893416999999317,
+        "total": 44.64116700000159
+      }
+    },
+    {
+      "i": 38,
+      "hash": "0xd9b9b9143994fcbed7856731002dea5529396d5091c814bfc7c2a481a528c977",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.36045799999919836,
+        "payToReceived": 23.1873749999977,
+        "settleToSuccess": 21.409042000002955,
+        "total": 44.956874999999854
+      }
+    },
+    {
+      "i": 39,
+      "hash": "0xa428d5987617a1df47696f3a840744fc5bdceeaa8b48f167a3041175234fe81b",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.38175000000046566,
+        "payToReceived": 23.25879200000054,
+        "settleToSuccess": 21.911333000000013,
+        "total": 45.55187500000102
+      }
+    },
+    {
+      "i": 40,
+      "hash": "0x9fe8742f03a15a76fc74a7a7dfe6d3efa6b1c3577fa82f9fe9ad3c6033c3c339",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.38237499999740976,
+        "payToReceived": 22.875833000001876,
+        "settleToSuccess": 22.050333999999566,
+        "total": 45.30854199999885
+      }
+    },
+    {
+      "i": 41,
+      "hash": "0x2e709bf7baf1f06e2c8d3a629a2f97e6707512290cb5b5e15f3dd3c2c570e8d1",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4391250000007858,
+        "payToReceived": 24.14916699999958,
+        "settleToSuccess": 22.299416000001656,
+        "total": 46.88770800000202
+      }
+    },
+    {
+      "i": 42,
+      "hash": "0x5686d2e50c53f136b203f20858a4b097b919906df898431deec90523ee96c9fb",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.44562500000029104,
+        "payToReceived": 23.459333999999217,
+        "settleToSuccess": 22.386207999999897,
+        "total": 46.291166999999405
+      }
+    },
+    {
+      "i": 43,
+      "hash": "0xe2d842f8ec40b7526bcde70be4eed749158d778eabc16b0461499fbba4e3bd00",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.43475000000034925,
+        "payToReceived": 22.414833999999246,
+        "settleToSuccess": 22.107625000000553,
+        "total": 44.95720900000015
+      }
+    },
+    {
+      "i": 44,
+      "hash": "0x7bdc3cfa2b4df9329ee476bcce9e8302aac62f8eb22a0432e3e5e70e141935e7",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.38233300000138115,
+        "payToReceived": 23.44604199999958,
+        "settleToSuccess": 21.449499999998807,
+        "total": 45.27787499999977
+      }
+    },
+    {
+      "i": 45,
+      "hash": "0xba3a59818efee336a80a2ae82170a187663d922c8b7a89a66ca0d250ffcb3252",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.37850000000253203,
+        "payToReceived": 23.37358299999687,
+        "settleToSuccess": 22.053625000000466,
+        "total": 45.80570799999987
+      }
+    },
+    {
+      "i": 46,
+      "hash": "0x32c4f43ce197ffdef0ce9e0def99f142492b25c0ac8afa54dc6ac029b933cc71",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.43129100000078324,
+        "payToReceived": 23.703042000001005,
+        "settleToSuccess": 22.06208300000071,
+        "total": 46.1964160000025
+      }
+    },
+    {
+      "i": 47,
+      "hash": "0xa8a587433b7b71a554cebd15973346098beb4ac37cefc27ba45659eb326209a1",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.40049999999973807,
+        "payToReceived": 23.248665999999503,
+        "settleToSuccess": 22.205916999999317,
+        "total": 45.85508299999856
+      }
+    },
+    {
+      "i": 48,
+      "hash": "0x5c08caac93bdb8f9653871bb5a26445c3a2d98009ed2d0ec4f45ac00fcf267dd",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.4179580000018177,
+        "payToReceived": 23.207374999998137,
+        "settleToSuccess": 22.110209000002214,
+        "total": 45.73554200000217
+      }
+    },
+    {
+      "i": 49,
+      "hash": "0x104ab2327428306b01ecd5e5a3e5988b1646d8b63cdb62b6b2e8a2e0ef55ec78",
+      "status": "Success",
+      "fee": "5000000",
+      "preimageMatches": true,
+      "ms": {
+        "invoice": 0.366915999999037,
+        "payToReceived": 23.87537499999962,
+        "settleToSuccess": 21.978666999999405,
+        "total": 46.22095799999806
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "spike": "11c",
+  "tlcExpiryLimitHours": 12,
+  "started": "2026-12-15T08:08:57.241Z",
+  "ended": "2026-12-15T13:40:05.985Z",
+  "route": "hint",
+  "heldExpiryHours": {
+    "vh": 11.9999275,
+    "hs": 7.9999275
+  },
+  "channels": {
+    "vh": "0xd8b85706b2b3fb5537d8c4dae065be40f119a07e03f2cdc669b637d8e744202e",
+    "hs": "0xa262d742f6added7b6b2b1d40495cd8b2029416f0af8e4dbf2e20a766583ceea"
+  },
+  "changes": [
+    {
+      "at": "2026-12-15T08:08:57.249Z",
+      "hoursHeld": 0,
+      "hoursToHsExpiry": 8,
+      "invoice": "Received",
+      "payment": "Inflight",
+      "paymentError": null,
+      "vhTlc": {
+        "Outbound": "Committed"
+      },
+      "hsTlc": {
+        "Inbound": "Committed"
+      },
+      "vhChannel": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannel": {
+        "state_name": "ChannelReady"
+      }
+    },
+    {
+      "at": "2026-12-15T13:29:05.832Z",
+      "hoursHeld": 5.336,
+      "hoursToHsExpiry": 2.664,
+      "invoice": "Received",
+      "payment": "Failed",
+      "paymentError": "ExpiryTooSoon",
+      "vhTlc": null,
+      "hsTlc": null,
+      "vhChannel": {
+        "state_name": "ChannelReady"
+      },
+      "hsChannel": {
+        "state_name": "ChannelReady"
+      }
+    }
+  ]
+}

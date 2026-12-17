@@ -1,0 +1,51 @@
+{
+  "drill": "hide-tab-control",
+  "startedAt": "2026-12-15T10:30:10.643Z",
+  "chain": "devnet",
+  "channel": "0xbcd5368075d2c40f780661c97da99f64f5e0bc6f882e961dcba44cda738ce4bc",
+  "C": {
+    "frozenThreads": 3,
+    "settledMs": 108,
+    "waitedMs": 40236,
+    "states": [
+      "ChannelReady",
+      "ShuttingDown",
+      "Closed"
+    ],
+    "closingAfterSettleMs": 30102,
+    "connected": true,
+    "after": "Closed",
+    "hubTlcs": 1
+  },
+  "pass": true,
+  "durationMs": 65919,
+  "checks": [
+    {
+      "name": "the page is ready, visible and with the hub",
+      "ok": true
+    },
+    {
+      "name": "C: the pledge is held",
+      "ok": true,
+      "detail": "{\"hash\":\"0xa072da957bb835817a6e64ed3d63aba58332ba014adb44f640c49bb0a73dff25\"}"
+    },
+    {
+      "name": "C: before the freeze the page is visible and its node is the hub's peer",
+      "ok": true
+    },
+    {
+      "name": "C: frozen, the node is still the hub's peer",
+      "ok": true
+    },
+    {
+      "name": "C: the page stayed frozen until after the deadline",
+      "ok": true,
+      "detail": "{\"leftMs\":14762}"
+    },
+    {
+      "name": "C (control): the hub force-closed the frozen viewer's channel 30.1 s after it settled the pledge to it (fnn #1791)",
+      "ok": true,
+      "detail": "{\"settledMs\":108,\"waitedMs\":40236,\"states\":[\"ChannelReady\",\"ShuttingDown\",\"Closed\"],\"closingAfterSettleMs\":30102,\"connected\":true,\"after\":\"Closed\",\"hubTlcs\":1}"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "startedAt": "2026-12-17T05:09:58.932Z",
+  "chain": "testnet",
+  "qrUrl": "http://localhost:8898/s/demo",
+  "effectsVisibleMs": 180,
+  "tapToFirstFireMs": 344,
+  "qrToFirstFireMs": 802,
+  "fundedOpenMs": 119014,
+  "qrToFundedWalletMs": 122117,
+  "limit": "2000000000",
+  "returningUnlockMs": 1437,
+  "storagePersisted": false,
+  "withdrawOnChainMs": 46174,
+  "viewer1": {
+    "funded": "30000000000",
+    "returned": "29963249462"
+  },
+  "checks": [
+    {
+      "name": "on air, the setup text is hidden and the QR code shows",
+      "ok": true
+    },
+    {
+      "name": "the code on screen reads back as the streamer's pay page",
+      "ok": true,
+      "detail": "{\"read\":\"http://localhost:8898/s/demo\",\"expected\":\"http://localhost:8898/s/demo\"}"
+    },
+    {
+      "name": "the link under it is short and readable",
+      "ok": true,
+      "detail": "localhost:8898/s/demo"
+    },
+    {
+      "name": "a banner names the app and links out to Chrome",
+      "ok": true,
+      "detail": "{\"href\":\"intent://localhost:8898/s/demo#Intent;scheme=http;package=com.android.chrome;end\",\"text\":\"Open this page in your browser. Instagram's built-in browser can't keep a wallet.\\nOpen in Chrome\"}"
+    },
+    {
+      "name": "a fresh profile has no wallet: it waits for the viewer, with passkeys and PRF available",
+      "ok": true,
+      "detail": "{\"source\":null,\"known\":false,\"prf\":true,\"device\":true,\"error\":null}"
+    },
+    {
+      "name": "the page says how many taps are free, before anything is set up",
+      "ok": true,
+      "detail": "Your first 3 taps are free, for effects up to 0.15 CKB."
+    },
+    {
+      "name": "the cards invite a tap, and mark the ones the first taps cover as free",
+      "ok": true,
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKBFREE\nTap to start"
+    },
+    {
+      "name": "an effect the free taps don't cover says it is paid, after the setup",
+      "ok": true,
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\nPaid, after setup"
+    },
+    {
+      "name": "the first tap fired, free",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":true,\"why\":null}"
+    },
+    {
+      "name": "the passkey made the wallet: its keys came from the passkey",
+      "ok": true,
+      "detail": "{\"source\":\"passkey\",\"known\":true,\"prf\":true,\"device\":true,\"error\":null}"
+    },
+    {
+      "name": "the tap didn't wait for the wallet's channel",
+      "ok": true,
+      "detail": "{\"stage\":\"starting\",\"balance\":null}"
+    },
+    {
+      "name": "VTube Studio ran the Wave hotkey",
+      "ok": true
+    },
+    {
+      "name": "the overlay shows the alert",
+      "ok": true
+    },
+    {
+      "name": "the streamer's node received the price, from the hub",
+      "ok": true
+    },
+    {
+      "name": "the page says the wallet is being set up, with how long it takes",
+      "ok": true,
+      "detail": "{\"step\":\"connecting\",\"funded\":true,\"expectedMs\":100000,\"error\":null}"
+    },
+    {
+      "name": "a tap during the setup fires free too",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"cheer\",\"sponsored\":true,\"why\":null}"
+    },
+    {
+      "name": "the channel holds the treasury's 300 CKB less the 100 CKB deposit",
+      "ok": true,
+      "detail": "{\"balance\":\"20000000000\"}"
+    },
+    {
+      "name": "the viewer brought no CKB of their own",
+      "ok": true,
+      "detail": "{\"address\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqge4v5r96ud3yj8kvrnjsn4rjqgus4mlagedv5dj\",\"l1\":\"0\"}"
+    },
+    {
+      "name": "the hub has a private channel with this wallet",
+      "ok": true
+    },
+    {
+      "name": "the relay counts the viewer's one funded channel as used",
+      "ok": true,
+      "detail": "{\"state\":\"used\",\"amount\":\"30000000000\",\"expectedMs\":100000}"
+    },
+    {
+      "name": "the treasury counts one channel funded",
+      "ok": true,
+      "detail": "{\"lock\":{\"code_hash\":\"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8\",\"hash_type\":\"type\",\"args\":\"0xc7c9e6ccbe47025bca5f00be4c74caadb3ce82c5\"},\"balance\":\"97399996179\",\"slots\":{\"free\":2},\"slotsFunded\":1,\"fundingAmount\":\"30000000000\",\"streamerGrant\":\"0\",\"expectedMs\":100000,\"problem\":null,\"hubFloat\":null,\"granted\":1,\"signed\":1,\"funded\":1,\"refused\":0,\"expired\":0,\"cancelled\":0,\"refills\":1,\"streamerGrants\":0,\"hubFloatCells\":0}"
+    },
+    {
+      "name": "paid taps wait for a limit",
+      "ok": true,
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\nSet your limit first"
+    },
+    {
+      "name": "a free tap is left, and still works without a limit",
+      "ok": true,
+      "detail": "{\"free\":1}"
+    },
+    {
+      "name": "the limit is the amount chosen",
+      "ok": true,
+      "detail": "{\"chose\":\"2000000000\",\"budget\":{\"limit\":\"2000000000\",\"spent\":\"0\"}}"
+    },
+    {
+      "name": "the hat isn't free (it costs more than free taps cover) and fired, paid",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"hat\",\"sponsored\":false,\"why\":null}"
+    },
+    {
+      "name": "the last free tap goes to an effect it covers",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"blush\",\"sponsored\":true,\"why\":null}"
+    },
+    {
+      "name": "with no free taps left, the wave is paid",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":false,\"why\":null}"
+    },
+    {
+      "name": "the channel paid for exactly the two paid taps, plus 5% each",
+      "ok": true,
+      "detail": "{\"before\":\"20000000000\",\"after\":\"19963250000\",\"owed\":\"36750000\"}"
+    },
+    {
+      "name": "the limit counts what they cost",
+      "ok": true,
+      "detail": "{\"limit\":\"2000000000\",\"spent\":\"36750000\"}"
+    },
+    {
+      "name": "the meter shows spent and left",
+      "ok": true,
+      "detail": "Spent 0.3675\nHeld 0\nLeft 19.6325 of 20"
+    },
+    {
+      "name": "after a reload no key is in the page until the passkey is used",
+      "ok": true,
+      "detail": "{\"source\":null,\"known\":true,\"prf\":true,\"device\":true,\"error\":null}"
+    },
+    {
+      "name": "the same wallet came back: same node, same channel balance",
+      "ok": true,
+      "detail": "{\"node\":[\"034f7617755ea5f1756821e9a9e64ad8be3827799b0a4a21a3beb193653b6ce5c9\",\"034f7617755ea5f1756821e9a9e64ad8be3827799b0a4a21a3beb193653b6ce5c9\"],\"balance\":[\"19963250000\",\"19963250000\"]}"
+    },
+    {
+      "name": "the limit and what it has spent are remembered",
+      "ok": true,
+      "detail": "{\"before\":{\"limit\":\"2000000000\",\"spent\":\"36750000\"},\"after\":{\"limit\":\"2000000000\",\"spent\":\"36750000\"}}"
+    },
+    {
+      "name": "the balance and the deposit came back to the passkey's address",
+      "ok": true,
+      "detail": "{\"back\":\"29963249462\",\"expectedAbout\":\"29963250000\"}"
+    },
+    {
+      "name": "the page says why the passkey can't be used, and stays on sign-in",
+      "ok": true,
+      "detail": "{\"source\":null,\"known\":false,\"prf\":true,\"device\":true,\"error\":\"This passkey can't hold a wallet (it has no PRF support). Try another browser or device, or a password manager that supports it.\"}"
+    },
+    {
+      "name": "it offers a wallet kept in this browser instead, as the main button now",
+      "ok": true
+    },
+    {
+      "name": "the browser wallet is a new viewer, with free taps",
+      "ok": true,
+      "detail": "{\"lockArgs\":\"0x823ca7743c87a361873a3ba29b8dc0fe8c5a6acd\",\"sponsored\":{\"left\":3,\"perViewer\":3,\"maxPrice\":\"15000000\"},\"funding\":{\"state\":\"available\",\"amount\":\"30000000000\",\"expectedMs\":100000},\"watchtower\":null}"
+    },
+    {
+      "name": "its first tap fires free",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":true,\"why\":null}"
+    },
+    {
+      "name": "the run completed",
+      "ok": false,
+      "detail": "Error: timed out waiting for the pay page to reach \"ready\"; it is \"setup\" with {\"step\":\"opening\",\"funded\":true,\"expectedMs\":100000,\"error\":\"The hub couldn't start your channel just now. Nothing was spent. Try again in a moment.\"}\n    at <anonymous> (tools/e2e/src/onboarding.ts:153:9)\n    at async <anonymous> (tools/e2e/src/onboarding.ts:370:5)"
+    }
+  ],
+  "pass": false,
+  "durationMs": 1075162
+}

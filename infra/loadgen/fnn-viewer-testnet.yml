@@ -1,0 +1,66 @@
+# fnn 0.10.1 config for the WAN load run's viewer nodes on CKB testnet: native nodes standing in for
+# viewers' browser wallets, many to one worker. The worker (tools/loadgen/src/worker.ts) gives each
+# its own ports and fills in __CKB_RPC_URL__. Like a browser wallet, a node announces nothing, has no
+# bootnodes and only dials out: to the hub's TCP address, which the relay hands out.
+fiber:
+  # The worker gives each node its own loopback port.
+  listening_addr: "/ip4/127.0.0.1/tcp/8228"
+  store_sync_writes: true
+  bootnode_addrs: []
+  announce_listening_addr: false
+  announced_addrs: []
+  auto_announce_node: false
+  # A viewer accepts no channel: it opens its own to the hub.
+  auto_accept_channel_ckb_funding_amount: 0
+  chain: testnet
+  # https://github.com/nervosnetwork/fiber-scripts/blob/main/deployment/testnet/migrations/2025-02-28-111246.json
+  scripts:
+    - name: FundingLock
+      script:
+        code_hash: "0x6c67887fe201ee0c7853f1682c0b77c0e6214044c156c7558269390a8afa6d7c"
+        hash_type: type
+        args: "0x"
+      cell_deps:
+        - type_id:
+            code_hash: "0x00000000000000000000000000000000000000000000000000545950455f4944"
+            hash_type: type
+            args: "0x3cb7c0304fe53f75bb5727e2484d0beae4bd99d979813c6fc97c3cca569f10f6"
+        - cell_dep:
+            out_point:
+              tx_hash: "0x12c569a258dd9c5bd99f632bb8314b1263b90921ba31496467580d6b79dd14a7" # ckb_auth
+              index: "0x0"
+            dep_type: code
+    - name: CommitmentLock
+      script:
+        code_hash: "0x740dee83f87c6f309824d8fd3fbdd3c8380ee6fc9acc90b1a748438afcdf81d8"
+        hash_type: type
+        args: "0x"
+      cell_deps:
+        - type_id:
+            code_hash: "0x00000000000000000000000000000000000000000000000000545950455f4944"
+            hash_type: type
+            args: "0xf7e458887495cf70dd30d1543cad47dc1dfe9d874177bf19291e4db478d5751b"
+        - cell_dep:
+            out_point:
+              tx_hash: "0x12c569a258dd9c5bd99f632bb8314b1263b90921ba31496467580d6b79dd14a7" # ckb_auth
+              index: "0x0"
+            dep_type: code
+
+rpc:
+  # Loopback only: the worker drives its nodes, and nothing else may call them.
+  listening_addr: "127.0.0.1:8227"
+  enabled_modules:
+    - channel
+    - payment
+    - graph
+    - info
+    - invoice
+    - peer
+
+ckb:
+  rpc_url: "__CKB_RPC_URL__"
+
+services:
+  - fiber
+  - rpc
+  - ckb

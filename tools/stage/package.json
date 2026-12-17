@@ -1,0 +1,28 @@
+{
+  "name": "@crowdcue/stage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The always-on stage: plays a streamer's OBS and VTube Studio with the overlay's own code and the test stand-ins, so a tap on the hosted pay page fires at any hour, and draws what happened on a public page.",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "prepare-node": "tsx src/setup.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crowdcue/mock-obs": "workspace:*",
+    "@crowdcue/mock-vts": "workspace:*",
+    "@crowdcue/overlay": "workspace:*",
+    "@crowdcue/protocol": "workspace:*",
+    "qrcode-generator": "^2.0.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

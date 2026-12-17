@@ -1,0 +1,304 @@
+{
+  "startedAt": "2026-12-17T05:23:35.144Z",
+  "chain": "devnet",
+  "qrUrl": "http://localhost:8798/s/demo",
+  "effectsVisibleMs": 180,
+  "tapToFirstFireMs": 275,
+  "qrToFirstFireMs": 738,
+  "fundedOpenMs": 8482,
+  "qrToFundedWalletMs": 9671,
+  "limit": "2000000000",
+  "returningUnlockMs": 801,
+  "storagePersisted": false,
+  "withdrawOnChainMs": 2794,
+  "viewer1": {
+    "funded": "30000000000",
+    "returned": "29963249462"
+  },
+  "refusals": [
+    {
+      "who": "viewer-3",
+      "method": "POST",
+      "path": "/api/viewers/session",
+      "status": 409,
+      "error": "keys_changed"
+    }
+  ],
+  "sponsor": {
+    "enabled": true,
+    "inFlight": 0,
+    "started": 4,
+    "fired": 4,
+    "notFired": 0,
+    "sendFailed": 0
+  },
+  "treasury": {
+    "lock": {
+      "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+      "hash_type": "type",
+      "args": "0xc3b3ba54ac936e160d4ec87681fa111277546553"
+    },
+    "balance": "498012199945683",
+    "slots": {
+      "free": 2
+    },
+    "slotsFunded": 2,
+    "token": null,
+    "fundingAmount": "30000000000",
+    "streamerGrant": "0",
+    "expectedMs": 15000,
+    "problem": null,
+    "hubFloat": null,
+    "granted": 2,
+    "signed": 2,
+    "funded": 2,
+    "refused": 0,
+    "expired": 0,
+    "cancelled": 0,
+    "refills": 2,
+    "streamerGrants": 0,
+    "hubFloatCells": 0,
+    "tokenGranted": 0,
+    "tokenFunded": 0
+  },
+  "checks": [
+    {
+      "name": "on air, the setup text is hidden and the QR code shows",
+      "ok": true
+    },
+    {
+      "name": "the code on screen reads back as the streamer's pay page",
+      "ok": true,
+      "detail": "{\"read\":\"http://localhost:8798/s/demo\",\"expected\":\"http://localhost:8798/s/demo\"}"
+    },
+    {
+      "name": "the link under it is short and readable",
+      "ok": true,
+      "detail": "localhost:8798/s/demo"
+    },
+    {
+      "name": "a banner names the app and links out to Chrome",
+      "ok": true,
+      "detail": "{\"href\":\"intent://localhost:8798/s/demo#Intent;scheme=http;package=com.android.chrome;end\",\"text\":\"Open this page in your browser. Instagram's built-in browser can't keep a wallet.\\nOpen in Chrome\"}"
+    },
+    {
+      "name": "a fresh profile has no wallet: it waits for the viewer, with passkeys and PRF available",
+      "ok": true,
+      "detail": "{\"source\":null,\"known\":false,\"prf\":true,\"device\":true,\"error\":null}"
+    },
+    {
+      "name": "the page says how many taps are free, before anything is set up",
+      "ok": true,
+      "detail": "Your first 3 taps are free, for effects up to 0.15 CKB."
+    },
+    {
+      "name": "the cards invite a tap, and mark the ones the first taps cover as free",
+      "ok": true,
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKBFREE\nTap to start"
+    },
+    {
+      "name": "an effect the free taps don't cover says it is paid, after the setup",
+      "ok": true,
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\nPaid, after setup"
+    },
+    {
+      "name": "the first tap fired, free",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":true,\"why\":null}"
+    },
+    {
+      "name": "the passkey made the wallet: its keys came from the passkey",
+      "ok": true,
+      "detail": "{\"source\":\"passkey\",\"known\":true,\"prf\":true,\"device\":true,\"error\":null}"
+    },
+    {
+      "name": "the tap didn't wait for the wallet's channel",
+      "ok": true,
+      "detail": "{\"stage\":\"starting\",\"balance\":null}"
+    },
+    {
+      "name": "VTube Studio ran the Wave hotkey",
+      "ok": true
+    },
+    {
+      "name": "the overlay shows the alert",
+      "ok": true
+    },
+    {
+      "name": "the streamer's node received the price, from the hub",
+      "ok": true
+    },
+    {
+      "name": "the page says the wallet is being set up, with how long it takes",
+      "ok": true,
+      "detail": "{\"step\":\"connecting\",\"funded\":true,\"expectedMs\":15000,\"error\":null}"
+    },
+    {
+      "name": "a tap during the setup fires free too",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"cheer\",\"sponsored\":true,\"why\":null}"
+    },
+    {
+      "name": "the channel holds the treasury's 300 CKB less the 100 CKB deposit",
+      "ok": true,
+      "detail": "{\"balance\":\"20000000000\"}"
+    },
+    {
+      "name": "the viewer brought no CKB of their own",
+      "ok": true,
+      "detail": "{\"address\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdjnlsr5errt725huarx9ay0hdc0zuuy3snnuv7s\",\"l1\":\"0\"}"
+    },
+    {
+      "name": "the hub has a private channel with this wallet",
+      "ok": true
+    },
+    {
+      "name": "the relay counts the viewer's one funded channel as used",
+      "ok": true,
+      "detail": "{\"state\":\"used\",\"amount\":\"30000000000\",\"expectedMs\":15000}"
+    },
+    {
+      "name": "the treasury counts one channel funded",
+      "ok": true,
+      "detail": "{\"lock\":{\"code_hash\":\"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8\",\"hash_type\":\"type\",\"args\":\"0xc3b3ba54ac936e160d4ec87681fa111277546553\"},\"balance\":\"498042199946663\",\"slots\":{\"free\":2},\"slotsFunded\":2,\"token\":null,\"fundingAmount\":\"30000000000\",\"streamerGrant\":\"0\",\"expectedMs\":15000,\"problem\":null,\"hubFloat\":null,\"granted\":1,\"signed\":1,\"funded\":1,\"refused\":0,\"expired\":0,\"cancelled\":0,\"refills\":1,\"streamerGrants\":0,\"hubFloatCells\":0,\"tokenGranted\":0,\"tokenFunded\":0}"
+    },
+    {
+      "name": "paid taps wait for a limit",
+      "ok": true,
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\nSet your limit first"
+    },
+    {
+      "name": "a free tap is left, and still works without a limit",
+      "ok": true,
+      "detail": "{\"free\":1}"
+    },
+    {
+      "name": "the limit is the amount chosen",
+      "ok": true,
+      "detail": "{\"chose\":\"2000000000\",\"budget\":{\"limit\":\"2000000000\",\"spent\":\"0\"}}"
+    },
+    {
+      "name": "the hat isn't free (it costs more than free taps cover) and fired, paid",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"hat\",\"sponsored\":false,\"why\":null}"
+    },
+    {
+      "name": "the last free tap goes to an effect it covers",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"blush\",\"sponsored\":true,\"why\":null}"
+    },
+    {
+      "name": "with no free taps left, the wave is paid",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":false,\"why\":null}"
+    },
+    {
+      "name": "the channel paid for exactly the two paid taps, plus 5% each",
+      "ok": true,
+      "detail": "{\"before\":\"20000000000\",\"after\":\"19963250000\",\"owed\":\"36750000\"}"
+    },
+    {
+      "name": "the limit counts what they cost",
+      "ok": true,
+      "detail": "{\"limit\":\"2000000000\",\"spent\":\"36750000\"}"
+    },
+    {
+      "name": "the meter shows spent and left",
+      "ok": true,
+      "detail": "Spent 0.3675\nHeld 0\nLeft 19.6325 of 20"
+    },
+    {
+      "name": "after a reload no key is in the page until the passkey is used",
+      "ok": true,
+      "detail": "{\"source\":null,\"known\":true,\"prf\":true,\"device\":true,\"error\":null}"
+    },
+    {
+      "name": "the same wallet came back: same node, same channel balance",
+      "ok": true,
+      "detail": "{\"node\":[\"036e1b06b18a44a3a843bbb972545518a926d5d3f1faeb2f3e5ca5e87d59efa415\",\"036e1b06b18a44a3a843bbb972545518a926d5d3f1faeb2f3e5ca5e87d59efa415\"],\"balance\":[\"19963250000\",\"19963250000\"]}"
+    },
+    {
+      "name": "the limit and what it has spent are remembered",
+      "ok": true,
+      "detail": "{\"before\":{\"limit\":\"2000000000\",\"spent\":\"36750000\"},\"after\":{\"limit\":\"2000000000\",\"spent\":\"36750000\"}}"
+    },
+    {
+      "name": "the balance and the deposit came back to the passkey's address",
+      "ok": true,
+      "detail": "{\"back\":\"29963249462\",\"expectedAbout\":\"29963250000\"}"
+    },
+    {
+      "name": "the page says why the passkey can't be used, and stays on sign-in",
+      "ok": true,
+      "detail": "{\"source\":null,\"known\":false,\"prf\":true,\"device\":true,\"error\":\"This passkey can't hold a wallet (it has no PRF support). Try another browser or device, or a password manager that supports it.\"}"
+    },
+    {
+      "name": "it offers a wallet kept in this browser instead, as the main button now",
+      "ok": true
+    },
+    {
+      "name": "the browser wallet is a new viewer, with free taps",
+      "ok": true,
+      "detail": "{\"lockArgs\":\"0x8b919d86cd22a281e255b002fee6f140e6893d19\",\"sponsored\":{\"left\":3,\"perViewer\":3,\"maxPrice\":\"15000000\"},\"funding\":{\"state\":\"available\",\"amount\":\"30000000000\",\"expectedMs\":15000},\"fundingToken\":null,\"watchtower\":{\"url\":\"ws://127.0.0.1:62117/w/03209ceb10404cd9556199ee0d7596d073b11851b3a42e05c793b5c7c0894fedc5/8b919d86cd22a281e255b002fee6f140e6893d19/2992babe892162e74f37ab500784a13a2fcfab75\",\"health\":\"http://127.0.0.1:62117/health/03209ceb10404cd9556199ee0d7596d073b11851b3a42e05c793b5c7c0894fedc5/8b919d86cd22a281e255b002fee6f140e6893d19/2992babe892162e74f37ab500784a13a2fcfab75\"}}"
+    },
+    {
+      "name": "its first tap fires free",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":true,\"why\":null}"
+    },
+    {
+      "name": "the treasury funded this wallet's channel too",
+      "ok": true,
+      "detail": "{\"balance\":\"20000000000\"}"
+    },
+    {
+      "name": "a funded channel waits for a limit here as well",
+      "ok": true
+    },
+    {
+      "name": "the balance and deposit went to the address given",
+      "ok": true,
+      "detail": "{\"moved\":\"29999999462\",\"expectedAbout\":\"30000000000\"}"
+    },
+    {
+      "name": "nothing went to the browser wallet's own address",
+      "ok": true
+    },
+    {
+      "name": "the page stops before starting a node or asking for money",
+      "ok": true,
+      "detail": "{\"problem\":{\"kind\":\"keys_changed\",\"message\":\"This passkey gave different keys than the first time you used it here. That happens when a passkey is copied without its secret part. Use the device or password manager where you first made it.\"},\"refused\":1}"
+    },
+    {
+      "name": "it says nothing was spent, and offers to choose another passkey",
+      "ok": true
+    },
+    {
+      "name": "back at sign-in, with the passkey forgotten and why on the page",
+      "ok": true,
+      "detail": "{\"source\":null,\"known\":false,\"prf\":true,\"device\":true,\"error\":\"That passkey gave different keys than the first time it was used here. Choose the passkey you used first, or make a new wallet.\"}"
+    },
+    {
+      "name": "the passkey chosen again signs in, and the wallet carries on",
+      "ok": true,
+      "detail": "{\"source\":\"passkey\",\"known\":true,\"prf\":true,\"device\":true,\"error\":null}"
+    },
+    {
+      "name": "the browser blocked nothing and no page threw",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "every refused request was one the design expects (the treasury busy while its slots fill)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no charged-without-fire and no fire-without-charge",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": true,
+  "durationMs": 29705
+}

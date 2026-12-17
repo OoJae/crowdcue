@@ -1,0 +1,87 @@
+{
+  "spike": 11,
+  "date": "2026-12-13T18:57:17.542Z",
+  "pledges": 60,
+  "goalA_hit": {
+    "allHeldMs": 9.471417000000656,
+    "hubCount": 60,
+    "hsPendingTlcsRaw": 60,
+    "hsRemovedLeftovers": 0,
+    "expiryHours": {
+      "vh": {
+        "n": 60,
+        "p50": 10.99953111111111,
+        "p95": 10.999957222222223,
+        "max": 10.999983055555555,
+        "min": 10.999148055555555
+      },
+      "hs": {
+        "n": 60,
+        "p50": 6.999531111111111,
+        "p95": 6.999957222222222,
+        "max": 6.999983055555555,
+        "min": 6.999148055555556
+      }
+    },
+    "settleAll": {
+      "ms": 379.3099170000005,
+      "statuses": {
+        "Success": 60
+      }
+    },
+    "vBalanceDelta": "1575000000",
+    "expectedDelta": "1575000000"
+  },
+  "goalB_miss": {
+    "hubCount": 60,
+    "hsPendingTlcsRaw": 60,
+    "hsRemovedLeftovers": 0,
+    "cancelAll": {
+      "ms": 544.8877090000005,
+      "statuses": {
+        "Failed": 60
+      }
+    },
+    "vBalanceWhileHeld": "116875000000",
+    "vBalanceAfterCancel": "116875000000",
+    "releasedExactly": true
+  },
+  "errorProbes": [
+    {
+      "label": "settle while Open (no TLC)",
+      "error": "settle_invoice: Invoice is still open",
+      "classifiedAs": "not_received"
+    },
+    {
+      "label": "settle twice (Paid)",
+      "error": "settle_invoice: Invoice is already paid",
+      "classifiedAs": "already_settled"
+    },
+    {
+      "label": "cancel after Paid",
+      "error": "cancel_invoice: invoice can not be canceled, current status: Paid",
+      "classifiedAs": "already_settled"
+    },
+    {
+      "label": "cancel twice (Cancelled)",
+      "error": "cancel_invoice: invoice can not be canceled, current status: Cancelled",
+      "classifiedAs": "already_cancelled"
+    },
+    {
+      "label": "settle after Cancelled",
+      "error": "settle_invoice: Invoice is already cancelled",
+      "classifiedAs": "already_cancelled"
+    }
+  ],
+  "retries": {
+    "count": 2,
+    "distinctPledges": 2,
+    "errors": [
+      "Build payment route error: Failed to build route, PathFind error: no path found"
+    ]
+  },
+  "stuck": {
+    "A": 0,
+    "B": 0
+  }
+}

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="c" viewBox="0 0 720 402" width="720" height="402" role="img" aria-label="The hub's CPU. fnn on the hub, % of one core, each second · 50 viewers, 5 streamers, one hub · devnet, every node on one machine">
+<style>
+.c{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){.c{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;}}
+.bg{fill:var(--surface)}.t{fill:var(--ink);font-size:16px;font-weight:600}.st{fill:var(--ink2);font-size:13px}
+.tick{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink);font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}
+.ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}.reft{fill:var(--ink2);font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:var(--surface);stroke-width:2}
+.hit{fill:transparent}.hit:hover{fill:var(--ink2);fill-opacity:.15}
+</style>
+<rect class="bg" width="720" height="402" rx="8"/>
+<text class="t" x="64" y="26">The hub's CPU</text>
+<text class="st" x="64" y="45">fnn on the hub, % of one core, each second · 50 viewers, 5 streamers, one hub</text>
+<text class="st" x="64" y="64">devnet, every node on one machine</text>
+<line class="axis" x1="64" x2="655.8" y1="350" y2="350"/><text class="tick" x="56" y="354" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="655.8" y1="262" y2="262"/><text class="tick" x="56" y="266" text-anchor="end">200</text>
+<line class="grid" x1="64" x2="655.8" y1="174" y2="174"/><text class="tick" x="56" y="178" text-anchor="end">400</text>
+<line class="grid" x1="64" x2="655.8" y1="86" y2="86"/><text class="tick" x="56" y="90" text-anchor="end">600</text>
+<text class="tick" x="64" y="368" text-anchor="middle">0</text>
+<text class="tick" x="211.95" y="368" text-anchor="middle">50</text>
+<text class="tick" x="359.9" y="368" text-anchor="middle">100</text>
+<text class="tick" x="507.84999999999997" y="368" text-anchor="middle">150</text>
+<text class="tick" x="655.8" y="368" text-anchor="middle">200</text>
+<text class="tick" x="359.9" y="392" text-anchor="middle">seconds since the run began</text>
+<text class="tick" transform="translate(16 218) rotate(-90)" text-anchor="middle">% of one core</text>
+<path class="ln" style="stroke:var(--s1)" d="M67.0 253.0L69.9 344.3L72.9 346.5L75.8 345.2L78.8 328.2L81.8 324.3L84.7 340.0L87.7 328.2L90.6 336.5L93.6 335.2L96.5 336.5L99.5 333.5L102.5 337.0L105.4 330.4L108.4 336.1L111.3 330.5L114.3 329.7L117.3 332.5L120.2 330.4L123.2 331.3L126.1 336.9L129.1 320.2L132.1 328.6L135.0 332.6L138.0 346.1L140.9 346.6L143.9 345.2L146.9 342.2L149.8 333.0L152.8 318.6L155.7 312.9L158.7 310.8L161.6 308.2L164.6 305.1L167.6 317.7L170.5 312.0L173.5 321.6L176.4 321.8L179.4 319.5L182.4 326.9L185.3 318.7L188.3 324.4L194.2 319.3L197.2 311.1L200.1 327.8L203.1 321.2L206.0 312.9L209.0 326.7L211.9 345.2L214.9 344.9L217.9 344.8L220.8 320.9L223.8 280.6L226.7 284.1L229.7 288.9L232.7 281.2L235.6 278.1L238.6 281.1L241.5 278.5L244.5 285.7L247.5 305.1L250.4 301.1L253.4 287.7L256.3 267.6L259.3 291.6L262.3 276.2L265.2 299.0L268.2 268.9L271.1 292.5L274.1 266.3L277.0 305.1L280.0 317.9L283.0 344.8L285.9 346.5L288.9 345.2L291.8 325.2L294.8 239.3L297.8 250.3L300.7 266.4L303.7 239.0L306.6 233.4L309.6 218.8L312.6 249.2L315.5 242.2L318.5 235.3L321.4 232.9L324.4 236.6L327.4 245.6L330.3 244.5L333.3 238.7L336.2 226.9L339.2 231.1L342.1 212.2L345.1 213.4L348.1 236.4L351.0 275.0L354.0 343.1L356.9 345.2L362.9 343.9L365.8 343.5L368.8 260.4L371.7 228.2L374.7 218.0L377.7 204.9L380.6 218.7L383.6 208.5L386.5 211.7L392.4 206.2L395.4 192.1L398.4 230.9L404.3 213.0L407.2 196.0L413.2 224.6L416.1 173.0L419.1 210.6L425.0 177.1L428.0 166.4L430.9 181.5L433.9 171.6L436.8 108.7L439.8 298.7L442.8 346.1L445.7 346.1L448.7 346.1L451.6 303.5L454.6 229.8L457.5 231.8L463.5 220.8L466.4 209.8L469.4 221.3L475.3 215.4L478.3 231.9L484.2 189.1L487.1 202.2L493.1 216.4L496.0 189.5L501.9 218.1L504.9 202.9L510.8 257.8L513.8 201.8L516.7 168.5L519.7 206.5L522.6 187.9L525.6 153.3L528.6 141.2L531.5 105.9L534.5 314.2L537.4 345.2L540.4 344.8L543.4 344.3"><title>Hub CPU</title></path>
+<circle class="dot" style="fill:var(--s1)" cx="543.4" cy="344.3" r="4"/>
+<circle class="hit" cx="67.0" cy="253.0" r="9"><title>Hub CPU: 221% at 1 s</title></circle>
+<circle class="hit" cx="69.9" cy="344.3" r="9"><title>Hub CPU: 13% at 2 s</title></circle>
+<circle class="hit" cx="72.9" cy="346.5" r="9"><title>Hub CPU: 7.9% at 3 s</title></circle>
+<circle class="hit" cx="75.8" cy="345.2" r="9"><title>Hub CPU: 11% at 4 s</title></circle>
+<circle class="hit" cx="78.8" cy="328.2" r="9"><title>Hub CPU: 50% at 5 s</title></circle>
+<circle class="hit" cx="81.8" cy="324.3" r="9"><title>Hub CPU: 59% at 6 s</title></circle>
+<circle class="hit" cx="84.7" cy="340.0" r="9"><title>Hub CPU: 23% at 7 s</title></circle>
+<circle class="hit" cx="87.7" cy="328.2" r="9"><title>Hub CPU: 50% at 8 s</title></circle>
+<circle class="hit" cx="90.6" cy="336.5" r="9"><title>Hub CPU: 31% at 9 s</title></circle>
+<circle class="hit" cx="93.6" cy="335.2" r="9"><title>Hub CPU: 34% at 10 s</title></circle>
+<circle class="hit" cx="96.5" cy="336.5" r="9"><title>Hub CPU: 31% at 11 s</title></circle>
+<circle class="hit" cx="99.5" cy="333.5" r="9"><title>Hub CPU: 37% at 12 s</title></circle>
+<circle class="hit" cx="102.5" cy="337.0" r="9"><title>Hub CPU: 30% at 13 s</title></circle>
+<circle class="hit" cx="105.4" cy="330.4" r="9"><title>Hub CPU: 45% at 14 s</title></circle>
+<circle class="hit" cx="108.4" cy="336.1" r="9"><title>Hub CPU: 32% at 15 s</title></circle>
+<circle class="hit" cx="111.3" cy="330.5" r="9"><title>Hub CPU: 44% at 16 s</title></circle>
+<circle class="hit" cx="114.3" cy="329.7" r="9"><title>Hub CPU: 46% at 17 s</title></circle>
+<circle class="hit" cx="117.3" cy="332.5" r="9"><title>Hub CPU: 40% at 18 s</title></circle>
+<circle class="hit" cx="120.2" cy="330.4" r="9"><title>Hub CPU: 45% at 19 s</title></circle>
+<circle class="hit" cx="123.2" cy="331.3" r="9"><title>Hub CPU: 43% at 20 s</title></circle>
+<circle class="hit" cx="126.1" cy="336.9" r="9"><title>Hub CPU: 30% at 21 s</title></circle>
+<circle class="hit" cx="129.1" cy="320.2" r="9"><title>Hub CPU: 68% at 22 s</title></circle>
+<circle class="hit" cx="132.1" cy="328.6" r="9"><title>Hub CPU: 49% at 23 s</title></circle>
+<circle class="hit" cx="135.0" cy="332.6" r="9"><title>Hub CPU: 40% at 24 s</title></circle>
+<circle class="hit" cx="138.0" cy="346.1" r="9"><title>Hub CPU: 8.8% at 25 s</title></circle>
+<circle class="hit" cx="140.9" cy="346.6" r="9"><title>Hub CPU: 7.8% at 26 s</title></circle>
+<circle class="hit" cx="143.9" cy="345.2" r="9"><title>Hub CPU: 11% at 27 s</title></circle>
+<circle class="hit" cx="146.9" cy="342.2" r="9"><title>Hub CPU: 18% at 28 s</title></circle>
+<circle class="hit" cx="149.8" cy="333.0" r="9"><title>Hub CPU: 39% at 29 s</title></circle>
+<circle class="hit" cx="152.8" cy="318.6" r="9"><title>Hub CPU: 71% at 30 s</title></circle>
+<circle class="hit" cx="155.7" cy="312.9" r="9"><title>Hub CPU: 84% at 31 s</title></circle>
+<circle class="hit" cx="158.7" cy="310.8" r="9"><title>Hub CPU: 89% at 32 s</title></circle>
+<circle class="hit" cx="161.6" cy="308.2" r="9"><title>Hub CPU: 95% at 33 s</title></circle>
+<circle class="hit" cx="164.6" cy="305.1" r="9"><title>Hub CPU: 102% at 34 s</title></circle>
+<circle class="hit" cx="167.6" cy="317.7" r="9"><title>Hub CPU: 73% at 35 s</title></circle>
+<circle class="hit" cx="170.5" cy="312.0" r="9"><title>Hub CPU: 86% at 36 s</title></circle>
+<circle class="hit" cx="173.5" cy="321.6" r="9"><title>Hub CPU: 65% at 37 s</title></circle>
+<circle class="hit" cx="176.4" cy="321.8" r="9"><title>Hub CPU: 64% at 38 s</title></circle>
+<circle class="hit" cx="179.4" cy="319.5" r="9"><title>Hub CPU: 69% at 39 s</title></circle>
+<circle class="hit" cx="182.4" cy="326.9" r="9"><title>Hub CPU: 52% at 40 s</title></circle>
+<circle class="hit" cx="185.3" cy="318.7" r="9"><title>Hub CPU: 71% at 41 s</title></circle>
+<circle class="hit" cx="188.3" cy="324.4" r="9"><title>Hub CPU: 58% at 42 s</title></circle>
+<circle class="hit" cx="194.2" cy="319.3" r="9"><title>Hub CPU: 70% at 44 s</title></circle>
+<circle class="hit" cx="197.2" cy="311.1" r="9"><title>Hub CPU: 88% at 45 s</title></circle>
+<circle class="hit" cx="200.1" cy="327.8" r="9"><title>Hub CPU: 50% at 46 s</title></circle>
+<circle class="hit" cx="203.1" cy="321.2" r="9"><title>Hub CPU: 65% at 47 s</title></circle>
+<circle class="hit" cx="206.0" cy="312.9" r="9"><title>Hub CPU: 84% at 48 s</title></circle>
+<circle class="hit" cx="209.0" cy="326.7" r="9"><title>Hub CPU: 53% at 49 s</title></circle>
+<circle class="hit" cx="211.9" cy="345.2" r="9"><title>Hub CPU: 11% at 50 s</title></circle>
+<circle class="hit" cx="214.9" cy="344.9" r="9"><title>Hub CPU: 12% at 51 s</title></circle>
+<circle class="hit" cx="217.9" cy="344.8" r="9"><title>Hub CPU: 12% at 52 s</title></circle>
+<circle class="hit" cx="220.8" cy="320.9" r="9"><title>Hub CPU: 66% at 53 s</title></circle>
+<circle class="hit" cx="223.8" cy="280.6" r="9"><title>Hub CPU: 158% at 54 s</title></circle>
+<circle class="hit" cx="226.7" cy="284.1" r="9"><title>Hub CPU: 150% at 55 s</title></circle>
+<circle class="hit" cx="229.7" cy="288.9" r="9"><title>Hub CPU: 139% at 56 s</title></circle>
+<circle class="hit" cx="232.7" cy="281.2" r="9"><title>Hub CPU: 156% at 57 s</title></circle>
+<circle class="hit" cx="235.6" cy="278.1" r="9"><title>Hub CPU: 164% at 58 s</title></circle>
+<circle class="hit" cx="238.6" cy="281.1" r="9"><title>Hub CPU: 157% at 59 s</title></circle>
+<circle class="hit" cx="241.5" cy="278.5" r="9"><title>Hub CPU: 163% at 60 s</title></circle>
+<circle class="hit" cx="244.5" cy="285.7" r="9"><title>Hub CPU: 146% at 61 s</title></circle>
+<circle class="hit" cx="247.5" cy="305.1" r="9"><title>Hub CPU: 102% at 62 s</title></circle>
+<circle class="hit" cx="250.4" cy="301.1" r="9"><title>Hub CPU: 111% at 63 s</title></circle>
+<circle class="hit" cx="253.4" cy="287.7" r="9"><title>Hub CPU: 142% at 64 s</title></circle>
+<circle class="hit" cx="256.3" cy="267.6" r="9"><title>Hub CPU: 187% at 65 s</title></circle>
+<circle class="hit" cx="259.3" cy="291.6" r="9"><title>Hub CPU: 133% at 66 s</title></circle>
+<circle class="hit" cx="262.3" cy="276.2" r="9"><title>Hub CPU: 168% at 67 s</title></circle>
+<circle class="hit" cx="265.2" cy="299.0" r="9"><title>Hub CPU: 116% at 68 s</title></circle>
+<circle class="hit" cx="268.2" cy="268.9" r="9"><title>Hub CPU: 184% at 69 s</title></circle>
+<circle class="hit" cx="271.1" cy="292.5" r="9"><title>Hub CPU: 131% at 70 s</title></circle>
+<circle class="hit" cx="274.1" cy="266.3" r="9"><title>Hub CPU: 190% at 71 s</title></circle>
+<circle class="hit" cx="277.0" cy="305.1" r="9"><title>Hub CPU: 102% at 72 s</title></circle>
+<circle class="hit" cx="280.0" cy="317.9" r="9"><title>Hub CPU: 73% at 73 s</title></circle>
+<circle class="hit" cx="283.0" cy="344.8" r="9"><title>Hub CPU: 12% at 74 s</title></circle>
+<circle class="hit" cx="285.9" cy="346.5" r="9"><title>Hub CPU: 7.9% at 75 s</title></circle>
+<circle class="hit" cx="288.9" cy="345.2" r="9"><title>Hub CPU: 11% at 76 s</title></circle>
+<circle class="hit" cx="291.8" cy="325.2" r="9"><title>Hub CPU: 56% at 77 s</title></circle>
+<circle class="hit" cx="294.8" cy="239.3" r="9"><title>Hub CPU: 252% at 78 s</title></circle>
+<circle class="hit" cx="297.8" cy="250.3" r="9"><title>Hub CPU: 227% at 79 s</title></circle>
+<circle class="hit" cx="300.7" cy="266.4" r="9"><title>Hub CPU: 190% at 80 s</title></circle>
+<circle class="hit" cx="303.7" cy="239.0" r="9"><title>Hub CPU: 252% at 81 s</title></circle>
+<circle class="hit" cx="306.6" cy="233.4" r="9"><title>Hub CPU: 265% at 82 s</title></circle>
+<circle class="hit" cx="309.6" cy="218.8" r="9"><title>Hub CPU: 298% at 83 s</title></circle>
+<circle class="hit" cx="312.6" cy="249.2" r="9"><title>Hub CPU: 229% at 84 s</title></circle>
+<circle class="hit" cx="315.5" cy="242.2" r="9"><title>Hub CPU: 245% at 85 s</title></circle>
+<circle class="hit" cx="318.5" cy="235.3" r="9"><title>Hub CPU: 261% at 86 s</title></circle>
+<circle class="hit" cx="321.4" cy="232.9" r="9"><title>Hub CPU: 266% at 87 s</title></circle>
+<circle class="hit" cx="324.4" cy="236.6" r="9"><title>Hub CPU: 258% at 88 s</title></circle>
+<circle class="hit" cx="327.4" cy="245.6" r="9"><title>Hub CPU: 237% at 89 s</title></circle>
+<circle class="hit" cx="330.3" cy="244.5" r="9"><title>Hub CPU: 240% at 90 s</title></circle>
+<circle class="hit" cx="333.3" cy="238.7" r="9"><title>Hub CPU: 253% at 91 s</title></circle>
+<circle class="hit" cx="336.2" cy="226.9" r="9"><title>Hub CPU: 280% at 92 s</title></circle>
+<circle class="hit" cx="339.2" cy="231.1" r="9"><title>Hub CPU: 270% at 93 s</title></circle>
+<circle class="hit" cx="342.1" cy="212.2" r="9"><title>Hub CPU: 313% at 94 s</title></circle>
+<circle class="hit" cx="345.1" cy="213.4" r="9"><title>Hub CPU: 310% at 95 s</title></circle>
+<circle class="hit" cx="348.1" cy="236.4" r="9"><title>Hub CPU: 258% at 96 s</title></circle>
+<circle class="hit" cx="351.0" cy="275.0" r="9"><title>Hub CPU: 171% at 97 s</title></circle>
+<circle class="hit" cx="354.0" cy="343.1" r="9"><title>Hub CPU: 16% at 98 s</title></circle>
+<circle class="hit" cx="356.9" cy="345.2" r="9"><title>Hub CPU: 11% at 99 s</title></circle>
+<circle class="hit" cx="362.9" cy="343.9" r="9"><title>Hub CPU: 14% at 101 s</title></circle>
+<circle class="hit" cx="365.8" cy="343.5" r="9"><title>Hub CPU: 15% at 102 s</title></circle>
+<circle class="hit" cx="368.8" cy="260.4" r="9"><title>Hub CPU: 204% at 103 s</title></circle>
+<circle class="hit" cx="371.7" cy="228.2" r="9"><title>Hub CPU: 277% at 104 s</title></circle>
+<circle class="hit" cx="374.7" cy="218.0" r="9"><title>Hub CPU: 300% at 105 s</title></circle>
+<circle class="hit" cx="377.7" cy="204.9" r="9"><title>Hub CPU: 330% at 106 s</title></circle>
+<circle class="hit" cx="380.6" cy="218.7" r="9"><title>Hub CPU: 299% at 107 s</title></circle>
+<circle class="hit" cx="383.6" cy="208.5" r="9"><title>Hub CPU: 322% at 108 s</title></circle>
+<circle class="hit" cx="386.5" cy="211.7" r="9"><title>Hub CPU: 314% at 109 s</title></circle>
+<circle class="hit" cx="392.4" cy="206.2" r="9"><title>Hub CPU: 327% at 111 s</title></circle>
+<circle class="hit" cx="395.4" cy="192.1" r="9"><title>Hub CPU: 359% at 112 s</title></circle>
+<circle class="hit" cx="398.4" cy="230.9" r="9"><title>Hub CPU: 271% at 113 s</title></circle>
+<circle class="hit" cx="404.3" cy="213.0" r="9"><title>Hub CPU: 311% at 115 s</title></circle>
+<circle class="hit" cx="407.2" cy="196.0" r="9"><title>Hub CPU: 350% at 116 s</title></circle>
+<circle class="hit" cx="413.2" cy="224.6" r="9"><title>Hub CPU: 285% at 118 s</title></circle>
+<circle class="hit" cx="416.1" cy="173.0" r="9"><title>Hub CPU: 402% at 119 s</title></circle>
+<circle class="hit" cx="419.1" cy="210.6" r="9"><title>Hub CPU: 317% at 120 s</title></circle>
+<circle class="hit" cx="425.0" cy="177.1" r="9"><title>Hub CPU: 393% at 122 s</title></circle>
+<circle class="hit" cx="428.0" cy="166.4" r="9"><title>Hub CPU: 417% at 123 s</title></circle>
+<circle class="hit" cx="430.9" cy="181.5" r="9"><title>Hub CPU: 383% at 124 s</title></circle>
+<circle class="hit" cx="433.9" cy="171.6" r="9"><title>Hub CPU: 405% at 125 s</title></circle>
+<circle class="hit" cx="436.8" cy="108.7" r="9"><title>Hub CPU: 548% at 126 s</title></circle>
+<circle class="hit" cx="439.8" cy="298.7" r="9"><title>Hub CPU: 117% at 127 s</title></circle>
+<circle class="hit" cx="442.8" cy="346.1" r="9"><title>Hub CPU: 8.9% at 128 s</title></circle>
+<circle class="hit" cx="445.7" cy="346.1" r="9"><title>Hub CPU: 8.9% at 129 s</title></circle>
+<circle class="hit" cx="448.7" cy="346.1" r="9"><title>Hub CPU: 8.9% at 130 s</title></circle>
+<circle class="hit" cx="451.6" cy="303.5" r="9"><title>Hub CPU: 106% at 131 s</title></circle>
+<circle class="hit" cx="454.6" cy="229.8" r="9"><title>Hub CPU: 273% at 132 s</title></circle>
+<circle class="hit" cx="457.5" cy="231.8" r="9"><title>Hub CPU: 269% at 133 s</title></circle>
+<circle class="hit" cx="463.5" cy="220.8" r="9"><title>Hub CPU: 294% at 135 s</title></circle>
+<circle class="hit" cx="466.4" cy="209.8" r="9"><title>Hub CPU: 319% at 136 s</title></circle>
+<circle class="hit" cx="469.4" cy="221.3" r="9"><title>Hub CPU: 293% at 137 s</title></circle>
+<circle class="hit" cx="475.3" cy="215.4" r="9"><title>Hub CPU: 306% at 139 s</title></circle>
+<circle class="hit" cx="478.3" cy="231.9" r="9"><title>Hub CPU: 268% at 140 s</title></circle>
+<circle class="hit" cx="484.2" cy="189.1" r="9"><title>Hub CPU: 366% at 142 s</title></circle>
+<circle class="hit" cx="487.1" cy="202.2" r="9"><title>Hub CPU: 336% at 143 s</title></circle>
+<circle class="hit" cx="493.1" cy="216.4" r="9"><title>Hub CPU: 304% at 145 s</title></circle>
+<circle class="hit" cx="496.0" cy="189.5" r="9"><title>Hub CPU: 365% at 146 s</title></circle>
+<circle class="hit" cx="501.9" cy="218.1" r="9"><title>Hub CPU: 300% at 148 s</title></circle>
+<circle class="hit" cx="504.9" cy="202.9" r="9"><title>Hub CPU: 334% at 149 s</title></circle>
+<circle class="hit" cx="510.8" cy="257.8" r="9"><title>Hub CPU: 210% at 151 s</title></circle>
+<circle class="hit" cx="513.8" cy="201.8" r="9"><title>Hub CPU: 337% at 152 s</title></circle>
+<circle class="hit" cx="516.7" cy="168.5" r="9"><title>Hub CPU: 413% at 153 s</title></circle>
+<circle class="hit" cx="519.7" cy="206.5" r="9"><title>Hub CPU: 326% at 154 s</title></circle>
+<circle class="hit" cx="522.6" cy="187.9" r="9"><title>Hub CPU: 369% at 155 s</title></circle>
+<circle class="hit" cx="525.6" cy="153.3" r="9"><title>Hub CPU: 447% at 156 s</title></circle>
+<circle class="hit" cx="528.6" cy="141.2" r="9"><title>Hub CPU: 475% at 157 s</title></circle>
+<circle class="hit" cx="531.5" cy="105.9" r="9"><title>Hub CPU: 555% at 158 s</title></circle>
+<circle class="hit" cx="534.5" cy="314.2" r="9"><title>Hub CPU: 81% at 159 s</title></circle>
+<circle class="hit" cx="537.4" cy="345.2" r="9"><title>Hub CPU: 11% at 160 s</title></circle>
+<circle class="hit" cx="540.4" cy="344.8" r="9"><title>Hub CPU: 12% at 161 s</title></circle>
+<circle class="hit" cx="543.4" cy="344.3" r="9"><title>Hub CPU: 13% at 162 s</title></circle>
+<text class="lab" x="665.8" y="348.324">Hub CPU</text>
+</svg>

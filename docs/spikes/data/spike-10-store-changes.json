@@ -1,0 +1,36 @@
+{
+  "spike": 10,
+  "date": "2026-12-13T19:18:15.659Z",
+  "payments": 200,
+  "offeredRatePerS": 40,
+  "sweepIntervalMs": 2000,
+  "push": {
+    "detected": 164,
+    "missed": 36,
+    "missedAroundReconnect": 36,
+    "latencyMs": {
+      "n": 164,
+      "p50": 36.104167000000416,
+      "p95": 209.21545800000058,
+      "max": 272.2447910000001,
+      "min": 13.986750000000029
+    },
+    "totalEventsSeen": 963
+  },
+  "sweep": {
+    "detected": 200,
+    "missed": 0,
+    "latencyMs": {
+      "n": 200,
+      "p50": 1126.4025840000004,
+      "p95": 1945.5408749999997,
+      "max": 2101.5438329999997,
+      "min": 39.92141700000002
+    }
+  },
+  "reconnectGapMs": 1507.1732500000003,
+  "sendRetriesNoPath": 0,
+  "finalPaymentStatuses": {
+    "Success": 200
+  }
+}

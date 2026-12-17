@@ -1,0 +1,31 @@
+{
+  "name": "@crowdcue/pay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The viewer's pay page: a wallet in the browser (fiber-js) that pays for stream effects through the hub and is charged only when the effect fires.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:release": "node build.mjs --compress",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crowdcue/fiber-rpc": "workspace:*",
+    "@crowdcue/keys": "workspace:*",
+    "@crowdcue/protocol": "workspace:*",
+    "@crowdcue/viewer": "workspace:*",
+    "@nervosnetwork/fiber-js": "0.10.1",
+    "@noble/curves": "^2.0.0",
+    "@noble/hashes": "^2.0.0",
+    "preact": "^10.26.0"
+  },
+  "devDependencies": {
+    "@crowdcue/ckb": "workspace:*",
+    "@types/node": "^22.0.0",
+    "bech32": "^2.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

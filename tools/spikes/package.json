@@ -1,0 +1,38 @@
+{
+  "name": "@crowdcue/spikes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Day-1 protocol spikes against the local devnet (V=viewer, H=hub, S=streamer)",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "spike1": "tsx src/spike1-one-way-hop-hint.ts",
+    "spike2": "tsx src/spike2-12-funding-floor.ts",
+    "spike4": "tsx src/spike4-hold-on-ack.ts",
+    "spike11": "tsx src/spike11-goals.ts",
+    "spike3": "tsx src/spike3-watchtower-recovery.ts",
+    "spike7": "tsx src/spike7-concurrent-funding.ts",
+    "spike10": "tsx src/spike10-store-changes.ts",
+    "spike9": "tsx src/spike9-link-cut.ts",
+    "spike3b": "tsx src/spike3b-watchtower-link.ts",
+    "spike6": "tsx src/spike6-prf.ts",
+    "spike3c": "tsx src/spike3c-mass-close.ts",
+    "spike9b": "tsx src/spike9b-route-lockout.ts",
+    "spike11c": "tsx src/spike11c-expiry-race.ts",
+    "spike15": "tsx src/spike15-railway.ts"
+  },
+  "dependencies": {
+    "@crowdcue/fiber-rpc": "workspace:*",
+    "yaml": "^2.8.0",
+    "@crowdcue/ckb": "workspace:*",
+    "@crowdcue/keys": "workspace:*"
+  },
+  "devDependencies": {
+    "@nervosnetwork/fiber-js": "0.10.1",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "1.66.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

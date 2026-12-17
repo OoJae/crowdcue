@@ -1,0 +1,167 @@
+{
+  "startedAt": "2026-12-16T23:43:02.161Z",
+  "chain": "local",
+  "checks": [
+    {
+      "name": "the demo printed the overlay's link and a new viewer's link",
+      "ok": true,
+      "detail": {
+        "overlayUrl": "http://127.0.0.1:8788/overlay/?token=56ca2b3c1b1f9976e6fc46ef4c37d795aeac3c9712bf1e2e&vts=ws%3A%2F%2F127.0.0.1%3A8789&obs=ws%3A%2F%2F127.0.0.1%3A8790&game=ws%3A%2F%2F127.0.0.1%3A7400#gameKey=DXaZNVO8FvssZuTiIhgezcEC&obsPassword=Op0XaSgKVPXd2WSy",
+        "viewerUrl": "http://localhost:8787/s/demo"
+      }
+    },
+    {
+      "name": "the viewer page shows the effects, live, with Wave free for a new viewer",
+      "ok": true
+    },
+    {
+      "name": "the first tap made a passkey and fired, free",
+      "ok": true,
+      "detail": {
+        "phase": "fired",
+        "effectId": "wave",
+        "sponsored": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "the terminal printed it as FIRED",
+      "ok": true
+    },
+    {
+      "name": "the stand-in VTube Studio ran the Wave hotkey",
+      "ok": true
+    },
+    {
+      "name": "the overlay showed the alert",
+      "ok": true
+    },
+    {
+      "name": "after `fail`, the tap ends not charged",
+      "ok": true,
+      "detail": {
+        "phase": "not_charged",
+        "effectId": "wave",
+        "sponsored": true,
+        "reason": "vts_queue_full"
+      }
+    },
+    {
+      "name": "the terminal printed it as not charged",
+      "ok": true
+    },
+    {
+      "name": "the local treasury funded the wallet's channel",
+      "ok": true,
+      "detail": {
+        "balance": "20000000000"
+      }
+    },
+    {
+      "name": "the viewer chose a spending limit",
+      "ok": true,
+      "detail": {
+        "limit": "2000000000",
+        "spent": "0"
+      }
+    },
+    {
+      "name": "the free taps ran out",
+      "ok": true,
+      "detail": {
+        "left": 0
+      }
+    },
+    {
+      "name": "a paid tap fired",
+      "ok": true,
+      "detail": {
+        "phase": "fired",
+        "effectId": "wave",
+        "sponsored": false,
+        "reason": null
+      }
+    },
+    {
+      "name": "the wallet's channel paid for it",
+      "ok": true,
+      "detail": {
+        "before": "20000000000",
+        "after": "19989500000"
+      }
+    },
+    {
+      "name": "the terminal printed it as FIRED, with the price",
+      "ok": true
+    },
+    {
+      "name": "`status` counts the taps the page saw",
+      "ok": true,
+      "detail": {
+        "line": "this run      6 fired (0.6 CKB to the streamer), 1 not charged, 0 in flight",
+        "pageFired": 6
+      }
+    },
+    {
+      "name": "`quit` stopped the demo cleanly",
+      "ok": true,
+      "detail": {
+        "exit": 0
+      }
+    }
+  ],
+  "timings": {
+    "startToLinksMs": 12719,
+    "firstTapToFiredMs": 244,
+    "pageToFirstFireMs": 2370,
+    "channelReadyMs": 9094,
+    "pageToFundedWalletMs": 12047,
+    "paidTapToFiredMs": 242
+  },
+  "taps": [
+    {
+      "phase": "fired",
+      "effectId": "wave",
+      "sponsored": true,
+      "reason": null
+    },
+    {
+      "phase": "not_charged",
+      "effectId": "wave",
+      "sponsored": true,
+      "reason": "vts_queue_full"
+    },
+    {
+      "phase": "fired",
+      "effectId": "wave",
+      "sponsored": true,
+      "reason": null
+    },
+    {
+      "phase": "fired",
+      "effectId": "wave",
+      "sponsored": true,
+      "reason": null
+    },
+    {
+      "phase": "fired",
+      "effectId": "wave",
+      "sponsored": true,
+      "reason": null
+    },
+    {
+      "phase": "fired",
+      "effectId": "wave",
+      "sponsored": true,
+      "reason": null
+    },
+    {
+      "phase": "fired",
+      "effectId": "wave",
+      "sponsored": false,
+      "reason": null
+    }
+  ],
+  "durationMs": 27909,
+  "pass": true
+}

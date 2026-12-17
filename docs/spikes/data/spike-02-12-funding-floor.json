@@ -1,0 +1,40 @@
+{
+  "spike": "2+12",
+  "date": "2026-12-13T18:56:41.105Z",
+  "udtArgsBytes": 32,
+  "rows": [
+    {
+      "label": "(a) S accepts CKB one-way",
+      "acceptor": "streamer",
+      "channelId": "0xa262d742f6added7b6b2b1d40495cd8b2029416f0af8e4dbf2e20a766583ceea",
+      "oneWay": true,
+      "udt": false,
+      "acceptorCkbSpent": "10000000246",
+      "acceptorCkbSpentCKB": 100.00000246
+    },
+    {
+      "label": "(b) S accepts UDT one-way",
+      "acceptor": "streamer",
+      "channelId": "0xd88e2126258c5adf2bc9c98dadfdb349e444c1a58a09220ba0045bf9df51b258",
+      "oneWay": true,
+      "udt": true,
+      "acceptorCkbSpent": "18100000246",
+      "acceptorCkbSpentCKB": 181.00000246
+    },
+    {
+      "label": "(c) H accepts UDT two-way from V",
+      "acceptor": "hub",
+      "channelId": "0x82e01e0d77017d422fc55171c627144b3a87d0100040f6a29a07a42112f31303",
+      "oneWay": false,
+      "udt": true,
+      "acceptorCkbSpent": "18100000246",
+      "acceptorCkbSpentCKB": 181.00000246
+    }
+  ],
+  "streamerGrant": {
+    "twoCkbChannelsCKB": 261.00000492,
+    "twoUdtChannelsCKB": 423.00000492,
+    "note": "2 x measured accept cost + one >=61 CKB change cell; plan estimate was ~270 / ~430 CKB"
+  },
+  "hubCapitalPerViewerUdtCKB": 181.00000246
+}

@@ -1,0 +1,406 @@
+{
+  "startedAt": "2026-12-15T16:26:16.612Z",
+  "setupMs": 143,
+  "testFireMs": 1,
+  "cashout": {
+    "channels": 1,
+    "takings": "2795000000",
+    "onChain": "12794999462",
+    "ms": 3594
+  },
+  "reopenMs": 10536,
+  "finishedAt": "2026-12-15T16:26:56.508Z",
+  "checks": [
+    {
+      "name": "the streamer takes taps",
+      "ok": true
+    },
+    {
+      "name": "the agent serves the studio at /studio/",
+      "ok": true
+    },
+    {
+      "name": "the studio can't be framed, and sends no referrer",
+      "ok": true,
+      "detail": "{\"connection\":\"keep-alive\",\"date\":\"Tue, 15 Dec 2026 16:26:16 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\",\"cache-control\":\"no-cache\",\"content-type\":\"text/html; charset=utf-8\",\"referrer-policy\":\"no-referrer\",\"x-frame-options\":\"DENY\"}"
+    },
+    {
+      "name": "a new studio asks to be set up, with passkeys on (localhost is a domain name)",
+      "ok": true
+    },
+    {
+      "name": "a wrong setup code is refused, in words",
+      "ok": true,
+      "detail": "{\"kind\":\"bad\",\"text\":\"That isn't this agent's setup code.\"}"
+    },
+    {
+      "name": "the right code and a new passkey open the studio, as its owner",
+      "ok": true,
+      "detail": "{\"stage\":\"ready\",\"role\":\"owner\"}"
+    },
+    {
+      "name": "the setup code isn't kept in the browser",
+      "ok": true
+    },
+    {
+      "name": "the passkey is listed under this device's name",
+      "ok": true,
+      "detail": "[{\"publicKey\":\"0x03a039b3db59fd5c6c799ef42854918ab793bbdf76b3943b6c301d399122d50a70\",\"label\":\"Test Mac\",\"addedAt\":1797351977413}]"
+    },
+    {
+      "name": "relay, hub channel, overlay and VTube Studio show connected",
+      "ok": true,
+      "detail": "[[\"Relay\",\"ok\",\"connected: viewers can reach you\"],[\"Node wallet\",\"unknown\",\"balance unknown · your node's address:\"],[\"Hub channel\",\"ok\",\"ready · 27.1 CKB received on it · 0 in flight\"],[\"Overlay\",\"ok\",\"connected · on air\"],[\"VTube Studio\",\"ok\",\"ready · Mock Model\"],[\"OBS\",\"ok\",\"ready · live scene “Main”\"],[\"Voice\",\"ok\",\"ready · 1 voice\"],[\"Music\",\"ok\",\"ready\"],[\"Game\",\"ok\",\"Slime Garden · 4 actions on offer\"]]"
+    },
+    {
+      "name": "the status pill says it takes effects",
+      "ok": true
+    },
+    {
+      "name": "a reload stays signed in, with no passkey prompt",
+      "ok": true
+    },
+    {
+      "name": "signing out forgets this browser's session",
+      "ok": true
+    },
+    {
+      "name": "the passkey alone signs in again (no setup code sent)",
+      "ok": true
+    },
+    {
+      "name": "the viewer's tap fired",
+      "ok": true
+    },
+    {
+      "name": "the tap shows as fired and charged, and the 24 h count went up",
+      "ok": true,
+      "detail": "{\"fired0\":0,\"fired\":1}"
+    },
+    {
+      "name": "the earnings tile counts its price",
+      "ok": true,
+      "detail": "10000000"
+    },
+    {
+      "name": "the goal form closes once the goal is open",
+      "ok": true
+    },
+    {
+      "name": "viewers see it: the relay lists it with its target and reward",
+      "ok": true,
+      "detail": "{\"id\":\"gmxowyn0i\",\"kind\":\"goal\",\"title\":\"Studio hat rain\",\"mode\":\"refundable\",\"target\":\"50000000\",\"options\":[{\"id\":\"go\",\"label\":\"Studio hat rain\",\"total\":\"0\",\"pledges\":0}],\"startedAt\":1797351979266,\"endsAt\":1797352159266,\"minPledge\":\"5000000\",\"maxPledge\":\"200000000\",\"suggested\":[\"10000000\",\"25000000\",\"50000000\",\"100000000\"],\"reward\":{\"effectId\":\"wave\",\"name\":\"Wave\"},\"phase\":\"open\"}"
+    },
+    {
+      "name": "the message waits under To approve, from an unnamed viewer",
+      "ok": true
+    },
+    {
+      "name": "nothing is read while it waits",
+      "ok": true
+    },
+    {
+      "name": "the taps list says it waits for the streamer",
+      "ok": true,
+      "detail": "Shout-out\na viewer\n“Hello from the studio test”\nWaiting for you to approve\njust now · 0x7c7f…40c5"
+    },
+    {
+      "name": "approved in the studio: read on stream and charged",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\"}"
+    },
+    {
+      "name": "stream-safe blurs a message until pointed at",
+      "ok": true
+    },
+    {
+      "name": "stream-safe hides the dock link",
+      "ok": true
+    },
+    {
+      "name": "skipped in the studio: released, not charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"skipped\"}"
+    },
+    {
+      "name": "the taps list says why",
+      "ok": true
+    },
+    {
+      "name": "stream-safe stays off after a reload, as it was left",
+      "ok": true
+    },
+    {
+      "name": "the dock link is the studio's address with its key after #",
+      "ok": true,
+      "detail": "http://localhost:53061/studio/#dock=dock.4-fXhsRk2tHsSOuJ.1.FSxacJUe4HO1BPyJk0UAwgRR"
+    },
+    {
+      "name": "the dock link signs in alone, as the dock",
+      "ok": true
+    },
+    {
+      "name": "the key leaves the dock's address bar",
+      "ok": true,
+      "detail": "http://localhost:53061/studio/"
+    },
+    {
+      "name": "the dock has no device controls",
+      "ok": true
+    },
+    {
+      "name": "the dock's key can't list or change passkeys",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "the dock's own Refresh keeps it signed in",
+      "ok": true
+    },
+    {
+      "name": "approved from the dock: read and charged",
+      "ok": true
+    },
+    {
+      "name": "the dock can call a goal off: every pledge released",
+      "ok": true
+    },
+    {
+      "name": "the studio says so",
+      "ok": true
+    },
+    {
+      "name": "Test in the dock fires the effect on stream, with nothing charged",
+      "ok": true,
+      "detail": "{\"test\":{\"state\":\"done\",\"at\":1797351985462,\"result\":{\"ok\":true,\"ms\":1}},\"triggered\":[\"Wave\"]}"
+    },
+    {
+      "name": "a new dock link stops the old one",
+      "ok": true
+    },
+    {
+      "name": "Test fires the effect on the overlay, which triggers the model's hotkey",
+      "ok": true,
+      "detail": "{\"state\":\"done\",\"at\":1797351987096,\"result\":{\"ok\":true,\"ms\":1}}"
+    },
+    {
+      "name": "the studio says it fired, and how fast",
+      "ok": true,
+      "detail": "Fired on the overlay in 1 ms · just now"
+    },
+    {
+      "name": "a test is no tap: nothing charged, nothing in the taps list",
+      "ok": true,
+      "detail": "{\"before\":[3,4],\"after\":[3,4]}"
+    },
+    {
+      "name": "an effect the model can't run says why, and nothing fires",
+      "ok": true,
+      "detail": "Didn't fire: Your model has no such hotkey"
+    },
+    {
+      "name": "the editor opens on the config file's effects",
+      "ok": true
+    },
+    {
+      "name": "a price that isn't a number is refused in words, and nothing is sent",
+      "ok": true,
+      "detail": "Not saved yet. Fix these first:\neffect spin: the price is an amount of CKB, like 0.5"
+    },
+    {
+      "name": "the hotkey picker offers the loaded model's hotkeys",
+      "ok": true,
+      "detail": "[\"Pick a hotkey\",\"Wave\",\"Hat\",\"Blush\",\"Spin\"]"
+    },
+    {
+      "name": "saved: the studio says so, and keeps the list over the config file",
+      "ok": true,
+      "detail": "{\"kind\":\"ok\",\"text\":\"Saved. The overlay and viewers' pages have the new effects now.\"}"
+    },
+    {
+      "name": "viewers' pages get the new list at once: the new price, the new effect, the removed one gone",
+      "ok": true,
+      "detail": "[[\"wave\",\"30000000\"],[\"hat\",\"25000000\"],[\"blush\",\"15000000\"],[\"spin\",\"20000000\"],[\"cheer\",\"5000000\"],[\"backflip\",\"50000000\"],[\"boss\",\"50000000\"],[\"shake\",\"10000000\"],[\"confetti\",\"15000000\"],[\"horn\",\"5000000\"],[\"jumpscare\",\"25000000\"],[\"shout\",\"20000000\"],[\"song\",\"20000000\"],[\"slimes\",\"10000000\"],[\"rain\",\"10000000\"],[\"wink\",\"5000000\"]]"
+    },
+    {
+      "name": "a tap from a page that still shows the old price is refused, and costs nothing",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"price_changed\",\"message\":\"The streamer just changed this effect's price\"}"
+    },
+    {
+      "name": "the viewer is told why",
+      "ok": true,
+      "detail": "The streamer just changed this effect's price; check it and tap again"
+    },
+    {
+      "name": "a tap of the removed effect is refused: it no longer exists",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"unknown_effect\"}"
+    },
+    {
+      "name": "a tap at the new price fires, and the viewer pays the new price",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"amount\":\"30000000\"}"
+    },
+    {
+      "name": "the new effect can be tapped at once, and runs its hotkey",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"ran\":[\"Blush\"]}"
+    },
+    {
+      "name": "removing an effect an open goal will fire is refused, saying which goal",
+      "ok": true,
+      "detail": "{\"kind\":\"bad\",\"text\":\"“Hat” fires when “Hat goal” ends, so it can't be removed yet. End or call off that goal first.\"}"
+    },
+    {
+      "name": "and nothing changed",
+      "ok": true
+    },
+    {
+      "name": "after a restart the agent still has the studio's list, and the studio stays signed in",
+      "ok": true
+    },
+    {
+      "name": "and so do viewers' pages",
+      "ok": true
+    },
+    {
+      "name": "“Use the config file's” brings back its list, for viewers too",
+      "ok": true
+    },
+    {
+      "name": "the fired log downloads as CSV, one row per charged tap",
+      "ok": true,
+      "detail": "[\"fired_at,effect_id,effect,price,unit,payment_hash,viewer\",\"2026-12-15T16:26:17.714Z,wave,Wave,0.1,CKB,0x6476a3c68b1834b2c1c21af0da165ec9e6f53ce6cfc3667887e1a4a4a2a8bca7,\",\"2026-12-15T16:26:20.825Z,shout,Shout-out,0.2,CKB,0x7c7fea7ca7ba7f410695ac176f4488f47405173c3c7c385629bdf1eced8640c5,\",\"2026-12-15T16:26:24.158Z,shout,Shout-out,0.2,CKB,0xafd18ebf791008cc8c19ab36875779df2340316307548701d806524fa8104f08,\"]"
+    },
+    {
+      "name": "a tap after a price change is logged at the price it was paid",
+      "ok": true,
+      "detail": "2026-12-15T16:26:27.845Z,wave,Wave,0.3,CKB,0x219990c3cc7fe98d4d17db8ddfb5d535fc0b12409032e3637ef671542e703d7f,"
+    },
+    {
+      "name": "a skipped message isn't in it",
+      "ok": true
+    },
+    {
+      "name": "the file is named for the streamer",
+      "ok": true,
+      "detail": "crowdcue-demo-fired.csv"
+    },
+    {
+      "name": "a second passkey is added without the setup code",
+      "ok": true
+    },
+    {
+      "name": "removing the passkey this browser signed in with ends its session",
+      "ok": true,
+      "detail": "{\"kind\":\"bad\",\"text\":\"You were signed out. Sign in again.\"}"
+    },
+    {
+      "name": "the second passkey signs in; only it is left",
+      "ok": true,
+      "detail": "[{\"publicKey\":\"0x031e248c1c797004853520e578556b6728987b009f7345c66f50c1a72c98157ed6\",\"label\":\"Second key\",\"addedAt\":1797351989034}]"
+    },
+    {
+      "name": "End stream waits for an open goal: the button is off, and says which goal",
+      "ok": true,
+      "detail": "This stream\n\nLive since 05:26 PM · 12s\n\nfired and charged\n5\nto your node\n0.85 CKB\ndidn't fire, not charged\n1\nviewers who paid\n1\nEnd stream\n\nClose or call off “Last goal” first, so its pledges are charged or released."
+    },
+    {
+      "name": "and the agent refuses it too",
+      "ok": true
+    },
+    {
+      "name": "End stream asks first, saying what happens to taps",
+      "ok": true
+    },
+    {
+      "name": "a message still waiting for approval is released, not charged",
+      "ok": true,
+      "detail": "{\"kind\":\"released\",\"reason\":\"draining\"}"
+    },
+    {
+      "name": "the studio says the stream ended",
+      "ok": true
+    },
+    {
+      "name": "viewers' pages say the stream has ended",
+      "ok": true
+    },
+    {
+      "name": "a tap after the end is refused before any payment",
+      "ok": true,
+      "detail": "{\"kind\":\"refused\",\"error\":\"paused\",\"paused\":\"ended\"}"
+    },
+    {
+      "name": "this stream's summary counts what it charged",
+      "ok": true,
+      "detail": "{\"phase\":\"ended\",\"startedAt\":1797351976686,\"endedAt\":1797351992332,\"fired\":5,\"notCharged\":1,\"earned\":\"85000000\",\"viewers\":1}"
+    },
+    {
+      "name": "no new goal can start until Go live",
+      "ok": true
+    },
+    {
+      "name": "this stream's log has one row per tap it charged",
+      "ok": true,
+      "detail": "{\"rows\":5,\"fired\":5}"
+    },
+    {
+      "name": "named for the streamer and the day",
+      "ok": true,
+      "detail": "crowdcue-demo-2026-12-15.csv"
+    },
+    {
+      "name": "after a restart the stream is still ended, for the studio and for viewers",
+      "ok": true,
+      "detail": "{\"studio\":\"ended\",\"relay\":\"ended\"}"
+    },
+    {
+      "name": "and the hub opened no channel meanwhile",
+      "ok": true
+    },
+    {
+      "name": "the cash-out offers the node's own address",
+      "ok": true,
+      "detail": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq02y8e7ug9zf5mcu309gd3zzhfcmel39rc72ch9y"
+    },
+    {
+      "name": "a mainnet address is refused on a test network",
+      "ok": true,
+      "detail": "{\"kind\":\"bad\",\"text\":\"That's a mainnet address, and this node is on a test network.\"}"
+    },
+    {
+      "name": "cash-out closes every channel from the hub, to the address given",
+      "ok": true,
+      "detail": "{\"at\":1797351996785,\"to\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq2gqy6uctn3nzlzxf7xqsyguqdsghdermcxhsj8u\",\"own\":false,\"channels\":[{\"id\":\"0x6f9d18e267064f5b779e8b186815191c4aaa5e145d600294d0dfd4bae3382b4e\",\"amount\":\"2795000000\",\"state\":\"closing\",\"tx\":null,\"link\":null}]}"
+    },
+    {
+      "name": "on chain: the takings plus the CKB the node put in to accept each channel, less a fee under 0.01 CKB",
+      "ok": true,
+      "detail": "{\"onChain\":\"12794999462\",\"takings\":\"2795000000\",\"reserve\":\"10000000000\"}"
+    },
+    {
+      "name": "the studio shows each close on chain with its transaction",
+      "ok": true
+    },
+    {
+      "name": "Go live starts a new stream, its counts from zero",
+      "ok": true
+    },
+    {
+      "name": "after Go live the hub opens a fresh channel and a tap fires",
+      "ok": true,
+      "detail": "{\"phase\":\"fired\",\"reopenMs\":10536}"
+    },
+    {
+      "name": "the new stream counts it",
+      "ok": true
+    },
+    {
+      "name": "no errors in the studio's or the dock's console",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

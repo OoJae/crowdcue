@@ -1,0 +1,42 @@
+{
+  "spike": 4,
+  "date": "2026-12-13T18:56:59.962Z",
+  "network": "local devnet (fnn 0.10.1 release)",
+  "amountShannons": "10000000",
+  "baselineMs": {
+    "n": 100,
+    "p50": 23.006583000000006,
+    "p95": 24.633041999999932,
+    "max": 28.25904199999991,
+    "min": 12.265499999999975
+  },
+  "holdOnAckMs": {
+    "n": 100,
+    "p50": 24.62408400000004,
+    "p95": 28.550666999999976,
+    "max": 39.527000000000044,
+    "min": 22.79741699999977
+  },
+  "addedP50Ms": 1.6175010000000327,
+  "failureInjection": {
+    "taps": 500,
+    "fired": 400,
+    "failed": 100,
+    "errors": 0,
+    "chargedNotFired": 0,
+    "firedNotCharged": 0,
+    "cancelToFailedMs": {
+      "n": 100,
+      "p50": 11.884957999998733,
+      "p95": 15.374499999999898,
+      "max": 38.673915999999736,
+      "min": 10.90520800000013
+    }
+  },
+  "balanceCheck": {
+    "expectedDelta": "4200000000",
+    "actualDelta": "4200000000",
+    "exact": true
+  },
+  "pass": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@crowdcue/fiber-rpc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed JSON-RPC client for Fiber fnn v0.10.1: 0x-hex codecs, unit helpers, terminal error matching",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

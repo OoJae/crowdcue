@@ -1,0 +1,23 @@
+{
+  "name": "@crowdcue/mock-streamerbot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A stand-in for Streamer.bot's WebSocket server (ws://127.0.0.1:8080/): Hello, optional password sign-in, GetActions and DoAction, as docs.streamer.bot describes them. For tests and for demos on a machine without Streamer.bot.",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="c" viewBox="0 0 720 445" width="720" height="445" role="img" aria-label="Press to on screen, from each region. Share of fired taps on screen at or below each time, steady phase · hub and streamers in US East (Virginia), overlays in EU West (Amsterdam) · 50 viewers, 1 streamers, one hub · CKB testnet, over the public internet">
+<style>
+.c{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){.c{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+.bg{fill:var(--surface)}.t{fill:var(--ink);font-size:16px;font-weight:600}.st{fill:var(--ink2);font-size:13px}
+.tick{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink);font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}
+.ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}.reft{fill:var(--ink2);font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:var(--surface);stroke-width:2}
+.hit{fill:transparent}.hit:hover{fill:var(--ink2);fill-opacity:.15}
+</style>
+<rect class="bg" width="720" height="445" rx="8"/>
+<text class="t" x="64" y="26">Press to on screen, from each region</text>
+<text class="st" x="64" y="45">Share of fired taps on screen at or below each time, steady phase</text>
+<text class="st" x="64" y="64">hub and streamers in US East (Virginia), overlays in EU West (Amsterdam)</text>
+<text class="st" x="64" y="83">50 viewers, 1 streamers, one hub · CKB testnet, over the public internet</text>
+<line x1="64" x2="80" y1="103" y2="103" style="stroke:var(--s1)" class="ln"/>
+<text class="st" x="86" y="107">US West (California)</text>
+<line x1="236" x2="252" y1="103" y2="103" style="stroke:var(--s2)" class="ln"/>
+<text class="st" x="258" y="107">EU West (Amsterdam)</text>
+<line x1="401.1" x2="417.1" y1="103" y2="103" style="stroke:var(--s3)" class="ln"/>
+<text class="st" x="423.1" y="107">Southeast Asia (Singapore)</text>
+<line class="axis" x1="64" x2="530.4" y1="393" y2="393"/><text class="tick" x="56" y="397" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="530.4" y1="340.2" y2="340.2"/><text class="tick" x="56" y="344.2" text-anchor="end">20</text>
+<line class="grid" x1="64" x2="530.4" y1="287.4" y2="287.4"/><text class="tick" x="56" y="291.4" text-anchor="end">40</text>
+<line class="grid" x1="64" x2="530.4" y1="234.6" y2="234.6"/><text class="tick" x="56" y="238.6" text-anchor="end">60</text>
+<line class="grid" x1="64" x2="530.4" y1="181.79999999999998" y2="181.79999999999998"/><text class="tick" x="56" y="185.79999999999998" text-anchor="end">80</text>
+<line class="grid" x1="64" x2="530.4" y1="129" y2="129"/><text class="tick" x="56" y="133" text-anchor="end">100</text>
+<text class="tick" x="64" y="411" text-anchor="middle">0</text>
+<text class="tick" x="157.28" y="411" text-anchor="middle">500</text>
+<text class="tick" x="250.56" y="411" text-anchor="middle">1,000</text>
+<text class="tick" x="343.84" y="411" text-anchor="middle">1,500</text>
+<text class="tick" x="437.12" y="411" text-anchor="middle">2,000</text>
+<text class="tick" x="530.4" y="411" text-anchor="middle">2,500</text>
+<text class="tick" x="297.2" y="435" text-anchor="middle">milliseconds from the press to the overlay firing</text>
+<text class="tick" transform="translate(16 261) rotate(-90)" text-anchor="middle">% of fired taps</text>
+<line class="ref" x1="213.248" x2="213.248" y1="129" y2="393"/>
+<line class="ref" x1="437.12" x2="437.12" y1="129" y2="393"/>
+<path class="ln" style="stroke:var(--s1)" d="M64.0 393.0L159.1 388.8L159.9 384.6L163.4 380.4L167.9 376.2L168.7 372.0L171.1 367.9L173.3 363.7L174.1 359.5L177.1 355.3L178.0 351.1L179.5 346.9L179.7 342.7L179.9 338.5L180.4 334.3L181.5 330.1L182.5 326.0L182.5 321.8L185.3 317.6L186.9 313.4L189.0 309.2L191.6 305.0L195.7 300.8L197.0 296.6L197.4 292.4L198.1 288.2L198.3 284.0L198.9 279.9L201.9 275.7L202.2 271.5L202.6 267.3L204.7 263.1L205.6 258.9L206.7 254.7L207.1 250.5L208.8 246.3L209.9 242.1L211.8 238.0L213.2 233.8L214.4 229.6L216.2 225.4L217.2 221.2L222.9 217.0L223.5 212.8L224.1 208.6L224.3 204.4L229.9 200.2L233.6 196.0L236.6 191.9L237.7 187.7L240.5 183.5L242.4 179.3L247.8 175.1L248.5 170.9L250.7 166.7L251.1 162.5L251.9 158.3L252.6 154.1L267.2 150.0L286.6 145.8L289.6 141.6L291.2 137.4L294.8 133.2L320.9 129.0L320.9 129.0"><title>US West (California)</title></path>
+<circle class="dot" style="fill:var(--s1)" cx="320.9" cy="129.0" r="4"/>
+<circle class="hit" cx="64.0" cy="393.0" r="9"><title>US West (California): 0% at 0 ms</title></circle>
+<circle class="hit" cx="159.1" cy="388.8" r="9"><title>US West (California): 1.6% at 510 ms</title></circle>
+<circle class="hit" cx="159.9" cy="384.6" r="9"><title>US West (California): 3.2% at 514 ms</title></circle>
+<circle class="hit" cx="163.4" cy="380.4" r="9"><title>US West (California): 4.8% at 533 ms</title></circle>
+<circle class="hit" cx="167.9" cy="376.2" r="9"><title>US West (California): 6.3% at 557 ms</title></circle>
+<circle class="hit" cx="168.7" cy="372.0" r="9"><title>US West (California): 7.9% at 561 ms</title></circle>
+<circle class="hit" cx="171.1" cy="367.9" r="9"><title>US West (California): 9.5% at 574 ms</title></circle>
+<circle class="hit" cx="173.3" cy="363.7" r="9"><title>US West (California): 11% at 586 ms</title></circle>
+<circle class="hit" cx="174.1" cy="359.5" r="9"><title>US West (California): 13% at 590 ms</title></circle>
+<circle class="hit" cx="177.1" cy="355.3" r="9"><title>US West (California): 14% at 606 ms</title></circle>
+<circle class="hit" cx="178.0" cy="351.1" r="9"><title>US West (California): 16% at 611 ms</title></circle>
+<circle class="hit" cx="179.5" cy="346.9" r="9"><title>US West (California): 17% at 619 ms</title></circle>
+<circle class="hit" cx="179.7" cy="342.7" r="9"><title>US West (California): 19% at 620 ms</title></circle>
+<circle class="hit" cx="179.9" cy="338.5" r="9"><title>US West (California): 21% at 621 ms</title></circle>
+<circle class="hit" cx="180.4" cy="334.3" r="9"><title>US West (California): 22% at 624 ms</title></circle>
+<circle class="hit" cx="181.5" cy="330.1" r="9"><title>US West (California): 24% at 630 ms</title></circle>
+<circle class="hit" cx="182.5" cy="326.0" r="9"><title>US West (California): 25% at 635 ms</title></circle>
+<circle class="hit" cx="182.5" cy="321.8" r="9"><title>US West (California): 27% at 635 ms</title></circle>
+<circle class="hit" cx="185.3" cy="317.6" r="9"><title>US West (California): 29% at 650 ms</title></circle>
+<circle class="hit" cx="186.9" cy="313.4" r="9"><title>US West (California): 30% at 659 ms</title></circle>
+<circle class="hit" cx="189.0" cy="309.2" r="9"><title>US West (California): 32% at 670 ms</title></circle>
+<circle class="hit" cx="191.6" cy="305.0" r="9"><title>US West (California): 33% at 684 ms</title></circle>
+<circle class="hit" cx="195.7" cy="300.8" r="9"><title>US West (California): 35% at 706 ms</title></circle>
+<circle class="hit" cx="197.0" cy="296.6" r="9"><title>US West (California): 37% at 713 ms</title></circle>
+<circle class="hit" cx="197.4" cy="292.4" r="9"><title>US West (California): 38% at 715 ms</title></circle>
+<circle class="hit" cx="198.1" cy="288.2" r="9"><title>US West (California): 40% at 719 ms</title></circle>
+<circle class="hit" cx="198.3" cy="284.0" r="9"><title>US West (California): 41% at 720 ms</title></circle>
+<circle class="hit" cx="198.9" cy="279.9" r="9"><title>US West (California): 43% at 723 ms</title></circle>
+<circle class="hit" cx="201.9" cy="275.7" r="9"><title>US West (California): 44% at 739 ms</title></circle>
+<circle class="hit" cx="202.2" cy="271.5" r="9"><title>US West (California): 46% at 741 ms</title></circle>
+<circle class="hit" cx="202.6" cy="267.3" r="9"><title>US West (California): 48% at 743 ms</title></circle>
+<circle class="hit" cx="204.7" cy="263.1" r="9"><title>US West (California): 49% at 754 ms</title></circle>
+<circle class="hit" cx="205.6" cy="258.9" r="9"><title>US West (California): 51% at 759 ms</title></circle>
+<circle class="hit" cx="206.7" cy="254.7" r="9"><title>US West (California): 52% at 765 ms</title></circle>
+<circle class="hit" cx="207.1" cy="250.5" r="9"><title>US West (California): 54% at 767 ms</title></circle>
+<circle class="hit" cx="208.8" cy="246.3" r="9"><title>US West (California): 56% at 776 ms</title></circle>
+<circle class="hit" cx="209.9" cy="242.1" r="9"><title>US West (California): 57% at 782 ms</title></circle>
+<circle class="hit" cx="211.8" cy="238.0" r="9"><title>US West (California): 59% at 792 ms</title></circle>
+<circle class="hit" cx="213.2" cy="233.8" r="9"><title>US West (California): 60% at 800 ms</title></circle>
+<circle class="hit" cx="214.4" cy="229.6" r="9"><title>US West (California): 62% at 806 ms</title></circle>
+<circle class="hit" cx="216.2" cy="225.4" r="9"><title>US West (California): 63% at 816 ms</title></circle>
+<circle class="hit" cx="217.2" cy="221.2" r="9"><title>US West (California): 65% at 821 ms</title></circle>
+<circle class="hit" cx="222.9" cy="217.0" r="9"><title>US West (California): 67% at 852 ms</title></circle>
+<circle class="hit" cx="223.5" cy="212.8" r="9"><title>US West (California): 68% at 855 ms</title></circle>
+<circle class="hit" cx="224.1" cy="208.6" r="9"><title>US West (California): 70% at 858 ms</title></circle>
+<circle class="hit" cx="224.3" cy="204.4" r="9"><title>US West (California): 71% at 859 ms</title></circle>
+<circle class="hit" cx="229.9" cy="200.2" r="9"><title>US West (California): 73% at 889 ms</title></circle>
+<circle class="hit" cx="233.6" cy="196.0" r="9"><title>US West (California): 75% at 909 ms</title></circle>
+<circle class="hit" cx="236.6" cy="191.9" r="9"><title>US West (California): 76% at 925 ms</title></circle>
+<circle class="hit" cx="237.7" cy="187.7" r="9"><title>US West (California): 78% at 931 ms</title></circle>
+<circle class="hit" cx="240.5" cy="183.5" r="9"><title>US West (California): 79% at 946 ms</title></circle>
+<circle class="hit" cx="242.4" cy="179.3" r="9"><title>US West (California): 81% at 956 ms</title></circle>
+<circle class="hit" cx="247.8" cy="175.1" r="9"><title>US West (California): 83% at 985 ms</title></circle>
+<circle class="hit" cx="248.5" cy="170.9" r="9"><title>US West (California): 84% at 989 ms</title></circle>
+<circle class="hit" cx="250.7" cy="166.7" r="9"><title>US West (California): 86% at 1,001 ms</title></circle>
+<circle class="hit" cx="251.1" cy="162.5" r="9"><title>US West (California): 87% at 1,003 ms</title></circle>
+<circle class="hit" cx="251.9" cy="158.3" r="9"><title>US West (California): 89% at 1,007 ms</title></circle>
+<circle class="hit" cx="252.6" cy="154.1" r="9"><title>US West (California): 90% at 1,011 ms</title></circle>
+<circle class="hit" cx="267.2" cy="150.0" r="9"><title>US West (California): 92% at 1,089 ms</title></circle>
+<circle class="hit" cx="286.6" cy="145.8" r="9"><title>US West (California): 94% at 1,193 ms</title></circle>
+<circle class="hit" cx="289.6" cy="141.6" r="9"><title>US West (California): 95% at 1,209 ms</title></circle>
+<circle class="hit" cx="291.2" cy="137.4" r="9"><title>US West (California): 97% at 1,218 ms</title></circle>
+<circle class="hit" cx="294.8" cy="133.2" r="9"><title>US West (California): 98% at 1,237 ms</title></circle>
+<circle class="hit" cx="320.9" cy="129.0" r="9"><title>US West (California): 100% at 1,377 ms</title></circle>
+<circle class="hit" cx="320.9" cy="129.0" r="9"><title>US West (California): 100% at 1,377 ms</title></circle>
+<path class="ln" style="stroke:var(--s2)" d="M64.0 393.0L161.2 388.8L169.0 384.6L170.5 380.4L170.5 376.2L171.1 372.0L173.9 367.9L175.6 363.7L176.3 359.5L176.5 355.3L177.8 351.1L178.0 346.9L180.2 342.7L180.8 338.5L181.3 334.3L182.1 330.1L182.8 326.0L184.3 321.8L185.3 317.6L185.3 313.4L187.5 309.2L188.1 305.0L188.4 300.8L192.0 296.6L193.1 292.4L194.2 288.2L194.8 284.0L195.3 279.9L196.6 275.7L196.6 271.5L197.2 267.3L198.3 263.1L199.3 258.9L202.2 254.7L202.8 250.5L204.9 246.3L204.9 242.1L205.0 238.0L206.2 233.8L208.0 229.6L208.0 225.4L208.4 221.2L212.7 217.0L218.7 212.8L223.7 208.6L224.3 204.4L232.5 200.2L236.0 196.0L239.0 191.9L246.6 187.7L247.4 183.5L247.6 179.3L248.1 175.1L256.2 170.9L269.2 166.7L270.7 162.5L274.4 158.3L279.1 154.1L282.8 150.0L290.9 145.8L297.2 141.6L308.6 137.4L309.1 133.2L330.0 129.0L330.0 129.0"><title>EU West (Amsterdam)</title></path>
+<circle class="dot" style="fill:var(--s2)" cx="330.0" cy="129.0" r="4"/>
+<circle class="hit" cx="64.0" cy="393.0" r="9"><title>EU West (Amsterdam): 0% at 0 ms</title></circle>
+<circle class="hit" cx="161.2" cy="388.8" r="9"><title>EU West (Amsterdam): 1.6% at 521 ms</title></circle>
+<circle class="hit" cx="169.0" cy="384.6" r="9"><title>EU West (Amsterdam): 3.2% at 563 ms</title></circle>
+<circle class="hit" cx="170.5" cy="380.4" r="9"><title>EU West (Amsterdam): 4.8% at 571 ms</title></circle>
+<circle class="hit" cx="170.5" cy="376.2" r="9"><title>EU West (Amsterdam): 6.3% at 571 ms</title></circle>
+<circle class="hit" cx="171.1" cy="372.0" r="9"><title>EU West (Amsterdam): 7.9% at 574 ms</title></circle>
+<circle class="hit" cx="173.9" cy="367.9" r="9"><title>EU West (Amsterdam): 9.5% at 589 ms</title></circle>
+<circle class="hit" cx="175.6" cy="363.7" r="9"><title>EU West (Amsterdam): 11% at 598 ms</title></circle>
+<circle class="hit" cx="176.3" cy="359.5" r="9"><title>EU West (Amsterdam): 13% at 602 ms</title></circle>
+<circle class="hit" cx="176.5" cy="355.3" r="9"><title>EU West (Amsterdam): 14% at 603 ms</title></circle>
+<circle class="hit" cx="177.8" cy="351.1" r="9"><title>EU West (Amsterdam): 16% at 610 ms</title></circle>
+<circle class="hit" cx="178.0" cy="346.9" r="9"><title>EU West (Amsterdam): 17% at 611 ms</title></circle>
+<circle class="hit" cx="180.2" cy="342.7" r="9"><title>EU West (Amsterdam): 19% at 623 ms</title></circle>
+<circle class="hit" cx="180.8" cy="338.5" r="9"><title>EU West (Amsterdam): 21% at 626 ms</title></circle>
+<circle class="hit" cx="181.3" cy="334.3" r="9"><title>EU West (Amsterdam): 22% at 629 ms</title></circle>
+<circle class="hit" cx="182.1" cy="330.1" r="9"><title>EU West (Amsterdam): 24% at 633 ms</title></circle>
+<circle class="hit" cx="182.8" cy="326.0" r="9"><title>EU West (Amsterdam): 25% at 637 ms</title></circle>
+<circle class="hit" cx="184.3" cy="321.8" r="9"><title>EU West (Amsterdam): 27% at 645 ms</title></circle>
+<circle class="hit" cx="185.3" cy="317.6" r="9"><title>EU West (Amsterdam): 29% at 650 ms</title></circle>
+<circle class="hit" cx="185.3" cy="313.4" r="9"><title>EU West (Amsterdam): 30% at 650 ms</title></circle>
+<circle class="hit" cx="187.5" cy="309.2" r="9"><title>EU West (Amsterdam): 32% at 662 ms</title></circle>
+<circle class="hit" cx="188.1" cy="305.0" r="9"><title>EU West (Amsterdam): 33% at 665 ms</title></circle>
+<circle class="hit" cx="188.4" cy="300.8" r="9"><title>EU West (Amsterdam): 35% at 667 ms</title></circle>
+<circle class="hit" cx="192.0" cy="296.6" r="9"><title>EU West (Amsterdam): 37% at 686 ms</title></circle>
+<circle class="hit" cx="193.1" cy="292.4" r="9"><title>EU West (Amsterdam): 38% at 692 ms</title></circle>
+<circle class="hit" cx="194.2" cy="288.2" r="9"><title>EU West (Amsterdam): 40% at 698 ms</title></circle>
+<circle class="hit" cx="194.8" cy="284.0" r="9"><title>EU West (Amsterdam): 41% at 701 ms</title></circle>
+<circle class="hit" cx="195.3" cy="279.9" r="9"><title>EU West (Amsterdam): 43% at 704 ms</title></circle>
+<circle class="hit" cx="196.6" cy="275.7" r="9"><title>EU West (Amsterdam): 44% at 711 ms</title></circle>
+<circle class="hit" cx="196.6" cy="271.5" r="9"><title>EU West (Amsterdam): 46% at 711 ms</title></circle>
+<circle class="hit" cx="197.2" cy="267.3" r="9"><title>EU West (Amsterdam): 48% at 714 ms</title></circle>
+<circle class="hit" cx="198.3" cy="263.1" r="9"><title>EU West (Amsterdam): 49% at 720 ms</title></circle>
+<circle class="hit" cx="199.3" cy="258.9" r="9"><title>EU West (Amsterdam): 51% at 725 ms</title></circle>
+<circle class="hit" cx="202.2" cy="254.7" r="9"><title>EU West (Amsterdam): 52% at 741 ms</title></circle>
+<circle class="hit" cx="202.8" cy="250.5" r="9"><title>EU West (Amsterdam): 54% at 744 ms</title></circle>
+<circle class="hit" cx="204.9" cy="246.3" r="9"><title>EU West (Amsterdam): 56% at 755 ms</title></circle>
+<circle class="hit" cx="204.9" cy="242.1" r="9"><title>EU West (Amsterdam): 57% at 755 ms</title></circle>
+<circle class="hit" cx="205.0" cy="238.0" r="9"><title>EU West (Amsterdam): 59% at 756 ms</title></circle>
+<circle class="hit" cx="206.2" cy="233.8" r="9"><title>EU West (Amsterdam): 60% at 762 ms</title></circle>
+<circle class="hit" cx="208.0" cy="229.6" r="9"><title>EU West (Amsterdam): 62% at 772 ms</title></circle>
+<circle class="hit" cx="208.0" cy="225.4" r="9"><title>EU West (Amsterdam): 63% at 772 ms</title></circle>
+<circle class="hit" cx="208.4" cy="221.2" r="9"><title>EU West (Amsterdam): 65% at 774 ms</title></circle>
+<circle class="hit" cx="212.7" cy="217.0" r="9"><title>EU West (Amsterdam): 67% at 797 ms</title></circle>
+<circle class="hit" cx="218.7" cy="212.8" r="9"><title>EU West (Amsterdam): 68% at 829 ms</title></circle>
+<circle class="hit" cx="223.7" cy="208.6" r="9"><title>EU West (Amsterdam): 70% at 856 ms</title></circle>
+<circle class="hit" cx="224.3" cy="204.4" r="9"><title>EU West (Amsterdam): 71% at 859 ms</title></circle>
+<circle class="hit" cx="232.5" cy="200.2" r="9"><title>EU West (Amsterdam): 73% at 903 ms</title></circle>
+<circle class="hit" cx="236.0" cy="196.0" r="9"><title>EU West (Amsterdam): 75% at 922 ms</title></circle>
+<circle class="hit" cx="239.0" cy="191.9" r="9"><title>EU West (Amsterdam): 76% at 938 ms</title></circle>
+<circle class="hit" cx="246.6" cy="187.7" r="9"><title>EU West (Amsterdam): 78% at 979 ms</title></circle>
+<circle class="hit" cx="247.4" cy="183.5" r="9"><title>EU West (Amsterdam): 79% at 983 ms</title></circle>
+<circle class="hit" cx="247.6" cy="179.3" r="9"><title>EU West (Amsterdam): 81% at 984 ms</title></circle>
+<circle class="hit" cx="248.1" cy="175.1" r="9"><title>EU West (Amsterdam): 83% at 987 ms</title></circle>
+<circle class="hit" cx="256.2" cy="170.9" r="9"><title>EU West (Amsterdam): 84% at 1,030 ms</title></circle>
+<circle class="hit" cx="269.2" cy="166.7" r="9"><title>EU West (Amsterdam): 86% at 1,100 ms</title></circle>
+<circle class="hit" cx="270.7" cy="162.5" r="9"><title>EU West (Amsterdam): 87% at 1,108 ms</title></circle>
+<circle class="hit" cx="274.4" cy="158.3" r="9"><title>EU West (Amsterdam): 89% at 1,128 ms</title></circle>
+<circle class="hit" cx="279.1" cy="154.1" r="9"><title>EU West (Amsterdam): 90% at 1,153 ms</title></circle>
+<circle class="hit" cx="282.8" cy="150.0" r="9"><title>EU West (Amsterdam): 92% at 1,173 ms</title></circle>
+<circle class="hit" cx="290.9" cy="145.8" r="9"><title>EU West (Amsterdam): 94% at 1,216 ms</title></circle>
+<circle class="hit" cx="297.2" cy="141.6" r="9"><title>EU West (Amsterdam): 95% at 1,250 ms</title></circle>
+<circle class="hit" cx="308.6" cy="137.4" r="9"><title>EU West (Amsterdam): 97% at 1,311 ms</title></circle>
+<circle class="hit" cx="309.1" cy="133.2" r="9"><title>EU West (Amsterdam): 98% at 1,314 ms</title></circle>
+<circle class="hit" cx="330.0" cy="129.0" r="9"><title>EU West (Amsterdam): 100% at 1,426 ms</title></circle>
+<circle class="hit" cx="330.0" cy="129.0" r="9"><title>EU West (Amsterdam): 100% at 1,426 ms</title></circle>
+<path class="ln" style="stroke:var(--s3)" d="M64.0 393.0L269.0 388.9L269.4 384.9L270.7 380.8L271.6 376.8L273.1 372.7L273.1 368.6L275.2 364.6L275.4 360.5L275.9 356.4L276.5 352.4L276.9 348.3L276.9 344.3L277.6 340.2L278.4 336.1L279.1 332.1L279.7 328.0L281.0 324.0L282.5 319.9L283.2 315.8L283.2 311.8L284.1 307.7L284.3 303.6L284.3 299.6L285.1 295.5L285.4 291.5L286.6 287.4L286.8 283.3L287.3 279.3L287.7 275.2L292.2 271.2L294.0 267.1L295.0 263.0L295.0 259.0L296.6 254.9L296.6 250.8L297.6 246.8L298.3 242.7L298.5 238.7L300.2 234.6L305.0 230.5L306.0 226.5L311.2 222.4L311.6 218.4L317.2 214.3L321.6 210.2L323.3 206.2L329.5 202.1L330.0 198.0L331.2 194.0L334.5 189.9L335.4 185.9L339.2 181.8L340.7 177.7L343.3 173.7L347.9 169.6L352.6 165.6L355.2 161.5L356.0 157.4L356.9 153.4L360.1 149.3L363.2 145.2L367.5 141.2L378.7 137.1L391.2 133.1L400.4 129.0L400.4 129.0"><title>Southeast Asia (Singapore)</title></path>
+<circle class="dot" style="fill:var(--s3)" cx="400.4" cy="129.0" r="4"/>
+<circle class="hit" cx="64.0" cy="393.0" r="9"><title>Southeast Asia (Singapore): 0% at 0 ms</title></circle>
+<circle class="hit" cx="269.0" cy="388.9" r="9"><title>Southeast Asia (Singapore): 1.5% at 1,099 ms</title></circle>
+<circle class="hit" cx="269.4" cy="384.9" r="9"><title>Southeast Asia (Singapore): 3.1% at 1,101 ms</title></circle>
+<circle class="hit" cx="270.7" cy="380.8" r="9"><title>Southeast Asia (Singapore): 4.6% at 1,108 ms</title></circle>
+<circle class="hit" cx="271.6" cy="376.8" r="9"><title>Southeast Asia (Singapore): 6.2% at 1,113 ms</title></circle>
+<circle class="hit" cx="273.1" cy="372.7" r="9"><title>Southeast Asia (Singapore): 7.7% at 1,121 ms</title></circle>
+<circle class="hit" cx="273.1" cy="368.6" r="9"><title>Southeast Asia (Singapore): 9.2% at 1,121 ms</title></circle>
+<circle class="hit" cx="275.2" cy="364.6" r="9"><title>Southeast Asia (Singapore): 11% at 1,132 ms</title></circle>
+<circle class="hit" cx="275.4" cy="360.5" r="9"><title>Southeast Asia (Singapore): 12% at 1,133 ms</title></circle>
+<circle class="hit" cx="275.9" cy="356.4" r="9"><title>Southeast Asia (Singapore): 14% at 1,136 ms</title></circle>
+<circle class="hit" cx="276.5" cy="352.4" r="9"><title>Southeast Asia (Singapore): 15% at 1,139 ms</title></circle>
+<circle class="hit" cx="276.9" cy="348.3" r="9"><title>Southeast Asia (Singapore): 17% at 1,141 ms</title></circle>
+<circle class="hit" cx="276.9" cy="344.3" r="9"><title>Southeast Asia (Singapore): 18% at 1,141 ms</title></circle>
+<circle class="hit" cx="277.6" cy="340.2" r="9"><title>Southeast Asia (Singapore): 20% at 1,145 ms</title></circle>
+<circle class="hit" cx="278.4" cy="336.1" r="9"><title>Southeast Asia (Singapore): 22% at 1,149 ms</title></circle>
+<circle class="hit" cx="279.1" cy="332.1" r="9"><title>Southeast Asia (Singapore): 23% at 1,153 ms</title></circle>
+<circle class="hit" cx="279.7" cy="328.0" r="9"><title>Southeast Asia (Singapore): 25% at 1,156 ms</title></circle>
+<circle class="hit" cx="281.0" cy="324.0" r="9"><title>Southeast Asia (Singapore): 26% at 1,163 ms</title></circle>
+<circle class="hit" cx="282.5" cy="319.9" r="9"><title>Southeast Asia (Singapore): 28% at 1,171 ms</title></circle>
+<circle class="hit" cx="283.2" cy="315.8" r="9"><title>Southeast Asia (Singapore): 29% at 1,175 ms</title></circle>
+<circle class="hit" cx="283.2" cy="311.8" r="9"><title>Southeast Asia (Singapore): 31% at 1,175 ms</title></circle>
+<circle class="hit" cx="284.1" cy="307.7" r="9"><title>Southeast Asia (Singapore): 32% at 1,180 ms</title></circle>
+<circle class="hit" cx="284.3" cy="303.6" r="9"><title>Southeast Asia (Singapore): 34% at 1,181 ms</title></circle>
+<circle class="hit" cx="284.3" cy="299.6" r="9"><title>Southeast Asia (Singapore): 35% at 1,181 ms</title></circle>
+<circle class="hit" cx="285.1" cy="295.5" r="9"><title>Southeast Asia (Singapore): 37% at 1,185 ms</title></circle>
+<circle class="hit" cx="285.4" cy="291.5" r="9"><title>Southeast Asia (Singapore): 38% at 1,187 ms</title></circle>
+<circle class="hit" cx="286.6" cy="287.4" r="9"><title>Southeast Asia (Singapore): 40% at 1,193 ms</title></circle>
+<circle class="hit" cx="286.8" cy="283.3" r="9"><title>Southeast Asia (Singapore): 42% at 1,194 ms</title></circle>
+<circle class="hit" cx="287.3" cy="279.3" r="9"><title>Southeast Asia (Singapore): 43% at 1,197 ms</title></circle>
+<circle class="hit" cx="287.7" cy="275.2" r="9"><title>Southeast Asia (Singapore): 45% at 1,199 ms</title></circle>
+<circle class="hit" cx="292.2" cy="271.2" r="9"><title>Southeast Asia (Singapore): 46% at 1,223 ms</title></circle>
+<circle class="hit" cx="294.0" cy="267.1" r="9"><title>Southeast Asia (Singapore): 48% at 1,233 ms</title></circle>
+<circle class="hit" cx="295.0" cy="263.0" r="9"><title>Southeast Asia (Singapore): 49% at 1,238 ms</title></circle>
+<circle class="hit" cx="295.0" cy="259.0" r="9"><title>Southeast Asia (Singapore): 51% at 1,238 ms</title></circle>
+<circle class="hit" cx="296.6" cy="254.9" r="9"><title>Southeast Asia (Singapore): 52% at 1,247 ms</title></circle>
+<circle class="hit" cx="296.6" cy="250.8" r="9"><title>Southeast Asia (Singapore): 54% at 1,247 ms</title></circle>
+<circle class="hit" cx="297.6" cy="246.8" r="9"><title>Southeast Asia (Singapore): 55% at 1,252 ms</title></circle>
+<circle class="hit" cx="298.3" cy="242.7" r="9"><title>Southeast Asia (Singapore): 57% at 1,256 ms</title></circle>
+<circle class="hit" cx="298.5" cy="238.7" r="9"><title>Southeast Asia (Singapore): 58% at 1,257 ms</title></circle>
+<circle class="hit" cx="300.2" cy="234.6" r="9"><title>Southeast Asia (Singapore): 60% at 1,266 ms</title></circle>
+<circle class="hit" cx="305.0" cy="230.5" r="9"><title>Southeast Asia (Singapore): 62% at 1,292 ms</title></circle>
+<circle class="hit" cx="306.0" cy="226.5" r="9"><title>Southeast Asia (Singapore): 63% at 1,297 ms</title></circle>
+<circle class="hit" cx="311.2" cy="222.4" r="9"><title>Southeast Asia (Singapore): 65% at 1,325 ms</title></circle>
+<circle class="hit" cx="311.6" cy="218.4" r="9"><title>Southeast Asia (Singapore): 66% at 1,327 ms</title></circle>
+<circle class="hit" cx="317.2" cy="214.3" r="9"><title>Southeast Asia (Singapore): 68% at 1,357 ms</title></circle>
+<circle class="hit" cx="321.6" cy="210.2" r="9"><title>Southeast Asia (Singapore): 69% at 1,381 ms</title></circle>
+<circle class="hit" cx="323.3" cy="206.2" r="9"><title>Southeast Asia (Singapore): 71% at 1,390 ms</title></circle>
+<circle class="hit" cx="329.5" cy="202.1" r="9"><title>Southeast Asia (Singapore): 72% at 1,423 ms</title></circle>
+<circle class="hit" cx="330.0" cy="198.0" r="9"><title>Southeast Asia (Singapore): 74% at 1,426 ms</title></circle>
+<circle class="hit" cx="331.2" cy="194.0" r="9"><title>Southeast Asia (Singapore): 75% at 1,432 ms</title></circle>
+<circle class="hit" cx="334.5" cy="189.9" r="9"><title>Southeast Asia (Singapore): 77% at 1,450 ms</title></circle>
+<circle class="hit" cx="335.4" cy="185.9" r="9"><title>Southeast Asia (Singapore): 78% at 1,455 ms</title></circle>
+<circle class="hit" cx="339.2" cy="181.8" r="9"><title>Southeast Asia (Singapore): 80% at 1,475 ms</title></circle>
+<circle class="hit" cx="340.7" cy="177.7" r="9"><title>Southeast Asia (Singapore): 82% at 1,483 ms</title></circle>
+<circle class="hit" cx="343.3" cy="173.7" r="9"><title>Southeast Asia (Singapore): 83% at 1,497 ms</title></circle>
+<circle class="hit" cx="347.9" cy="169.6" r="9"><title>Southeast Asia (Singapore): 85% at 1,522 ms</title></circle>
+<circle class="hit" cx="352.6" cy="165.6" r="9"><title>Southeast Asia (Singapore): 86% at 1,547 ms</title></circle>
+<circle class="hit" cx="355.2" cy="161.5" r="9"><title>Southeast Asia (Singapore): 88% at 1,561 ms</title></circle>
+<circle class="hit" cx="356.0" cy="157.4" r="9"><title>Southeast Asia (Singapore): 89% at 1,565 ms</title></circle>
+<circle class="hit" cx="356.9" cy="153.4" r="9"><title>Southeast Asia (Singapore): 91% at 1,570 ms</title></circle>
+<circle class="hit" cx="360.1" cy="149.3" r="9"><title>Southeast Asia (Singapore): 92% at 1,587 ms</title></circle>
+<circle class="hit" cx="363.2" cy="145.2" r="9"><title>Southeast Asia (Singapore): 94% at 1,604 ms</title></circle>
+<circle class="hit" cx="367.5" cy="141.2" r="9"><title>Southeast Asia (Singapore): 95% at 1,627 ms</title></circle>
+<circle class="hit" cx="378.7" cy="137.1" r="9"><title>Southeast Asia (Singapore): 97% at 1,687 ms</title></circle>
+<circle class="hit" cx="391.2" cy="133.1" r="9"><title>Southeast Asia (Singapore): 98% at 1,754 ms</title></circle>
+<circle class="hit" cx="400.4" cy="129.0" r="9"><title>Southeast Asia (Singapore): 100% at 1,803 ms</title></circle>
+<circle class="hit" cx="400.4" cy="129.0" r="9"><title>Southeast Asia (Singapore): 100% at 1,803 ms</title></circle>
+<text class="reft" x="217.248" y="141">target p50: 800 ms</text>
+<text class="reft" x="441.12" y="141">target p95: 2,000 ms</text>
+</svg>

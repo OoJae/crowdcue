@@ -1,0 +1,56 @@
+{
+  "spike": "3b",
+  "date": "2026-12-13T19:28:06.431Z",
+  "d2": {
+    "started": true,
+    "startMs": 1031,
+    "forwardErrorsWhileWDown": 11,
+    "forwardErrorsAfterWBack": 8,
+    "watchtowerLogLines": [
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to create watch channel: The background task closed WebSocket connection failed; restart required",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to update pending remote settlement: The background task closed WebSocket connection failed; restart required",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to update local settlement: The background task closed WebSocket connection failed; restart required",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to update revocation: The background task closed WebSocket connection failed; restart required",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to create preimage: The background task closed WebSocket connection failed; restart required",
+      "ERROR crates/fiber-wasm/src/lib.rs:296 Failed to forward event to standalone watchtower: Failed to remove preimage: The background task closed WebSocket connection failed; restart required"
+    ],
+    "recovery": {
+      "bLocalCkb": 379,
+      "watchtowerSettledCkb": 0,
+      "msToSettlement": null,
+      "recovered": false,
+      "sweepFeeCkb": null
+    }
+  },
+  "e2": {
+    "tapAfterNodeRestart": true,
+    "forwardErrorsBeforeNodeRestart": 8,
+    "forwardErrorsAfterNodeRestart": 0,
+    "recovery": {
+      "bLocalCkb": 368.5,
+      "watchtowerSettledCkb": 468.49998905,
+      "msToSettlement": 20069,
+      "recovered": true,
+      "sweepFeeCkb": 4.64e-06
+    }
+  },
+  "e3": {
+    "tapAfterNodeRestart": false,
+    "forwardErrorsBeforeNodeRestart": 8,
+    "forwardErrorsAfterNodeRestart": 0,
+    "recovery": {
+      "bLocalCkb": 379,
+      "watchtowerSettledCkb": 478.99998905,
+      "msToSettlement": 22114,
+      "recovered": true,
+      "sweepFeeCkb": 4.64e-06
+    }
+  },
+  "watchtowerFeeCells": {
+    "note": "observed by hand after the run",
+    "cellsOnWatchtowerLock": 1,
+    "capacityCkb": 99999.99998608,
+    "notEnoughCapacityErrors": 3,
+    "window": "19:27:45-19:27:47Z, during E3, while the only fee cell was spent by a pending tx; E3 still settled 22.1 s after the force-close"
+  }
+}

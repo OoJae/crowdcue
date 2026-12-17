@@ -1,0 +1,31 @@
+{
+  "name": "@crowdcue/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The viewer's side of a tap: ask the relay for an invoice, check it, pay it through the hub, and keep the receipt. Runs in a browser (fiber-js) or in Node (native fnn).",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crowdcue/fiber-rpc": "workspace:*",
+    "@crowdcue/keys": "workspace:*",
+    "@crowdcue/protocol": "workspace:*",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
