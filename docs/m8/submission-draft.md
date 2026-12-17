@@ -67,13 +67,15 @@ OoJae: solo founder. Builds Crowdcue and streams as a VTuber on Twitch, YouTube 
 
 - **The stage**, a stand-in streamer that is always live: https://stage-production-c713218c.up.railway.app. Scan the code, tap, and watch the effect fire. A button makes the next effect fail, so you see "not charged". A refundable crowd goal is always open.
 - **Status**, the hosted hub's own node read live: https://hub-production-eded20a3.up.railway.app/status.
-- **A five-minute guide** for judges: [judges.md](../judges.md).
+- **The demo video**, 70 s with captions, recorded on the stage: https://stage-production-c713218c.up.railway.app/demo.
+- **A proof page for every goal** that anyone can open, without a wallet: https://hub-production-eded20a3.up.railway.app/s/demo/goal/gmxri5x80. It checks the streamer node's signed record against the hub's signed count, in the browser.
+- **A five-minute guide** for judges: [judges.md](../judges.md). `pnpm verify` checks every number in it against the records in `docs/`.
 
 These run on CKB testnet with test CKB. A new streamer can deploy their own node from the Railway template (https://railway.com/deploy/MxXpWD) or the public image `ghcr.io/oojae/crowdcue-streamer`.
 
 ## Video demonstration
 
-[link]
+https://stage-production-c713218c.up.railway.app/demo: 70 s with captions, recorded on the hosted stage. It shows a free tap, a tap that didn't fire and wasn't charged, a funded wallet, a paid tap and a goal reaching its target.
 
 ## Technical breakdown, and how it uses Fiber
 
@@ -88,7 +90,7 @@ These run on CKB testnet with test CKB. A new streamer can deploy their own node
 - **Hold invoices:** one per tap and one per pledge. They are settled after the overlay confirms, and cancelled otherwise.
 - **A browser node:** fiber-js 0.10.1. Both keys are passed in, so the wallet is the same on every device.
 - **External funding:** the treasury signs only its own inputs to the viewer's channel-funding transaction, and the channel closes to the viewer's own lock.
-- **Private one-way channels** from the hub to each streamer, with the 5% fee fixed when the channel opens, reached through hop hints.
+- **Private one-way channels** from the hub to each streamer, with the 5% fee fixed when the channel opens. Payments go through the hub as a trampoline node, not hop hints, because one failed hop-hinted tap locked a viewer out for hours (spike 9b).
 - **A standalone watchtower:** a force-closed viewer balance is swept back to the viewer's address.
 - **UDT channels:** effects priced in test-USD, an xUDT the project mints, run end to end on a local chain.
 
@@ -96,13 +98,13 @@ These run on CKB testnet with test CKB. A new streamer can deploy their own node
 
 | What | Result |
 |---|---|
-| Unit tests | 950 |
+| Unit tests | 1,030 |
 | End-to-end runs | effects, onboarding, goals, the studio, chat bots, the container image, dollars, devices: [README](../../README.md#tests) |
 | Failure drills | seven, in [m4](../m4/): a hidden page, the agent killed with money held, a hub restart, a cut link, a wiped browser, the watchtower down, an overload |
-| Load | 50 viewer nodes in three regions through the hosted hub. A tap was on screen in 695 ms at the median and within 1.4 s for 95% of taps, at 2 taps a second ([benchmarks](../benchmarks.md)) |
+| Load | 50 viewer nodes in three regions through the hosted hub. At 2 taps a second for nine and a half minutes (1,129 taps), a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps ([benchmarks](../benchmarks.md)) |
 | Fresh start | the README's commands run as written in a bare Node 22 container ([m6/fresh.json](../m6/fresh.json)) |
 
-Issues found in fnn 0.10.1 along the way are written up in [upstream](../upstream/).
+Six issues found in fnn 0.10.1 along the way are filed with the Fiber team, nervosnetwork/fiber#1878 to #1883 ([upstream](../upstream/)). The Fiber team opened a fix for #1883 the same day (nervosnetwork/fiber#1884, not merged yet).
 
 ## Roadmap and go-to-market
 
@@ -113,6 +115,14 @@ Issues found in fnn 0.10.1 along the way are written up in [upstream](../upstrea
 | 2 | Capped mainnet CKB streams for other streamers | 30 days without incident, and a legal review |
 | 3 | Prices in dollars on mainnet | A stablecoin with liquidity on Fiber mainnet, and an on-ramp |
 | 4 | A game-developer SDK, charity matching, platform partners | 500 active streamers |
+
+**What viewers and streamers get next.** This comes from a study of what other live-crowd products do ([research](../research/gap-2026-12-17.md)). Each item settles only what actually happened on stream:
+1. **Cue Train:** a hype meter that viewers start and fill with taps that fired.
+2. **Gift taps:** taps bought for the chat, each charged only when the person it was given to taps and it fires.
+3. **Spotlight:** a tip of any size with a message, charged only if it is shown.
+4. **A name from the first tap,** newcomer and regular tags, and a credits roll at the end of the stream.
+5. **Free participation:** free taps the streamer pays for, and free cheers.
+6. **Paying from Lightning** through Fiber's cross-chain hub, so a viewer needn't hold CKB first. "Not charged" still holds, because the hub chains the hold invoices on the same hash.
 
 **Revenue:** the hub's 5% forwarding fee. Released pledges and refused effects pay nothing. A paid tier for streamers may come later.
 

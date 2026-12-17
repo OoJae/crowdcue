@@ -1,19 +1,65 @@
 {
-  "startedAt": "2026-12-17T05:09:58.932Z",
+  "startedAt": "2026-12-17T10:16:30.823Z",
   "chain": "testnet",
   "qrUrl": "http://localhost:8898/s/demo",
-  "effectsVisibleMs": 180,
-  "tapToFirstFireMs": 344,
-  "qrToFirstFireMs": 802,
-  "fundedOpenMs": 119014,
-  "qrToFundedWalletMs": 122117,
+  "effectsVisibleMs": 181,
+  "tapToFirstFireMs": 349,
+  "qrToFirstFireMs": 821,
+  "fundedOpenMs": 93107,
+  "qrToFundedWalletMs": 95721,
   "limit": "2000000000",
-  "returningUnlockMs": 1437,
+  "returningUnlockMs": 1548,
   "storagePersisted": false,
-  "withdrawOnChainMs": 46174,
+  "withdrawOnChainMs": 18524,
   "viewer1": {
     "funded": "30000000000",
     "returned": "29963249462"
+  },
+  "refusals": [
+    {
+      "who": "viewer-3",
+      "method": "POST",
+      "path": "/api/viewers/session",
+      "status": 409,
+      "error": "keys_changed"
+    }
+  ],
+  "sponsor": {
+    "enabled": true,
+    "inFlight": 0,
+    "started": 4,
+    "fired": 4,
+    "notFired": 0,
+    "sendFailed": 0
+  },
+  "treasury": {
+    "lock": {
+      "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+      "hash_type": "type",
+      "args": "0xc7c9e6ccbe47025bca5f00be4c74caadb3ce82c5"
+    },
+    "balance": "1007399993143",
+    "slots": {
+      "free": 2
+    },
+    "slotsFunded": 2,
+    "token": null,
+    "fundingAmount": "30000000000",
+    "streamerGrant": "0",
+    "expectedMs": 100000,
+    "problem": null,
+    "hubFloat": null,
+    "granted": 2,
+    "signed": 2,
+    "funded": 2,
+    "refused": 0,
+    "expired": 0,
+    "cancelled": 0,
+    "refills": 2,
+    "streamerGrants": 0,
+    "hubFloatCells": 0,
+    "tokenGranted": 0,
+    "tokenFunded": 0
   },
   "checks": [
     {
@@ -100,7 +146,7 @@
     {
       "name": "the viewer brought no CKB of their own",
       "ok": true,
-      "detail": "{\"address\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqge4v5r96ud3yj8kvrnjsn4rjqgus4mlagedv5dj\",\"l1\":\"0\"}"
+      "detail": "{\"address\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqwuh8tqtcv8qhyygepe4wcgvwqkmtj95kcw02qzr\",\"l1\":\"0\"}"
     },
     {
       "name": "the hub has a private channel with this wallet",
@@ -114,7 +160,7 @@
     {
       "name": "the treasury counts one channel funded",
       "ok": true,
-      "detail": "{\"lock\":{\"code_hash\":\"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8\",\"hash_type\":\"type\",\"args\":\"0xc7c9e6ccbe47025bca5f00be4c74caadb3ce82c5\"},\"balance\":\"97399996179\",\"slots\":{\"free\":2},\"slotsFunded\":1,\"fundingAmount\":\"30000000000\",\"streamerGrant\":\"0\",\"expectedMs\":100000,\"problem\":null,\"hubFloat\":null,\"granted\":1,\"signed\":1,\"funded\":1,\"refused\":0,\"expired\":0,\"cancelled\":0,\"refills\":1,\"streamerGrants\":0,\"hubFloatCells\":0}"
+      "detail": "{\"lock\":{\"code_hash\":\"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8\",\"hash_type\":\"type\",\"args\":\"0xc7c9e6ccbe47025bca5f00be4c74caadb3ce82c5\"},\"balance\":\"1037399994167\",\"slots\":{\"free\":2},\"slotsFunded\":2,\"token\":null,\"fundingAmount\":\"30000000000\",\"streamerGrant\":\"0\",\"expectedMs\":100000,\"problem\":null,\"hubFloat\":null,\"granted\":1,\"signed\":1,\"funded\":1,\"refused\":0,\"expired\":0,\"cancelled\":0,\"refills\":1,\"streamerGrants\":0,\"hubFloatCells\":0,\"tokenGranted\":0,\"tokenFunded\":0}"
     },
     {
       "name": "paid taps wait for a limit",
@@ -169,7 +215,7 @@
     {
       "name": "the same wallet came back: same node, same channel balance",
       "ok": true,
-      "detail": "{\"node\":[\"034f7617755ea5f1756821e9a9e64ad8be3827799b0a4a21a3beb193653b6ce5c9\",\"034f7617755ea5f1756821e9a9e64ad8be3827799b0a4a21a3beb193653b6ce5c9\"],\"balance\":[\"19963250000\",\"19963250000\"]}"
+      "detail": "{\"node\":[\"03f563a26f1c5c39e1ece2d7d21bc141845961856e0ddeef8e4658bea032cf4f8a\",\"03f563a26f1c5c39e1ece2d7d21bc141845961856e0ddeef8e4658bea032cf4f8a\"],\"balance\":[\"19963250000\",\"19963250000\"]}"
     },
     {
       "name": "the limit and what it has spent are remembered",
@@ -193,7 +239,7 @@
     {
       "name": "the browser wallet is a new viewer, with free taps",
       "ok": true,
-      "detail": "{\"lockArgs\":\"0x823ca7743c87a361873a3ba29b8dc0fe8c5a6acd\",\"sponsored\":{\"left\":3,\"perViewer\":3,\"maxPrice\":\"15000000\"},\"funding\":{\"state\":\"available\",\"amount\":\"30000000000\",\"expectedMs\":100000},\"watchtower\":null}"
+      "detail": "{\"lockArgs\":\"0x95cf478e719b05c701ccd34a51c22658e7c895c7\",\"sponsored\":{\"left\":3,\"perViewer\":3,\"maxPrice\":\"15000000\"},\"funding\":{\"state\":\"available\",\"amount\":\"30000000000\",\"expectedMs\":100000},\"fundingToken\":null,\"watchtower\":null}"
     },
     {
       "name": "its first tap fires free",
@@ -201,11 +247,58 @@
       "detail": "{\"phase\":\"fired\",\"effectId\":\"wave\",\"sponsored\":true,\"why\":null}"
     },
     {
-      "name": "the run completed",
-      "ok": false,
-      "detail": "Error: timed out waiting for the pay page to reach \"ready\"; it is \"setup\" with {\"step\":\"opening\",\"funded\":true,\"expectedMs\":100000,\"error\":\"The hub couldn't start your channel just now. Nothing was spent. Try again in a moment.\"}\n    at <anonymous> (tools/e2e/src/onboarding.ts:153:9)\n    at async <anonymous> (tools/e2e/src/onboarding.ts:370:5)"
+      "name": "the treasury funded this wallet's channel too",
+      "ok": true,
+      "detail": "{\"balance\":\"20000000000\"}"
+    },
+    {
+      "name": "a funded channel waits for a limit here as well",
+      "ok": true
+    },
+    {
+      "name": "the balance and deposit went to the address given",
+      "ok": true,
+      "detail": "{\"moved\":\"29999999462\",\"expectedAbout\":\"30000000000\"}"
+    },
+    {
+      "name": "nothing went to the browser wallet's own address",
+      "ok": true
+    },
+    {
+      "name": "the page stops before starting a node or asking for money",
+      "ok": true,
+      "detail": "{\"problem\":{\"kind\":\"keys_changed\",\"message\":\"This passkey gave different keys than the first time you used it here. That happens when a passkey is copied without its secret part. Use the device or password manager where you first made it.\"},\"refused\":1}"
+    },
+    {
+      "name": "it says nothing was spent, and offers to choose another passkey",
+      "ok": true
+    },
+    {
+      "name": "back at sign-in, with the passkey forgotten and why on the page",
+      "ok": true,
+      "detail": "{\"source\":null,\"known\":false,\"prf\":true,\"device\":true,\"error\":\"That passkey gave different keys than the first time it was used here. Choose the passkey you used first, or make a new wallet.\"}"
+    },
+    {
+      "name": "the passkey chosen again signs in, and the wallet carries on",
+      "ok": true,
+      "detail": "{\"source\":\"passkey\",\"known\":true,\"prf\":true,\"device\":true,\"error\":null}"
+    },
+    {
+      "name": "the browser blocked nothing and no page threw",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "every refused request was one the design expects (the treasury busy while its slots fill)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no charged-without-fire and no fire-without-charge",
+      "ok": true,
+      "detail": "[]"
     }
   ],
-  "pass": false,
-  "durationMs": 1075162
+  "pass": true,
+  "durationMs": 234194
 }

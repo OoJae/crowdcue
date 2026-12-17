@@ -1,5 +1,11 @@
 # Demo video: a shot list you can record today (about 3 minutes)
 
+**A recorded cut is already up:** https://stage-production-c713218c.up.railway.app/demo (70 s, silent, captions). The stage serves `tools/stage/public/demo.mp4` when the file is there at build time; it is kept out of git. It was made with two scripts:
+- `pnpm --filter @crowdcue/e2e record-demo` runs a fresh phone browser through the hosted stage and records both screens;
+- `pnpm --filter @crowdcue/e2e exec tsx src/cut-demo.ts <footage dir> <out.mp4>` cuts them side by side with captions. An `edits.json` in the footage folder trims a take.
+
+The treasury funds 5 new wallets per network address a day, so a sixth take from the same network waits until 00:00 UTC. The narrated version below is still worth recording: it can show the studio, the status page and a real voice.
+
 The build plan's video (§9) needs pilot streams and a real VTuber stream, and neither exists yet. This version uses only what runs now: the hosted stage on testnet, the studio, the status page, and recorded runs. Say what is a stand-in when it is on screen; live-vs-mocked honesty is judged.
 
 **Before recording**
@@ -17,7 +23,7 @@ The build plan's video (§9) needs pilot streams and a real VTuber stream, and n
 | 1:30–1:55 | Phone: the funded wallet, a paid tap, its receipt and details: the channel, the transaction that opened it in the explorer, Spent · Held · Left. | "The treasury opened this channel to the hub; only my passkey controls it. A tap is on screen in under a second." |
 | 1:55–2:20 | Phone and stage: pledge to the goal so it is reached. Boss mode fires, the pledges are charged, and the page checks the signed record. | "Reached: the effect fires, then everyone is charged. The streamer's node signs the record, the hub signs its own count, and every page checks both." |
 | 2:20–2:40 | The studio: effects and prices, Fire test, and the End stream and Cash out buttons. Don't press them on the demo node: that stops the stage. | "Streamers deploy their own node from a template. The money settles to it, with no cash-out minimum." |
-| 2:40–3:00 | The status page; the drills' summary in [m4/](../m4/); the load chart in [benchmarks](../benchmarks.md). | "Seven failures caused on purpose: nothing charged that didn't fire, nothing stuck. Fifty nodes in three regions: on screen in 695 ms at the median." |
+| 2:40–3:00 | The status page; the drills' summary in [m4/](../m4/); the load chart in [benchmarks](../benchmarks.md). | "Seven failures caused on purpose: nothing charged that didn't fire, nothing stuck. Fifty nodes in three regions, 1,129 taps: on screen in 666 ms at the median." |
 | 3:00–3:10 | The [live-vs-mocked](../live-vs-mocked.md) table, then the repo. | "Testnet, test money, stand-ins named. No pilot yet; the report that will count it is built." |
 
 **Keep it honest**

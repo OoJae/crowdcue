@@ -1,24 +1,24 @@
 {
-  "startedAt": "2026-12-17T03:11:27.051Z",
+  "startedAt": "2026-12-17T14:13:31.901Z",
   "chain": "devnet",
-  "effectsVisibleMs": 67,
-  "walletStartedMs": 587,
-  "channelOpenMs": 9168,
-  "tapToFiredMs": 145,
+  "effectsVisibleMs": 76,
+  "walletStartedMs": 603,
+  "channelOpenMs": 9154,
+  "tapToFiredMs": 143,
   "quickTaps": {
     "fired": 5,
     "refused": 0
   },
   "goal": {
-    "pledgeToHeldMs": 86,
-    "closeToChargedMs": 203
+    "pledgeToHeldMs": 85,
+    "closeToChargedMs": 208
   },
-  "protectionBackMs": 4201,
-  "tabMoveMs": 1011,
-  "tabBackMs": 815,
-  "returningViewerReadyMs": 429,
-  "withdrawMs": 127,
-  "withdrawOnChainMs": 30150,
+  "protectionBackMs": 4239,
+  "tabMoveMs": 970,
+  "tabBackMs": 802,
+  "returningViewerReadyMs": 421,
+  "withdrawMs": 131,
+  "withdrawOnChainMs": 30098,
   "session": {
     "opened": "20000000000",
     "returned": "29779499462"
@@ -61,7 +61,7 @@
     {
       "name": "the effects and prices show before the wallet has started",
       "ok": true,
-      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB"
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB\n≈ 0.012¢"
     },
     {
       "name": "the key from the link is taken out of the address bar",
@@ -89,7 +89,7 @@
     {
       "name": "the wallet shows what its address holds on the chain",
       "ok": true,
-      "detail": "{\"l1\":\"10021511950566\"}"
+      "detail": "{\"l1\":\"10020850447404\"}"
     },
     {
       "name": "after 40 s of reading the page, the wallet is still connected to the hub",
@@ -107,9 +107,24 @@
       "detail": "{\"is_public\":false}"
     },
     {
+      "name": "each card gives the price in approximate dollars too, at the hub's CKB price",
+      "ok": true,
+      "detail": "≈ 0.012¢"
+    },
+    {
+      "name": "the terms say the streamer gets the whole price and the hub adds 5% on top",
+      "ok": true,
+      "detail": "[\"Prices are in CKB. Demo Streamer gets the whole price; the hub adds 5% on top. You are charged only if the effect fires on stream; otherwise the money never leaves your wallet.\",\"This is a local test chain: the CKB here has no value. The ≈ figures show what the same CKB would cost on mainnet, at 1 CKB ≈ $0.00124 on 17 Dec.\"]"
+    },
+    {
+      "name": "the terms name the price the ≈ figures use, and what it means on testnet",
+      "ok": true,
+      "detail": "[\"Prices are in CKB. Demo Streamer gets the whole price; the hub adds 5% on top. You are charged only if the effect fires on stream; otherwise the money never leaves your wallet.\",\"This is a local test chain: the CKB here has no value. The ≈ figures show what the same CKB would cost on mainnet, at 1 CKB ≈ $0.00124 on 17 Dec.\"]"
+    },
+    {
       "name": "the wallet registered its channel with the watchtower W, through the watch proxy",
       "ok": true,
-      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":3,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":26}"
+      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":3,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":29}"
     },
     {
       "name": "the card and the list say Fired",
@@ -138,14 +153,29 @@
       "ok": true
     },
     {
+      "name": "the receipt says the streamer got the whole price, and what it came to in dollars",
+      "ok": true,
+      "detail": "To the streamer\n0.1 CKB (the whole price)\nHub fee\n0.005 CKB\nIn dollars\n≈ 0.013¢\nPayment\n0x3811de4c…9ae6e946\nCOPY\nReceipt\n0x86c7935b…39488f6c\nCOPY\n\nChecked in this browser: the receipt hashes to the payment (SHA-256). Only a payment the streamer's node accepted reveals it."
+    },
+    {
       "name": "the tap ended not charged, with the reason",
       "ok": true,
-      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"why\":{\"kind\":\"released\",\"reason\":\"vts_queue_full\"},\"hash\":\"0x6d8f3a036435eaa2103e3b6ea56218045b0c3f23dc29e0f8e6a19fd6aba82dfa\",\"attempts\":1,\"goalId\":null}"
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"why\":{\"kind\":\"released\",\"reason\":\"vts_queue_full\"},\"hash\":\"0x649df6b07ac8b5d315f91623715f74907e3c8f1b21cf4b3a10c1db784448d5b7\",\"attempts\":1,\"goalId\":null}"
     },
     {
       "name": "the page says \"Didn't fire, not charged\" and why",
       "ok": true,
-      "detail": "👋\nWave\nnot charged\nDidn't fire, not charged: Too many effects at once\njust now"
+      "detail": "👋\nWave\nnot charged\nDidn't fire, not charged: Too many effects at once · hold released 0.1 s after the tap\njust now"
+    },
+    {
+      "name": "it says how soon the hold was released",
+      "ok": true,
+      "detail": "👋\nWave\nnot charged\nDidn't fire, not charged: Too many effects at once · hold released 0.1 s after the tap\njust now"
+    },
+    {
+      "name": "Your taps adds up what fired and what didn't, and what stayed in the wallet",
+      "ok": true,
+      "detail": "1 fired: 0.105 CKB (≈ 0.013¢) charged. 1 didn't fire: 0.105 CKB (≈ 0.013¢) stayed in your wallet."
     },
     {
       "name": "the balance is unchanged and nothing ran in VTube Studio",
@@ -155,7 +185,7 @@
     {
       "name": "an effect on cooldown counts down and can't be tapped",
       "ok": true,
-      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\nReady in 2s\nFired"
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\n≈ 0.031¢\nReady in 2s\nFired"
     },
     {
       "name": "an effect the avatar has no hotkey for is shown as unavailable",
@@ -177,7 +207,7 @@
     {
       "name": "each tap ended fired or not charged",
       "ok": true,
-      "detail": "[{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0xaa5e17f6a67b0dd07f83ed1d483d5aed89ad355320778c92a51c74333007788a\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"cheer\",\"why\":null,\"hash\":\"0xa79bdba054090c2a70308e90c7c01dfd913ed35d3b596c4f0e7888471862130d\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"spin\",\"why\":null,\"hash\":\"0x203452f55f3a63fae44665b1e8ac48037bce387083d663e9bf9bb537cfa500b6\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"blush\",\"why\":null,\"hash\":\"0xda8c9d22dc4d2dd0602583d63ad44b9ddd43a066e2765534bd27e658829ee637\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0x76ec18d5d709fd88c63fc74e3932997c3a9ce6a41e31881040ec3f2d0618fb9e\",\"attempts\":1,\"goalId\":null}]"
+      "detail": "[{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0x927d57a0b3b8c24b6ebb2ba50595bb9a1b1dd925dd5aa0ec6e546edf4e0bc48b\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"cheer\",\"why\":null,\"hash\":\"0x8b774589a479b322df8d1e7fff96d6b70cf24a3b27fded6ed5dafe163b479938\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"spin\",\"why\":null,\"hash\":\"0x12951e762584b48e9abb9b8df2de1aa467585801364f147fe040ae16c6b2688d\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"blush\",\"why\":null,\"hash\":\"0x646816c3a3304f651274ebb5e0f3c37b527f8a62c0c23e3767d1a3da6545f8b0\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0x4328a32eecf75a9555742ee4694b3e62ac1890c6e7c9ea524e9f2983133f794e\",\"attempts\":1,\"goalId\":null}]"
     },
     {
       "name": "the wallet paid for exactly the taps that fired",
@@ -206,7 +236,7 @@
     {
       "name": "the card and the activity list say it waits for the streamer's approval, with the time left",
       "ok": true,
-      "detail": "{\"waiting\":\"📣\\nShout-out\\nYour message, read out on stream\\n0.2 CKB\\nAwaiting approval · 1:59\",\"row\":\"📣\\nShout-out\\nHello from the browser!\\nWaiting for the streamer to approve · 1:59 left\\njust now\"}"
+      "detail": "{\"waiting\":\"📣\\nShout-out\\nYour message, read out on stream\\n0.2 CKB\\n≈ 0.025¢\\nAwaiting approval · 1:59\",\"row\":\"📣\\nShout-out\\nHello from the browser!\\nWaiting for the streamer to approve · 1:59 left\\njust now\"}"
     },
     {
       "name": "the activity list quotes the message",
@@ -255,7 +285,7 @@
     {
       "name": "the list scrolls fully into view, Request included",
       "ok": true,
-      "detail": "{\"top\":554,\"bottom\":860,\"height\":860,\"scrollY\":768}"
+      "detail": "{\"top\":553,\"bottom\":860,\"height\":860,\"scrollY\":1338}"
     },
     {
       "name": "picked: the song is marked, and Request shows the price with the hub's fee",
@@ -269,7 +299,7 @@
     {
       "name": "the overlay page fetched the song from the agent, with its token, and is playing it",
       "ok": true,
-      "detail": "[{\"url\":\"http://127.0.0.1:51932/overlay/music/song/night-drive?token=…\",\"status\":206}]"
+      "detail": "[{\"url\":\"http://127.0.0.1:58794/overlay/music/song/night-drive?token=…\",\"status\":206}]"
     },
     {
       "name": "the activity list names the song and says it played on stream",
@@ -306,7 +336,7 @@
     {
       "name": "an open goal is listed above any that have ended",
       "ok": true,
-      "detail": "[\"hatrain-mxqzg4sr:open\"]"
+      "detail": "[\"hatrain-mxrn3kot:open\",\"nextgame-mxrn0eid:ended\",\"hatrain-mxrn0eid:ended\"]"
     },
     {
       "name": "the pay page shows the goal and what it's for",
@@ -326,7 +356,7 @@
     {
       "name": "within 1.5 s the goal's total on the page counts the pledge",
       "ok": true,
-      "detail": "{\"ms\":267}"
+      "detail": "{\"ms\":262}"
     },
     {
       "name": "the overlay's goal bar shows 0.1 of 0.3",
@@ -367,6 +397,16 @@
       "detail": " Signed by the streamer's node, counted by the hub; your 2 pledges are in it, as your wallet saw. The record"
     },
     {
+      "name": "the record links to the goal's proof page, naming this wallet's pledges after the #",
+      "ok": true,
+      "detail": "http://127.0.0.1:8797/s/demo/goal/hatrain-mxrn3kot#mine=0x2cd6cb6553feaff42f7eda6418804edce24fec546d4535341c2ae273a990e308,0x1c2532e53f227418f5bba49b135de206216a59198045efe0880a4ddac18beed0"
+    },
+    {
+      "name": "the proof page, without a wallet, finds the record holds: all five checks pass and both pledges are marked as this wallet's",
+      "ok": true,
+      "detail": "{\"verdict\":\"holds\",\"checks\":[\"outcome=true\",\"count=true\",\"complete=true\",\"sums=true\",\"node=true\"],\"mine\":2}"
+    },
+    {
       "name": "the streamer starts a vote",
       "ok": true
     },
@@ -386,7 +426,7 @@
     {
       "name": "the pledge was released because no option reached the minimum",
       "ok": true,
-      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"nextgame-mxqzg4sr\",\"why\":{\"kind\":\"pledge_released\",\"reason\":\"missed\"},\"hash\":\"0x4ac947d2823f5044bfb01b74797619cc8c439c9ffbeaa040d7796cbc214a762b\",\"attempts\":1,\"goalId\":\"nextgame-mxqzg4sr\"}"
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"nextgame-mxrn3kot\",\"why\":{\"kind\":\"pledge_released\",\"reason\":\"missed\"},\"hash\":\"0x3f9de8742c623897a53442635a204fcc4e9b626a2d421518bf8b2f2444e629bd\",\"attempts\":1,\"goalId\":\"nextgame-mxrn3kot\"}"
     },
     {
       "name": "the page says \"Released, not charged\" and why",
@@ -425,12 +465,12 @@
     {
       "name": "when it is back, the page restarts its node on a new socket, and taps resume",
       "ok": true,
-      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":8,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":26,\"ms\":4201}"
+      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":8,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":29,\"ms\":4239}"
     },
     {
       "name": "and W hears about the channel's new state again",
       "ok": true,
-      "detail": "{\"before\":119,\"after\":{\"upstream\":\"up\",\"queued\":0,\"forwarded\":12,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":26}}"
+      "detail": "{\"before\":119,\"after\":{\"upstream\":\"up\",\"queued\":0,\"forwarded\":16,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":29}}"
     },
     {
       "name": "a second tab doesn't start a second wallet on the same data",
@@ -449,7 +489,7 @@
     {
       "name": "one click moves the wallet to the second tab, with the same balance",
       "ok": true,
-      "detail": "{\"kept\":\"19795250000\",\"there\":\"19795250000\",\"ms\":1011}"
+      "detail": "{\"kept\":\"19795250000\",\"there\":\"19795250000\",\"ms\":970}"
     },
     {
       "name": "the first tab says where the wallet went and offers it back",
@@ -463,7 +503,7 @@
     {
       "name": "and one click brings it back, with the balance the second tab left",
       "ok": true,
-      "detail": "{\"left\":\"19784750000\",\"back\":\"19784750000\",\"ms\":815}"
+      "detail": "{\"left\":\"19784750000\",\"back\":\"19784750000\",\"ms\":802}"
     },
     {
       "name": "after a reload the wallet is back with the same balance",
@@ -482,7 +522,7 @@
     {
       "name": "the details show the channel and the transaction that opened it, how long a payment can stay locked, and who holds the money",
       "ok": true,
-      "detail": "YOUR CHANNEL WITH THE HUB\nChannel\n0x1c2fd164…73fd7779\nCOPY\nOpened by\n0x1212553d…2ba563d7\nCOPY\nYours in it\n197.8475 CKB\nLocked in taps and pledges\n0.0525 CKB\n\nA tap's payment is settled or released within seconds: as soon as the overlay says whether the effect fired, or after 10 seconds without an answer. A pledge stays locked until its goal ends. If the streamer's node stopped answering altogether"
+      "detail": "YOUR CHANNEL WITH THE HUB\nChannel\n0xb7cf0cec…895a30c9\nCOPY\nOpened by\n0xf38e71f4…44b94003\nCOPY\nYours in it\n197.8475 CKB\nLocked in taps and pledges\n0.0525 CKB\n\nA tap's payment is settled or released within seconds: as soon as the overlay says whether the effect fired, or after 10 seconds without an answer. A pledge stays locked until its goal ends. If the streamer's node stopped answering altogether"
     },
     {
       "name": "nothing runs off the side",
@@ -501,7 +541,7 @@
     {
       "name": "the browser blocked nothing and no page threw",
       "ok": true,
-      "detail": "{\"consoleProblems\":[],\"refusedWhileProxyDown\":1}"
+      "detail": "{\"consoleProblems\":[],\"refusedWhileProxyDown\":2}"
     },
     {
       "name": "the agent logged no charged-without-fire and no fire-without-charge",
@@ -510,5 +550,5 @@
     }
   ],
   "pass": true,
-  "durationMs": 131064
+  "durationMs": 123568
 }

@@ -13,6 +13,8 @@ pay page --HTTP--> relay <--WS-- cue agent <--WS-- overlay --> VTube Studio
 
 **Judging?** [docs/judges.md](docs/judges.md) has a five-minute path: tap an effect on the always-on stage, see one not charged, pledge to a goal, and where the evidence is.
 
+**Checking our numbers?** `pnpm verify` checks every figure quoted in this README and the judges' guide against the records in [docs/](docs/), then runs all 1,030 unit tests. `pnpm verify --live` also checks the hosted hub, the stage, and the newest goal's signed record.
+
 ## What works today
 
 The effects loop (milestone 1), a new viewer's onboarding (milestone 2), crowd goals (milestone 3), the failure handling (milestone 4) and the streamer's side (milestone 5) run end to end, with real Fiber nodes and real payments (test money only: [what is live and what is mocked](docs/live-vs-mocked.md)). Milestone 6, the evidence, is under way: the operator's side hosted on CKB testnet, a load run with 50 viewer nodes in three regions, the [benchmarks](docs/benchmarks.md) and [trust model](docs/trust-model.md), and a [public status page](https://hub-production-eded20a3.up.railway.app/status). The status page reads the hosted hub's own node each time it refreshes, and lists every load run and failure drill with its raw record.
@@ -21,7 +23,8 @@ The effects loop (milestone 1), a new viewer's onboarding (milestone 2), crowd g
 - a pay page with a wallet in the browser: open a channel to the hub, tap effects, see receipts, withdraw. Its details sheet shows the viewer's channel and the transaction that opened it (linked in the explorer), how long a payment can stay locked, and who holds the money, in the trust model's own words;
 - the relay, which hands each viewer one invoice per tap, and the cue agent, which holds the money until the overlay answers;
 - the OBS overlay, which triggers VTube Studio hotkeys and shows an alert;
-- "not charged" for every way an effect can fail: VTube Studio's queue is full, a hotkey is on cooldown, no model is loaded, the overlay is off air or gone, the agent crashed while money was held.
+- "not charged" for every way an effect can fail: VTube Studio's queue is full, a hotkey is on cooldown, no model is loaded, the overlay is off air or gone, the agent crashed while money was held;
+- the guarantees on the page itself: the terms say the streamer gets the whole price and the hub adds 5% on top. "Your taps" adds up what fired and what stayed in the wallet, and each refused tap says how soon its hold was released. Prices also show in approximate dollars, at a CKB price the hub operator sets and dates (`CROWDCUE_CKB_USD`, `CROWDCUE_CKB_USD_AT`). The charge is always exact CKB.
 
 **Onboarding**, on the local chain and on the public CKB testnet:
 - the overlay shows a QR code for the streamer's pay page;
@@ -51,6 +54,7 @@ In the test runs, a fresh browser profile goes from the QR code to a fired effec
   - in a vote, only the picked option's pledges are charged;
   - an all-pay goal charges its pledges either way;
 - when a goal ends, the streamer's node signs a public record of every pledge and its outcome, and the hub signs its own count of the payments it saw held. Each viewer's page checks both signatures, checks that the two agree, and checks its own pledges against what its wallet saw;
+- every ended goal has a proof page at `/s/<streamer>/goal/<id>` that anyone can open without a wallet ([one on the hosted hub](https://hub-production-eded20a3.up.railway.app/s/demo/goal/gmxri5x80)). It runs the same checks in the browser and lists every pledge. A viewer who follows the link from their own page sees their pledges marked: they are named after the `#`, so they never reach a server;
 - in the test run, 60 pledges from four viewers were charged together in about half a second, or released together in under a second, with none left stuck. With 12 pledges held, the streamer's agent was killed and restarted, and it finished the goal without losing one.
 
 **When things break** (milestone 4), on the local chain. Each failure below has a drill: a script that causes it on purpose, then checks three things. Every tap and pledge ended either fired and charged once, or not charged. Nothing fired twice. Nothing is left held.
@@ -109,7 +113,7 @@ In the test runs, the container answered 1.5 to 2.5 seconds after `docker run`, 
 
 **Always on.** The [stage](https://stage-production-c713218c.up.railway.app) is a stand-in streamer that is live all the time, so anyone can try Crowdcue without waiting for a stream: scan its code or open the pay page, tap, and watch the effect happen. It is a page with a cartoon avatar, connected to a real streamer node (the demo node, deployed from the same template) as its overlay. The avatar and the scene are drawn by the page; VTube Studio and OBS are the same stand-ins the tests use ([tools/stage](tools/stage/README.md)). The payments are real, on the CKB testnet: each tap is paid through the hosted hub and settled only once the stage has run the effect. A button on the stage makes the next effect fail on purpose, so a viewer sees "not charged". It also keeps a crowd goal open: "Boss mode for everyone", 2 CKB in 5 minutes, refundable. `pnpm e2e:hosted` with `CROWDCUE_STAGE_URL` runs a new viewer through it ([m6/stage-hosted.json](docs/m6/stage-hosted.json)). `pnpm e2e:hosted-goal` has a new viewer pledge to its goals on testnet ([m6/hosted-goal.json](docs/m6/hosted-goal.json)): a pledge of the whole target was held in 0.6 s, and charged 0.9 s after the goal closed, with Boss mode fired on the stage and the signed record checked on the page. A pledge to the next goal, closed short, was released, and the balance came back to the shannon.
 
-**Load** (milestone 6, on the CKB testnet). Fifty viewer nodes in California, Amsterdam and Singapore paid five streamers' nodes through the hosted hub, over the public internet. In every run, every tap ended fired and charged once, or not charged. As deployed, at 2 taps a second for five minutes, the hosted hub met every target: a tap was on screen in 695 ms at the median (0.6 s from California and Amsterdam, 1.2 s from Singapore) and within 1.4 s for 95% of taps. Above that it slows down. At 6 taps a second, fnn on the hub stalled three times for 5 to 10 seconds after two clean minutes; offered 15, it carried about 8, because it waits for each write to reach its disk. On one machine, one hub and five streamers carried up to about 56 payments a second. Method, numbers and charts are in [docs/benchmarks.md](docs/benchmarks.md).
+**Load** (milestone 6, on the CKB testnet). Fifty viewer nodes in California, Amsterdam and Singapore paid five streamers' nodes through the hosted hub, over the public internet. In every run, every tap ended fired and charged once, or not charged. As deployed, at 2 taps a second, the hosted hub met every target, for five minutes and again for nine and a half (1,129 taps): a tap was on screen in 666 to 695 ms at the median (0.6 s from California and Amsterdam, 1.2 s from Singapore) and within 1.4 s for 95% of taps. Above that it slows down. At 6 taps a second, fnn on the hub stalled three times for 5 to 10 seconds after two clean minutes; offered 15, it carried about 8, because it waits for each write to reach its disk. On one machine, one hub and five streamers carried up to about 56 payments a second. Method, numbers and charts are in [docs/benchmarks.md](docs/benchmarks.md).
 
 **Counting the pilot.** The relay keeps a pseudonymous activity record: when each stream takes taps, pay-page visits, sign-ins, how each tap ended (free or paid, fired or not charged), the channels the hub accepts, and how each goal ended. A viewer in it is a keyed hash of their wallet, so one wallet on two devices is one viewer, and no key, address or name is kept. `pnpm pilot:report --from <the record, or the hub's URL> --builder <the team's streams>` counts it against the build plan's pilot targets (streamers with two sessions, viewers who opened, tapped, funded and came back, goal hit rates, stuck pledges, letters of intent), with refundable and all-pay goals side by side and "x of y" under 20. The team's own streams and viewers are listed or left out, never counted. No pilot has run yet. [docs/m7/example-dollars-e2e.md](docs/m7/example-dollars-e2e.md) is a report made from a test run; how to read the hosted record is in the [runbook](docs/runbook.md#the-pilot-report).
 
@@ -237,13 +241,14 @@ The keys of these test nodes are in `.testnet/keys.json`, which git ignores. `pn
 ## Tests
 
 ```sh
-pnpm test              # 1008 unit tests
+pnpm verify            # every figure in this README and docs/judges.md against its record in docs/, then the unit tests; --no-tests, --live
+pnpm test              # 1030 unit tests
 pnpm typecheck
 pnpm --filter @crowdcue/e2e exec playwright install chromium-headless-shell   # once; on Linux add --with-deps (it uses sudo for the browser's system libraries)
 pnpm e2e:demo          # 16 checks: runs `pnpm demo` and does what the steps above describe, in a browser with a passkey: a free tap fires, `fail` leaves the next tap not charged, the wallet is funded, a paid tap fires, `status`, `quit`
 pnpm e2e:fresh         # needs Docker: packs this checkout into a bare Node 22 container and runs the commands above as a new user, then e2e:demo, the unit tests and the typecheck (about 7 minutes; --full adds the end-to-end runs and the drills)
 pnpm e2e:native        # 121 checks: the whole loop with a native viewer node, including a crash with money held, a 30-tap overload, a thrown item, a headbang, boss mode, OBS effects, messages read aloud, song requests and a game's actions
-pnpm e2e:browser       # 103 checks: the real pay page and overlay in headless Chromium, from a new wallet through taps, a message read aloud, a song played, slimes dropped into a game, a goal and a vote, the wallet moved to a second tab and back, the receipts and details, to a withdrawal
+pnpm e2e:browser       # 111 checks: the real pay page and overlay in headless Chromium, from a new wallet through taps, a message read aloud, a song played, slimes dropped into a game, a goal and a vote and the goal's public proof page, the wallet moved to a second tab and back, the receipts and details, to a withdrawal
 pnpm e2e:onboarding    # 49 checks: from the overlay's QR code to a passkey, free taps, a funded channel, a limit, paid taps, a reload, two withdrawals, and a passkey the relay says gave other keys, chosen again
 pnpm e2e:devices       # 23 checks: one wallet on three browser profiles; the second brings the first's channel over while it is online and opens its own, then its browser closes and the third brings that channel over without it, and the watchtower returns the money (local chain)
 pnpm e2e:dollars:funded  # 24 checks: a viewer with an empty wallet gets a channel in test dollars the treasury pays for (the funding cell holds the $20; the address still holds nothing), paid taps, and a withdrawal that puts the dollars left and the 181 CKB on the viewer's own address (local chain)
@@ -306,7 +311,7 @@ The end-to-end runs need their chain's nodes running and `pnpm build` done. They
 
 - [docs/design.md](docs/design.md): components, Fiber parameters, the tap and goal flows as built, the trust model.
 - [docs/spikes/README.md](docs/spikes/README.md): what was measured, and the findings that changed the design.
-- [docs/upstream/README.md](docs/upstream/README.md): seven fnn 0.10.1 behaviours we found and worked around, written up as issues for the Fiber team (not yet posted).
+- [docs/upstream/README.md](docs/upstream/README.md): seven fnn 0.10.1 behaviours we found and worked around. One is already fixed on fnn's develop branch; the other six are filed as nervosnetwork/fiber#1878 to #1883.
 - [docs/runbook.md](docs/runbook.md): what to check and do when part of a deployment fails, with each drill's numbers.
 - [docs/benchmarks.md](docs/benchmarks.md): the load runs, how they were measured, and what they found.
 - [docs/trust-model.md](docs/trust-model.md): who holds which keys, where the money sits, and what each party could do wrong.

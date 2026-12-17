@@ -1,0 +1,729 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="c" viewBox="0 0 720 445" width="720" height="445" role="img" aria-label="What the hub carried at steady load. Taps a second in 5-second windows, steady phase: pressed, held at the streamers' nodes, and fired on the viewers' pages · 50 viewers, 5 streamers, one hub · CKB testnet, over the public internet">
+<style>
+.c{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){.c{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+.bg{fill:var(--surface)}.t{fill:var(--ink);font-size:16px;font-weight:600}.st{fill:var(--ink2);font-size:13px}
+.tick{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink);font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}
+.ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}.reft{fill:var(--ink2);font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:var(--surface);stroke-width:2}
+.hit{fill:transparent}.hit:hover{fill:var(--ink2);fill-opacity:.15}
+</style>
+<rect class="bg" width="720" height="445" rx="8"/>
+<text class="t" x="64" y="26">What the hub carried at steady load</text>
+<text class="st" x="64" y="45">Taps a second in 5-second windows, steady phase: pressed, held at the streamers' nodes, and</text>
+<text class="st" x="64" y="64">fired on the viewers' pages · 50 viewers, 5 streamers, one hub</text>
+<text class="st" x="64" y="83">CKB testnet, over the public internet</text>
+<line x1="64" x2="80" y1="103" y2="103" style="stroke:var(--s1)" class="ln"/>
+<text class="st" x="86" y="107">Pressed</text>
+<line x1="146.3" x2="162.3" y1="103" y2="103" style="stroke:var(--s2)" class="ln"/>
+<text class="st" x="168.3" y="107">Held at the streamers</text>
+<line x1="325.20000000000005" x2="341.20000000000005" y1="103" y2="103" style="stroke:var(--s3)" class="ln"/>
+<text class="st" x="347.20000000000005" y="107">Fired</text>
+<line class="axis" x1="64" x2="563.4" y1="393" y2="393"/><text class="tick" x="56" y="397" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="563.4" y1="327" y2="327"/><text class="tick" x="56" y="331" text-anchor="end">1</text>
+<line class="grid" x1="64" x2="563.4" y1="261" y2="261"/><text class="tick" x="56" y="265" text-anchor="end">2</text>
+<line class="grid" x1="64" x2="563.4" y1="195" y2="195"/><text class="tick" x="56" y="199" text-anchor="end">3</text>
+<line class="grid" x1="64" x2="563.4" y1="129" y2="129"/><text class="tick" x="56" y="133" text-anchor="end">4</text>
+<text class="tick" x="64" y="411" text-anchor="middle">0</text>
+<text class="tick" x="230.46666666666664" y="411" text-anchor="middle">200</text>
+<text class="tick" x="396.9333333333333" y="411" text-anchor="middle">400</text>
+<text class="tick" x="563.4" y="411" text-anchor="middle">600</text>
+<text class="tick" x="313.7" y="435" text-anchor="middle">seconds since the steady phase began</text>
+<text class="tick" transform="translate(16 261) rotate(-90)" text-anchor="middle">taps a second</text>
+<line class="ref" x1="64" x2="563.4" y1="261" y2="261"/>
+<path class="ln" style="stroke:var(--s1)" d="M66.1 221.4L70.2 247.8L74.4 287.4L78.6 221.4L82.7 300.6L86.9 287.4L91.1 300.6L95.2 287.4L99.4 287.4L103.5 261.0L107.7 287.4L111.9 155.4L116.0 287.4L120.2 247.8L124.3 287.4L128.5 313.8L132.7 274.2L136.8 221.4L141.0 261.0L145.2 234.6L149.3 287.4L153.5 274.2L157.6 261.0L161.8 274.2L166.0 274.2L170.1 287.4L174.3 208.2L178.4 221.4L182.6 327.0L186.8 247.8L190.9 208.2L195.1 274.2L199.3 261.0L203.4 287.4L207.6 208.2L211.7 327.0L215.9 221.4L220.1 221.4L224.2 287.4L228.4 234.6L232.5 300.6L236.7 234.6L240.9 300.6L245.0 313.8L249.2 234.6L253.4 234.6L257.5 261.0L261.7 261.0L265.8 274.2L270.0 247.8L274.2 234.6L278.3 208.2L282.5 274.2L286.6 300.6L290.8 287.4L295.0 247.8L299.1 247.8L303.3 195.0L307.5 261.0L311.6 300.6L315.8 234.6L319.9 300.6L324.1 353.4L328.3 300.6L332.4 195.0L336.6 313.8L340.8 208.2L344.9 195.0L349.1 234.6L353.2 208.2L357.4 195.0L361.6 234.6L365.7 195.0L369.9 366.6L374.0 300.6L378.2 274.2L382.4 274.2L386.5 287.4L390.7 234.6L394.9 300.6L399.0 327.0L403.2 247.8L407.3 274.2L411.5 247.8L415.7 300.6L419.8 327.0L424.0 208.2L428.1 261.0L432.3 247.8L436.5 287.4L440.6 247.8L444.8 261.0L449.0 261.0L453.1 274.2L457.3 287.4L461.4 208.2L465.6 300.6L469.8 287.4L473.9 313.8L478.1 287.4L482.2 129.0L486.4 195.0L490.6 287.4L494.7 261.0L498.9 313.8L503.1 261.0L507.2 274.2L511.4 261.0L515.5 247.8L519.7 353.4L523.9 261.0L528.0 208.2L532.2 208.2L536.3 287.4L540.5 393.0"><title>Pressed</title></path>
+<circle class="dot" style="fill:var(--s1)" cx="66.1" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="70.2" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="74.4" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="78.6" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="82.7" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="86.9" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="91.1" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="95.2" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="99.4" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="103.5" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="107.7" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="111.9" cy="155.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="116.0" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="120.2" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="124.3" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="128.5" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="132.7" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="136.8" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="141.0" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="145.2" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="149.3" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="153.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="157.6" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="161.8" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="166.0" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="170.1" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="174.3" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="178.4" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="182.6" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="186.8" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="190.9" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="195.1" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="199.3" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="203.4" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="207.6" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="211.7" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="215.9" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="220.1" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="224.2" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="228.4" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="232.5" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="236.7" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="240.9" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="245.0" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="249.2" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="253.4" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="257.5" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="261.7" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="265.8" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="270.0" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="274.2" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="278.3" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="282.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="286.6" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="290.8" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="295.0" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="299.1" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="303.3" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="307.5" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="311.6" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="315.8" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="319.9" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="324.1" cy="353.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="328.3" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="332.4" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="336.6" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="340.8" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="344.9" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="349.1" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="353.2" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="357.4" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="361.6" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="365.7" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="369.9" cy="366.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="374.0" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="378.2" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="382.4" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="386.5" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="390.7" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="394.9" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="399.0" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="403.2" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="407.3" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="411.5" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="415.7" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="419.8" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="424.0" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="428.1" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="432.3" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="436.5" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="440.6" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="444.8" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="449.0" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="453.1" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="457.3" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="461.4" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="465.6" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="469.8" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="473.9" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="478.1" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="482.2" cy="129.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="486.4" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="490.6" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="494.7" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="498.9" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="503.1" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="507.2" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="511.4" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="515.5" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="519.7" cy="353.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="523.9" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="528.0" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="532.2" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="536.3" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s1)" cx="540.5" cy="393.0" r="4"/>
+<circle class="hit" cx="66.1" cy="221.4" r="9"><title>Pressed: 2.6/s at 2.5 s</title></circle>
+<circle class="hit" cx="70.2" cy="247.8" r="9"><title>Pressed: 2.2/s at 7.5 s</title></circle>
+<circle class="hit" cx="74.4" cy="287.4" r="9"><title>Pressed: 1.6/s at 13 s</title></circle>
+<circle class="hit" cx="78.6" cy="221.4" r="9"><title>Pressed: 2.6/s at 18 s</title></circle>
+<circle class="hit" cx="82.7" cy="300.6" r="9"><title>Pressed: 1.4/s at 23 s</title></circle>
+<circle class="hit" cx="86.9" cy="287.4" r="9"><title>Pressed: 1.6/s at 28 s</title></circle>
+<circle class="hit" cx="91.1" cy="300.6" r="9"><title>Pressed: 1.4/s at 33 s</title></circle>
+<circle class="hit" cx="95.2" cy="287.4" r="9"><title>Pressed: 1.6/s at 38 s</title></circle>
+<circle class="hit" cx="99.4" cy="287.4" r="9"><title>Pressed: 1.6/s at 43 s</title></circle>
+<circle class="hit" cx="103.5" cy="261.0" r="9"><title>Pressed: 2/s at 48 s</title></circle>
+<circle class="hit" cx="107.7" cy="287.4" r="9"><title>Pressed: 1.6/s at 53 s</title></circle>
+<circle class="hit" cx="111.9" cy="155.4" r="9"><title>Pressed: 3.6/s at 58 s</title></circle>
+<circle class="hit" cx="116.0" cy="287.4" r="9"><title>Pressed: 1.6/s at 63 s</title></circle>
+<circle class="hit" cx="120.2" cy="247.8" r="9"><title>Pressed: 2.2/s at 68 s</title></circle>
+<circle class="hit" cx="124.3" cy="287.4" r="9"><title>Pressed: 1.6/s at 73 s</title></circle>
+<circle class="hit" cx="128.5" cy="313.8" r="9"><title>Pressed: 1.2/s at 78 s</title></circle>
+<circle class="hit" cx="132.7" cy="274.2" r="9"><title>Pressed: 1.8/s at 83 s</title></circle>
+<circle class="hit" cx="136.8" cy="221.4" r="9"><title>Pressed: 2.6/s at 88 s</title></circle>
+<circle class="hit" cx="141.0" cy="261.0" r="9"><title>Pressed: 2/s at 93 s</title></circle>
+<circle class="hit" cx="145.2" cy="234.6" r="9"><title>Pressed: 2.4/s at 98 s</title></circle>
+<circle class="hit" cx="149.3" cy="287.4" r="9"><title>Pressed: 1.6/s at 103 s</title></circle>
+<circle class="hit" cx="153.5" cy="274.2" r="9"><title>Pressed: 1.8/s at 108 s</title></circle>
+<circle class="hit" cx="157.6" cy="261.0" r="9"><title>Pressed: 2/s at 113 s</title></circle>
+<circle class="hit" cx="161.8" cy="274.2" r="9"><title>Pressed: 1.8/s at 118 s</title></circle>
+<circle class="hit" cx="166.0" cy="274.2" r="9"><title>Pressed: 1.8/s at 123 s</title></circle>
+<circle class="hit" cx="170.1" cy="287.4" r="9"><title>Pressed: 1.6/s at 128 s</title></circle>
+<circle class="hit" cx="174.3" cy="208.2" r="9"><title>Pressed: 2.8/s at 133 s</title></circle>
+<circle class="hit" cx="178.4" cy="221.4" r="9"><title>Pressed: 2.6/s at 138 s</title></circle>
+<circle class="hit" cx="182.6" cy="327.0" r="9"><title>Pressed: 1/s at 143 s</title></circle>
+<circle class="hit" cx="186.8" cy="247.8" r="9"><title>Pressed: 2.2/s at 148 s</title></circle>
+<circle class="hit" cx="190.9" cy="208.2" r="9"><title>Pressed: 2.8/s at 153 s</title></circle>
+<circle class="hit" cx="195.1" cy="274.2" r="9"><title>Pressed: 1.8/s at 158 s</title></circle>
+<circle class="hit" cx="199.3" cy="261.0" r="9"><title>Pressed: 2/s at 163 s</title></circle>
+<circle class="hit" cx="203.4" cy="287.4" r="9"><title>Pressed: 1.6/s at 168 s</title></circle>
+<circle class="hit" cx="207.6" cy="208.2" r="9"><title>Pressed: 2.8/s at 173 s</title></circle>
+<circle class="hit" cx="211.7" cy="327.0" r="9"><title>Pressed: 1/s at 178 s</title></circle>
+<circle class="hit" cx="215.9" cy="221.4" r="9"><title>Pressed: 2.6/s at 183 s</title></circle>
+<circle class="hit" cx="220.1" cy="221.4" r="9"><title>Pressed: 2.6/s at 188 s</title></circle>
+<circle class="hit" cx="224.2" cy="287.4" r="9"><title>Pressed: 1.6/s at 193 s</title></circle>
+<circle class="hit" cx="228.4" cy="234.6" r="9"><title>Pressed: 2.4/s at 198 s</title></circle>
+<circle class="hit" cx="232.5" cy="300.6" r="9"><title>Pressed: 1.4/s at 203 s</title></circle>
+<circle class="hit" cx="236.7" cy="234.6" r="9"><title>Pressed: 2.4/s at 208 s</title></circle>
+<circle class="hit" cx="240.9" cy="300.6" r="9"><title>Pressed: 1.4/s at 213 s</title></circle>
+<circle class="hit" cx="245.0" cy="313.8" r="9"><title>Pressed: 1.2/s at 218 s</title></circle>
+<circle class="hit" cx="249.2" cy="234.6" r="9"><title>Pressed: 2.4/s at 223 s</title></circle>
+<circle class="hit" cx="253.4" cy="234.6" r="9"><title>Pressed: 2.4/s at 228 s</title></circle>
+<circle class="hit" cx="257.5" cy="261.0" r="9"><title>Pressed: 2/s at 233 s</title></circle>
+<circle class="hit" cx="261.7" cy="261.0" r="9"><title>Pressed: 2/s at 238 s</title></circle>
+<circle class="hit" cx="265.8" cy="274.2" r="9"><title>Pressed: 1.8/s at 243 s</title></circle>
+<circle class="hit" cx="270.0" cy="247.8" r="9"><title>Pressed: 2.2/s at 248 s</title></circle>
+<circle class="hit" cx="274.2" cy="234.6" r="9"><title>Pressed: 2.4/s at 253 s</title></circle>
+<circle class="hit" cx="278.3" cy="208.2" r="9"><title>Pressed: 2.8/s at 258 s</title></circle>
+<circle class="hit" cx="282.5" cy="274.2" r="9"><title>Pressed: 1.8/s at 263 s</title></circle>
+<circle class="hit" cx="286.6" cy="300.6" r="9"><title>Pressed: 1.4/s at 268 s</title></circle>
+<circle class="hit" cx="290.8" cy="287.4" r="9"><title>Pressed: 1.6/s at 273 s</title></circle>
+<circle class="hit" cx="295.0" cy="247.8" r="9"><title>Pressed: 2.2/s at 278 s</title></circle>
+<circle class="hit" cx="299.1" cy="247.8" r="9"><title>Pressed: 2.2/s at 283 s</title></circle>
+<circle class="hit" cx="303.3" cy="195.0" r="9"><title>Pressed: 3/s at 288 s</title></circle>
+<circle class="hit" cx="307.5" cy="261.0" r="9"><title>Pressed: 2/s at 293 s</title></circle>
+<circle class="hit" cx="311.6" cy="300.6" r="9"><title>Pressed: 1.4/s at 298 s</title></circle>
+<circle class="hit" cx="315.8" cy="234.6" r="9"><title>Pressed: 2.4/s at 303 s</title></circle>
+<circle class="hit" cx="319.9" cy="300.6" r="9"><title>Pressed: 1.4/s at 308 s</title></circle>
+<circle class="hit" cx="324.1" cy="353.4" r="9"><title>Pressed: 0.6/s at 313 s</title></circle>
+<circle class="hit" cx="328.3" cy="300.6" r="9"><title>Pressed: 1.4/s at 318 s</title></circle>
+<circle class="hit" cx="332.4" cy="195.0" r="9"><title>Pressed: 3/s at 323 s</title></circle>
+<circle class="hit" cx="336.6" cy="313.8" r="9"><title>Pressed: 1.2/s at 328 s</title></circle>
+<circle class="hit" cx="340.8" cy="208.2" r="9"><title>Pressed: 2.8/s at 333 s</title></circle>
+<circle class="hit" cx="344.9" cy="195.0" r="9"><title>Pressed: 3/s at 338 s</title></circle>
+<circle class="hit" cx="349.1" cy="234.6" r="9"><title>Pressed: 2.4/s at 343 s</title></circle>
+<circle class="hit" cx="353.2" cy="208.2" r="9"><title>Pressed: 2.8/s at 348 s</title></circle>
+<circle class="hit" cx="357.4" cy="195.0" r="9"><title>Pressed: 3/s at 353 s</title></circle>
+<circle class="hit" cx="361.6" cy="234.6" r="9"><title>Pressed: 2.4/s at 358 s</title></circle>
+<circle class="hit" cx="365.7" cy="195.0" r="9"><title>Pressed: 3/s at 363 s</title></circle>
+<circle class="hit" cx="369.9" cy="366.6" r="9"><title>Pressed: 0.4/s at 368 s</title></circle>
+<circle class="hit" cx="374.0" cy="300.6" r="9"><title>Pressed: 1.4/s at 373 s</title></circle>
+<circle class="hit" cx="378.2" cy="274.2" r="9"><title>Pressed: 1.8/s at 378 s</title></circle>
+<circle class="hit" cx="382.4" cy="274.2" r="9"><title>Pressed: 1.8/s at 383 s</title></circle>
+<circle class="hit" cx="386.5" cy="287.4" r="9"><title>Pressed: 1.6/s at 388 s</title></circle>
+<circle class="hit" cx="390.7" cy="234.6" r="9"><title>Pressed: 2.4/s at 393 s</title></circle>
+<circle class="hit" cx="394.9" cy="300.6" r="9"><title>Pressed: 1.4/s at 398 s</title></circle>
+<circle class="hit" cx="399.0" cy="327.0" r="9"><title>Pressed: 1/s at 403 s</title></circle>
+<circle class="hit" cx="403.2" cy="247.8" r="9"><title>Pressed: 2.2/s at 408 s</title></circle>
+<circle class="hit" cx="407.3" cy="274.2" r="9"><title>Pressed: 1.8/s at 413 s</title></circle>
+<circle class="hit" cx="411.5" cy="247.8" r="9"><title>Pressed: 2.2/s at 418 s</title></circle>
+<circle class="hit" cx="415.7" cy="300.6" r="9"><title>Pressed: 1.4/s at 423 s</title></circle>
+<circle class="hit" cx="419.8" cy="327.0" r="9"><title>Pressed: 1/s at 428 s</title></circle>
+<circle class="hit" cx="424.0" cy="208.2" r="9"><title>Pressed: 2.8/s at 433 s</title></circle>
+<circle class="hit" cx="428.1" cy="261.0" r="9"><title>Pressed: 2/s at 438 s</title></circle>
+<circle class="hit" cx="432.3" cy="247.8" r="9"><title>Pressed: 2.2/s at 443 s</title></circle>
+<circle class="hit" cx="436.5" cy="287.4" r="9"><title>Pressed: 1.6/s at 448 s</title></circle>
+<circle class="hit" cx="440.6" cy="247.8" r="9"><title>Pressed: 2.2/s at 453 s</title></circle>
+<circle class="hit" cx="444.8" cy="261.0" r="9"><title>Pressed: 2/s at 458 s</title></circle>
+<circle class="hit" cx="449.0" cy="261.0" r="9"><title>Pressed: 2/s at 463 s</title></circle>
+<circle class="hit" cx="453.1" cy="274.2" r="9"><title>Pressed: 1.8/s at 468 s</title></circle>
+<circle class="hit" cx="457.3" cy="287.4" r="9"><title>Pressed: 1.6/s at 473 s</title></circle>
+<circle class="hit" cx="461.4" cy="208.2" r="9"><title>Pressed: 2.8/s at 478 s</title></circle>
+<circle class="hit" cx="465.6" cy="300.6" r="9"><title>Pressed: 1.4/s at 483 s</title></circle>
+<circle class="hit" cx="469.8" cy="287.4" r="9"><title>Pressed: 1.6/s at 488 s</title></circle>
+<circle class="hit" cx="473.9" cy="313.8" r="9"><title>Pressed: 1.2/s at 493 s</title></circle>
+<circle class="hit" cx="478.1" cy="287.4" r="9"><title>Pressed: 1.6/s at 498 s</title></circle>
+<circle class="hit" cx="482.2" cy="129.0" r="9"><title>Pressed: 4/s at 503 s</title></circle>
+<circle class="hit" cx="486.4" cy="195.0" r="9"><title>Pressed: 3/s at 508 s</title></circle>
+<circle class="hit" cx="490.6" cy="287.4" r="9"><title>Pressed: 1.6/s at 513 s</title></circle>
+<circle class="hit" cx="494.7" cy="261.0" r="9"><title>Pressed: 2/s at 518 s</title></circle>
+<circle class="hit" cx="498.9" cy="313.8" r="9"><title>Pressed: 1.2/s at 523 s</title></circle>
+<circle class="hit" cx="503.1" cy="261.0" r="9"><title>Pressed: 2/s at 528 s</title></circle>
+<circle class="hit" cx="507.2" cy="274.2" r="9"><title>Pressed: 1.8/s at 533 s</title></circle>
+<circle class="hit" cx="511.4" cy="261.0" r="9"><title>Pressed: 2/s at 538 s</title></circle>
+<circle class="hit" cx="515.5" cy="247.8" r="9"><title>Pressed: 2.2/s at 543 s</title></circle>
+<circle class="hit" cx="519.7" cy="353.4" r="9"><title>Pressed: 0.6/s at 548 s</title></circle>
+<circle class="hit" cx="523.9" cy="261.0" r="9"><title>Pressed: 2/s at 553 s</title></circle>
+<circle class="hit" cx="528.0" cy="208.2" r="9"><title>Pressed: 2.8/s at 558 s</title></circle>
+<circle class="hit" cx="532.2" cy="208.2" r="9"><title>Pressed: 2.8/s at 563 s</title></circle>
+<circle class="hit" cx="536.3" cy="287.4" r="9"><title>Pressed: 1.6/s at 568 s</title></circle>
+<circle class="hit" cx="540.5" cy="393.0" r="9"><title>Pressed: 0/s at 573 s</title></circle>
+<path class="ln" style="stroke:var(--s2)" d="M66.1 221.4L70.2 261.0L74.4 300.6L78.6 234.6L82.7 287.4L86.9 274.2L91.1 300.6L95.2 287.4L99.4 287.4L103.5 274.2L107.7 261.0L111.9 195.0L116.0 274.2L120.2 221.4L124.3 287.4L128.5 327.0L132.7 287.4L136.8 221.4L141.0 247.8L145.2 261.0L149.3 261.0L153.5 287.4L157.6 247.8L161.8 261.0L166.0 287.4L170.1 287.4L174.3 208.2L178.4 208.2L182.6 340.2L186.8 261.0L190.9 208.2L195.1 247.8L199.3 274.2L203.4 274.2L207.6 234.6L211.7 313.8L215.9 234.6L220.1 234.6L224.2 247.8L228.4 247.8L232.5 300.6L236.7 261.0L240.9 287.4L245.0 313.8L249.2 221.4L253.4 234.6L257.5 261.0L261.7 287.4L265.8 234.6L270.0 274.2L274.2 234.6L278.3 221.4L282.5 247.8L286.6 313.8L290.8 274.2L295.0 234.6L299.1 274.2L303.3 221.4L307.5 247.8L311.6 274.2L315.8 247.8L319.9 274.2L324.1 353.4L328.3 313.8L332.4 208.2L336.6 300.6L340.8 208.2L344.9 234.6L349.1 195.0L353.2 221.4L357.4 208.2L361.6 221.4L365.7 195.0L369.9 340.2L374.0 300.6L378.2 274.2L382.4 300.6L386.5 261.0L390.7 247.8L394.9 287.4L399.0 340.2L403.2 247.8L407.3 261.0L411.5 274.2L415.7 287.4L419.8 327.0L424.0 195.0L428.1 274.2L432.3 247.8L436.5 327.0L440.6 247.8L444.8 247.8L449.0 234.6L453.1 274.2L457.3 300.6L461.4 181.8L465.6 313.8L469.8 274.2L473.9 313.8L478.1 287.4L482.2 195.0L486.4 168.6L490.6 274.2L494.7 234.6L498.9 327.0L503.1 287.4L507.2 234.6L511.4 261.0L515.5 274.2L519.7 327.0L523.9 274.2L528.0 221.4L532.2 208.2L536.3 287.4L540.5 366.6"><title>Held at the streamers</title></path>
+<circle class="dot" style="fill:var(--s2)" cx="66.1" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="70.2" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="74.4" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="78.6" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="82.7" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="86.9" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="91.1" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="95.2" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="99.4" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="103.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="107.7" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="111.9" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="116.0" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="120.2" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="124.3" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="128.5" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="132.7" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="136.8" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="141.0" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="145.2" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="149.3" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="153.5" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="157.6" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="161.8" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="166.0" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="170.1" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="174.3" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="178.4" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="182.6" cy="340.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="186.8" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="190.9" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="195.1" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="199.3" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="203.4" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="207.6" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="211.7" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="215.9" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="220.1" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="224.2" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="228.4" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="232.5" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="236.7" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="240.9" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="245.0" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="249.2" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="253.4" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="257.5" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="261.7" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="265.8" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="270.0" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="274.2" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="278.3" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="282.5" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="286.6" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="290.8" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="295.0" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="299.1" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="303.3" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="307.5" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="311.6" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="315.8" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="319.9" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="324.1" cy="353.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="328.3" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="332.4" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="336.6" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="340.8" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="344.9" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="349.1" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="353.2" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="357.4" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="361.6" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="365.7" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="369.9" cy="340.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="374.0" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="378.2" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="382.4" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="386.5" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="390.7" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="394.9" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="399.0" cy="340.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="403.2" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="407.3" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="411.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="415.7" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="419.8" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="424.0" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="428.1" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="432.3" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="436.5" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="440.6" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="444.8" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="449.0" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="453.1" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="457.3" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="461.4" cy="181.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="465.6" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="469.8" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="473.9" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="478.1" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="482.2" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="486.4" cy="168.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="490.6" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="494.7" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="498.9" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="503.1" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="507.2" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="511.4" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="515.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="519.7" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="523.9" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="528.0" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="532.2" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="536.3" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s2)" cx="540.5" cy="366.6" r="4"/>
+<circle class="hit" cx="66.1" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 2.5 s</title></circle>
+<circle class="hit" cx="70.2" cy="261.0" r="9"><title>Held at the streamers: 2/s at 7.5 s</title></circle>
+<circle class="hit" cx="74.4" cy="300.6" r="9"><title>Held at the streamers: 1.4/s at 13 s</title></circle>
+<circle class="hit" cx="78.6" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 18 s</title></circle>
+<circle class="hit" cx="82.7" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 23 s</title></circle>
+<circle class="hit" cx="86.9" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 28 s</title></circle>
+<circle class="hit" cx="91.1" cy="300.6" r="9"><title>Held at the streamers: 1.4/s at 33 s</title></circle>
+<circle class="hit" cx="95.2" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 38 s</title></circle>
+<circle class="hit" cx="99.4" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 43 s</title></circle>
+<circle class="hit" cx="103.5" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 48 s</title></circle>
+<circle class="hit" cx="107.7" cy="261.0" r="9"><title>Held at the streamers: 2/s at 53 s</title></circle>
+<circle class="hit" cx="111.9" cy="195.0" r="9"><title>Held at the streamers: 3/s at 58 s</title></circle>
+<circle class="hit" cx="116.0" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 63 s</title></circle>
+<circle class="hit" cx="120.2" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 68 s</title></circle>
+<circle class="hit" cx="124.3" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 73 s</title></circle>
+<circle class="hit" cx="128.5" cy="327.0" r="9"><title>Held at the streamers: 1/s at 78 s</title></circle>
+<circle class="hit" cx="132.7" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 83 s</title></circle>
+<circle class="hit" cx="136.8" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 88 s</title></circle>
+<circle class="hit" cx="141.0" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 93 s</title></circle>
+<circle class="hit" cx="145.2" cy="261.0" r="9"><title>Held at the streamers: 2/s at 98 s</title></circle>
+<circle class="hit" cx="149.3" cy="261.0" r="9"><title>Held at the streamers: 2/s at 103 s</title></circle>
+<circle class="hit" cx="153.5" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 108 s</title></circle>
+<circle class="hit" cx="157.6" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 113 s</title></circle>
+<circle class="hit" cx="161.8" cy="261.0" r="9"><title>Held at the streamers: 2/s at 118 s</title></circle>
+<circle class="hit" cx="166.0" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 123 s</title></circle>
+<circle class="hit" cx="170.1" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 128 s</title></circle>
+<circle class="hit" cx="174.3" cy="208.2" r="9"><title>Held at the streamers: 2.8/s at 133 s</title></circle>
+<circle class="hit" cx="178.4" cy="208.2" r="9"><title>Held at the streamers: 2.8/s at 138 s</title></circle>
+<circle class="hit" cx="182.6" cy="340.2" r="9"><title>Held at the streamers: 0.8/s at 143 s</title></circle>
+<circle class="hit" cx="186.8" cy="261.0" r="9"><title>Held at the streamers: 2/s at 148 s</title></circle>
+<circle class="hit" cx="190.9" cy="208.2" r="9"><title>Held at the streamers: 2.8/s at 153 s</title></circle>
+<circle class="hit" cx="195.1" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 158 s</title></circle>
+<circle class="hit" cx="199.3" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 163 s</title></circle>
+<circle class="hit" cx="203.4" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 168 s</title></circle>
+<circle class="hit" cx="207.6" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 173 s</title></circle>
+<circle class="hit" cx="211.7" cy="313.8" r="9"><title>Held at the streamers: 1.2/s at 178 s</title></circle>
+<circle class="hit" cx="215.9" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 183 s</title></circle>
+<circle class="hit" cx="220.1" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 188 s</title></circle>
+<circle class="hit" cx="224.2" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 193 s</title></circle>
+<circle class="hit" cx="228.4" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 198 s</title></circle>
+<circle class="hit" cx="232.5" cy="300.6" r="9"><title>Held at the streamers: 1.4/s at 203 s</title></circle>
+<circle class="hit" cx="236.7" cy="261.0" r="9"><title>Held at the streamers: 2/s at 208 s</title></circle>
+<circle class="hit" cx="240.9" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 213 s</title></circle>
+<circle class="hit" cx="245.0" cy="313.8" r="9"><title>Held at the streamers: 1.2/s at 218 s</title></circle>
+<circle class="hit" cx="249.2" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 223 s</title></circle>
+<circle class="hit" cx="253.4" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 228 s</title></circle>
+<circle class="hit" cx="257.5" cy="261.0" r="9"><title>Held at the streamers: 2/s at 233 s</title></circle>
+<circle class="hit" cx="261.7" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 238 s</title></circle>
+<circle class="hit" cx="265.8" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 243 s</title></circle>
+<circle class="hit" cx="270.0" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 248 s</title></circle>
+<circle class="hit" cx="274.2" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 253 s</title></circle>
+<circle class="hit" cx="278.3" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 258 s</title></circle>
+<circle class="hit" cx="282.5" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 263 s</title></circle>
+<circle class="hit" cx="286.6" cy="313.8" r="9"><title>Held at the streamers: 1.2/s at 268 s</title></circle>
+<circle class="hit" cx="290.8" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 273 s</title></circle>
+<circle class="hit" cx="295.0" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 278 s</title></circle>
+<circle class="hit" cx="299.1" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 283 s</title></circle>
+<circle class="hit" cx="303.3" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 288 s</title></circle>
+<circle class="hit" cx="307.5" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 293 s</title></circle>
+<circle class="hit" cx="311.6" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 298 s</title></circle>
+<circle class="hit" cx="315.8" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 303 s</title></circle>
+<circle class="hit" cx="319.9" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 308 s</title></circle>
+<circle class="hit" cx="324.1" cy="353.4" r="9"><title>Held at the streamers: 0.6/s at 313 s</title></circle>
+<circle class="hit" cx="328.3" cy="313.8" r="9"><title>Held at the streamers: 1.2/s at 318 s</title></circle>
+<circle class="hit" cx="332.4" cy="208.2" r="9"><title>Held at the streamers: 2.8/s at 323 s</title></circle>
+<circle class="hit" cx="336.6" cy="300.6" r="9"><title>Held at the streamers: 1.4/s at 328 s</title></circle>
+<circle class="hit" cx="340.8" cy="208.2" r="9"><title>Held at the streamers: 2.8/s at 333 s</title></circle>
+<circle class="hit" cx="344.9" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 338 s</title></circle>
+<circle class="hit" cx="349.1" cy="195.0" r="9"><title>Held at the streamers: 3/s at 343 s</title></circle>
+<circle class="hit" cx="353.2" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 348 s</title></circle>
+<circle class="hit" cx="357.4" cy="208.2" r="9"><title>Held at the streamers: 2.8/s at 353 s</title></circle>
+<circle class="hit" cx="361.6" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 358 s</title></circle>
+<circle class="hit" cx="365.7" cy="195.0" r="9"><title>Held at the streamers: 3/s at 363 s</title></circle>
+<circle class="hit" cx="369.9" cy="340.2" r="9"><title>Held at the streamers: 0.8/s at 368 s</title></circle>
+<circle class="hit" cx="374.0" cy="300.6" r="9"><title>Held at the streamers: 1.4/s at 373 s</title></circle>
+<circle class="hit" cx="378.2" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 378 s</title></circle>
+<circle class="hit" cx="382.4" cy="300.6" r="9"><title>Held at the streamers: 1.4/s at 383 s</title></circle>
+<circle class="hit" cx="386.5" cy="261.0" r="9"><title>Held at the streamers: 2/s at 388 s</title></circle>
+<circle class="hit" cx="390.7" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 393 s</title></circle>
+<circle class="hit" cx="394.9" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 398 s</title></circle>
+<circle class="hit" cx="399.0" cy="340.2" r="9"><title>Held at the streamers: 0.8/s at 403 s</title></circle>
+<circle class="hit" cx="403.2" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 408 s</title></circle>
+<circle class="hit" cx="407.3" cy="261.0" r="9"><title>Held at the streamers: 2/s at 413 s</title></circle>
+<circle class="hit" cx="411.5" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 418 s</title></circle>
+<circle class="hit" cx="415.7" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 423 s</title></circle>
+<circle class="hit" cx="419.8" cy="327.0" r="9"><title>Held at the streamers: 1/s at 428 s</title></circle>
+<circle class="hit" cx="424.0" cy="195.0" r="9"><title>Held at the streamers: 3/s at 433 s</title></circle>
+<circle class="hit" cx="428.1" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 438 s</title></circle>
+<circle class="hit" cx="432.3" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 443 s</title></circle>
+<circle class="hit" cx="436.5" cy="327.0" r="9"><title>Held at the streamers: 1/s at 448 s</title></circle>
+<circle class="hit" cx="440.6" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 453 s</title></circle>
+<circle class="hit" cx="444.8" cy="247.8" r="9"><title>Held at the streamers: 2.2/s at 458 s</title></circle>
+<circle class="hit" cx="449.0" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 463 s</title></circle>
+<circle class="hit" cx="453.1" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 468 s</title></circle>
+<circle class="hit" cx="457.3" cy="300.6" r="9"><title>Held at the streamers: 1.4/s at 473 s</title></circle>
+<circle class="hit" cx="461.4" cy="181.8" r="9"><title>Held at the streamers: 3.2/s at 478 s</title></circle>
+<circle class="hit" cx="465.6" cy="313.8" r="9"><title>Held at the streamers: 1.2/s at 483 s</title></circle>
+<circle class="hit" cx="469.8" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 488 s</title></circle>
+<circle class="hit" cx="473.9" cy="313.8" r="9"><title>Held at the streamers: 1.2/s at 493 s</title></circle>
+<circle class="hit" cx="478.1" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 498 s</title></circle>
+<circle class="hit" cx="482.2" cy="195.0" r="9"><title>Held at the streamers: 3/s at 503 s</title></circle>
+<circle class="hit" cx="486.4" cy="168.6" r="9"><title>Held at the streamers: 3.4/s at 508 s</title></circle>
+<circle class="hit" cx="490.6" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 513 s</title></circle>
+<circle class="hit" cx="494.7" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 518 s</title></circle>
+<circle class="hit" cx="498.9" cy="327.0" r="9"><title>Held at the streamers: 1/s at 523 s</title></circle>
+<circle class="hit" cx="503.1" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 528 s</title></circle>
+<circle class="hit" cx="507.2" cy="234.6" r="9"><title>Held at the streamers: 2.4/s at 533 s</title></circle>
+<circle class="hit" cx="511.4" cy="261.0" r="9"><title>Held at the streamers: 2/s at 538 s</title></circle>
+<circle class="hit" cx="515.5" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 543 s</title></circle>
+<circle class="hit" cx="519.7" cy="327.0" r="9"><title>Held at the streamers: 1/s at 548 s</title></circle>
+<circle class="hit" cx="523.9" cy="274.2" r="9"><title>Held at the streamers: 1.8/s at 553 s</title></circle>
+<circle class="hit" cx="528.0" cy="221.4" r="9"><title>Held at the streamers: 2.6/s at 558 s</title></circle>
+<circle class="hit" cx="532.2" cy="208.2" r="9"><title>Held at the streamers: 2.8/s at 563 s</title></circle>
+<circle class="hit" cx="536.3" cy="287.4" r="9"><title>Held at the streamers: 1.6/s at 568 s</title></circle>
+<circle class="hit" cx="540.5" cy="366.6" r="9"><title>Held at the streamers: 0.4/s at 573 s</title></circle>
+<path class="ln" style="stroke:var(--s3)" d="M66.1 221.4L70.2 300.6L74.4 261.0L78.6 247.8L82.7 274.2L86.9 287.4L91.1 300.6L95.2 300.6L99.4 261.0L103.5 274.2L107.7 274.2L111.9 181.8L116.0 274.2L120.2 221.4L124.3 313.8L128.5 313.8L132.7 287.4L136.8 221.4L141.0 234.6L145.2 274.2L149.3 261.0L153.5 274.2L157.6 261.0L161.8 247.8L166.0 300.6L170.1 274.2L174.3 221.4L178.4 221.4L182.6 313.8L186.8 287.4L190.9 195.0L195.1 247.8L199.3 274.2L203.4 274.2L207.6 221.4L211.7 313.8L215.9 274.2L220.1 195.0L224.2 247.8L228.4 261.0L232.5 287.4L236.7 261.0L240.9 287.4L245.0 327.0L249.2 247.8L253.4 221.4L257.5 234.6L261.7 300.6L265.8 221.4L270.0 274.2L274.2 247.8L278.3 208.2L282.5 261.0L286.6 300.6L290.8 274.2L295.0 247.8L299.1 261.0L303.3 261.0L307.5 208.2L311.6 274.2L315.8 247.8L319.9 300.6L324.1 327.0L328.3 313.8L332.4 208.2L336.6 300.6L340.8 234.6L344.9 221.4L349.1 195.0L353.2 208.2L357.4 221.4L361.6 208.2L365.7 247.8L369.9 287.4L374.0 300.6L378.2 274.2L382.4 300.6L386.5 287.4L390.7 247.8L394.9 261.0L399.0 340.2L403.2 261.0L407.3 261.0L411.5 274.2L415.7 274.2L419.8 327.0L424.0 195.0L428.1 287.4L432.3 261.0L436.5 300.6L440.6 261.0L444.8 234.6L449.0 261.0L453.1 274.2L457.3 287.4L461.4 221.4L465.6 261.0L469.8 274.2L473.9 313.8L478.1 313.8L482.2 168.6L486.4 181.8L490.6 261.0L494.7 234.6L498.9 327.0L503.1 300.6L507.2 261.0L511.4 221.4L515.5 274.2L519.7 327.0L523.9 274.2L528.0 234.6L532.2 221.4L536.3 261.0L540.5 366.6"><title>Fired</title></path>
+<circle class="dot" style="fill:var(--s3)" cx="66.1" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="70.2" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="74.4" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="78.6" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="82.7" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="86.9" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="91.1" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="95.2" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="99.4" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="103.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="107.7" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="111.9" cy="181.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="116.0" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="120.2" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="124.3" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="128.5" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="132.7" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="136.8" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="141.0" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="145.2" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="149.3" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="153.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="157.6" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="161.8" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="166.0" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="170.1" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="174.3" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="178.4" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="182.6" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="186.8" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="190.9" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="195.1" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="199.3" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="203.4" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="207.6" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="211.7" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="215.9" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="220.1" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="224.2" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="228.4" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="232.5" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="236.7" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="240.9" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="245.0" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="249.2" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="253.4" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="257.5" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="261.7" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="265.8" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="270.0" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="274.2" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="278.3" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="282.5" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="286.6" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="290.8" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="295.0" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="299.1" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="303.3" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="307.5" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="311.6" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="315.8" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="319.9" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="324.1" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="328.3" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="332.4" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="336.6" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="340.8" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="344.9" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="349.1" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="353.2" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="357.4" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="361.6" cy="208.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="365.7" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="369.9" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="374.0" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="378.2" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="382.4" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="386.5" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="390.7" cy="247.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="394.9" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="399.0" cy="340.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="403.2" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="407.3" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="411.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="415.7" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="419.8" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="424.0" cy="195.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="428.1" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="432.3" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="436.5" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="440.6" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="444.8" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="449.0" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="453.1" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="457.3" cy="287.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="461.4" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="465.6" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="469.8" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="473.9" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="478.1" cy="313.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="482.2" cy="168.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="486.4" cy="181.8" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="490.6" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="494.7" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="498.9" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="503.1" cy="300.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="507.2" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="511.4" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="515.5" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="519.7" cy="327.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="523.9" cy="274.2" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="528.0" cy="234.6" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="532.2" cy="221.4" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="536.3" cy="261.0" r="4"/>
+<circle class="dot" style="fill:var(--s3)" cx="540.5" cy="366.6" r="4"/>
+<circle class="hit" cx="66.1" cy="221.4" r="9"><title>Fired: 2.6/s at 2.5 s</title></circle>
+<circle class="hit" cx="70.2" cy="300.6" r="9"><title>Fired: 1.4/s at 7.5 s</title></circle>
+<circle class="hit" cx="74.4" cy="261.0" r="9"><title>Fired: 2/s at 13 s</title></circle>
+<circle class="hit" cx="78.6" cy="247.8" r="9"><title>Fired: 2.2/s at 18 s</title></circle>
+<circle class="hit" cx="82.7" cy="274.2" r="9"><title>Fired: 1.8/s at 23 s</title></circle>
+<circle class="hit" cx="86.9" cy="287.4" r="9"><title>Fired: 1.6/s at 28 s</title></circle>
+<circle class="hit" cx="91.1" cy="300.6" r="9"><title>Fired: 1.4/s at 33 s</title></circle>
+<circle class="hit" cx="95.2" cy="300.6" r="9"><title>Fired: 1.4/s at 38 s</title></circle>
+<circle class="hit" cx="99.4" cy="261.0" r="9"><title>Fired: 2/s at 43 s</title></circle>
+<circle class="hit" cx="103.5" cy="274.2" r="9"><title>Fired: 1.8/s at 48 s</title></circle>
+<circle class="hit" cx="107.7" cy="274.2" r="9"><title>Fired: 1.8/s at 53 s</title></circle>
+<circle class="hit" cx="111.9" cy="181.8" r="9"><title>Fired: 3.2/s at 58 s</title></circle>
+<circle class="hit" cx="116.0" cy="274.2" r="9"><title>Fired: 1.8/s at 63 s</title></circle>
+<circle class="hit" cx="120.2" cy="221.4" r="9"><title>Fired: 2.6/s at 68 s</title></circle>
+<circle class="hit" cx="124.3" cy="313.8" r="9"><title>Fired: 1.2/s at 73 s</title></circle>
+<circle class="hit" cx="128.5" cy="313.8" r="9"><title>Fired: 1.2/s at 78 s</title></circle>
+<circle class="hit" cx="132.7" cy="287.4" r="9"><title>Fired: 1.6/s at 83 s</title></circle>
+<circle class="hit" cx="136.8" cy="221.4" r="9"><title>Fired: 2.6/s at 88 s</title></circle>
+<circle class="hit" cx="141.0" cy="234.6" r="9"><title>Fired: 2.4/s at 93 s</title></circle>
+<circle class="hit" cx="145.2" cy="274.2" r="9"><title>Fired: 1.8/s at 98 s</title></circle>
+<circle class="hit" cx="149.3" cy="261.0" r="9"><title>Fired: 2/s at 103 s</title></circle>
+<circle class="hit" cx="153.5" cy="274.2" r="9"><title>Fired: 1.8/s at 108 s</title></circle>
+<circle class="hit" cx="157.6" cy="261.0" r="9"><title>Fired: 2/s at 113 s</title></circle>
+<circle class="hit" cx="161.8" cy="247.8" r="9"><title>Fired: 2.2/s at 118 s</title></circle>
+<circle class="hit" cx="166.0" cy="300.6" r="9"><title>Fired: 1.4/s at 123 s</title></circle>
+<circle class="hit" cx="170.1" cy="274.2" r="9"><title>Fired: 1.8/s at 128 s</title></circle>
+<circle class="hit" cx="174.3" cy="221.4" r="9"><title>Fired: 2.6/s at 133 s</title></circle>
+<circle class="hit" cx="178.4" cy="221.4" r="9"><title>Fired: 2.6/s at 138 s</title></circle>
+<circle class="hit" cx="182.6" cy="313.8" r="9"><title>Fired: 1.2/s at 143 s</title></circle>
+<circle class="hit" cx="186.8" cy="287.4" r="9"><title>Fired: 1.6/s at 148 s</title></circle>
+<circle class="hit" cx="190.9" cy="195.0" r="9"><title>Fired: 3/s at 153 s</title></circle>
+<circle class="hit" cx="195.1" cy="247.8" r="9"><title>Fired: 2.2/s at 158 s</title></circle>
+<circle class="hit" cx="199.3" cy="274.2" r="9"><title>Fired: 1.8/s at 163 s</title></circle>
+<circle class="hit" cx="203.4" cy="274.2" r="9"><title>Fired: 1.8/s at 168 s</title></circle>
+<circle class="hit" cx="207.6" cy="221.4" r="9"><title>Fired: 2.6/s at 173 s</title></circle>
+<circle class="hit" cx="211.7" cy="313.8" r="9"><title>Fired: 1.2/s at 178 s</title></circle>
+<circle class="hit" cx="215.9" cy="274.2" r="9"><title>Fired: 1.8/s at 183 s</title></circle>
+<circle class="hit" cx="220.1" cy="195.0" r="9"><title>Fired: 3/s at 188 s</title></circle>
+<circle class="hit" cx="224.2" cy="247.8" r="9"><title>Fired: 2.2/s at 193 s</title></circle>
+<circle class="hit" cx="228.4" cy="261.0" r="9"><title>Fired: 2/s at 198 s</title></circle>
+<circle class="hit" cx="232.5" cy="287.4" r="9"><title>Fired: 1.6/s at 203 s</title></circle>
+<circle class="hit" cx="236.7" cy="261.0" r="9"><title>Fired: 2/s at 208 s</title></circle>
+<circle class="hit" cx="240.9" cy="287.4" r="9"><title>Fired: 1.6/s at 213 s</title></circle>
+<circle class="hit" cx="245.0" cy="327.0" r="9"><title>Fired: 1/s at 218 s</title></circle>
+<circle class="hit" cx="249.2" cy="247.8" r="9"><title>Fired: 2.2/s at 223 s</title></circle>
+<circle class="hit" cx="253.4" cy="221.4" r="9"><title>Fired: 2.6/s at 228 s</title></circle>
+<circle class="hit" cx="257.5" cy="234.6" r="9"><title>Fired: 2.4/s at 233 s</title></circle>
+<circle class="hit" cx="261.7" cy="300.6" r="9"><title>Fired: 1.4/s at 238 s</title></circle>
+<circle class="hit" cx="265.8" cy="221.4" r="9"><title>Fired: 2.6/s at 243 s</title></circle>
+<circle class="hit" cx="270.0" cy="274.2" r="9"><title>Fired: 1.8/s at 248 s</title></circle>
+<circle class="hit" cx="274.2" cy="247.8" r="9"><title>Fired: 2.2/s at 253 s</title></circle>
+<circle class="hit" cx="278.3" cy="208.2" r="9"><title>Fired: 2.8/s at 258 s</title></circle>
+<circle class="hit" cx="282.5" cy="261.0" r="9"><title>Fired: 2/s at 263 s</title></circle>
+<circle class="hit" cx="286.6" cy="300.6" r="9"><title>Fired: 1.4/s at 268 s</title></circle>
+<circle class="hit" cx="290.8" cy="274.2" r="9"><title>Fired: 1.8/s at 273 s</title></circle>
+<circle class="hit" cx="295.0" cy="247.8" r="9"><title>Fired: 2.2/s at 278 s</title></circle>
+<circle class="hit" cx="299.1" cy="261.0" r="9"><title>Fired: 2/s at 283 s</title></circle>
+<circle class="hit" cx="303.3" cy="261.0" r="9"><title>Fired: 2/s at 288 s</title></circle>
+<circle class="hit" cx="307.5" cy="208.2" r="9"><title>Fired: 2.8/s at 293 s</title></circle>
+<circle class="hit" cx="311.6" cy="274.2" r="9"><title>Fired: 1.8/s at 298 s</title></circle>
+<circle class="hit" cx="315.8" cy="247.8" r="9"><title>Fired: 2.2/s at 303 s</title></circle>
+<circle class="hit" cx="319.9" cy="300.6" r="9"><title>Fired: 1.4/s at 308 s</title></circle>
+<circle class="hit" cx="324.1" cy="327.0" r="9"><title>Fired: 1/s at 313 s</title></circle>
+<circle class="hit" cx="328.3" cy="313.8" r="9"><title>Fired: 1.2/s at 318 s</title></circle>
+<circle class="hit" cx="332.4" cy="208.2" r="9"><title>Fired: 2.8/s at 323 s</title></circle>
+<circle class="hit" cx="336.6" cy="300.6" r="9"><title>Fired: 1.4/s at 328 s</title></circle>
+<circle class="hit" cx="340.8" cy="234.6" r="9"><title>Fired: 2.4/s at 333 s</title></circle>
+<circle class="hit" cx="344.9" cy="221.4" r="9"><title>Fired: 2.6/s at 338 s</title></circle>
+<circle class="hit" cx="349.1" cy="195.0" r="9"><title>Fired: 3/s at 343 s</title></circle>
+<circle class="hit" cx="353.2" cy="208.2" r="9"><title>Fired: 2.8/s at 348 s</title></circle>
+<circle class="hit" cx="357.4" cy="221.4" r="9"><title>Fired: 2.6/s at 353 s</title></circle>
+<circle class="hit" cx="361.6" cy="208.2" r="9"><title>Fired: 2.8/s at 358 s</title></circle>
+<circle class="hit" cx="365.7" cy="247.8" r="9"><title>Fired: 2.2/s at 363 s</title></circle>
+<circle class="hit" cx="369.9" cy="287.4" r="9"><title>Fired: 1.6/s at 368 s</title></circle>
+<circle class="hit" cx="374.0" cy="300.6" r="9"><title>Fired: 1.4/s at 373 s</title></circle>
+<circle class="hit" cx="378.2" cy="274.2" r="9"><title>Fired: 1.8/s at 378 s</title></circle>
+<circle class="hit" cx="382.4" cy="300.6" r="9"><title>Fired: 1.4/s at 383 s</title></circle>
+<circle class="hit" cx="386.5" cy="287.4" r="9"><title>Fired: 1.6/s at 388 s</title></circle>
+<circle class="hit" cx="390.7" cy="247.8" r="9"><title>Fired: 2.2/s at 393 s</title></circle>
+<circle class="hit" cx="394.9" cy="261.0" r="9"><title>Fired: 2/s at 398 s</title></circle>
+<circle class="hit" cx="399.0" cy="340.2" r="9"><title>Fired: 0.8/s at 403 s</title></circle>
+<circle class="hit" cx="403.2" cy="261.0" r="9"><title>Fired: 2/s at 408 s</title></circle>
+<circle class="hit" cx="407.3" cy="261.0" r="9"><title>Fired: 2/s at 413 s</title></circle>
+<circle class="hit" cx="411.5" cy="274.2" r="9"><title>Fired: 1.8/s at 418 s</title></circle>
+<circle class="hit" cx="415.7" cy="274.2" r="9"><title>Fired: 1.8/s at 423 s</title></circle>
+<circle class="hit" cx="419.8" cy="327.0" r="9"><title>Fired: 1/s at 428 s</title></circle>
+<circle class="hit" cx="424.0" cy="195.0" r="9"><title>Fired: 3/s at 433 s</title></circle>
+<circle class="hit" cx="428.1" cy="287.4" r="9"><title>Fired: 1.6/s at 438 s</title></circle>
+<circle class="hit" cx="432.3" cy="261.0" r="9"><title>Fired: 2/s at 443 s</title></circle>
+<circle class="hit" cx="436.5" cy="300.6" r="9"><title>Fired: 1.4/s at 448 s</title></circle>
+<circle class="hit" cx="440.6" cy="261.0" r="9"><title>Fired: 2/s at 453 s</title></circle>
+<circle class="hit" cx="444.8" cy="234.6" r="9"><title>Fired: 2.4/s at 458 s</title></circle>
+<circle class="hit" cx="449.0" cy="261.0" r="9"><title>Fired: 2/s at 463 s</title></circle>
+<circle class="hit" cx="453.1" cy="274.2" r="9"><title>Fired: 1.8/s at 468 s</title></circle>
+<circle class="hit" cx="457.3" cy="287.4" r="9"><title>Fired: 1.6/s at 473 s</title></circle>
+<circle class="hit" cx="461.4" cy="221.4" r="9"><title>Fired: 2.6/s at 478 s</title></circle>
+<circle class="hit" cx="465.6" cy="261.0" r="9"><title>Fired: 2/s at 483 s</title></circle>
+<circle class="hit" cx="469.8" cy="274.2" r="9"><title>Fired: 1.8/s at 488 s</title></circle>
+<circle class="hit" cx="473.9" cy="313.8" r="9"><title>Fired: 1.2/s at 493 s</title></circle>
+<circle class="hit" cx="478.1" cy="313.8" r="9"><title>Fired: 1.2/s at 498 s</title></circle>
+<circle class="hit" cx="482.2" cy="168.6" r="9"><title>Fired: 3.4/s at 503 s</title></circle>
+<circle class="hit" cx="486.4" cy="181.8" r="9"><title>Fired: 3.2/s at 508 s</title></circle>
+<circle class="hit" cx="490.6" cy="261.0" r="9"><title>Fired: 2/s at 513 s</title></circle>
+<circle class="hit" cx="494.7" cy="234.6" r="9"><title>Fired: 2.4/s at 518 s</title></circle>
+<circle class="hit" cx="498.9" cy="327.0" r="9"><title>Fired: 1/s at 523 s</title></circle>
+<circle class="hit" cx="503.1" cy="300.6" r="9"><title>Fired: 1.4/s at 528 s</title></circle>
+<circle class="hit" cx="507.2" cy="261.0" r="9"><title>Fired: 2/s at 533 s</title></circle>
+<circle class="hit" cx="511.4" cy="221.4" r="9"><title>Fired: 2.6/s at 538 s</title></circle>
+<circle class="hit" cx="515.5" cy="274.2" r="9"><title>Fired: 1.8/s at 543 s</title></circle>
+<circle class="hit" cx="519.7" cy="327.0" r="9"><title>Fired: 1/s at 548 s</title></circle>
+<circle class="hit" cx="523.9" cy="274.2" r="9"><title>Fired: 1.8/s at 553 s</title></circle>
+<circle class="hit" cx="528.0" cy="234.6" r="9"><title>Fired: 2.4/s at 558 s</title></circle>
+<circle class="hit" cx="532.2" cy="221.4" r="9"><title>Fired: 2.6/s at 563 s</title></circle>
+<circle class="hit" cx="536.3" cy="261.0" r="9"><title>Fired: 2/s at 568 s</title></circle>
+<circle class="hit" cx="540.5" cy="366.6" r="9"><title>Fired: 0.4/s at 573 s</title></circle>
+<text class="reft" x="559.4" y="255" text-anchor="end">offered: 2 a second</text>
+</svg>

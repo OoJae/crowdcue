@@ -38,7 +38,7 @@ Every payment in Crowdcue's tests, demos and load runs is a real Fiber payment b
 
 ## Money
 
-- **Test CKB only.** Testnet CKB comes free from the [faucet](https://faucet.nervos.org); the local chain mints its own. No page shows a fiat price.
+- **Test CKB only.** Testnet CKB comes free from the [faucet](https://faucet.nervos.org); the local chain mints its own. The pay page shows approximate dollars beside CKB amounts, but they come from a price the hub operator types in and dates (1 CKB ≈ $0.00124 on 17 Dec, from a public market page), not a live feed. On testnet the page says they show what the same CKB would cost on mainnet. Nothing is charged in dollars.
 - **Dollars are a test token, on the local chain only.** A streamer can price effects in test-USD, an xUDT the project mints that is worth nothing.
   - **Built and checked end to end** (`pnpm e2e:dollars`, [m6/dollars-e2e.json](m6/dollars-e2e.json)): the hub's channel to the streamer in it, the viewer's channel, free and paid taps, receipts to the half cent, withdrawal, and the watchtower returning a force-closed channel's dollars.
   - **The treasury funding a channel in dollars** for a viewer with an empty wallet is built and checked the same way, on the local chain only (`pnpm e2e:dollars:funded`, [m6/dollars-funded-e2e.json](m6/dollars-funded-e2e.json)). The hosted treasury funds CKB channels only.

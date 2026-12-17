@@ -6,8 +6,8 @@ These are synthetic load runs: scripted viewers and a stand-in VTube Studio, all
 
 ## In short
 
-- **Money stayed exact in every run.** Across 14,878 taps in seven runs, every tap ended either fired and charged once, or not charged; every viewer was charged exactly for the taps that fired; VTube Studio ran exactly one hotkey per fired hotkey tap. No effect was charged without firing.
-- **The hosted hub, as deployed, met every target at 2 taps a second for five minutes.** A tap was on screen in 695 ms at the median and within 1.4 s for 95% of taps: about 0.6 s at the median from California and Amsterdam, 1.2 s from Singapore. A stream of the size Crowdcue starts with makes far fewer taps than that.
+- **Money stayed exact in every run.** Across 16,257 taps in eight runs, every tap ended either fired and charged once, or not charged; every viewer was charged exactly for the taps that fired; VTube Studio ran exactly one hotkey per fired hotkey tap. No effect was charged without firing.
+- **The hosted hub, as deployed, met every target at 2 taps a second,** for five minutes and again for nine and a half (1,129 taps, on 17 December). A tap was on screen in 666 to 695 ms at the median and within 1.4 s for 95% of taps: about 0.6 s at the median from California and Amsterdam, 1.2 s from Singapore. A stream of the size Crowdcue starts with makes far fewer taps than that.
 - **Above that, the hosted hub slows down.** At 6 taps a second it kept up for two minutes, then stalled three times for 5 to 10 seconds. Offered 15 a second, it carried about 8. Two things limit it: waiting for each write to reach its disk, which caps the rate, and stalls inside fnn 0.10.1 itself, which happened with that wait turned off too. The wait stays on: it is what keeps a crash of the host from losing a channel state the hub has signed.
 - **On one machine,** one hub and five streamers carried up to about 56 payments a second before latency climbed.
 
@@ -24,7 +24,7 @@ Fifty viewer nodes in three regions paid five streamers' nodes through the hoste
 
 Each viewer opened a 160 CKB channel to the hub on testnet. Every node is fnn 0.10.1, unmodified. The coordinator on a laptop only starts the phases and collects the results: it carries no payment. Each worker's clock is measured against the coordinator's, and each streamer's agent's clock against each worker's, so the streamer's times line up with the viewer's; the agents' clocks were within 5 ms of the workers'.
 
-Five runs used the same viewers and channels. The hub ran as deployed in all but the last:
+Six runs. The first five used the same viewers and channels; the sixth, on 17 December, opened new ones for the same viewers. The hub ran as deployed in all but load-wan-nosync:
 
 | Run | Steady phase | Held at the streamers, a second | Press → on screen, p50 / p95 | Press → "Fired" on the page, p50 / p95 | Checks passed |
 |---|---|---|---|---|---|
@@ -33,8 +33,9 @@ Five runs used the same viewers and channels. The hub ran as deployed in all but
 | [load-wan-6](m6/load-wan-6.json) | 6 a second for 3 minutes | 5.5 (all of it; the three stalls stretched it past the 3 minutes) | 1,140 / 9,619 ms | 1,450 / 11,033 ms | 9 of 12 |
 | [load-wan](m6/load-wan.json) | 15 a second for 2 minutes | 8.2 | 22,581 / 34,346 ms | 36,577 / 50,399 ms | 8 of 11 |
 | [load-wan-nosync](m6/load-wan-nosync.json) | 15 a second for 2 minutes, the hub's synced writes off for this run only | 14.2 (all of it) | 771 / 1,759 ms | 1,016 / 2,258 ms | 11 of 12 |
+| [load-wan-1k](m6/load-wan-1k.json) | 2 a second for 9½ minutes: 1,129 taps | 2.0 (all of it) | 666 / 1,333 ms | 922 / 1,667 ms | 12 of 12 |
 
-The money checks passed in all five, and every tap the limits let through fired. The checks that failed were latency targets, and one burst:
+The money checks passed in all six, and every tap the limits let through fired. The checks that failed were latency targets, and one burst:
 - **At 6 and 15 a second:** the latency targets.
 - **The one-streamer run:** the median on screen was over its target. Also, 50 taps at once were more than one streamer's burst of 16, so the relay refused 33 of them before any money moved.
 - **With synced writes off:** "Fired" on the page took a little over 2 s for the slowest 5% of taps, most of them from Singapore.
@@ -106,7 +107,7 @@ A tap from Amsterdam, at the median:
 
 Distance to the hub is most of the cost. Singapore's round trip is two and a half times Amsterdam's, and its taps took about twice as long. A hub nearer each audience would cut it.
 
-The run with synced writes off, at 15 a second, gave nearly the same times: on screen at the median in 648 ms from California, 603 ms from Amsterdam and 1,189 ms from Singapore.
+The run with synced writes off, at 15 a second, gave nearly the same times: on screen at the median in 648 ms from California, 603 ms from Amsterdam and 1,189 ms from Singapore. So did the 1,129-tap run at 2 a second: 595 ms, 601 ms and 1,149 ms ([chart](m6/charts/load-wan-1k-regions.svg)).
 
 ### What the runs caught
 
@@ -259,6 +260,7 @@ pnpm load              # local chain: 50 viewer nodes, 5 streamers, one hub
 pnpm load:ramp         # the ramp
 pnpm load:wan          # across regions, through the hosted hub (infra/loadgen/README.md)
 pnpm load:wan --name load-wan-2 --steady-rate 2 --steady-s 300   # a set rate, taps a second across the hub
+pnpm load:wan --name load-wan-1k --steady-rate 2 --steady-s 570 --funders <keys.json>   # 1,000+ steady taps, the viewers funded from a wallet of their own
 pnpm charts
 ```
 

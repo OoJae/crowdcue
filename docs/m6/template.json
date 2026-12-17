@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-16T22:24:19.242Z",
+  "startedAt": "2026-12-17T10:24:27.695Z",
   "chain": "testnet",
   "template": "MxXpWD",
   "slug": "template-test",
@@ -9,7 +9,7 @@
       "ok": true,
       "detail": {
         "services": 1,
-        "image": "ghcr.io/oojae/crowdcue-streamer:0.1.0"
+        "image": "ghcr.io/oojae/crowdcue-streamer:0.1.1"
       }
     },
     {
@@ -53,21 +53,28 @@
       }
     },
     {
-      "name": "the studio shows the node's wallet, empty",
+      "name": "the studio shows the node's wallet: empty, or with the operator's grant",
       "ok": true,
       "detail": {
-        "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0z4xmmwktuezk8ur5rgh4jwv69ws4uvec0mgnmh",
+        "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqtsrxzmmjkxnfcyrp42fscyrlwk7kyeqccegu8kq",
         "spendable": "0",
-        "needed": "16200000000"
+        "needed": "16200000000",
+        "grant": {
+          "amount": "7000000246",
+          "txHash": "0x5ce78c23ce77ffe003111e76a63a052ead87eb8f257f76f922edfb9b7df9d793",
+          "state": "done",
+          "link": "https://testnet.explorer.nervos.org/transaction/0x5ce78c23ce77ffe003111e76a63a052ead87eb8f257f76f922edfb9b7df9d793"
+        }
       }
     },
     {
       "name": "the funding transaction is committed",
       "ok": true,
       "detail": {
+        "kind": "manual",
         "ckb": "300",
-        "txHash": "0xbb398a5e1f080308785993c99973cffa58e3cf40d240a0cea0eda29dae53ed6d",
-        "link": "https://testnet.explorer.nervos.org/transaction/0xbb398a5e1f080308785993c99973cffa58e3cf40d240a0cea0eda29dae53ed6d"
+        "txHash": "0x4e825f94f45bd0c9d9bfc3c9f9cbf20d73ab6e5bd873f8f9e04aa481c36e13b6",
+        "link": "https://testnet.explorer.nervos.org/transaction/0x4e825f94f45bd0c9d9bfc3c9f9cbf20d73ab6e5bd873f8f9e04aa481c36e13b6"
       }
     },
     {
@@ -83,28 +90,29 @@
     },
     {
       "name": "a new viewer's taps fire and settle on the new node (docs/m6/template-hosted.json)",
-      "ok": true,
+      "ok": false,
       "detail": {
         "record": "docs/m6/template-hosted.json",
-        "exitCode": 0
+        "exitCode": 1
       }
     }
   ],
   "timings": {
-    "deploySuccessMs": 18761,
-    "relayConnectedMs": 20022,
-    "studioMs": 22510,
-    "fundedOnChainMs": 29186,
-    "hubReadyAfterFundingMs": 123671,
-    "hubReadyMs": 146185
+    "deploySuccessMs": 22875,
+    "relayConnectedMs": 23872,
+    "studioMs": 25949,
+    "fundedOnChainMs": 23244,
+    "hubReadyAfterFundingMs": 94465,
+    "hubReadyMs": 121699
   },
-  "image": "ghcr.io/oojae/crowdcue-streamer:0.1.0",
-  "projectId": "fd7525d6-ba36-4fc4-ad03-5c267c4213a5",
-  "domain": "streamer-production-52f5e1e0.up.railway.app",
+  "image": "ghcr.io/oojae/crowdcue-streamer:0.1.1",
+  "projectId": "7285dd77-f138-41ed-95be-f77387ea12c5",
+  "domain": "streamer-production-9f42863b.up.railway.app",
   "funding": {
+    "kind": "manual",
     "ckb": "300",
-    "txHash": "0xbb398a5e1f080308785993c99973cffa58e3cf40d240a0cea0eda29dae53ed6d",
-    "link": "https://testnet.explorer.nervos.org/transaction/0xbb398a5e1f080308785993c99973cffa58e3cf40d240a0cea0eda29dae53ed6d"
+    "txHash": "0x4e825f94f45bd0c9d9bfc3c9f9cbf20d73ab6e5bd873f8f9e04aa481c36e13b6",
+    "link": "https://testnet.explorer.nervos.org/transaction/0x4e825f94f45bd0c9d9bfc3c9f9cbf20d73ab6e5bd873f8f9e04aa481c36e13b6"
   },
   "hub": {
     "pubkey": "02348927b38973456e01f3e1ce83bec64d585c17ce4d2d09df24cd8c140aac9ea6",
@@ -115,8 +123,9 @@
   },
   "tap": {
     "record": "docs/m6/template-hosted.json",
-    "exitCode": 0
+    "exitCode": 1
   },
-  "durationMs": 253009,
-  "pass": true
+  "durationMs": 156350,
+  "pass": false,
+  "note": "The viewer step first failed with \"fetch failed\" 10.8 s in, before any of its checks, when this machine lost its network connection. It was run again on its own against the same node at 2026-12-17T10:43Z and passed 11 of 11: docs/m6/template-hosted.json."
 }

@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-16T22:26:47.293Z",
+  "startedAt": "2026-12-17T10:44:30.143Z",
   "chain": "testnet",
   "relay": "https://hub-production-eded20a3.up.railway.app",
   "streamer": "template-test",
@@ -98,14 +98,14 @@
     }
   ],
   "timings": {
-    "pageToEffectsMs": 2033,
-    "firstTapToFiredMs": 1581,
-    "pageToFirstFireMs": 3690,
-    "fundedOpenMs": 65147,
-    "pageToFundedWalletMs": 68937,
-    "paidTapToFiredMs": 1616,
-    "withdrawClosedMs": 1103,
-    "withdrawOnChainMs": 18499
+    "pageToEffectsMs": 1771,
+    "firstTapToFiredMs": 1572,
+    "pageToFirstFireMs": 3463,
+    "fundedOpenMs": 81327,
+    "pageToFundedWalletMs": 84933,
+    "paidTapToFiredMs": 1706,
+    "withdrawClosedMs": 1121,
+    "withdrawOnChainMs": 18495
   },
   "effects": [
     {
@@ -132,6 +132,6 @@
     "channelLeft": "4895000000",
     "arrived": "14894999462"
   },
-  "durationMs": 104892,
+  "durationMs": 122201,
   "pass": true
 }
