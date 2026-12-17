@@ -1,16 +1,16 @@
 {
-  "startedAt": "2026-12-17T05:23:35.144Z",
+  "startedAt": "2026-12-17T16:44:19.826Z",
   "chain": "devnet",
   "qrUrl": "http://localhost:8798/s/demo",
-  "effectsVisibleMs": 180,
-  "tapToFirstFireMs": 275,
-  "qrToFirstFireMs": 738,
-  "fundedOpenMs": 8482,
-  "qrToFundedWalletMs": 9671,
+  "effectsVisibleMs": 240,
+  "tapToFirstFireMs": 346,
+  "qrToFirstFireMs": 937,
+  "fundedOpenMs": 8726,
+  "qrToFundedWalletMs": 10475,
   "limit": "2000000000",
-  "returningUnlockMs": 801,
+  "returningUnlockMs": 1197,
   "storagePersisted": false,
-  "withdrawOnChainMs": 2794,
+  "withdrawOnChainMs": 2997,
   "viewer1": {
     "funded": "30000000000",
     "returned": "29963249462"
@@ -38,7 +38,7 @@
       "hash_type": "type",
       "args": "0xc3b3ba54ac936e160d4ec87681fa111277546553"
     },
-    "balance": "498012199945683",
+    "balance": "497652199940939",
     "slots": {
       "free": 2
     },
@@ -94,12 +94,12 @@
     {
       "name": "the cards invite a tap, and mark the ones the first taps cover as free",
       "ok": true,
-      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKBFREE\nTap to start"
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKBFREE\n≈ 0.012¢\nTap to start"
     },
     {
       "name": "an effect the free taps don't cover says it is paid, after the setup",
       "ok": true,
-      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\nPaid, after setup"
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\n≈ 0.031¢\nPaid, after setup"
     },
     {
       "name": "the first tap fired, free",
@@ -146,7 +146,7 @@
     {
       "name": "the viewer brought no CKB of their own",
       "ok": true,
-      "detail": "{\"address\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdjnlsr5errt725huarx9ay0hdc0zuuy3snnuv7s\",\"l1\":\"0\"}"
+      "detail": "{\"address\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqv7t5y26w4js2x4ddelcq3vunt5g8lgqzsu46erf\",\"l1\":\"0\"}"
     },
     {
       "name": "the hub has a private channel with this wallet",
@@ -160,17 +160,22 @@
     {
       "name": "the treasury counts one channel funded",
       "ok": true,
-      "detail": "{\"lock\":{\"code_hash\":\"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8\",\"hash_type\":\"type\",\"args\":\"0xc3b3ba54ac936e160d4ec87681fa111277546553\"},\"balance\":\"498042199946663\",\"slots\":{\"free\":2},\"slotsFunded\":2,\"token\":null,\"fundingAmount\":\"30000000000\",\"streamerGrant\":\"0\",\"expectedMs\":15000,\"problem\":null,\"hubFloat\":null,\"granted\":1,\"signed\":1,\"funded\":1,\"refused\":0,\"expired\":0,\"cancelled\":0,\"refills\":1,\"streamerGrants\":0,\"hubFloatCells\":0,\"tokenGranted\":0,\"tokenFunded\":0}"
+      "detail": "{\"lock\":{\"code_hash\":\"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8\",\"hash_type\":\"type\",\"args\":\"0xc3b3ba54ac936e160d4ec87681fa111277546553\"},\"balance\":\"497682199941919\",\"slots\":{\"free\":2},\"slotsFunded\":2,\"token\":null,\"fundingAmount\":\"30000000000\",\"streamerGrant\":\"0\",\"expectedMs\":15000,\"problem\":null,\"hubFloat\":null,\"granted\":1,\"signed\":1,\"funded\":1,\"refused\":0,\"expired\":0,\"cancelled\":0,\"refills\":1,\"streamerGrants\":0,\"hubFloatCells\":0,\"tokenGranted\":0,\"tokenFunded\":0}"
     },
     {
       "name": "paid taps wait for a limit",
       "ok": true,
-      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\nSet your limit first"
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\n≈ 0.031¢\nSet your limit first"
     },
     {
       "name": "a free tap is left, and still works without a limit",
       "ok": true,
       "detail": "{\"free\":1}"
+    },
+    {
+      "name": "each limit choice shows about how many dollars it is",
+      "ok": true,
+      "detail": "Allow up to 20 CKB≈ 2.5¢"
     },
     {
       "name": "the limit is the amount chosen",
@@ -208,6 +213,11 @@
       "detail": "Spent 0.3675\nHeld 0\nLeft 19.6325 of 20"
     },
     {
+      "name": "under it, the same in approximate dollars",
+      "ok": true,
+      "detail": "≈ 0.046¢ spent, ≈ 2.4¢ left of ≈ 2.5¢"
+    },
+    {
       "name": "after a reload no key is in the page until the passkey is used",
       "ok": true,
       "detail": "{\"source\":null,\"known\":true,\"prf\":true,\"device\":true,\"error\":null}"
@@ -215,7 +225,7 @@
     {
       "name": "the same wallet came back: same node, same channel balance",
       "ok": true,
-      "detail": "{\"node\":[\"036e1b06b18a44a3a843bbb972545518a926d5d3f1faeb2f3e5ca5e87d59efa415\",\"036e1b06b18a44a3a843bbb972545518a926d5d3f1faeb2f3e5ca5e87d59efa415\"],\"balance\":[\"19963250000\",\"19963250000\"]}"
+      "detail": "{\"node\":[\"030e1f94ad5f57302a57d5e129d368d86b67b77221ffb98dac5dab3bcf0928fdfa\",\"030e1f94ad5f57302a57d5e129d368d86b67b77221ffb98dac5dab3bcf0928fdfa\"],\"balance\":[\"19963250000\",\"19963250000\"]}"
     },
     {
       "name": "the limit and what it has spent are remembered",
@@ -239,7 +249,7 @@
     {
       "name": "the browser wallet is a new viewer, with free taps",
       "ok": true,
-      "detail": "{\"lockArgs\":\"0x8b919d86cd22a281e255b002fee6f140e6893d19\",\"sponsored\":{\"left\":3,\"perViewer\":3,\"maxPrice\":\"15000000\"},\"funding\":{\"state\":\"available\",\"amount\":\"30000000000\",\"expectedMs\":15000},\"fundingToken\":null,\"watchtower\":{\"url\":\"ws://127.0.0.1:62117/w/03209ceb10404cd9556199ee0d7596d073b11851b3a42e05c793b5c7c0894fedc5/8b919d86cd22a281e255b002fee6f140e6893d19/2992babe892162e74f37ab500784a13a2fcfab75\",\"health\":\"http://127.0.0.1:62117/health/03209ceb10404cd9556199ee0d7596d073b11851b3a42e05c793b5c7c0894fedc5/8b919d86cd22a281e255b002fee6f140e6893d19/2992babe892162e74f37ab500784a13a2fcfab75\"}}"
+      "detail": "{\"lockArgs\":\"0xa4a0a75535fa942fde1eed5f0559a90f780b20c4\",\"sponsored\":{\"left\":3,\"perViewer\":3,\"maxPrice\":\"15000000\"},\"funding\":{\"state\":\"available\",\"amount\":\"30000000000\",\"expectedMs\":15000},\"fundingToken\":null,\"watchtower\":{\"url\":\"ws://127.0.0.1:52945/w/025065a4cc54a5ded88f94ce45ba2ab300b346ce8e7c606c5c36af3908e7ed1238/a4a0a75535fa942fde1eed5f0559a90f780b20c4/300e61accdd9bc32e587edecc2054a92265bf774\",\"health\":\"http://127.0.0.1:52945/health/025065a4cc54a5ded88f94ce45ba2ab300b346ce8e7c606c5c36af3908e7ed1238/a4a0a75535fa942fde1eed5f0559a90f780b20c4/300e61accdd9bc32e587edecc2054a92265bf774\"}}"
     },
     {
       "name": "its first tap fires free",
@@ -300,5 +310,5 @@
     }
   ],
   "pass": true,
-  "durationMs": 29705
+  "durationMs": 32312
 }

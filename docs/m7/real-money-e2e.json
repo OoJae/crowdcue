@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-17T06:20:20.657Z",
+  "startedAt": "2026-12-17T16:43:45.506Z",
   "chain": "devnet",
   "caps": {
     "maxChannel": "30000000000",
@@ -7,9 +7,9 @@
     "perViewerPerDay": "35000000",
     "perStreamerPerDay": "10000000000"
   },
-  "openMs": 12171,
+  "openMs": 8158,
   "channel": {
-    "id": "0x842beb6ed73eb941d46e0099e9ac6c2742f211e29256094efa40306f0e8c8d65",
+    "id": "0x7950ab96cf24e36e511ac5cf7eebaa4bd4664dce2aaf716e4ab8f478f3dae4c1",
     "balance": "20000000000"
   },
   "publicStatus": {
@@ -25,15 +25,15 @@
     }
   },
   "hubListsAfterViewerAbandons": true,
-  "withdrawMs": 2406,
+  "withdrawMs": 2913,
   "l1After": "49968498998",
-  "finishedAt": "2026-12-17T06:20:44.876Z",
-  "durationMs": 24219,
+  "finishedAt": "2026-12-17T16:44:07.892Z",
+  "durationMs": 22386,
   "checks": [
     {
       "name": "the wallet's address holds 500 CKB",
       "ok": true,
-      "detail": "{\"fundTx\":\"0x8beb562c5bcaca9b752d67d098ee4f6a7cf32567d0f13c32a19d8395af241000\"}"
+      "detail": "{\"fundTx\":\"0x586762e13dea91e3e8c7ad6fe963b4b92f07fb1d7a8acbcda0bd35ed0f72a40e\"}"
     },
     {
       "name": "the relay runs with no treasury and no free taps",
@@ -52,12 +52,17 @@
     {
       "name": "the card names each cap",
       "ok": true,
-      "detail": "Real-money caps, on a test chain\n\nThis hub runs with the caps it would have on mainnet, with test CKB that has no value.\n\nOne channel holds at most 300 CKB, its 100 CKB deposit included.\nAn effect or a pledge costs at most 0.3 CKB.\nYour wallet can spend at most 0.35 CKB a day here, the hub's fee included.\nA stream takes at most 100 CKB a day; this one has taken 0 CKB today (the day ends at midnight UTC, in 17 h).\n\nNobody is given CKB here: no free taps, no funded channels. A payment is held until the effect fires and released if it doesn't. Your channel is yours; if it is ever closed by force, the operator's watchtower takes your share and sends it back to your wallet's address. Not offered in Indonesia, Nigeria or the Philippines.\n\nI'm 18 or over, an adult where I live, and not in Indonesia, Nigeria or the Philippines.\nContinue"
+      "detail": "Real-money caps, on a test chain\n\nThis hub runs with the caps it would have on mainnet, with test CKB that has no value.\n\nOne channel holds at most 300 CKB, its 100 CKB deposit included.\nAn effect or a pledge costs at most 0.3 CKB.\nYour wallet can spend at most 0.35 CKB a day here, the hub's fee included.\nA stream takes at most 100 CKB a day; this one has taken 0 CKB today (the day ends at midnight UTC, in 7 h 16 min).\n\nOn mainnet these caps would be, at 1 CKB ≈ $0.00124 on 17 Dec: a channel holds at most ≈ 37¢, a tap costs at most ≈ 0.037¢, and your wallet spends at most ≈ 0.043¢ a day.\n\nNobody is given CKB here: no free taps, no funded channels. A payment is held until the effect fires and released if it doesn't. Your channel is yours; if it is ever closed by force, the operator's watchtower takes your share and sends it back to your wallet's address. Not offered in Indonesia, Nigeria or the Philippines.\n\nI'm 18 or over, an adult where I live, and not in Indonesia, Nigeria or the Philippines.\nContinue"
     },
     {
       "name": "it says nobody is given CKB, payments are held until fired, and where it isn't offered",
       "ok": true,
-      "detail": "Real-money caps, on a test chain\n\nThis hub runs with the caps it would have on mainnet, with test CKB that has no value.\n\nOne channel holds at most 300 CKB, its 100 CKB deposit included.\nAn effect or a pledge costs at most 0.3 CKB.\nYour wallet can spend at most 0.35 CKB a day here, the hub's fee included.\nA stream takes at most 100 CKB a day; this one has taken 0 CKB today (the day ends at midnight UTC, in 17 h).\n\nNobody is given CKB here: no free taps, no funded channels. A payment is held until the effect fires and released if it doesn't. Your channel is yours; if it is ever closed by force, the operator's watchtower takes your share and sends it back to your wallet's address. Not offered in Indonesia, Nigeria or the Philippines.\n\nI'm 18 or over, an adult where I live, and not in Indonesia, Nigeria or the Philippines.\nContinue"
+      "detail": "Real-money caps, on a test chain\n\nThis hub runs with the caps it would have on mainnet, with test CKB that has no value.\n\nOne channel holds at most 300 CKB, its 100 CKB deposit included.\nAn effect or a pledge costs at most 0.3 CKB.\nYour wallet can spend at most 0.35 CKB a day here, the hub's fee included.\nA stream takes at most 100 CKB a day; this one has taken 0 CKB today (the day ends at midnight UTC, in 7 h 16 min).\n\nOn mainnet these caps would be, at 1 CKB ≈ $0.00124 on 17 Dec: a channel holds at most ≈ 37¢, a tap costs at most ≈ 0.037¢, and your wallet spends at most ≈ 0.043¢ a day.\n\nNobody is given CKB here: no free taps, no funded channels. A payment is held until the effect fires and released if it doesn't. Your channel is yours; if it is ever closed by force, the operator's watchtower takes your share and sends it back to your wallet's address. Not offered in Indonesia, Nigeria or the Philippines.\n\nI'm 18 or over, an adult where I live, and not in Indonesia, Nigeria or the Philippines.\nContinue"
+    },
+    {
+      "name": "the caps in dollars, at the hub's price, said as what they'd be on mainnet",
+      "ok": true,
+      "detail": "On mainnet these caps would be, at 1 CKB ≈ $0.00124 on 17 Dec: a channel holds at most ≈ 37¢, a tap costs at most ≈ 0.037¢, and your wallet spends at most ≈ 0.043¢ a day."
     },
     {
       "name": "there's no wallet card until the viewer agrees",
@@ -66,12 +71,12 @@
     {
       "name": "a card says to read the terms first",
       "ok": true,
-      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB\nRead the terms first"
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB\n≈ 0.012¢\nRead the terms first"
     },
     {
       "name": "the 0.5 CKB effect is above the hub's limit",
       "ok": true,
-      "detail": "👹\nBoss mode\nA red tint, the Boss preset and an angry face\n0.5 CKB\nAbove this hub's limit"
+      "detail": "👹\nBoss mode\nA red tint, the Boss preset and an angry face\n0.5 CKB\n≈ 0.062¢\nAbove this hub's limit"
     },
     {
       "name": "Continue waits for the box to be ticked",
@@ -99,7 +104,7 @@
     {
       "name": "the 0.5 CKB effect stays above the limit, and can't be tapped",
       "ok": true,
-      "detail": "👹\nBoss mode\nA red tint, the Boss preset and an angry face\n0.5 CKB\nAbove this hub's limit"
+      "detail": "👹\nBoss mode\nA red tint, the Boss preset and an angry face\n0.5 CKB\n≈ 0.062¢\nAbove this hub's limit"
     },
     {
       "name": "three taps fire",
@@ -114,7 +119,7 @@
     {
       "name": "the card says what the cap is, what's used, and when it starts again",
       "ok": true,
-      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB\nNot charged\nThis wallet may spend 0.35 CKB a day here, and has 0.315 CKB of it spent or held. It starts again at midnight UTC"
+      "detail": "👋\nWave\nMake the avatar wave\n0.1 CKB\n≈ 0.012¢\nNot charged\nThis wallet may spend 0.35 CKB a day here, and has 0.315 CKB of it spent or held. It starts again at midnight UTC"
     },
     {
       "name": "the channel paid for three taps and no more",
@@ -139,7 +144,7 @@
     {
       "name": "the relay counted it and said why once, without trying to abandon it",
       "ok": true,
-      "detail": "{\"said\":[{\"channel\":\"0x8a8865aca66ddb0abf2782943b3af8622a68058292fe683c02355e9acdcf7255\",\"peer\":\"02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb\",\"funding\":\"40000000000\",\"cap\":\"30000000000\"}],\"overCapRefused\":1,\"ghostOpens\":0}"
+      "detail": "{\"said\":[{\"channel\":\"0xa8ee9fb5d3dfba5832a57af9f087a624db13c97ce6788d44cb9c37cd10152381\",\"peer\":\"02f8246ded05ea67a8ea77b661bb58ec72800919adfeb61f42aa5682d3487d74eb\",\"funding\":\"40000000000\",\"cap\":\"30000000000\"}],\"overCapRefused\":1,\"ghostOpens\":0}"
     },
     {
       "name": "the viewer's node gives up on its own open",
