@@ -50,7 +50,7 @@ const result: Record<string, unknown> = { startedAt: new Date(t0).toISOString(),
 // No headless overlay: the overlay is a real page here. The relay keeps a deployment's limits.
 // Its port is fixed, so the viewer's profile sees the same site on every run (see step 2), and the
 // agent keeps its journal between runs, so a run that was killed has its held taps released by the next.
-const s: Stack = await startStack({ verbose, pay: true, overlay: false, realLimits: true, relayPort: testnet ? 8897 : 8797, dataDir: join(DEVNET, "e2e-agent") });
+const s: Stack = await startStack({ verbose, pay: true, overlay: false, realLimits: true, relayPort: testnet ? 8897 : 8797, dataDir: join(DEVNET, "e2e-agent"), ckbPrice: { usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) } });
 // The streamer's browser plays sound without a click first, as OBS's browser source does.
 const browser = await chromium.launch({ headless: !headed, args: ["--autoplay-policy=no-user-gesture-required"] });
 // The viewer's browser keeps its profile between runs, so a run that died half way doesn't strand a channel.
@@ -271,6 +271,13 @@ try {
   const hubSide = (await s.H.rpc.listChannels({ pubkey: (await state(pay))!.nodePubkey! })).find((c) => c.state.state_name === "ChannelReady");
   check("the hub accepted a private channel from this wallet", !!hubSide && !hubSide.is_public, hubSide && { is_public: hubSide.is_public });
   await until("the cards to be tappable", async () => card(pay, "wave").isEnabled(), 10_000);
+  {
+    const usd = await card(pay, "wave").locator(".card-usd").innerText();
+    check("each card gives the price in approximate dollars too, at the hub's CKB price", /^≈ [\d.]+¢$/.test(usd), usd);
+    const terms = await pay.locator(".effects .terms").allInnerTexts();
+    check("the terms say the streamer gets the whole price and the hub adds 5% on top", terms.some((t) => t.includes("gets the whole price; the hub adds 5% on top")), terms);
+    check("the terms name the price the ≈ figures use, and what it means on testnet", terms.some((t) => t.includes("1 CKB ≈ $0.00124 on 17 Dec")), terms);
+  }
   await shot(pay, "pay-ready");
   if (s.watch) {
     await until("the wallet's link to the watchtower", async () => (await state(pay))!.protection === "ok", 20_000);
@@ -301,6 +308,8 @@ try {
     await pay.locator(".tap .link").first().click();
     await until("the receipt check", async () => (await pay.locator(".receipt-check.ok").count()) === 1, 5000);
     check("the receipt is checked in the browser against the payment hash", (await pay.locator(".receipt-check").innerText()).includes("Checked in this browser"));
+    const receipt = await pay.locator(".receipt").innerText();
+    check("the receipt says the streamer got the whole price, and what it came to in dollars", receipt.includes("(the whole price)") && /In dollars\s*≈ [\d.]+¢/.test(receipt), receipt);
     await shot(pay, "pay-receipt");
     await pay.locator(".tap .link").first().click();
   }
@@ -317,6 +326,9 @@ try {
     check("the tap ended not charged, with the reason", tap.phase === "not_charged" && tap.why?.kind === "released" && tap.why?.reason === "vts_queue_full", tap);
     const row = await pay.locator(".tap").first().innerText();
     check('the page says "Didn\'t fire, not charged" and why', row.includes("Didn't fire, not charged") && row.includes("Too many effects at once"), row);
+    check("it says how soon the hold was released", /hold released [\d.]+ s after the tap/.test(row), row);
+    const tally = await pay.locator(".tally").innerText();
+    check("Your taps adds up what fired and what didn't, and what stayed in the wallet", (await pay.locator(".tally").getAttribute("data-tally")) === "1:1" && tally.includes("1 didn't fire") && tally.includes("stayed in your wallet"), tally);
     await shot(pay, "pay-not-charged");
     await new Promise((r) => setTimeout(r, 600));
     check("the balance is unchanged and nothing ran in VTube Studio", (await balance(pay)) === before && s.vts.triggered.length === fired0, { before, after: await balance(pay) });
@@ -536,6 +548,17 @@ try {
     const record = await goal(GOAL_ID).locator("[data-check]").innerText();
     check("the page checked the signed record: S signed it, H's count matches, both pledges are in it", record.includes("counted by the hub") && record.includes("your 2 pledges are in it"), record);
     await shot(pay, "pay-goal-charged");
+    // "The record" opens the goal's public proof page, with this wallet's pledges named after the # (never sent to a server).
+    const proofHref = await goal(GOAL_ID).locator('[data-link="proof"]').first().getAttribute("href");
+    check("the record links to the goal's proof page, naming this wallet's pledges after the #", !!proofHref && proofHref.includes(`/goal/${GOAL_ID}#mine=0x`), proofHref);
+    // Opened where there is no wallet, as anyone would: the proof page checks the record in the browser.
+    const proof = await streamerCtx.newPage();
+    await proof.goto(proofHref!);
+    await until("the proof page's verdict", async () => (await proof.locator("[data-verdict]").count()) === 1, 15_000);
+    const proofSays = { verdict: await proof.locator("[data-verdict]").getAttribute("data-verdict"), checks: await proof.locator("[data-check]").evaluateAll((els) => els.map((e) => `${e.getAttribute("data-check")}=${e.getAttribute("data-ok")}`)), mine: await proof.locator("tr.is-mine").count() };
+    check("the proof page, without a wallet, finds the record holds: all five checks pass and both pledges are marked as this wallet's", proofSays.verdict === "holds" && proofSays.checks.length === 5 && proofSays.checks.every((c) => c.endsWith("=true")) && proofSays.mine === 2, proofSays);
+    await shot(proof, "proof-goal");
+    await proof.close();
 
     // A vote with a minimum of 1 CKB. The viewer's 0.1 to Horror isn't enough, so nothing is picked.
     const beforeVote = await balance(pay);

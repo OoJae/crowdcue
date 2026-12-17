@@ -12,3 +12,6 @@ vendor/
 .DS_Store
 docs/research/upstream-v0.10.1/
 coverage/
+.playwright-mcp/
+tools/stage/public/demo.mp4
+.video/

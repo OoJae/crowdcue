@@ -220,6 +220,8 @@ export interface StackOptions {
   treasury?: boolean | TreasuryOptions;
   /** Real-money caps (RelayConfig.realMoney), in shannons. Under them the relay takes no treasury and gives no free taps. */
   realMoney?: { maxChannel?: string; maxPrice?: string; perViewerPerDay?: string; perStreamerPerDay?: string };
+  /** The hub's CKB price for the pay page's "≈" dollar figures (RelayConfig.ckbPrice). */
+  ckbPrice?: { usd: number; at: number };
   /** Keep the relay's viewers, free-tap counts and treasury slots here. Left out, they last until the stack stops. */
   relayDataDir?: string;
   /** The relay's per-viewer pledge limits (RelayConfig.goals). */
@@ -573,6 +575,7 @@ export async function startStack(opts: StackOptions = {}) {
       ...(opts.sponsor ? { sponsor: { enabled: true, ...(typeof opts.sponsor === "object" ? opts.sponsor : {}) } } : {}),
       ...(opts.treasury ? { treasury: treasuryConfig(typeof opts.treasury === "object" ? opts.treasury : {}) } : {}),
       ...(opts.realMoney ? { realMoney: opts.realMoney } : {}),
+      ...(opts.ckbPrice ? { ckbPrice: opts.ckbPrice } : {}),
       ...(opts.relayDataDir ? { dataDir: opts.relayDataDir } : {}),
       ...(opts.relayGoals ? { goals: opts.relayGoals } : {}),
       ...(opts.relayPresence ? { presence: opts.relayPresence } : {}),

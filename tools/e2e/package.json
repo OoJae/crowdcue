@@ -25,7 +25,9 @@
     "dollars": "tsx src/dollars.ts",
     "dollars-funded": "tsx src/dollars-funded.ts",
     "real-money": "tsx src/real-money.ts",
-    "streamerbot": "tsx src/streamerbot.ts"
+    "streamerbot": "tsx src/streamerbot.ts",
+    "record-demo": "tsx src/record-demo.ts",
+    "cut-demo": "tsx src/cut-demo.ts"
   },
   "dependencies": {
     "@crowdcue/agent": "workspace:*",

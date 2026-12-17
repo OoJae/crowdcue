@@ -9,6 +9,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "test": "pnpm -r test",
+    "verify": "node tools/verify/verify.mjs",
     "typecheck": "pnpm -r typecheck",
     "devnet:setup": "./infra/devnet/setup.sh",
     "devnet:init": "./infra/devnet/init.sh",

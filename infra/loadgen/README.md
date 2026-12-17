@@ -53,6 +53,6 @@ pnpm --filter @crowdcue/loadgen exec tsx src/streamer-wallets.ts   # each load s
 3. Stop the services once `streamer-wallets.ts` shows every cash-out `closed`.
 4. Set `CROWDCUE_OPEN_STREAMER_CHANNELS` back to `1`.
 
-The coordinator reads `.testnet/wan.json` (each streamer's agent URL with its control and overlay tokens; each worker's URL and token), which is gitignored and never in a Docker context. It funds the viewer wallets from the local testnet wallets in `.testnet/keys.json`.
+The coordinator reads `.testnet/wan.json` (each streamer's agent URL with its control and overlay tokens; each worker's URL and token), which is gitignored and never in a Docker context. It funds the viewer wallets from the local testnet wallets in `.testnet/keys.json`. While the local testnet nodes are busy (an e2e run on testnet), pass `--funders <file>`, a keys file of the same shape for a wallet of its own, so the run never spends a cell those nodes need; the teardown then sweeps back to that wallet. The 17 Dec run used `.testnet/wan-funder.json` (gitignored), filled from the faucet.
 
 Run the workers in a datacenter. A worker in Docker on a home connection could not fund its nodes' channels: fnn's calls to the CKB RPC failed with "error decoding response body" five times, then it aborted the open, while the same image and RPC on Railway were fine. The likeliest cause is a read timing out on the slow link (funding fetches the channel contract's cell, about 100 KB).

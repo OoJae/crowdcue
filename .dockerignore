@@ -23,6 +23,7 @@
 !tools/e2e
 !tools/mock-vts
 !tools/mock-obs
+!tools/mock-streamerbot
 !tools/stage
 !infra/stage
 !packages/game-link

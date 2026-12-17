@@ -11,6 +11,9 @@
  * Options: --workers wan-us,wan-eu,wan-asia  --per-worker wan-us=17,wan-eu=16,wan-asia=17
  *          --streamers load-1,…,load-5  --overlays wan-eu  --steady-s 120  --steady-rate 15  --channel-ckb 160
  *          --wallet-ckb 235  --min-spend-ckb 30  --name load-wan  --verbose
+ *          --funders <file>  a keys file like .testnet/keys.json; its wallets fund the viewers, in order,
+ *                            and the teardown sweeps back to the first. Use one when the local testnet
+ *                            nodes are busy, so the run never spends a cell their own transactions need.
  *
  * The profile is the local run's "real" one (tools/loadgen/src/local.ts): every limit a deployment
  * has, only the per-address ones raised, because each worker's viewers share its address.
@@ -80,6 +83,9 @@ interface WanFile {
 }
 const wan = JSON.parse(readFileSync(join(ROOT, ".testnet/wan.json"), "utf8")) as WanFile;
 const localKeys = JSON.parse(readFileSync(join(ROOT, ".testnet/keys.json"), "utf8")) as Record<string, { args: Hex; privateKey: Hex }>;
+const FUNDERS_FILE = opt("funders", "");
+const funderKeys = FUNDERS_FILE ? (JSON.parse(readFileSync(FUNDERS_FILE, "utf8")) as Record<string, { args: Hex; privateKey: Hex }>) : localKeys;
+const funderOrder = FUNDERS_FILE ? Object.keys(funderKeys) : ["hub", "viewer", "streamer", "treasury"];
 
 class Worker {
   offset = 0;
@@ -178,14 +184,14 @@ const hubHealth = async (): Promise<any> => (await fetch(`${HUB_URL}/api/health`
 
 // ---- Teardown -------------------------------------------------------------------------------------
 if (flag("teardown")) {
-  const viewerWallet = localKeys.viewer!.args;
+  const viewerWallet = FUNDERS_FILE ? funderKeys[funderOrder[0]!]!.args : localKeys.viewer!.args;
   const streamerWallet = localKeys.streamer!.args;
   const streamerAddress = (await ccc.Address.fromScript(await ccc.Script.fromKnownScript(clientFor(chain), ccc.KnownScript.Secp256k1Blake160, streamerWallet), clientFor(chain))).toString();
   await Promise.all(
     workers.map(async (w) => {
       print(`${w.name}: closing every viewer channel to the hub`);
       const c = await w.call<{ asked: number }>("POST", "/close", {});
-      print(`${w.name}: ${c.asked} channels closed; sweeping the viewer wallets to the local viewer wallet`);
+      print(`${w.name}: ${c.asked} channels closed; sweeping the viewer wallets to the ${FUNDERS_FILE ? "first funder's" : "local viewer"} wallet`);
       const s = await w.call<{ sent: Array<{ ckb: number; tx: string }>; skipped: unknown[] }>("POST", "/sweep", { toArgs: viewerWallet });
       print(`${w.name}: swept ${s.sent.reduce((a, x) => a + x.ckb, 0)} CKB in ${s.sent.length} transactions (${s.skipped.length} wallets too small to sweep)`);
     }),
@@ -195,7 +201,7 @@ if (flag("teardown")) {
     const r = await a.studio<any>("POST", "cashout", { to: streamerAddress }).catch((e: unknown) => ({ error: String(e) }));
     print(`${a.slug}: cash-out ${json(r).slice(0, 200)}`);
   }
-  print(`viewer wallet now holds ${(await balanceOf(chain, viewerWallet)) / CKB} CKB`);
+  print(`${FUNDERS_FILE ? "the first funder's" : "viewer"} wallet now holds ${(await balanceOf(chain, viewerWallet)) / CKB} CKB`);
   process.exit(0);
 }
 
@@ -270,11 +276,11 @@ try {
   // Wallets: what each viewer needs to open its channel, from the local testnet wallets in turn.
   const short = setups.flatMap((s) => s.nodes.filter((n) => (!n.ready || n.spendCkb < MIN_SPEND_CKB) && n.walletCkb < WALLET_CKB - 5).map((n) => ({ args: n.args, amount: BigInt(WALLET_CKB - n.walletCkb) * CKB })));
   if (short.length) {
-    print(`Funding ${short.length} viewer wallets (${short.reduce((a, x) => a + x.amount, 0n) / CKB} CKB) from the local testnet wallets`);
+    print(`Funding ${short.length} viewer wallets (${short.reduce((a, x) => a + x.amount, 0n) / CKB} CKB) from ${FUNDERS_FILE ? FUNDERS_FILE.split("/").pop() : "the local testnet wallets"}`);
     let rest = short;
-    for (const from of ["hub", "viewer", "streamer", "treasury"]) {
+    for (const from of funderOrder) {
       if (!rest.length) break;
-      const k = localKeys[from];
+      const k = funderKeys[from];
       if (!k) continue;
       let left = (await balanceOf(chain, k.args)) - 100n * CKB;
       const take: typeof rest = [];
@@ -286,7 +292,7 @@ try {
       const hashes = await fund(chain, k.privateKey, take);
       print(`  ${take.length} from the ${from} wallet: ${hashes.join(", ")}`);
     }
-    if (rest.length) throw new Error(`the local wallets are ${rest.reduce((a, x) => a + x.amount, 0n) / CKB} CKB short for ${rest.length} viewers`);
+    if (rest.length) throw new Error(`the funding wallets are ${rest.reduce((a, x) => a + x.amount, 0n) / CKB} CKB short for ${rest.length} viewers`);
   }
 
   print(`Channels: each viewer opens ${CHANNEL_CKB} CKB to the hub (at least ${MIN_SPEND_CKB} CKB to spend)`);
