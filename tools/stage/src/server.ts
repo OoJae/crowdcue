@@ -6,8 +6,9 @@
  *   POST /api/refuse  the stand-in VTube Studio refuses the next hotkey (that tap ends not charged)
  *   GET  /qr.svg      a QR code of the pay page
  *   GET  /health      always 200, with whether the overlay is connected
+ *   GET  /demo        the demo video's page, and GET /demo.mp4 the video (with ranges, and HEAD), when the image has one
  */
-import { readFileSync } from "node:fs";
+import { createReadStream, readFileSync, statSync } from "node:fs";
 import { type IncomingMessage, type Server, type ServerResponse, createServer } from "node:http";
 import qrcode from "qrcode-generator";
 import type { Stage, StageEvent } from "./stage.ts";
@@ -15,6 +16,8 @@ import type { Stage, StageEvent } from "./stage.ts";
 export interface ServerOptions {
   stage: Stage;
   pagePath: string;
+  /** The demo video (public/demo.mp4), if the image has one. */
+  demoPath?: string;
   port: number;
   host?: string;
   /** At most this many open feeds. */
@@ -28,6 +31,11 @@ const SECURITY = {
   "referrer-policy": "no-referrer",
   "content-security-policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'",
 };
+
+const DEMO_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crowdcue: the demo</title>
+<style>body{margin:0;background:#101218;color:#f3f4f6;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}main{max-width:1200px;margin:0 auto;padding:24px}video{width:100%;border-radius:8px;background:#000}a{color:#93c5fd}p{color:#9ca3af;line-height:1.5}</style></head>
+<body><main><h1>Crowdcue: the demo</h1><video src="/demo.mp4" controls playsinline preload="metadata"></video>
+<p>Recorded against this stage on CKB testnet, with test money. The stage's VTube Studio and OBS are stand-ins that speak their real APIs; the Fiber nodes, channels and payments are real. <a href="/">Try the stage yourself.</a></p></main></body></html>`;
 
 export function startServer(o: ServerOptions): Promise<Server> {
   const feeds = new Set<ServerResponse>();
@@ -87,6 +95,29 @@ export function startServer(o: ServerOptions): Promise<Server> {
       qr.make();
       res.writeHead(200, { "content-type": "image/svg+xml", "cache-control": "no-cache", ...SECURITY });
       return res.end(qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true }));
+    }
+    if ((req.method === "GET" || req.method === "HEAD") && (path === "/demo" || path === "/demo.mp4")) {
+      if (!o.demoPath) return json(res, 404, { error: "not_found" });
+      if (path === "/demo") {
+        res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", ...SECURITY });
+        return res.end(req.method === "HEAD" ? undefined : DEMO_PAGE);
+      }
+      const size = statSync(o.demoPath).size;
+      const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range ?? ""));
+      if (!m || (m[1] === "" && m[2] === "")) {
+        res.writeHead(200, { "content-type": "video/mp4", "content-length": size, "accept-ranges": "bytes", "cache-control": "public, max-age=300", ...SECURITY });
+        if (req.method === "HEAD") return res.end();
+        return void createReadStream(o.demoPath).pipe(res);
+      }
+      const start = m[1] === "" ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+      const end = m[1] === "" || m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1);
+      if (start > end || start >= size) {
+        res.writeHead(416, { "content-range": `bytes */${size}`, ...SECURITY });
+        return res.end();
+      }
+      res.writeHead(206, { "content-type": "video/mp4", "content-length": end - start + 1, "content-range": `bytes ${start}-${end}/${size}`, "accept-ranges": "bytes", "cache-control": "public, max-age=300", ...SECURITY });
+      if (req.method === "HEAD") return res.end();
+      return void createReadStream(o.demoPath, { start, end }).pipe(res);
     }
     if (req.method === "GET" && path === "/health") return json(res, 200, { ok: true, overlay: o.stage.state.connection, streamer: o.stage.state.streamer?.slug ?? null });
     json(res, 404, { error: "not_found" });

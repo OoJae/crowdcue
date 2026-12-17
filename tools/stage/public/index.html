@@ -395,6 +395,7 @@ function renderGoal() {
   $("goalBar").style.width = pct + "%";
   box.className = "goal" + (g.result === "hit" ? " hit" : g.phase === "ended" ? " missed" : "");
   const held = `${amount(total.toString())} of ${amount(target.toString())} held, ${pledges} ${pledges === 1 ? "pledge" : "pledges"}`;
+  if (g.phase !== "ended") delete box.dataset.key;
   if (g.phase === "open") {
     $("goalLeft").textContent = left(g.endsAt - Date.now());
     $("goalNote").textContent = `${held}. Pledge on the pay page: charged only if it's reached.`;
@@ -402,11 +403,26 @@ function renderGoal() {
     $("goalLeft").textContent = "deciding…";
     $("goalNote").textContent = held;
   } else {
-    $("goalLeft").textContent = "ended";
-    $("goalNote").textContent = g.result === "hit"
-      ? `Reached: ${pledges} ${pledges === 1 ? "pledge" : "pledges"} charged, ${amount(g.charged || total.toString())}, and ${g.reward ? g.reward.name : "the reward"} fired. The next goal starts in a few minutes.`
-      : g.result === "cancelled" ? "Called off: every pledge released, nobody charged."
-      : `Not reached: every pledge released, nobody charged. The next goal starts in a few minutes.`;
+    // The goal loop starts the next one goalGapMs after this one ended (checking every 30 s).
+    const nextAt = state.goalGapMs ? (g.closedAt || g.endsAt) + state.goalGapMs : null;
+    $("goalLeft").textContent = nextAt ? (nextAt > Date.now() ? `next in ${left(nextAt - Date.now())}` : "next one starting…") : "ended";
+    // Rebuilt only when the goal changes, so the link stays clickable between ticks.
+    const key = `${g.id}:${g.result}`;
+    if (box.dataset.key !== key) {
+      box.dataset.key = key;
+      const note = $("goalNote");
+      note.textContent = g.result === "hit"
+        ? `Reached: ${pledges} ${pledges === 1 ? "pledge" : "pledges"} charged, ${amount(g.charged || total.toString())}, and ${g.reward ? g.reward.name : "the reward"} fired. `
+        : g.result === "cancelled" ? "Called off: every pledge released, nobody charged. "
+        : "Not reached: every pledge released, nobody charged. ";
+      if (state.payUrl && g.result !== "cancelled") {
+        const a = document.createElement("a");
+        a.href = `${state.payUrl.replace(/\/$/, "")}/goal/${encodeURIComponent(g.id)}`;
+        a.target = "_blank"; a.rel = "noopener"; a.id = "goalProof";
+        a.textContent = "Check the signed record";
+        note.append(a);
+      }
+    }
   }
 }
 

@@ -18,7 +18,7 @@ Hosted at https://stage-production-c713218c.up.railway.app, on the demo node (de
 - **Tap to fire:** a QR code and a link to the streamer's pay page. On a phone, a button opens it.
 - **The effects:** each one's price and what it does. Wave, Hat, Blush, Spin, Headbang, Tomato, Confetti, Shake, Boss mode and Cheer (an alert). Headbang moves VTube Studio parameters, which a streamer node runs from image 0.1.1 on. The demo node runs 0.1.1 and has Headbang (saved 17 Dec 2026); a node on 0.1.0 refuses `prepare-node` and keeps its old list.
 - **Not charged, on purpose:** a button that makes the next effect fail, the way VTube Studio does when its queue is full. The viewer who taps next sees "Didn't fire, not charged", and the stage shows the refusal. One press a few seconds, for a minute at most.
-- **A crowd goal:** the stage keeps one open, "Boss mode for everyone": 2 CKB in 5 minutes, refundable. If the crowd reaches it, every pledge is charged and Boss mode fires; if not, every pledge is released. A new goal opens 3 minutes after the last one ended.
+- **A crowd goal:** the stage keeps one open, "Boss mode for everyone": 2 CKB in 5 minutes, refundable. If the crowd reaches it, every pledge is charged and Boss mode fires; if not, every pledge is released. A new goal opens a minute after the last one ended, and the stage counts down to it. An ended goal links to its proof page, where anyone can check its signed record.
 - **The last taps:** each fired or not charged, with the reason.
 
 The page uses no external scripts, fonts or images, and respects reduced motion.
@@ -39,10 +39,14 @@ CROWDCUE_AGENT_URL=https://<node> CROWDCUE_OVERLAY_TOKEN=… CROWDCUE_PAY_URL=ht
 | `CROWDCUE_OVERLAY_TOKEN` | The node's overlay token: the secret in the overlay's address. Required. |
 | `CROWDCUE_PAY_URL` | The streamer's pay page, for the QR code and the link. |
 | `CROWDCUE_DOCK_KEY` | The node's OBS dock key. Set, the stage keeps a goal open. |
-| `CROWDCUE_GOAL_GAP_MIN` | Minutes between one goal's end and the next. Default 3. |
+| `CROWDCUE_GOAL_GAP_MIN` | Minutes between one goal's end and the next. Default 1. |
 | `PORT` | Default 8080. |
 
 If a streamer opens their own overlay on the same node, the node keeps only the newest one, so the stage steps aside. It tries again 5 minutes later.
+
+## The demo video
+
+With a video at `tools/stage/public/demo.mp4` when the image is built (gitignored: it is made by `tools/e2e/src/record-demo.ts` and `cut-demo.ts`), the stage serves it at `/demo` (a page) and `/demo.mp4` (the file, with byte ranges so players can seek). Without one, both answer 404.
 
 ## Deploy
 

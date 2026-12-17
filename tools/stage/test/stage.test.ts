@@ -1,4 +1,6 @@
 import { randomBytes } from "node:crypto";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import type { Server } from "node:http";
@@ -56,7 +58,7 @@ beforeAll(async () => {
   });
   await new Promise((r) => wss.once("listening", r));
   const port = (wss.address() as AddressInfo).port;
-  stage = new Stage({ agentUrl: `http://127.0.0.1:${port}`, overlayToken: TOKEN, refuseForMs: 5000, reclaimMs: 1500 });
+  stage = new Stage({ agentUrl: `http://127.0.0.1:${port}`, overlayToken: TOKEN, refuseForMs: 5000, reclaimMs: 1500, goalGapMs: 60_000 });
   stage.on((e) => events.push(e));
   await stage.start();
   server = await startServer({ stage, pagePath: join(import.meta.dirname, "../public/index.html"), port: 0, host: "127.0.0.1", refuseEveryMs: 0 });
@@ -172,8 +174,10 @@ describe("the stage", () => {
     const page = await fetch(base);
     expect(page.status).toBe(200);
     expect(await page.text()).toContain("Tap an effect on your phone");
-    const st = (await (await fetch(`${base}/api/state`)).json()) as { connection: string };
+    const st = (await (await fetch(`${base}/api/state`)).json()) as { connection: string; goalGapMs: number | null };
     expect(st.connection).toBe("live");
+    // The page counts down to the next goal from this.
+    expect(st.goalGapMs).toBe(60_000);
     const qr = await fetch(`${base}/qr.svg`);
     expect(qr.headers.get("content-type")).toBe("image/svg+xml");
     expect(await qr.text()).toContain("<svg");
@@ -184,6 +188,37 @@ describe("the stage", () => {
     await reader.cancel();
     expect(text).toContain('"connection":"live"');
     expect((await fetch(`${base}/health`)).status).toBe(200);
+    expect((await fetch(`${base}/demo`)).status).toBe(404);
+  });
+
+  it("serves the demo video's page and the video in ranges, when it has one", async () => {
+    const video = join(mkdtempSync(join(tmpdir(), "stage-demo-")), "demo.mp4");
+    const bytes = randomBytes(1000);
+    writeFileSync(video, bytes);
+    const s2 = await startServer({ stage, pagePath: join(import.meta.dirname, "../public/index.html"), demoPath: video, port: 0, host: "127.0.0.1" });
+    try {
+      const b2 = `http://127.0.0.1:${(s2.address() as AddressInfo).port}`;
+      const page = await fetch(`${b2}/demo`);
+      expect(page.status).toBe(200);
+      expect(await page.text()).toContain('src="/demo.mp4"');
+      const all = await fetch(`${b2}/demo.mp4`);
+      expect(all.status).toBe(200);
+      expect(all.headers.get("accept-ranges")).toBe("bytes");
+      expect(Buffer.from(await all.arrayBuffer()).equals(bytes)).toBe(true);
+      const part = await fetch(`${b2}/demo.mp4`, { headers: { range: "bytes=100-199" } });
+      expect(part.status).toBe(206);
+      expect(part.headers.get("content-range")).toBe("bytes 100-199/1000");
+      expect(Buffer.from(await part.arrayBuffer()).equals(bytes.subarray(100, 200))).toBe(true);
+      const tail = await fetch(`${b2}/demo.mp4`, { headers: { range: "bytes=-10" } });
+      expect(tail.headers.get("content-range")).toBe("bytes 990-999/1000");
+      expect((await fetch(`${b2}/demo.mp4`, { headers: { range: "bytes=2000-" } })).status).toBe(416);
+      const head = await fetch(`${b2}/demo.mp4`, { method: "HEAD" });
+      expect(head.status).toBe(200);
+      expect(head.headers.get("content-type")).toBe("video/mp4");
+      expect(head.headers.get("content-length")).toBe("1000");
+    } finally {
+      await new Promise((r) => s2.close(r));
+    }
   });
 });
 

@@ -45,6 +45,8 @@ export interface StageState {
   counts: { fired: number; notCharged: number; since: number };
   /** Set while the stand-in VTube Studio will refuse the next hotkey. */
   refuseNext: { until: number } | null;
+  /** When the stage starts goals itself: the wait after one ends before the next starts, for the page's countdown. */
+  goalGapMs: number | null;
 }
 
 export interface Pose {
@@ -72,6 +74,8 @@ export interface StageOptions {
   payUrl?: string;
   /** How long a refusal stays armed if no hotkey tap comes. */
   refuseForMs?: number;
+  /** The goal loop's wait between goals, shown on the page as "next goal in m:ss". */
+  goalGapMs?: number;
   /**
    * When another overlay takes the streamer's node (the newest one wins), the stage stands aside
    * this long, then connects again: it is the node's overlay, and a test's is temporary.
@@ -108,6 +112,7 @@ export class Stage {
       connection: "connecting",
       streamer: null,
       payUrl: o.payUrl ?? null,
+      goalGapMs: o.goalGapMs ?? null,
       units: { symbol: "CKB", decimals: 8 },
       effects: [],
       avatar: { hat: false, blush: false, expressions: [], tint: null, look: null },
