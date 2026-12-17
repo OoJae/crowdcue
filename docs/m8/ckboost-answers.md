@@ -127,7 +127,7 @@ No streamer or viewer outside the project has used Crowdcue yet, so there is no 
 - Load. 50 viewer nodes in three regions (California, Amsterdam, Singapore) paid five streamer nodes through the hosted hub. On 17 December, at 2 taps a second for nine and a half minutes, 1,129 taps all fired. A tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps (an earlier five-minute run: 695 ms and 1.4 s).
 - Money. Across 16,257 load-test taps in eight runs, every tap was either fired and charged once, or not charged. No effect was charged without firing.
 - Failure drills. Seven failures caused on purpose: a hidden page, the streamer's agent killed with money held, a hub restart, a cut link, a wiped browser, the watchtower down, an overload. In each one, nothing was charged that didn't fire, and nothing was left held.
-- Tests. 1,030 unit tests, and end-to-end runs for every flow, including the pay page in a real browser with a passkey. On 17 December the browser run passed 99 of 99 checks and the onboarding run 49 of 49 on the public CKB testnet.
+- Tests. 1,031 unit tests, and end-to-end runs for every flow, including the pay page in a real browser with a passkey. On 17 December the browser run passed 99 of 99 checks and the onboarding run 49 of 49 on the public CKB testnet.
 
 ### 11. User experience, onboarding and go-to-market
 
@@ -166,7 +166,7 @@ What each new streamer costs me:
 
 The streamer pays for their own node's hosting.
 
-At $30 a month per streamer, the fee is $1.50 a month, so this only works at volume. It also needs real money: today it runs on testnet only. Real revenue needs a stablecoin on Fiber mainnet and a way for viewers to buy it. There's no token and no token incentive.
+At $30 a month per streamer, the fee is $1.50 a month, so this only works at volume. It also needs real money: today it runs on testnet, plus one capped mainnet stream that I have paid with real CKB myself. Real revenue needs a stablecoin on Fiber mainnet and a way for viewers to buy it. There's no token and no token incentive.
 
 ### 13. Fiber use and system design
 
@@ -220,7 +220,7 @@ Next:
 1. The pilot, and a real stream on all three platforms.
 2. Phones.
 3. A second hub, and an open SDK for effects.
-4. Capped mainnet CKB streams.
+4. Capped mainnet CKB streams for other streamers (mine runs now).
 5. Prices in dollars once a stablecoin runs on Fiber mainnet.
 6. For viewers, in order: a hype meter they fill together (Cue Train), gift taps for the chat, tips with a message, a credits roll, and paying from Lightning through Fiber's cross-chain hub. Each settles only what happened on stream.
 
@@ -230,14 +230,14 @@ Along the way I found behaviour in fnn 0.10.1 worth reporting, and filed six iss
 
 Money and keys:
 - In normal operation nobody holds a viewer's money but the viewer: it sits in a channel that closes to their own address.
-- The exception is a force-close while the viewer is away. Then the operator's watchtower settles their side and sends it back to their address. Between those two transactions the operator holds it. This is disclosed, and each channel holds at most a stream's spending (2,000 CKB, or $100).
+- The exception is a force-close while the viewer is away. Then the operator's watchtower settles their side and sends it back to their address. Between those two transactions the operator holds it. This is disclosed, and on mainnet each channel holds at most 300 CKB (about 37¢ at 17 Dec's price).
 - If a browser's storage is wiped, the passkey gives the same keys back, and the watchtower returns the channel's balance. Idle channels are closed before Safari's 7-day storage deletion.
 - The hub can delay or refuse payments, but it can't take them. Only the streamer's node can settle a tap.
 - One hub is a single point of failure. A second hub is on the roadmap, and its measured capacity is published.
 
 Regulation:
-- Testnet only for now.
-- Mainnet will make no promise of stable value.
+- Testnet, plus one capped mainnet stream: mine, which I have paid myself.
+- Mainnet makes no promise of stable value: prices are in CKB, and the dollars shown are approximate.
 - The capped real-money mode limits each channel, each price, each viewer's day and each streamer's day. It is adults only, and has no free taps.
 - Not offered in Indonesia. In Nigeria, only through a licensed partner. The Philippines stays on testnet.
 - Goals are designed so they aren't gambling: fixed targets shown up front, no randomness, and no reward to backers.
@@ -247,7 +247,7 @@ Platforms:
 - Twitch's terms on simulcasting (§11): ticking one box in the studio shows only Twitch-linked names on stream.
 - Streams that are paid to use it carry branded-content disclosures.
 
-Where I need expert advice before mainnet:
+Where I need expert advice before opening mainnet to other streamers:
 - whether running the hub, which earns a forwarding fee, needs a money-transmission or VASP licence, and where;
 - the watchtower's temporary hold on force-closed balances;
 - consumer refund rules;
@@ -309,6 +309,6 @@ All of it runs on CKB testnet. A streamer can:
 
 Mocked: the stage's VTube Studio and OBS are stand-ins that speak their real APIs; the chat platforms are stand-ins in the automated tests; prices in dollars use a test token on a local chain. No pilot streamer has used it yet.
 
-Also set up, not live yet: a mainnet hub, watchtower and my own streamer node, with real-money caps (300 CKB per channel, 20 CKB per effect, 60 CKB per viewer a day). They take real CKB once I fund them.
+Also live on mainnet since 17 Dec: a hub, watchtower and my own streamer node, with real-money caps (300 CKB per channel, 20 CKB per effect, 60 CKB per viewer a day). I paid it from my own iPhone with real CKB: a tap fired and charged, a tap refused and not charged, a goal reached and charged, a goal missed and released. Each goal has a public proof page (docs/m8/mainnet-proof.md).
 
-Next: run the pilot with 5–6 streamers and count it against the targets above, stream with it on all three platforms myself, test passkeys on real phones, and then a capped stream with real CKB.
+Next: run the pilot with 5–6 streamers and count it against the targets above, stream with it on all three platforms myself, test passkeys on more phones, and open the capped mainnet stream to real viewers.

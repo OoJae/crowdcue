@@ -69,9 +69,10 @@ OoJae: solo founder. Builds Crowdcue and streams as a VTuber on Twitch, YouTube 
 - **Status**, the hosted hub's own node read live: https://hub-production-eded20a3.up.railway.app/status.
 - **The demo video**, 70 s with captions, recorded on the stage: https://stage-production-c713218c.up.railway.app/demo.
 - **A proof page for every goal** that anyone can open, without a wallet: https://hub-production-eded20a3.up.railway.app/s/demo/goal/gmxri5x80. It checks the streamer node's signed record against the hub's signed count, in the browser.
+- **Real CKB on mainnet**, 17 Dec: my own streamer node, paid from my own iPhone under the real-money caps. A tap fired and charged, a message I skipped and wasn't charged for, a goal reached and charged (https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj), a goal missed and released (https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1104g). Records and explorer links: [mainnet-proof.md](mainnet-proof.md).
 - **A five-minute guide** for judges: [judges.md](../judges.md). `pnpm verify` checks every number in it against the records in `docs/`.
 
-These run on CKB testnet with test CKB. A new streamer can deploy their own node from the Railway template (https://railway.com/deploy/MxXpWD) or the public image `ghcr.io/oojae/crowdcue-streamer`.
+The stage and its hub run on CKB testnet with test CKB; the mainnet hub runs with real CKB under caps. A new streamer can deploy their own node from the Railway template (https://railway.com/deploy/MxXpWD) or the public image `ghcr.io/oojae/crowdcue-streamer`.
 
 ## Video demonstration
 
@@ -98,7 +99,7 @@ https://stage-production-c713218c.up.railway.app/demo: 70 s with captions, recor
 
 | What | Result |
 |---|---|
-| Unit tests | 1,030 |
+| Unit tests | 1,031 |
 | End-to-end runs | effects, onboarding, goals, the studio, chat bots, the container image, dollars, devices: [README](../../README.md#tests) |
 | Failure drills | seven, in [m4](../m4/): a hidden page, the agent killed with money held, a hub restart, a cut link, a wiped browser, the watchtower down, an overload |
 | Load | 50 viewer nodes in three regions through the hosted hub. At 2 taps a second for nine and a half minutes (1,129 taps), a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps ([benchmarks](../benchmarks.md)) |
@@ -110,7 +111,7 @@ Six issues found in fnn 0.10.1 along the way are filed with the Fiber team, nerv
 
 | Phase | Scope | Moves on when |
 |---|---|---|
-| 0 (now) | Testnet: the core, the pilot, the benchmarks | The pilot targets above are met |
+| 0 (now) | Testnet: the core, the pilot, the benchmarks; one capped mainnet stream, mine | The pilot targets above are met |
 | 1 | 25 streamers, a second hub, an open effect SDK | Taps on screen within 2 s for 95% at 100+ viewers at once, and 30% of viewers coming back |
 | 2 | Capped mainnet CKB streams for other streamers | 30 days without incident, and a legal review |
 | 3 | Prices in dollars on mainnet | A stablecoin with liquidity on Fiber mainnet, and an on-ramp |

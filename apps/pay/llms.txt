@@ -25,11 +25,16 @@ Payment path: the viewer's browser node (fiber-js, keys from a passkey) pays the
 - /api/s/<streamer>/goals/<id>/log: one goal's public record, the streamer node's signed outcome and the hub's signed count.
 - /api/taps/<payment hash>: why a tap ended (fired and charged, or not charged, with the reason).
 
+## Real CKB on mainnet
+
+- [Mainnet hub status](https://hub-production-4d8ee646.up.railway.app/status): a capped real-money hub (300 CKB a channel, 20 CKB a tap, 60 CKB per wallet a day).
+- On 17 Dec the founder paid their own streamer node from their own phone: a tap fired and charged, a tap refused and not charged, a goal reached and charged ([proof](https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj)), and a goal missed and released ([proof](https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1104g)).
+
 ## Numbers
 
 - Fifty viewer nodes in three regions, through the hosted hub, at 2 taps a second for nine and a half minutes (1,129 taps): a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps.
 - Seven failures caused on purpose (failure drills). In each one, every tap and pledge ended fired and charged once, or not charged, and nothing was left held.
-- 1,030 unit tests. `pnpm verify` checks every figure quoted in the README and the judges' guide against the records in the repository, then runs them all.
+- 1,031 unit tests. `pnpm verify` checks every figure quoted in the README and the judges' guide against the records in the repository, then runs them all.
 
 ## Fiber features used
 

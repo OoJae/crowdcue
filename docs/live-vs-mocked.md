@@ -44,12 +44,12 @@ Every payment in Crowdcue's tests, demos and load runs is a real Fiber payment b
   - **The treasury funding a channel in dollars** for a viewer with an empty wallet is built and checked the same way, on the local chain only (`pnpm e2e:dollars:funded`, [m6/dollars-funded-e2e.json](m6/dollars-funded-e2e.json)). The hosted treasury funds CKB channels only.
   - **Where prices are in CKB:** the demo, testnet and the hosted deployment. The hosted hub whitelists no token.
   - **No real stablecoin:** there is none with liquidity on Fiber mainnet.
-- **No mainnet yet, no fiat on-ramp, no price feed.** A capped real-money mode for one mainnet stream is built and checked on the local chain (`pnpm e2e:real-money`, [m7/real-money-e2e.json](m7/real-money-e2e.json); [design.md](design.md) §12):
+- **Mainnet: one capped stream, me on both sides. No fiat on-ramp, no price feed.** A capped real-money mode for one mainnet stream is built and checked on the local chain (`pnpm e2e:real-money`, [m7/real-money-e2e.json](m7/real-money-e2e.json); [design.md](design.md) §12):
   - caps on one channel, one tap or pledge, one wallet's day and one stream's day, enforced by the relay before anything is paid;
   - no treasury and no free taps;
   - the pay page asks before any money moves.
 
-  Each image carries a mainnet fnn config, and fnn 0.10.1 loads the hub's against a public mainnet RPC. No mainnet stream has been run.
+  On 17 Dec it ran on mainnet with real CKB: my streamer node took payments from my own iPhone, and every outcome came out as designed: a tap fired and charged, a refused tap not charged, a goal reached and charged, a goal missed and released ([m8/mainnet-proof.md](m8/mainnet-proof.md)). No one else has paid on it yet.
 - **Free taps and the treasury** spend the operator's test CKB. They are on in the local demo, `pnpm demo:testnet` and the hosted hub. The hosted treasury puts 150 test CKB into each new viewer's channel (100 of it is the channel's deposit), one channel per passkey and five per address a day.
 
 ## Synthetic numbers

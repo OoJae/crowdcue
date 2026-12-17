@@ -22,6 +22,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = new Set(process.argv.slice(2));
 const HUB = process.env.CROWDCUE_HUB_URL ?? "https://hub-production-eded20a3.up.railway.app";
 const STAGE = process.env.CROWDCUE_STAGE_URL ?? "https://stage-production-c713218c.up.railway.app";
+const MAINNET_HUB = process.env.CROWDCUE_MAINNET_HUB_URL ?? "https://hub-production-4d8ee646.up.railway.app";
+/** The goals of the real-CKB run (docs/m8/mainnet-proof.md): id, mode, result, whether the reward fired (null: none was due). */
+const MAINNET_GOALS = [
+  ["gmxs1c1sj", "refundable", "hit", true, "reached, Hype fired, the pledge charged"],
+  ["gmxs1104g", "refundable", "missed", null, "missed, the pledge released"],
+  ["gmxs0ybbm", "refundable", "hit", false, "reached, Hype couldn't fire, the pledge released"],
+  ["gmxs0nz10", "all_pay", "missed", null, "all-pay, missed and charged anyway"],
+];
 
 const results = [];
 const ok = (label, pass, detail = "") => results.push({ label, pass, detail });
@@ -166,6 +174,20 @@ if (args.has("--live")) {
     } else ok("newest goal's signed record holds up", false, "no ended goal on the hub");
   } catch (e) {
     ok("live checks", false, e instanceof Error ? e.message : String(e));
+  }
+  // The real-CKB run on mainnet: each goal's signed record still holds up, and says what the doc says.
+  try {
+    const [{ checkGoalLog }, info] = await Promise.all([import(join(ROOT, "packages/viewer/dist/index.js")), get(`${MAINNET_HUB}/api/s/oojae`)]);
+    for (const [id, mode, result, fired, words] of MAINNET_GOALS) {
+      const log = await get(`${MAINNET_HUB}/api/s/oojae/goals/${id}/log`);
+      const r = checkGoalLog(log.body, { slug: "oojae", streamerKey: info.body.nodePubkey });
+      const rec = log.body?.record;
+      const hubOk = !log.body?.count || log.body.count.hub === info.body.hub.pubkey;
+      const says = rec?.goal?.mode === mode && rec?.result === result && (fired === null || rec?.reward?.fired === fired);
+      ok(`mainnet goal ${id}: ${words}`, r.problems.length === 0 && hubOk && says, r.problems.length ? r.problems.join("; ") : `signed, hub count ${r.hubCount}, ${rec?.goal?.mode} ${rec?.result} · ${MAINNET_HUB}/s/oojae/goal/${id}`);
+    }
+  } catch (e) {
+    ok("mainnet goal records", false, e instanceof Error ? e.message : String(e));
   }
 }
 
