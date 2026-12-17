@@ -16,7 +16,7 @@ Hosted at https://stage-production-c713218c.up.railway.app, on the demo node (de
 ## What a visitor sees
 
 - **Tap to fire:** a QR code and a link to the streamer's pay page. On a phone, a button opens it.
-- **The effects:** each one's price and what it does. Wave, Hat, Blush, Spin, Headbang, Tomato, Confetti, Shake, Boss mode and Cheer (an alert). Headbang moves VTube Studio parameters, which the demo node runs from streamer image 0.1.1 on; until the node runs it, `prepare-node` is refused and the node keeps its old list.
+- **The effects:** each one's price and what it does. Wave, Hat, Blush, Spin, Headbang, Tomato, Confetti, Shake, Boss mode and Cheer (an alert). Headbang moves VTube Studio parameters, which a streamer node runs from image 0.1.1 on. The demo node runs 0.1.1 and has Headbang (saved 17 Dec 2026); a node on 0.1.0 refuses `prepare-node` and keeps its old list.
 - **Not charged, on purpose:** a button that makes the next effect fail, the way VTube Studio does when its queue is full. The viewer who taps next sees "Didn't fire, not charged", and the stage shows the refusal. One press a few seconds, for a minute at most.
 - **A crowd goal:** the stage keeps one open, "Boss mode for everyone": 2 CKB in 5 minutes, refundable. If the crowd reaches it, every pledge is charged and Boss mode fires; if not, every pledge is released. A new goal opens 3 minutes after the last one ended.
 - **The last taps:** each fired or not charged, with the reason.

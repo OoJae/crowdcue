@@ -277,7 +277,7 @@ The overlay's setup text, shown only off air, says what it sees; the studio's Se
 ## The streamer's container
 
 The streamer's node is one container: fnn and the agent, on the volume at `/data`. Its setup is in [infra/streamer/README.md](../infra/streamer/README.md).
-- **"accept_channel failed … No channel with temp id" right after "accepted the hub's channel"** (image 0.1.0). fnn renames a channel when it is accepted, and the agent tried to accept it again under its new id. fnn refuses that, and the channel opens as normal. The repo's agent no longer does it, and the next image picks that up.
+- **"accept_channel failed … No channel with temp id" right after "accepted the hub's channel"** (image 0.1.0). fnn renames a channel when it is accepted, and the agent tried to accept it again under its new id. fnn refuses that, and the channel opens as normal. The agent no longer does it from image 0.1.1 (17 Dec 2026) on.
 - **It exits at once with code 64.** A variable is missing. The log names each one: the invite's values, the seed, the tokens, or `FIBER_SECRET_KEY_PASSWORD`.
 - **It restarts over and over.** If either process exits, the entrypoint stops the other and exits, so read the log just before the "stopping" line:
   - "Secret key file error: decryption failed", then "fnn exited (1); stopping the agent": `FIBER_SECRET_KEY_PASSWORD` changed since the first start, and fnn can't open its key. Put the old one back;
