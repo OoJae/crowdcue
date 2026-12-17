@@ -131,7 +131,7 @@ async function fund(args: Hex, amount: bigint): Promise<string> {
 
 const t0 = Date.now();
 const result: Record<string, unknown> = { startedAt: new Date(t0).toISOString(), chain: "devnet", caps: CAPS };
-const s = await startStack({ verbose, pay: true, realMoney: CAPS });
+const s = await startStack({ verbose, pay: true, realMoney: CAPS, ckbPrice: { usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) } });
 const browser = await chromium.launch({ headless: !headed });
 const consoleProblems: string[] = [];
 const base = s.payUrl().replace(/\/s\/.*$/, "");
@@ -170,6 +170,8 @@ try {
   const askText = await ask.innerText();
   check("the card names each cap", /Real-money caps, on a test chain/.test(askText) && /at most 300 CKB, its 100 CKB deposit included/.test(askText) && /costs at most 0\.3 CKB/.test(askText) && /at most 0\.35 CKB a day here, the hub's fee included/.test(askText) && /at most 100 CKB a day/.test(askText), askText);
   check("it says nobody is given CKB, payments are held until fired, and where it isn't offered", /no free taps, no funded channels/.test(askText) && /held until the effect fires/.test(askText) && /Not offered in Indonesia, Nigeria or the Philippines/.test(askText), askText);
+  const usdLine = await pay.locator("[data-realmoney-usd]").innerText().catch(() => "");
+  check("the caps in dollars, at the hub's price, said as what they'd be on mainnet", /^On mainnet these caps would be, at 1 CKB ≈ \$0\.00124 on 17 Dec: a channel holds at most ≈\s37¢, a tap costs at most ≈\s0\.037¢, and your wallet spends at most ≈\s0\.043¢ a day\.$/.test(usdLine.trim()), usdLine);
   check("there's no wallet card until the viewer agrees", (await pay.locator(".panel.wallet").count()) === 0);
   check("a card says to read the terms first", (await card(pay, "wave").innerText()).includes("Read the terms first") && (await card(pay, "wave").isDisabled()), await card(pay, "wave").innerText());
   check("the 0.5 CKB effect is above the hub's limit", (await card(pay, "boss").innerText()).includes("Above this hub's limit"), await card(pay, "boss").innerText());

@@ -928,6 +928,20 @@ input[type="range"] {
 .meter small {
   color: var(--faint);
 }
+.meter-usd {
+  margin: -8px 0 12px;
+}
+.btn-usd {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.realmoney-usd {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 10px;
+}
 .withdraw-to {
   display: flex;
   gap: 8px;

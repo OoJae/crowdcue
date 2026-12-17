@@ -4,6 +4,7 @@
  *   privacy.html                    the privacy policy, served at /privacy
  *   status.html                     the public status page, served at /status (src/status/)
  *   proof.html                      a goal's public proof page, served at /s/<slug>/goal/<id> (src/proof/)
+ *   llms.txt                        a plain-text guide for AI tools, served at /llms.txt (llmstxt.org)
  *   evidence/                       the load runs and drills the status page shows (evidence.mjs)
  *   assets/<name>-<HASH>.js|css     content-hashed, cached for a year
  *
@@ -59,6 +60,8 @@ page("status.html", "src/status/main.tsx", "status.html");
 page("proof.html", "src/proof/main.tsx", "proof.html");
 // The privacy policy: a static page, served at /privacy.
 writeFileSync(join(out, "privacy.html"), readFileSync(join(here, "privacy.html")));
+// A plain-text guide for AI tools a judge might use, served at /llms.txt. pnpm verify checks its numbers.
+writeFileSync(join(out, "llms.txt"), readFileSync(join(here, "llms.txt")));
 const evidence = buildEvidence(join(here, "../../docs"), join(out, "evidence"));
 console.log(evidence ? `  evidence/  ${evidence.runs.length} load runs, ${evidence.drills?.drills.length ?? 0} drills${evidence.fresh ? ", the fresh-checkout run" : ""}` : "  evidence/  none (no docs/m4 or docs/m6 here)");
 

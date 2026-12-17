@@ -1,5 +1,5 @@
 import { useState } from "preact/hooks";
-import { amount, wait } from "../format.js";
+import { amount, approxUsd, priceText, wait } from "../format.js";
 import type { PaySession, PayState } from "../session.js";
 
 /** Countries this hub isn't offered in (buildplan §10: Indonesia excluded; Nigeria only through a licensed partner; the Philippines test chains only). */
@@ -25,6 +25,8 @@ export function RealMoney({ session, s, now }: { session: PaySession; s: PayStat
   if (!caps || !s.info) return null;
   const mainnet = s.chain === "mainnet";
   const today = s.info.realMoney;
+  const price = s.info.hub.ckbPrice;
+  const usd = (shannons: string) => (approxUsd(shannons, { symbol: "CKB", decimals: 8 }, price) ?? "").replace(/^≈ /, "≈\u00a0");
   const streamLine = `A stream takes at most ${ckb(caps.perStreamerPerDay)} a day${today ? `; this one has taken ${ckb(today.takenToday)} today (the day ends at midnight UTC, in ${hours(Math.max(0, today.resetsAt - now))})` : ""}.`;
 
   if (s.realMoneyAgreed) {
@@ -49,6 +51,11 @@ export function RealMoney({ session, s, now }: { session: PaySession; s: PayStat
         <li>Your wallet can spend at most {ckb(caps.perViewerPerDay)} a day here, the hub's fee included.</li>
         <li>{streamLine}</li>
       </ul>
+      {s.info.hub.ckbPrice && (
+        <p class="realmoney-usd" data-realmoney-usd>
+          {mainnet ? "In dollars" : "On mainnet these caps would be"}, at {priceText(s.info.hub.ckbPrice)}: a channel holds at most {usd(caps.maxChannel)}, a tap costs at most {usd(caps.maxPrice)}, and your wallet spends at most {usd(caps.perViewerPerDay)} a day.
+        </p>
+      )}
       <p class="fine">
         Nobody is given CKB here: no free taps, no funded channels. A payment is held until the effect fires and released if it doesn't. Your channel is yours; if it is ever closed by force, the operator's watchtower takes your share and sends it back to your wallet's address. Not offered in {NOT_OFFERED_IN}.
       </p>

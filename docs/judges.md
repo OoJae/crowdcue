@@ -26,6 +26,7 @@ When the goal ends, the page checks the streamer node's signed record of every p
 - **Numbers:** [benchmarks.md](benchmarks.md). Fifty viewer nodes in three regions, through the hosted hub. At 2 taps a second for nine and a half minutes (1,129 taps), a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps.
 - **Failure drills:** [m4/](m4/). Seven failures caused on purpose. In each one, every tap and pledge ended fired and charged once, or not charged, and nothing was left held.
 - **Check the numbers yourself:** `pnpm verify` checks every figure quoted here and in the README against the records in `docs/`, then runs every unit test. `pnpm verify --live` also checks the hosted hub, the stage, and the newest goal's signed record.
+- **For AI tools:** https://hub-production-eded20a3.up.railway.app/llms.txt is a plain-text guide to all of the above, with the read-only API.
 
 ## How it uses Fiber
 

@@ -63,6 +63,7 @@ const s: Stack = await startStack({
   dataDir: join(DEVNET, "e2e-onboarding-agent"),
   sponsor: { tapsPerViewer: FREE_TAPS, maxPrice: FREE_MAX.toString() },
   treasury: { slots: 2 },
+  ckbPrice: { usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) },
 });
 const browser = await chromium.launch({ headless: !headed });
 const streamerCtx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
@@ -283,6 +284,7 @@ try {
   await shot(pay, "pay-limit");
   const choice = pay.locator('[data-action="allow"]').first();
   const amount = BigInt((await choice.getAttribute("data-amount")) ?? "0");
+  check("each limit choice shows about how many dollars it is", /Allow up to [\d.]+ CKB\s*≈ [\d.]+(¢|\$)/.test(await choice.innerText()) || /≈ \$[\d.]+/.test(await choice.innerText()), await choice.innerText());
   await choice.click();
   await until("the limit", async () => (await now(pay)).budget !== null, 5000);
   check("the limit is the amount chosen", (await now(pay)).budget?.limit === amount.toString(), { chose: amount, budget: (await now(pay)).budget });
@@ -305,6 +307,8 @@ try {
     check("the limit counts what they cost", (await now(pay)).budget?.spent === owed.toString(), (await now(pay)).budget);
     const meter = await pay.locator(".meter").innerText();
     check("the meter shows spent and left", /Spent/i.test(meter) && /Left/i.test(meter), meter);
+    const meterUsd = await pay.locator("[data-meter-usd]").innerText().catch(() => "");
+    check("under it, the same in approximate dollars", /^≈ [\d.]+¢ spent, ≈ [\d.]+¢ left of ≈ [\d.$¢]+$/.test(meterUsd.trim()), meterUsd);
     await pay.locator(".meter").scrollIntoViewIfNeeded();
     await shot(pay, "pay-meter");
   }

@@ -1,0 +1,42 @@
+# Crowdcue
+
+> Viewers of a live stream pay per tap for on-stream effects over Fiber, the payment-channel network on CKB. A viewer is charged only if the effect actually fired: each tap is a hold invoice that the streamer's node settles only after the OBS overlay confirms the effect ran, and cancels otherwise. Crowds can also pledge to refundable goals: every pledge is charged if the goal is reached and released if it isn't. This hosted copy runs on the CKB testnet with test money.
+
+Payment path: the viewer's browser node (fiber-js, keys from a passkey) pays the hub, which forwards to the streamer's node over a private one-way channel, with a 5% hub fee on top of the streamer's price. Each payment names the hub as its trampoline node; there are no hop hints. A watchtower returns a viewer's balance after a force-close.
+
+## Try it
+
+- [The stage](https://stage-production-c713218c.up.railway.app): a stand-in streamer that is always live, a cartoon avatar driven by a real streamer node. Scan its QR code or press its link to open the pay page. The first taps are free.
+- [Demo video, 70 s](https://stage-production-c713218c.up.railway.app/demo): the same walk-through, recorded on the stage.
+- [Pay page for the stage's streamer](https://hub-production-eded20a3.up.railway.app/s/demo)
+
+## Check it
+
+- [Status page](https://hub-production-eded20a3.up.railway.app/status): the hub's own node read live (channels, totals, goals), plus every load run and failure drill with its raw record.
+- [A goal's proof page](https://hub-production-eded20a3.up.railway.app/s/demo/goal/gmxri5x80): checks, in the browser and without a wallet, the streamer node's signed record of every pledge against the hub's own signed count. Every ended goal has one at /s/<streamer>/goal/<id>.
+- [Load runs and drills, as JSON](https://hub-production-eded20a3.up.railway.app/evidence/summary.json)
+
+## API (read-only, JSON)
+
+- [Hub health](https://hub-production-eded20a3.up.railway.app/api/health)
+- [Status data](https://hub-production-eded20a3.up.railway.app/api/status): hub, watchtower, channels, totals, goals.
+- [A streamer's effects and prices](https://hub-production-eded20a3.up.railway.app/api/s/demo): what the pay page shows, paused or not.
+- [A streamer's goals](https://hub-production-eded20a3.up.railway.app/api/s/demo/goals): open goals, and the log of ended ones.
+- /api/s/<streamer>/goals/<id>/log: one goal's public record, the streamer node's signed outcome and the hub's signed count.
+- /api/taps/<payment hash>: why a tap ended (fired and charged, or not charged, with the reason).
+
+## Numbers
+
+- Fifty viewer nodes in three regions, through the hosted hub, at 2 taps a second for nine and a half minutes (1,129 taps): a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps.
+- Seven failures caused on purpose (failure drills). In each one, every tap and pledge ended fired and charged once, or not charged, and nothing was left held.
+- 1,030 unit tests. `pnpm verify` checks every figure quoted in the README and the judges' guide against the records in the repository, then runs them all.
+
+## Fiber features used
+
+- Hold invoices: one per tap, and one per goal pledge.
+- A browser node: fiber-js in the page, its keys derived from a passkey (WebAuthn PRF), so the same passkey opens the same wallet on any device.
+- External funding: the operator's treasury signs only its own inputs to a viewer's channel-funding transaction; the channel closes to the viewer's own lock.
+- Watchtower: recovers a viewer's balance after a force-close.
+- Private one-way channels from the hub to each streamer, with the fee fixed when the channel opens; trampoline routing through the hub.
+- UDT channels: effects priced in a test-USD xUDT, end to end on a local chain.
+- Six issues found in fnn 0.10.1 are filed as nervosnetwork/fiber#1878 to #1883. A fix for #1883 is open as nervosnetwork/fiber#1884.

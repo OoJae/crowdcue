@@ -14,6 +14,7 @@ const TYPES: Record<string, string> = {
   ".wasm": "application/wasm",
   ".map": "application/json",
   ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 /** Files whose name carries a hash of their content (`node-3F2A9C1B.js`) never change, so browsers may keep them. */

@@ -470,6 +470,7 @@ function Limit({ session, s, onDone }: { session: PaySession; s: PayState; onDon
             data-amount={v.toString()}
           >
             Allow up to {money(s, v, 2)}
+            {approxUsd(v, unitOf(s), s.info?.hub.ckbPrice) && <small class="btn-usd">{approxUsd(v, unitOf(s), s.info?.hub.ckbPrice)}</small>}
           </button>
         ))}
       </div>
@@ -509,6 +510,11 @@ function Balance({ session, s, now, onDetails }: { session: PaySession; s: PaySt
               <small> of {figure(s.budget.limit, unitOf(s), 2)}</small>
             </span>
           </div>
+          {left !== null && approxUsd(left, unitOf(s), s.info?.hub.ckbPrice) && (
+            <p class="fine meter-usd" data-meter-usd>
+              {approxUsd(s.budget.spent, unitOf(s), s.info?.hub.ckbPrice)} spent, {approxUsd(left, unitOf(s), s.info?.hub.ckbPrice)} left of {approxUsd(s.budget.limit, unitOf(s), s.info?.hub.ckbPrice)}
+            </p>
+          )}
           {s.heldInGoals > 0n && (
             <p class="fine goal-held" data-held-in-goals={s.heldInGoals.toString()}>
               {money(s, s.heldInGoals)} of that is held in goals: charged only if they hit.

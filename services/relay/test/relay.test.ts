@@ -461,13 +461,18 @@ describe("browsers", () => {
     expect((await strict.get("/api/health", { origin: "https://evil.example" })).headers.get("access-control-allow-origin")).toBeNull();
   });
 
-  it("serves the pay page cross-origin isolated, at / and at /s/<slug>, and nothing outside its folder", async () => {
+  it("serves the pay page cross-origin isolated, at / and at /s/<slug>, llms.txt as plain text, and nothing outside its folder", async () => {
     const dir = mkdtempSync(join(tmpdir(), "crowdcue-pay-"));
     mkdirSync(join(dir, "assets"));
     writeFileSync(join(dir, "index.html"), "<!doctype html><title>pay</title>");
     writeFileSync(join(dir, "assets", "app.js"), "console.log(1)");
     writeFileSync(join(dir, "proof.html"), "<!doctype html><title>proof</title>");
+    writeFileSync(join(dir, "llms.txt"), "# Crowdcue\n");
     const { get, url } = await boot({ payDir: dir });
+    const llms = await get("/llms.txt");
+    expect(llms.status).toBe(200);
+    expect(llms.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    expect(await llms.text()).toBe("# Crowdcue\n");
     for (const path of ["/s/demo/goal/gmxri5x80", "/s/demo/goal/g1/"]) {
       const res = await get(path);
       expect(res.status).toBe(200);

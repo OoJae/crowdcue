@@ -68,6 +68,7 @@ claim("WAN 1k taps", [
   ["docs/m8/submission-draft.md", `(${taps} taps)`],
   ["docs/m8/nervos-talk-post.md", `(${taps} taps)`],
   ["docs/m8/ckboost-answers.md", `${taps} taps all fired`],
+  ["apps/pay/llms.txt", `(${taps} taps)`],
 ]);
 const median = `on screen in ${p50} ms at the median and within ${p95s} s for 95% of taps`;
 claim("WAN 1k median and p95", [
@@ -75,6 +76,7 @@ claim("WAN 1k median and p95", [
   ["docs/m8/submission-draft.md", median],
   ["docs/m8/nervos-talk-post.md", median],
   ["docs/m8/ckboost-answers.md", median],
+  ["apps/pay/llms.txt", median],
 ]);
 // The README gives the range over the two runs at 2 taps a second.
 claim("WAN runs at 2 a second", [
@@ -132,6 +134,7 @@ if (!args.has("--no-tests")) {
     ["README.md", `pnpm test              # ${count} unit tests`],
     ["docs/m8/submission-draft.md", `| Unit tests | ${comma(count)} |`],
     ["docs/m8/ckboost-answers.md", `${comma(count)} unit tests`],
+    ["apps/pay/llms.txt", `${comma(count)} unit tests`],
   ]);
 }
 

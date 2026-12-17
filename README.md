@@ -13,7 +13,7 @@ pay page --HTTP--> relay <--WS-- cue agent <--WS-- overlay --> VTube Studio
 
 **Judging?** [docs/judges.md](docs/judges.md) has a five-minute path: tap an effect on the always-on stage, see one not charged, pledge to a goal, and where the evidence is.
 
-**Checking our numbers?** `pnpm verify` checks every figure quoted in this README and the judges' guide against the records in [docs/](docs/), then runs all 1,030 unit tests. `pnpm verify --live` also checks the hosted hub, the stage, and the newest goal's signed record.
+**Checking our numbers?** `pnpm verify` checks every figure quoted in this README and the judges' guide against the records in [docs/](docs/), then runs all 1,030 unit tests. `pnpm verify --live` also checks the hosted hub, the stage, and the newest goal's signed record. For AI tools, the hub serves a plain-text guide with the live links and the read-only API at [/llms.txt](https://hub-production-eded20a3.up.railway.app/llms.txt).
 
 ## What works today
 
