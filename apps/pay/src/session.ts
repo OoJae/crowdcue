@@ -307,8 +307,12 @@ const CATCH_UP_MS = [100, 200, 400, 800, 1600];
 export const MAX_FUNDING = 2_000n * 100_000_000n;
 /** The same for a channel in a token: this many whole units ($100 in test dollars). */
 export const MAX_TOKEN_UNITS = 100n;
-/** Left on L1 for the opening transaction's fee. */
-export const L1_FEE_MARGIN = 1n * 100_000_000n;
+/**
+ * Left on L1 when a channel opens from the wallet's own CKB: a change cell (61 CKB, the least a cell
+ * with the wallet's lock holds) and the fee. With less left, the funding transaction can't be built
+ * and the open stalls at "opening" (a wallet of 300 CKB opening 299, 17 Dec 2026).
+ */
+export const L1_RESERVE = 62n * 100_000_000n;
 /** A channel in a token holds this much of the viewer's CKB besides the token, returned at withdrawal (spike 12). */
 export const UDT_CHANNEL_DEPOSIT = 181n * 100_000_000n;
 /**
@@ -1170,7 +1174,7 @@ export class PaySession {
       const ckbShort = l1 < UDT_OPEN_CKB;
       return { min: unit, max, enough: max >= unit && !ckbShort, ckbShort };
     }
-    const spendable = l1 > L1_FEE_MARGIN ? l1 - L1_FEE_MARGIN : 0n;
+    const spendable = l1 > L1_RESERVE ? l1 - L1_RESERVE : 0n;
     const cap = this.channelCap();
     const max = spendable < cap ? spendable : cap;
     return { min: MIN_FUNDING, max, enough: max >= MIN_FUNDING };

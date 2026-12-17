@@ -161,7 +161,8 @@ describe("setting up the wallet", () => {
     await session.start();
     await stage("setup");
     await until("the L1 balance", () => session.state.wallet.l1 === 500n * CKB);
-    expect(session.fundingRange()).toEqual({ min: 120n * CKB, max: 499n * CKB, enough: true });
+    // 62 CKB stays on L1: a change cell and the fee.
+    expect(session.fundingRange()).toEqual({ min: 120n * CKB, max: 438n * CKB, enough: true });
 
     await session.openChannel(300n * CKB);
     await stage("ready");
@@ -192,6 +193,20 @@ describe("setting up the wallet", () => {
     expect(w.calls.some((c) => c.method === "open_channel")).toBe(false);
 
     const poor = setup({ l1: 50n * CKB, world: (w) => void (w.channel = "none") });
+    await poor.session.start();
+    await poor.stage("setup");
+    await until("the L1 balance", () => poor.session.state.wallet.l1 !== null);
+    expect(poor.session.fundingRange().enough).toBe(false);
+  });
+
+  it("leaves a change cell and the fee on L1: a wallet of 300 CKB brings at most 238", async () => {
+    const { session, stage } = setup({ l1: 300n * CKB, world: (w) => void (w.channel = "none") });
+    await session.start();
+    await stage("setup");
+    await until("the L1 balance", () => session.state.wallet.l1 !== null);
+    expect(session.fundingRange()).toEqual({ min: 120n * CKB, max: 238n * CKB, enough: true });
+    // 182 CKB is the least that opens one (120 for the channel, 62 left); 181 is not enough.
+    const poor = setup({ l1: 181n * CKB, world: (w) => void (w.channel = "none") });
     await poor.session.start();
     await poor.stage("setup");
     await until("the L1 balance", () => poor.session.state.wallet.l1 !== null);

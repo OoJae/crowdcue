@@ -30,6 +30,12 @@ const KEY_NAMES: Record<Node, string> = { hub: "HUB_CKB_SECRET_KEY", streamer: "
 
 const client = new ccc.ClientPublicMainnet();
 const args = process.argv.slice(2);
+// macOS often turns a typed "--" into a dash ("—-send", "–send"): say so rather than quietly show a preview.
+const dashed = args.find((a) => a !== "--send" && /^[-‐‑‒–—―]+send$/i.test(a));
+if (dashed) {
+  console.error(`"${dashed}" isn't --send: the hyphens became a dash. Type two plain hyphens: --send`);
+  process.exit(2);
+}
 const send = args.includes("--send");
 const [cmd, ...rest] = args.filter((a) => a !== "--send");
 

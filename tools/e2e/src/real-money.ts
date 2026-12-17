@@ -190,6 +190,9 @@ try {
   check("the most the wallet can bring is the cap, 300 CKB, though it holds 500", (await slider.getAttribute("max")) === "300", await slider.getAttribute("max"));
   const openAt = Date.now();
   await pay.locator('[data-action="open"]').click();
+  // Opening from the wallet's own CKB: each step is named (they were blank on this path until 17 Dec).
+  const steps = await pay.locator('.panel.wallet[aria-busy="true"]').innerText({ timeout: 10_000 }).catch(() => "");
+  check("while it opens, each step is named", /Introducing your wallet to the hub/.test(steps) && /Connecting to the hub/.test(steps) && /Opening your channel/.test(steps) && /Waiting for the network to confirm it/.test(steps), steps);
   await stageIs(pay, "ready", 240_000);
   result.openMs = Date.now() - openAt;
   await until("the balance", async () => (await now(pay)).balance !== null, 10_000);

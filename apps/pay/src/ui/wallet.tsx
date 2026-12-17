@@ -1,7 +1,7 @@
 import type { OpenStep } from "@crowdcue/viewer";
 import { useEffect, useState } from "preact/hooks";
 import { amount, approxUsd, csv, figure, money as fmtMoney, percent, shortHash, signOf, type Unit, wait } from "../format.js";
-import { CHANNEL_DEPOSIT, type PaySession, type PayState, UDT_CHANNEL_DEPOSIT, UDT_OPEN_CKB } from "../session.js";
+import { CHANNEL_DEPOSIT, L1_RESERVE, type PaySession, type PayState, UDT_CHANNEL_DEPOSIT, UDT_OPEN_CKB } from "../session.js";
 import { Check, Copyable, Row, Spinner, download } from "./bits.js";
 
 const CKB = 100_000_000n;
@@ -351,7 +351,7 @@ function SetupInCkb({ session, s }: { session: PaySession; s: PayState }) {
               {shortHash(s.wallet.address, 14, 10)}
             </Copyable>
             <p class="fine">
-              {l1 === null ? "Checking what it holds…" : `It holds ${ckb(l1)} CKB.`} {!range.enough && `A channel needs at least ${minCkb + 1} CKB.`}{" "}
+              {l1 === null ? "Checking what it holds…" : `It holds ${ckb(l1)} CKB.`} {!range.enough && `A channel needs at least ${minCkb + Number(L1_RESERVE / CKB)} CKB: ${minCkb} for the channel and ${Number(L1_RESERVE / CKB)} that stays in the wallet.`}{" "}
               {testnet && (
                 <a href="https://faucet.nervos.org/" target="_blank" rel="noreferrer noopener">
                   Get test CKB from the faucet ↗
@@ -434,7 +434,7 @@ function Opening({ session, s, now }: { session: PaySession; s: PayState; now: n
         {order.map((step, i) => (
           <li key={step} class={i < at ? "done" : i === at ? "now" : ""}>
             <span class="step-n">{i < at ? <Check /> : i === at ? <Spinner size={12} /> : ""}</span>
-            {i === at && o.step === "queued" ? STEP_COPY.queued : ((o.funded && FUNDED_COPY[step]) ?? STEP_COPY[step])}
+            {i === at && o.step === "queued" ? STEP_COPY.queued : ((o.funded ? FUNDED_COPY[step] : undefined) ?? STEP_COPY[step])}
           </li>
         ))}
       </ol>
