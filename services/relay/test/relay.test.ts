@@ -466,7 +466,14 @@ describe("browsers", () => {
     mkdirSync(join(dir, "assets"));
     writeFileSync(join(dir, "index.html"), "<!doctype html><title>pay</title>");
     writeFileSync(join(dir, "assets", "app.js"), "console.log(1)");
+    writeFileSync(join(dir, "proof.html"), "<!doctype html><title>proof</title>");
     const { get, url } = await boot({ payDir: dir });
+    for (const path of ["/s/demo/goal/gmxri5x80", "/s/demo/goal/g1/"]) {
+      const res = await get(path);
+      expect(res.status).toBe(200);
+      expect(await res.text()).toContain("<title>proof</title>");
+    }
+    expect((await get("/s/demo/goal/Bad%20Id")).status).toBe(404);
     for (const path of ["/", "/s/demo", "/s/demo/"]) {
       const res = await get(path);
       expect(res.status).toBe(200);

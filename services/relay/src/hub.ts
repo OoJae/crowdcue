@@ -135,7 +135,7 @@ export class Hub {
   constructor(
     private readonly d: {
       rpc: HubPort;
-      config: Pick<RelayConfig, "hub" | "accept"> & Partial<Pick<RelayConfig, "realMoney">>;
+      config: Pick<RelayConfig, "hub" | "accept"> & Partial<Pick<RelayConfig, "realMoney" | "ckbPrice">>;
       log: Logger;
       /** UDT channels are accepted only for an asset some connected streamer prices effects in. */
       udtAllowed: (script: Script) => boolean;
@@ -218,7 +218,13 @@ export class Hub {
 
   info(): HubInfo {
     const rm = this.d.config.realMoney;
-    return { pubkey: this.pubkey, address: this.address, ...(rm ? { realMoney: { maxChannel: rm.maxChannel, maxPrice: rm.maxPrice, perViewerPerDay: rm.perViewerPerDay, perStreamerPerDay: rm.perStreamerPerDay } } : {}) };
+    const price = this.d.config.ckbPrice;
+    return {
+      pubkey: this.pubkey,
+      address: this.address,
+      ...(rm ? { realMoney: { maxChannel: rm.maxChannel, maxPrice: rm.maxPrice, perViewerPerDay: rm.perViewerPerDay, perStreamerPerDay: rm.perStreamerPerDay } } : {}),
+      ...(price ? { ckbPrice: { usd: price.usd, at: price.at } } : {}),
+    };
   }
 
   /** The address a native node (a streamer's) dials; undefined if the hub reports none. */

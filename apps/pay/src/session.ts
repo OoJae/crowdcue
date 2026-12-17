@@ -145,7 +145,7 @@ export interface PayState {
   /** Locked in pledges whose goals haven't ended, fees included: charged only if they hit. Part of `channel.held`. */
   heldInGoals: bigint;
   /** Ended goals' public records, checked in this browser: by goal id. */
-  goalChecks: Record<string, { state: "checking" } | { state: "unavailable"; message: string } | ({ state: "checked"; url: string } & GoalLogCheck)>;
+  goalChecks: Record<string, { state: "checking" } | { state: "unavailable"; message: string } | ({ state: "checked"; url: string; proofUrl: string } & GoalLogCheck)>;
   /**
    * The viewer's spending limit for this channel, and what fired taps have cost under it. Null
    * until approved: taps the viewer pays for are off until then. Kept in this browser.
@@ -275,6 +275,12 @@ const PROTECTION_CHECK_MS = 10_000;
 /** While the watch proxy can't be reached: how often to try again. */
 const PROTECTION_RETRY_MS = 3_000;
 /**
+ * One unanswered check while the link was fine is asked again this soon, before the page says the
+ * proxy can't be reached. A single slow answer (seen: 7.7 s, once in 40, over a home connection) is
+ * no risk to the money, which a dispute protects for hours, and isn't worth pausing paid taps for.
+ */
+const PROTECTION_BLIP_RETRY_MS = 1_500;
+/**
  * A page just hidden waits this long for a tap in flight to end before leaving the hub. Browsers
  * keep a hidden page's timers running for at least this long; leaving mid-update is what #1791
  * force-closes on.
@@ -364,6 +370,8 @@ export class PaySession {
   private nodeConfig: ViewerNodeConfig | null = null;
   /** What the node was started with, to start it again with a new socket to the watchtower. */
   private nodeStart: { keys: WalletKeys; dbPrefix: string } | null = null;
+  /** Checks of the watch proxy in a row that got no answer while the link was fine (0 or 1). */
+  private protectionMisses = 0;
   /** The watch proxy's boot the node's socket was made with. */
   private watchBoot: string | null = null;
   private restartingNode = false;
@@ -873,14 +881,21 @@ export class PaySession {
     const h = w ? await this.health(w.health).catch(() => null) : null;
     if (this.stopped) return;
     if (h && h.connected && h.bootId === this.watchBoot) {
+      this.protectionMisses = 0;
       if (this.state.protection !== "ok") this.set({ protection: "ok" });
       return this.later(this.d.protectionCheckMs ?? PROTECTION_CHECK_MS, () => this.checkProtection());
     }
     if (!h) {
+      // One miss while all was well: ask again soon, and say nothing yet.
+      if (this.state.protection === "ok" && this.protectionMisses === 0) {
+        this.protectionMisses = 1;
+        return this.later(PROTECTION_BLIP_RETRY_MS, () => this.checkProtection());
+      }
       // Can't be mended from here: wait for the proxy.
       if (this.state.protection !== "offline") this.set({ protection: "offline" });
       return this.later(PROTECTION_RETRY_MS, () => this.checkProtection());
     }
+    this.protectionMisses = 0;
     // A node just started may not have its socket counted yet: one more look before restarting it.
     if (h.bootId === this.watchBoot && this.state.protection === "checking") {
       return this.later(500, async () => {
@@ -1701,7 +1716,9 @@ export class PaySession {
       const mine = this.myPledges(goalId)
         .filter((p) => p.hash && (p.phase === "fired" || p.why?.kind === "pledge_released"))
         .map((p) => ({ hash: p.hash!, outcome: p.phase === "fired" ? ("settled" as const) : ("released" as const) }));
-      put({ state: "checked", url: this.d.relay.goalLogUrl(info.slug, goalId), ...checkGoalLog(log, { slug: info.slug, streamerKey, mine }) });
+      // The proof page gets this viewer's own pledge hashes in its #fragment, which browsers don't send to the relay.
+      const proofUrl = `${this.d.relay.goalProofUrl(info.slug, goalId)}${mine.length ? `#mine=${mine.map((p) => p.hash).join(",")}` : ""}`;
+      put({ state: "checked", url: this.d.relay.goalLogUrl(info.slug, goalId), proofUrl, ...checkGoalLog(log, { slug: info.slug, streamerKey, mine }) });
     } catch (e) {
       const notYet = e instanceof RelayError && e.status === 404;
       put({ state: "unavailable", message: notYet ? "The signed record isn't published yet." : `Couldn't fetch the signed record: ${errorText(e)}` });

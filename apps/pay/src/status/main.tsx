@@ -375,6 +375,7 @@ function Live({ s, now }: { s: Status; now: number }) {
                     <td>{RESULT[g.result]}</td>
                     <td class="num">{(Number(g.charged) / 1e8).toLocaleString("en-US", { maximumFractionDigits: 8 })} CKB</td>
                     <td>
+                      <a href={`/s/${encodeURIComponent(g.slug)}/goal/${encodeURIComponent(g.id)}`}>Check it</a> ·{" "}
                       <a href={`/api/s/${encodeURIComponent(g.slug)}/goals/${encodeURIComponent(g.id)}/log`}>JSON</a>
                     </td>
                   </tr>

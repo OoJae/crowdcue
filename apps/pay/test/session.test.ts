@@ -518,6 +518,35 @@ describe("the wallet's link to the watchtower", () => {
     expect(started).toHaveLength(1);
   });
 
+  it("doesn't pause paid taps for one unanswered check, only for two in a row", async () => {
+    let fail = 0;
+    const seen: string[] = [];
+    const { session, started, stage } = setup({
+      world: watched,
+      health: async () => (fail > 0 ? (fail--, Promise.reject(new Error("slow"))) : { bootId: "b1", connected: true }),
+    });
+    await session.start();
+    await stage("ready");
+    await until("protection ok", () => session.state.protection === "ok");
+    session.approveBudget(10n * CKB);
+    const watch = setInterval(() => seen.push(session.state.protection), 5);
+    try {
+      fail = 1;
+      await until("the miss to be used up", () => fail === 0);
+      await new Promise((r) => setTimeout(r, 1700));
+      expect(seen).not.toContain("offline");
+      expect(session.state.protection).toBe("ok");
+      expect(session.cannotTap("wave")).toBeNull();
+      fail = 2;
+      await until("protection offline", () => session.state.protection === "offline");
+      expect(session.cannotTap("wave")).toBe("protection");
+      await until("protection ok again", () => session.state.protection === "ok");
+      expect(started).toHaveLength(1);
+    } finally {
+      clearInterval(watch);
+    }
+  });
+
   it("leaves the hub again at once when the node is started again while the page is hidden", async () => {
     let proxy: WatchHealth = { bootId: "b1", connected: true };
     const vis = pageVisibility();

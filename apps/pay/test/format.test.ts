@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ago, amount, csv, figure, money, percent, shortHash, wait } from "../src/format.js";
+import { ago, amount, approxUsd, csv, dollars, figure, money, percent, priceText, shortHash, wait } from "../src/format.js";
 
 describe("amounts", () => {
   it("writes the smallest unit as an exact decimal, without trailing zeros", () => {
@@ -83,5 +83,28 @@ describe("a claim code's time left", () => {
     expect(left(599_999)).toBe("9:59");
     expect(left(61_000)).toBe("1:01");
     expect(left(-5)).toBe("0:00");
+  });
+});
+
+describe("approximate dollars", () => {
+  const price = { usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) };
+  const CKB = { symbol: "CKB", decimals: 8 };
+  it("writes micro-payments in cents, to two figures, and dollars from a dollar up", () => {
+    expect(dollars(0.000_31)).toBe("0.031¢");
+    expect(dollars(0.025)).toBe("2.5¢");
+    expect(dollars(0.996)).toBe("$1.00");
+    expect(dollars(2_356.4)).toBe("$2,356.40");
+    expect(dollars(0)).toBe("0¢");
+    expect(dollars(0.000_000_1)).toBe("under 0.001¢");
+  });
+  it("turns a CKB amount into dollars at the hub's price, and nothing else", () => {
+    expect(approxUsd(25_000_001n, CKB, price)).toBe("≈ 0.031¢");
+    expect(approxUsd("2000000000", CKB, price)).toBe("≈ 2.5¢");
+    expect(approxUsd(190_000_000_000n, CKB, price)).toBe("≈ $2.36");
+    expect(approxUsd(100n, { symbol: "USD", decimals: 6 }, price)).toBeNull();
+    expect(approxUsd(100n, CKB, undefined)).toBeNull();
+  });
+  it("names the price and its day", () => {
+    expect(priceText(price)).toBe("1 CKB ≈ $0.00124 on 17 Dec");
   });
 });

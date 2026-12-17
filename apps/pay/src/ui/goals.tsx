@@ -173,14 +173,14 @@ function GoalCard({ goal, session, s, now }: { goal: GoalView; session: PaySessi
               <p class="goal-record-ok" data-check="ok">
                 <Check /> Signed by the streamer's node{check.hubCount === "matches" ? ", counted by the hub" : ""}
                 {check.mine.length ? `; your ${check.mine.length === 1 ? "pledge is" : `${check.mine.length} pledges are`} in it, as your wallet saw` : ""}.{" "}
-                <a href={check.url} target="_blank" rel="noreferrer">
+                <a href={check.proofUrl} target="_blank" rel="noreferrer" data-link="proof">
                   The record
                 </a>
               </p>
             ) : (
               <p class="goal-record-bad error" data-check="bad">
                 The signed record doesn't hold up: {check.problems[0]}.{" "}
-                <a href={check.url} target="_blank" rel="noreferrer">
+                <a href={check.proofUrl} target="_blank" rel="noreferrer" data-link="proof">
                   The record
                 </a>
               </p>

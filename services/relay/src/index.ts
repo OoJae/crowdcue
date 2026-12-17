@@ -162,6 +162,7 @@ function readJson(req: IncomingMessage): Promise<unknown> {
  *   POST /api/s/:slug/goals/:id/pledges  one pledge invoice for one viewer
  *   GET  /api/s/:slug/goals              open goals, and the log of ended ones
  *   GET  /api/s/:slug/goals/:id/log      one goal's public record: S's signed outcome and H's signed count
+ *                                        (checked for anyone, no wallet, by the page at /s/:slug/goal/:id)
  *   GET  /api/pledges/:hash              where a pledge stands
  *   POST /api/pledges/:hash/abandon      the viewer gave up before paying
  *   WS   /agent                       cue agents
@@ -867,8 +868,16 @@ export async function startRelay(config: RelayConfig, opts: { hub?: HubPort; log
       return;
     }
     if (req.method === "GET" && config.payDir) {
-      // The pay page is one page; /s/<slug> is a route inside it. /privacy and /status are pages of their own.
-      const file = path === "/" || /^\/s\/[a-z0-9-]+\/?$/.test(path) ? "/index.html" : path === "/privacy" || path === "/status" ? `${path}.html` : path;
+      // The pay page is one page; /s/<slug> is a route inside it. /privacy, /status and each goal's
+      // proof page (/s/<slug>/goal/<id>) are pages of their own.
+      const file =
+        path === "/" || /^\/s\/[a-z0-9-]+\/?$/.test(path)
+          ? "/index.html"
+          : /^\/s\/[a-z0-9-]+\/goal\/[a-z0-9][a-z0-9_-]{0,31}\/?$/.test(path)
+            ? "/proof.html"
+            : path === "/privacy" || path === "/status"
+              ? `${path}.html`
+              : path;
       if (serveStatic(config.payDir, file, res, PAY_PAGE_HEADERS, req.headers["accept-encoding"])) return;
     }
     res.writeHead(404, { "content-type": "text/plain" });

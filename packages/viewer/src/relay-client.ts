@@ -125,6 +125,8 @@ export class RelayClient {
     this.call(PledgeGrant, `/api/s/${encodeURIComponent(slug)}/goals/${encodeURIComponent(goalId)}/pledges`, req, undefined, undefined, "once");
   /** Where a goal's public record is, for a link anyone can open. */
   goalLogUrl = (slug: string, goalId: string) => `${this.base}/api/s/${encodeURIComponent(slug)}/goals/${encodeURIComponent(goalId)}/log`;
+  /** The page that checks that record for anyone, with no wallet. */
+  goalProofUrl = (slug: string, goalId: string) => `${this.base}/s/${encodeURIComponent(slug)}/goal/${encodeURIComponent(goalId)}`;
   pledgeStatus = (hash: string) => this.call(PledgeStatus, `/api/pledges/${hash}`);
   abandonPledge = (hash: string) => this.call(TapAbandoned, `/api/pledges/${hash}/abandon`, {}, undefined, undefined, "once");
   registerViewer = (pubkey: string) => this.call(ViewerRegistered, "/api/viewers", { pubkey });

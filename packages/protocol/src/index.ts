@@ -1083,12 +1083,21 @@ export const RealMoneyCaps = z.object({
 });
 export type RealMoneyCaps = z.infer<typeof RealMoneyCaps>;
 
+/** A price of 1 CKB in US dollars, as of a moment. */
+export const CkbPrice = z.object({ usd: z.number().positive().finite(), at: EpochMs });
+export type CkbPrice = z.infer<typeof CkbPrice>;
+
 export const HubInfo = z.object({
   pubkey: NodePubkey,
   /** Multiaddr the browser node dials, e.g. `/dns4/hub.example/tcp/443/wss/p2p/Qm…`. */
   address: z.string().min(10),
   /** Set when this hub carries real money: its caps. Viewers agree to them before they bring any. */
   realMoney: RealMoneyCaps.optional(),
+  /**
+   * The hub operator's price of 1 CKB in US dollars, and when it was taken: the pay page shows
+   * "≈" dollar figures beside CKB amounts with it. Display only: every charge is exact CKB.
+   */
+  ckbPrice: CkbPrice.optional(),
 });
 export type HubInfo = z.infer<typeof HubInfo>;
 

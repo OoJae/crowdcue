@@ -286,6 +286,12 @@ a {
   color: var(--muted);
   letter-spacing: 0.04em;
 }
+.card-usd {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+}
 .card-hint {
   font-size: 11.5px;
   color: var(--muted);
@@ -465,6 +471,14 @@ a {
   color: var(--muted);
   letter-spacing: 0.04em;
 }
+.balance-usd {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--faint);
+}
 .meter {
   display: flex;
   gap: 18px;
@@ -633,6 +647,19 @@ input[type="range"] {
 .empty {
   color: var(--faint);
   font-size: 13px;
+}
+.tally {
+  color: var(--muted);
+  font-size: 13px;
+  margin: -4px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.tally b {
+  color: var(--text);
+  font-weight: 600;
+}
+.tap-held {
+  color: var(--faint);
 }
 .tap {
   display: grid;

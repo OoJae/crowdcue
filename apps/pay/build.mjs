@@ -3,6 +3,7 @@
  *   index.html                      never cached for long (the relay sends no-cache)
  *   privacy.html                    the privacy policy, served at /privacy
  *   status.html                     the public status page, served at /status (src/status/)
+ *   proof.html                      a goal's public proof page, served at /s/<slug>/goal/<id> (src/proof/)
  *   evidence/                       the load runs and drills the status page shows (evidence.mjs)
  *   assets/<name>-<HASH>.js|css     content-hashed, cached for a year
  *
@@ -24,7 +25,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "assets"), { recursive: true });
 
 const result = await build({
-  entryPoints: { pay: join(here, "src/main.tsx"), status: join(here, "src/status/main.tsx") },
+  entryPoints: { pay: join(here, "src/main.tsx"), status: join(here, "src/status/main.tsx"), proof: join(here, "src/proof/main.tsx") },
   bundle: true,
   splitting: true,
   format: "esm",
@@ -55,6 +56,7 @@ function page(template, source, target) {
 }
 page("index.html", "src/main.tsx", "index.html");
 page("status.html", "src/status/main.tsx", "status.html");
+page("proof.html", "src/proof/main.tsx", "proof.html");
 // The privacy policy: a static page, served at /privacy.
 writeFileSync(join(out, "privacy.html"), readFileSync(join(here, "privacy.html")));
 const evidence = buildEvidence(join(here, "../../docs"), join(out, "evidence"));

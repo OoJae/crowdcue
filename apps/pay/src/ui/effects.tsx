@@ -1,7 +1,7 @@
 import { type LiveEffect, MESSAGE_PROBLEM_COPY, PAUSE_COPY, cleanMessage, messageLength, messageProblem } from "@crowdcue/protocol";
 import { type TapRecord, hubFee, messageText, whyText } from "@crowdcue/viewer";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { amount, figure, money, percent, signOf, wait } from "../format.js";
+import { amount, approxUsd, figure, money, percent, priceText, signOf, wait } from "../format.js";
 import type { PaySession, PayState } from "../session.js";
 import { Check, Spinner } from "./bits.js";
 
@@ -50,9 +50,19 @@ export function EffectGrid({ session, s, now }: { session: PaySession; s: PaySta
         )
       )}
       <p class="terms">
-        Prices are in {signOf(unit) ? (s.chain === "mainnet" ? "dollars" : "test dollars") : symbol}. The hub adds {percent(info.hubFeeMillionths)} on top. You are charged only if the effect fires on stream; otherwise the money never leaves your wallet.
+        Prices are in {signOf(unit) ? (s.chain === "mainnet" ? "dollars" : "test dollars") : symbol}. {info.name} gets the whole price; the hub adds {percent(info.hubFeeMillionths)} on top. You are charged only if the effect fires on stream; otherwise the money never leaves your wallet.
       </p>
-      {decimals === 8 && symbol === "CKB" && s.chain !== "mainnet" && <p class="terms terms-quiet">This is {s.chain === "dev" ? "a local test chain" : "the CKB testnet"}: the CKB here has no value.</p>}
+      {info.hub.ckbPrice && decimals === 8 && symbol === "CKB" && s.chain === "mainnet" && (
+        <p class="terms terms-quiet" data-ckb-price>
+          The ≈ figures use the hub's price, {priceText(info.hub.ckbPrice)}. You are always charged the exact CKB.
+        </p>
+      )}
+      {decimals === 8 && symbol === "CKB" && s.chain !== "mainnet" && (
+        <p class="terms terms-quiet" data-ckb-price={info.hub.ckbPrice ? "" : undefined}>
+          This is {s.chain === "dev" ? "a local test chain" : "the CKB testnet"}: the CKB here has no value.
+          {info.hub.ckbPrice && <> The ≈ figures show what the same CKB would cost on mainnet, at {priceText(info.hub.ckbPrice)}.</>}
+        </p>
+      )}
       {signOf(unit) && s.chain !== "mainnet" && <p class="terms terms-quiet">These dollars are a token minted for testing on {s.chain === "dev" ? "a local test chain" : "the CKB testnet"}: they have no value.</p>}
     </section>
   );
@@ -80,6 +90,7 @@ function EffectCard({ effect, session, s, now, walletReady, onCompose, composing
   const why = session.cannotTap(effect.id);
   const limitWait = effect.viewerLimit ? session.viewerLimitWait(effect.id, now) : 0;
   const short = !free && walletReady && s.channel !== null && s.channel.balance < total;
+  const usd = approxUsd(price, unit, info.hub.ckbPrice);
 
   let hint: string | null = null;
   const overCap = !!info.hub.realMoney && BigInt(effect.price) > BigInt(info.hub.realMoney.maxPrice);
@@ -128,6 +139,7 @@ function EffectCard({ effect, session, s, now, walletReady, onCompose, composing
         <span class="card-price">
           {signOf(unit) ? figure(price, unit) : <>{amount(price, unit.decimals)} <small>{unit.symbol}</small></>}
           {free && <b class="card-free">Free</b>}
+          {usd && <span class="card-usd">{usd}</span>}
         </span>
         {hint && <span class="card-hint">{hint}</span>}
       </span>

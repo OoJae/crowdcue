@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
-import { Script, Slug } from "@crowdcue/protocol";
+import { CkbPrice, Script, Slug } from "@crowdcue/protocol";
 
 const Shannons = z.string().regex(/^[1-9]\d*$/, "a whole number of shannons");
 const PrivateKey = z.string().regex(/^0x[0-9a-f]{64}$/, "32-byte 0x hex");
@@ -257,6 +257,11 @@ export const RelayConfig = z.object({
       perStreamerPerDay: Shannons.default("100000000000"),
     })
     .optional(),
+  /**
+   * The operator's price of 1 CKB in US dollars and when it was taken (HubInfo.ckbPrice): the pay
+   * page shows "≈" dollar figures beside CKB amounts. Display only; nothing is charged in dollars.
+   */
+  ckbPrice: CkbPrice.optional(),
   /** The built pay page, served with the headers fiber-js needs. Left out, the relay is API only. */
   payDir: z.string().optional(),
   /**
@@ -401,6 +406,12 @@ export function loadConfig(path: string | null, env: NodeJS.ProcessEnv = process
   // Real-money caps: CROWDCUE_REAL_MONEY=1 for the defaults; each CROWDCUE_REAL_MONEY_<CAP> (shannons) sets one.
   const caps = { maxChannel: env.CROWDCUE_REAL_MONEY_MAX_CHANNEL, maxPrice: env.CROWDCUE_REAL_MONEY_MAX_PRICE, perViewerPerDay: env.CROWDCUE_REAL_MONEY_PER_VIEWER_PER_DAY, perStreamerPerDay: env.CROWDCUE_REAL_MONEY_PER_STREAMER_PER_DAY };
   if (env.CROWDCUE_REAL_MONEY === "1" || Object.values(caps).some(Boolean)) raw.realMoney = { ...raw.realMoney, ...Object.fromEntries(Object.entries(caps).filter(([, v]) => v)) };
+  // The CKB price for "≈ $" figures: CROWDCUE_CKB_USD (dollars per CKB) with CROWDCUE_CKB_USD_AT (when, ISO 8601).
+  if (env.CROWDCUE_CKB_USD) {
+    const at = Date.parse(env.CROWDCUE_CKB_USD_AT ?? "");
+    if (!Number.isFinite(at)) throw new Error("bad relay config:\n  ckbPrice: CROWDCUE_CKB_USD needs CROWDCUE_CKB_USD_AT, the time the price was taken (ISO 8601)");
+    raw.ckbPrice = { usd: Number(env.CROWDCUE_CKB_USD), at };
+  }
   if (env.PORT) raw.port = Number(env.PORT);
   const parsed = RelayConfig.safeParse(raw);
   if (!parsed.success) throw new Error(`bad relay config:\n${parsed.error.issues.map((i) => `  ${i.path.join(".") || "(root)"}: ${i.message}`).join("\n")}`);

@@ -1,6 +1,6 @@
 import type { OpenStep } from "@crowdcue/viewer";
 import { useEffect, useState } from "preact/hooks";
-import { amount, csv, figure, money as fmtMoney, percent, shortHash, signOf, type Unit, wait } from "../format.js";
+import { amount, approxUsd, csv, figure, money as fmtMoney, percent, shortHash, signOf, type Unit, wait } from "../format.js";
 import { CHANNEL_DEPOSIT, type PaySession, type PayState, UDT_CHANNEL_DEPOSIT, UDT_OPEN_CKB } from "../session.js";
 import { Check, Copyable, Row, Spinner, download } from "./bits.js";
 
@@ -492,6 +492,7 @@ function Balance({ session, s, now, onDetails }: { session: PaySession; s: PaySt
       <h2>Your wallet</h2>
       <p class="balance" data-balance={s.channel ? s.channel.balance.toString() : ""}>
         {!s.channel ? "…" : signOf(unitOf(s)) ? figure(s.channel.balance, unitOf(s), 2) : <>{ckb(s.channel.balance, 4)} <small>{symbol}</small></>}
+        {s.channel && approxUsd(s.channel.balance, unitOf(s), s.info?.hub.ckbPrice) && <span class="balance-usd">{approxUsd(s.channel.balance, unitOf(s), s.info?.hub.ckbPrice)}</span>}
       </p>
       <Elsewhere session={session} s={s} />
       {s.budget ? (

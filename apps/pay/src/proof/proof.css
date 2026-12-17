@@ -1,0 +1,60 @@
+/* A goal's proof page: the status page's look (../status/status.css), plus the checks list. */
+@import "../status/status.css";
+
+.verdict {
+  margin-top: 4px;
+}
+.verdict-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+.checks {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.checks li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.checks p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 70ch;
+}
+.mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+.mark-ok {
+  background: rgba(198, 255, 58, 0.16);
+  color: var(--cue);
+}
+.mark-bad {
+  background: rgba(255, 107, 107, 0.16);
+  color: var(--bad);
+}
+.mark-none {
+  background: var(--surface);
+  color: var(--faint);
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+tr.is-mine td {
+  color: var(--cue);
+}

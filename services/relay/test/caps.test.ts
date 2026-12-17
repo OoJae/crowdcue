@@ -103,7 +103,7 @@ describe("a streamer's taps under real-money caps", () => {
 
   it("holds each tap, counts the ones that fire, and refuses once the wallet's day is spent", async () => {
     // "hat" costs 0.25000001 CKB plus a 0.0125 CKB fee: three fit in 0.8 CKB a day, a fourth doesn't.
-    const { s, c } = live({ perViewerPerDay: 80_000_000n });
+    const { s, c, clock } = live({ perViewerPerDay: 80_000_000n });
     const taps = [];
     for (let i = 0; i < 3; i++) {
       const r = await s.take("hat", viewerKey(1));
@@ -114,13 +114,14 @@ describe("a streamer's taps under real-money caps", () => {
     expect(fourth).toMatchObject({ ok: false, status: 429, error: { error: "spend_cap", cap: "viewer" } });
     // One didn't fire: its share comes back. One fired: spent.
     s.onReleased(taps[0]!, "vts_queue_full");
-    s.onFired(taps[1]!, "hat", Date.now());
+    s.onFired(taps[1]!, "hat", clock.t);
     expect(c.viewerToday(viewerKey(1))).toEqual({ spent: 26_250_002n, held: 26_250_002n });
     expect((await s.take("wave", viewerKey(1))).ok).toBe(true);
     // A viewer who gives up on an unpaid tap gets its share back too.
     expect(s.abandon(taps[2]!)).toBe(true);
     expect(c.viewerToday(viewerKey(1)).held).toBe(1_050_000n);
     // Another wallet has its own day.
+    clock.t += 60_000; // past "hat"'s cooldown from the tap that fired
     expect((await s.take("hat", viewerKey(2))).ok).toBe(true);
   });
 
@@ -210,5 +211,23 @@ describe("real-money config", () => {
     expect(loadConfig(null, { CROWDCUE_REAL_MONEY: "1" }).realMoney?.perViewerPerDay).toBe("6000000000");
     expect(loadConfig(null, { CROWDCUE_REAL_MONEY_PER_VIEWER_PER_DAY: "1000000000", CROWDCUE_REAL_MONEY_MAX_CHANNEL: "20000000000" }).realMoney).toMatchObject({ perViewerPerDay: "1000000000", maxChannel: "20000000000", maxPrice: "2000000000" });
     expect(loadConfig(null, {}).realMoney).toBeUndefined();
+  });
+});
+
+describe("the CKB price for dollar figures", () => {
+  it("comes from the environment with the time it was taken, and is refused without one", () => {
+    expect(loadConfig(null, { CROWDCUE_CKB_USD: "0.00124", CROWDCUE_CKB_USD_AT: "2026-12-17T14:00:00Z" }).ckbPrice).toEqual({ usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) });
+    expect(() => loadConfig(null, { CROWDCUE_CKB_USD: "0.00124" })).toThrow(/CROWDCUE_CKB_USD_AT/);
+    expect(() => loadConfig(null, { CROWDCUE_CKB_USD: "-1", CROWDCUE_CKB_USD_AT: "2026-12-17" })).toThrow(/ckbPrice/);
+    expect(loadConfig(null, {}).ckbPrice).toBeUndefined();
+  });
+
+  it("is named to viewers in the hub's info", async () => {
+    const hub = new Hub({ rpc: new FakeHub(), config: config({ ckbPrice: { usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) } }), log: memoryLogger(), udtAllowed: () => true });
+    await hub.init();
+    expect(hub.info().ckbPrice).toEqual({ usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) });
+    const plain = new Hub({ rpc: new FakeHub(), config: config(), log: memoryLogger(), udtAllowed: () => true });
+    await plain.init();
+    expect(plain.info().ckbPrice).toBeUndefined();
   });
 });
