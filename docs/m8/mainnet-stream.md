@@ -63,7 +63,7 @@ Look each address up on https://explorer.nervos.org before going on.
 
 ## Steps, in order
 
-1. **Send** 500 CKB to H, 200 CKB to S and 200 CKB to W.
+1. **Send** 500 CKB to H, 200 CKB to S and 200 CKB to W. If an exchange's minimum withdrawal makes that one large send to H, split it from H yourself: `pnpm mainnet:wallet split` shows the transaction (200 CKB to S, 200 to W, four 200 CKB cells back to H for viewer channels), and `pnpm mainnet:wallet split --send` signs it with H's key from `.testnet/mainnet.env` and sends it. `pnpm mainnet:wallet status` shows what each wallet holds.
 2. **Wait for them on chain.** A minute or two.
 3. **Turn on the hub's channel to your node.** In Railway, open `crowdcue-mainnet` › `hub` › Variables, set `CROWDCUE_OPEN_STREAMER_CHANNELS` to `1`, and let it redeploy (about a minute).
    - Within 30 seconds of the hub starting, it opens its 400 CKB channel to your node, and your node accepts.
@@ -75,7 +75,7 @@ Look each address up on https://explorer.nervos.org before going on.
    - Copy the overlay's address into OBS as a Browser source. It's a different address from your testnet one.
 6. **Give viewers the pay page:** https://hub-production-4d8ee646.up.railway.app/s/oojae
    - Nobody is given CKB here: each viewer brings their own.
-   - The page shows their wallet's address. They send it 200 to 300 CKB, then open their channel (at most 300 CKB, the 100 CKB deposit included).
+   - The page shows their wallet's address. They send it 200 to 300 CKB, then open their channel (at most 300 CKB, the 100 CKB deposit included). For your own test wallet, `pnpm mainnet:wallet send hub <its address> 300` shows a send from the hub's change, and `--send` sends it.
 
 ## On stream
 
@@ -105,6 +105,6 @@ If anything looks wrong, pause the stream in the studio: new taps stop, and a ta
 4. **Report the stream separately** from every testnet number, in [live-vs-mocked.md](../live-vs-mocked.md). Include the caps' totals from https://hub-production-4d8ee646.up.railway.app/api/status.
 5. **Taking back what's left:**
    - The keys of all three node wallets are in `.testnet/mainnet.env`: `HUB_CKB_SECRET_KEY`, `S_CKB_SECRET_KEY` and `W_CKB_SECRET_KEY`. Each is also the service's `CKB_SECRET_KEY` variable on Railway.
-   - Once every channel is closed, stop the services. Then move each wallet's CKB to your own address with a wallet that imports a raw key.
+   - Once every channel is closed, stop the services. Then move each wallet's CKB to your own address: `pnpm mainnet:wallet sweep <hub|streamer|watchtower> <your ckb1 address>` shows the transaction, and the same with `--send` sends it.
    - Keep W running until no viewer channel is left open, because W is what returns a force-closed balance.
    - That file also holds every token and key password for this deployment. Keep a copy offline, and never paste it anywhere.

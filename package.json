@@ -62,6 +62,7 @@
     "testnet:stop": "./infra/testnet/stop.sh",
     "testnet:status": "CROWDCUE_DEVNET=.testnet pnpm -s --filter @crowdcue/devnet exec tsx src/testnet.ts status",
     "testnet:fund-treasury": "CROWDCUE_DEVNET=.testnet pnpm -s --filter @crowdcue/devnet exec tsx src/testnet.ts fund-treasury",
+    "mainnet:wallet": "pnpm -s --filter @crowdcue/devnet exec tsx src/mainnet-wallet.ts",
     "testnet:split-hub": "CROWDCUE_DEVNET=.testnet pnpm -s --filter @crowdcue/devnet exec tsx src/testnet.ts split-hub",
     "demo:testnet": "CROWDCUE_DEVNET=.testnet pnpm --filter @crowdcue/e2e demo --testnet"
   }
