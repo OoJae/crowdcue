@@ -2,7 +2,7 @@
 
 The text for each field of the campaign's quests, in the order CKBoost asks for them. The quests are submitted from the founder's own wallet. Read each answer and change anything that isn't how you'd say it: the campaign asks for no unedited AI text.
 
-Links to the repository work only for judges who have been given access to github.com/OoJae/crowdcue.
+The repository is public, under the MIT license: https://github.com/OoJae/crowdcue.
 
 ---
 
@@ -288,7 +288,7 @@ Everything runs on CKB testnet with test money. A phone or a desktop browser is 
 
 Status page, read live from the hub's own node, with every load run and failure drill: https://crowdcue.up.railway.app/status
 
-Code: github.com/OoJae/crowdcue (private; we'll add judges on request). Start with docs/judges.md, then the README, which runs from a fresh checkout.
+Code: https://github.com/OoJae/crowdcue (public, MIT license). Start with docs/judges.md, then the README, which runs from a fresh checkout.
 
 ### 4. What works now and what comes next
 

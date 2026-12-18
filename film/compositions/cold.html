@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+      overflow: hidden;
+    }
+    .cd-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    .cd-cam .phone {
+      left: 725px;
+      top: 56px;
+    }
+    #cd-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #cd-stage video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #cd-w1, #cd-w2 {
+      --wx: 50%;
+      --wy: 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="cold" data-width="1920" data-height="1080">
+    <!-- 01: "This tap never reached the stream. So it cost nothing." -->
+    <div id="cd-w1" class="wash release clip" data-start="0" data-duration="4.7" data-track-index="0"></div>
+    <div id="cd-cam1" class="cd-cam">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="phone-time" data-layout-ignore>12:24</div>
+          <div class="phone-view">
+            <video id="cd-v1" class="clip" src="assets/footage/phone.mp4" data-start="0" data-duration="4.7" data-media-start="12.4" data-track-index="2" muted playsinline></video>
+          </div>
+        </div>
+        <div class="phone-island"></div>
+      </div>
+    </div>
+
+    <!-- 02: "This one did. Only then did the money move." -->
+    <div id="cd-stage">
+      <video id="cd-v2" class="clip" src="assets/footage/stage.mp4" data-start="4.7" data-duration="1.35" data-media-start="144.9" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="cd-w2" class="wash go clip" data-start="6.05" data-duration="2.05" data-track-index="0"></div>
+    <div id="cd-cam2" class="cd-cam">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="phone-time" data-layout-ignore>12:26</div>
+          <div class="phone-view">
+            <video id="cd-v3" class="clip" src="assets/footage/phone.mp4" data-start="6.05" data-duration="2.05" data-media-start="145.0" data-track-index="2" muted playsinline></video>
+          </div>
+        </div>
+        <div class="phone-island"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Scene seconds. 01: the Spin tap is held at 1.3 and released (amber) at 2.6.
+      // 02: confetti on the stage at 5.15; the phone's card reads "Fired" at 6.45 (on "money move").
+      const T = { tap: 1.3, released: 2.6, did: 4.7, cut2: 6.05, fired: 6.45, out: 7.75 };
+      const tl = gsap.timeline({ paused: true });
+      // A camera that frames one point of the scene (cx, cy) at the frame's centre, at scale s.
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+
+      // 01. A macro on the Spin card: it holds, nothing happens on stream, it turns amber.
+      tl.fromTo("#cd-cam1", at(1063, 820, 2.15), { ...at(1063, 812, 2.3), duration: T.did, ease: "power1.inOut" }, 0);
+      tl.set("#cd-cam1", { opacity: 1 }, 0);
+      tl.set("#cd-cam1", { opacity: 0 }, T.did);
+      tl.set("#cd-stage", { opacity: 0 }, 0);
+      tl.set("#cd-stage", { opacity: 1 }, T.did);
+      tl.set("#cd-stage", { opacity: 0 }, T.cut2);
+      tl.set("#cd-cam2", { opacity: 0 }, 0);
+      tl.set("#cd-cam2", { opacity: 1 }, T.cut2);
+      tl.fromTo("#cd-w1", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, T.released);
+
+      // 02. Hard cut to the stage: confetti, from a viewer, fired. A small push on Cue.
+      tl.fromTo("#cd-stage", at(960, 540, 1), { ...at(760, 420, 1.1), duration: T.cut2 - T.did, ease: "power1.inOut" }, T.did);
+      // Then the phone: the Confetti card turns lime, and the room's light with it.
+      tl.fromTo("#cd-cam2", at(857, 640, 2.05), { ...at(857, 650, 2.15), duration: 8.1 - T.cut2, ease: "power1.inOut" }, T.cut2);
+      tl.fromTo("#cd-w2", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, T.fired);
+      // Dip: the frame darkens before the cut.
+      tl.to(["#cd-cam2", "#cd-w2"], { opacity: 0.55, duration: 0.1, ease: "none" }, T.out + 0.15);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["cold"] = tl;
+    })();
+  </script>
+</template>

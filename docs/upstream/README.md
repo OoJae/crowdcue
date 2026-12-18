@@ -1,6 +1,6 @@
 # Issues filed with nervosnetwork/fiber
 
-Behaviour in fnn 0.10.1 that Crowdcue found, worked around, and thinks the Fiber team would want to know about. Each draft below was posted as one GitHub issue, as written: this repository is private, so each carries its own evidence (steps, numbers, error strings) instead of linking here. Six were posted on 17 Dec 2026, as nervosnetwork/fiber#1878 to #1883.
+Behaviour in fnn 0.10.1 that Crowdcue found, worked around, and thinks the Fiber team would want to know about. Each draft below was posted as one GitHub issue, as written: this repository was private when they were posted, so each carries its own evidence (steps, numbers, error strings) instead of linking here. Six were posted on 17 Dec 2026, as nervosnetwork/fiber#1878 to #1883.
 
 **Checked on 17 Dec 2026** against `develop` @ ee646fd (14 Dec 2026) and the open and closed issues. Draft 1 is fixed on develop, so it wasn't posted; the other six were still present and not reported, and are now filed.
 

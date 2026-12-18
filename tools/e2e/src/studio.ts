@@ -35,7 +35,9 @@ import { CKB, ROOT, type Stack, onChainCkb, startStack, until } from "./stack.ts
 
 const verbose = process.argv.includes("--verbose");
 const headed = process.argv.includes("--headed");
-const OUT = join(ROOT, "docs/m5");
+// CROWDCUE_SHOT_DIR and CROWDCUE_SHOT_SCALE: sharper screenshots elsewhere, e.g. for the demo film.
+const OUT = process.env.CROWDCUE_SHOT_DIR ?? join(ROOT, "docs/m5");
+const SHOT_SCALE = Number(process.env.CROWDCUE_SHOT_SCALE ?? 1);
 mkdirSync(OUT, { recursive: true });
 
 const checks: Array<{ name: string; ok: boolean; detail?: string }> = [];
@@ -142,7 +144,7 @@ try {
 
   // ---- 1. Setup ----------------------------------------------------------------------------------
   step("1. Setting up the studio: the setup code once, and a passkey");
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: SHOT_SCALE });
   const page = await ctx.newPage();
   watch(page, "studio");
   await withPasskeys(page);
@@ -253,7 +255,7 @@ try {
   const dockUrl = await until("the dock link", async () => (await st(page))?.dockUrl ?? null, 10_000, 50);
   check("the dock link is the studio's address with its key after #", dockUrl.startsWith(`${STUDIO}#dock=`), dockUrl);
   const dockKey = decodeURIComponent(dockUrl.split("#dock=")[1]!);
-  const dockCtx = await browser.newContext({ viewport: { width: 380, height: 820 } });
+  const dockCtx = await browser.newContext({ viewport: { width: 380, height: 820 }, deviceScaleFactor: SHOT_SCALE });
   const dock = await dockCtx.newPage();
   watch(dock, "dock");
   await dock.goto(dockUrl);

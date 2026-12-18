@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+      overflow: hidden;
+    }
+    #st-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #st-cam video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #st-cap {
+      position: absolute;
+      left: 96px;
+      top: 980px;
+      color: var(--spot);
+      background: rgba(11, 10, 16, 0.78);
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    #st-wash {
+      --wx: 79%;
+      --wy: 52%;
+    }
+    #st-card {
+      left: 110px;
+      top: 231px;
+      width: 1100px;
+      height: 619px;
+    }
+    #st-card video {
+      width: 1100px;
+      height: 619px;
+    }
+    #st-pcam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #st-phone {
+      left: 725px;
+      top: 56px;
+    }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1920" data-height="1080">
+    <!-- 07: "This is our stage, a stand-in streamer that's always live on CKB testnet. Scan the code to join." -->
+    <div id="st-cam">
+      <video id="st-v1" class="clip" src="assets/footage/stage.mp4" data-start="0" data-duration="6.3" data-media-start="0.5" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="st-cap" class="cue-label clip" data-start="0" data-duration="5.1" data-track-index="3">Stand-in streamer · CKB testnet</div>
+
+    <!-- 08: "Your first tap makes a passkey, and the passkey is the wallet. No sign-up, no seed phrase. First taps are on the house." -->
+    <div id="st-wash" class="wash go clip" data-start="7" data-duration="8" data-track-index="0"></div>
+    <div id="st-card" class="card">
+      <video id="st-v3" class="clip" src="assets/footage/stage.mp4" data-start="7" data-duration="8" data-media-start="6.1" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="st-pcam">
+      <div id="st-phone" class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="phone-time" data-layout-ignore>12:20</div>
+          <div class="phone-view">
+            <video id="st-v2" class="clip" src="assets/footage/phone.mp4" data-start="5.5" data-duration="9.5" data-media-start="4.6" data-track-index="2" muted playsinline></video>
+          </div>
+        </div>
+        <div class="phone-island"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Phone and stage share one clock: media = scene time - 0.9 from 5.5 on.
+      // The page arrives at 7.6 ("Your first tap"), Wave fires at 9.5 (on "the passkey is the wallet").
+      const T = { cap: 0.8, grow: 5.1, two: 7.0, fired: 9.5, house: 12.9 };
+      const tl = gsap.timeline({ paused: true });
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+
+      // 07. The live stage, a slow push toward its code.
+      tl.set("#st-cam", { opacity: 1, filter: "blur(0px)" }, 0);
+      tl.fromTo("#st-cam", at(960, 540, 1), { ...at(1180, 470, 1.22), duration: T.grow, ease: "power1.inOut" }, 0);
+      tl.fromTo("#st-cap", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, T.cap);
+      tl.to("#st-cap", { opacity: 0, duration: 0.2, ease: "power3.in" }, T.grow - 0.2);
+      // The code becomes the world: it grows past the frame, and the phone is what's behind it.
+      tl.to("#st-cam", { ...at(1620, 400, 3.6), filter: "blur(10px)", duration: 0.75, ease: "power2.in" }, T.grow);
+      tl.to("#st-cam", { opacity: 0, duration: 0.3, ease: "power2.in" }, T.grow + 0.55);
+      tl.set("#st-pcam", { opacity: 0 }, 0);
+      tl.fromTo("#st-pcam", { opacity: 0, scale: 1.25, transformOrigin: "50% 50%", filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, T.grow + 0.45);
+
+      // 08. Two up: the stage on the left, the phone on the right.
+      tl.set("#st-card", { opacity: 0 }, 0);
+      tl.fromTo("#st-phone", { x: 0 }, { x: 565, duration: 0.9, ease: "power3.inOut" }, T.two - 0.4);
+      tl.fromTo("#st-card", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.9, ease: "expo.out" }, T.two);
+      // Fired: the light goes to GO.
+      tl.fromTo("#st-wash", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, T.fired);
+      tl.to("#st-wash", { opacity: 0, duration: 0.8, ease: "power2.inOut" }, T.house - 0.6);
+      // "On the house": a punch into the FREE badges on the phone's cards.
+      tl.fromTo("#st-pcam", at(960, 540, 1), { ...at(1525, 740, 1.55), duration: 0.8, ease: "power2.inOut" }, T.house);
+      tl.to("#st-card", { opacity: 0.35, duration: 0.8, ease: "power2.inOut" }, T.house);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["stage"] = tl;
+    })();
+  </script>
+</template>

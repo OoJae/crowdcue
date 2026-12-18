@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+    }
+    #mn-wash {
+      --wx: 26%;
+      --wy: 52%;
+    }
+    #mn-phone {
+      left: 250px;
+      top: 56px;
+    }
+    #mn-phone .phone-view {
+      top: 0;
+    }
+    #mn-label {
+      position: absolute;
+      left: 900px;
+      top: 214px;
+    }
+    #mn-title {
+      position: absolute;
+      left: 900px;
+      top: 262px;
+      font-size: 120px;
+    }
+    #mn-card {
+      left: 900px;
+      top: 470px;
+      width: 860px;
+      height: 400px;
+    }
+    #mn-card img {
+      width: 1376px;
+      left: -144px;
+      top: -40px;
+    }
+  </style>
+  <div id="root" data-composition-id="mainnet" data-width="1920" data-height="1080">
+    <div id="mn-wash" class="wash go clip" data-start="0" data-duration="8.6" data-track-index="0"></div>
+
+    <div id="mn-phone" class="phone clip" data-start="0" data-duration="8.6" data-track-index="2">
+      <div class="phone-screen">
+        <div class="phone-view">
+          <img id="mn-s1" class="shot" src="assets/stills/phone-taps.png" alt="" />
+          <img id="mn-s2" class="shot" src="assets/stills/phone-receipt.png" alt="" />
+          <img id="mn-s3" class="shot" src="assets/stills/phone-goal-charged.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div id="mn-label" class="cue-label clip" data-start="0" data-duration="8.6" data-track-index="1">CKB mainnet · 17 Dec 2026</div>
+    <h2 id="mn-title" class="title clip" data-start="0" data-duration="8.6" data-track-index="1"><span class="w">Real</span> <span class="w">CKB.</span></h2>
+
+    <div id="mn-card" class="card clip" data-start="0" data-duration="8.6" data-track-index="1">
+      <img src="assets/stills/mainnet-goal.png" alt="The mainnet goal's proof page: Mainnet test, reached. This record holds up." />
+    </div>
+  </div>
+  <script>
+    (function () {
+      // "It also runs on real money. On December seventeenth, a phone paid our own node in mainnet CKB, goals and all."
+      const T = { real: 0.2, phone: 3.5, goals: 6.0 };
+      const tl = gsap.timeline({ paused: true });
+      // The phone arrives on a blur swap; the ground stays.
+      tl.fromTo("#mn-phone", { opacity: 0, filter: "blur(14px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.7, ease: "expo.out" }, T.real);
+      tl.fromTo(["#mn-s2", "#mn-s3"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo("#mn-label", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, T.real + 0.3);
+      tl.fromTo("#mn-title .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out", stagger: 0.1 }, T.real + 0.45);
+      // Each real screenshot in turn, cut on the voice.
+      tl.to("#mn-s2", { opacity: 1, duration: 0.25, ease: "power1.inOut" }, T.phone);
+      tl.fromTo("#mn-phone", { scale: 1, transformOrigin: "50% 40%" }, { scale: 1.045, duration: T.goals - T.phone + 1.5, ease: "power1.inOut" }, T.phone);
+      tl.to("#mn-s3", { opacity: 1, duration: 0.25, ease: "power1.inOut" }, T.goals);
+      tl.fromTo("#mn-wash", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, T.goals + 0.1);
+      // The goal's public record, checked in the browser.
+      tl.fromTo("#mn-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, T.goals + 0.35);
+      tl.to("#mn-phone", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 8.3);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["mainnet"] = tl;
+    })();
+  </script>
+</template>

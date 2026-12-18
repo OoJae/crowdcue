@@ -1,0 +1,41 @@
+01  This tap never reached the stream. So it cost nothing.
+
+02  This one did. Only then did the money move.
+
+03  Tipping a streamer runs on trust. You pay first, and hope.
+
+04  Bits take a cut and stay on one platform. Tips get charged back. A goal that falls short keeps the money anyway.
+
+05  Crowdcue makes each tap a hold invoice on Fiber Network, locked at every hop between the viewer and the streamer's own node.
+
+06  It settles only once the stream's overlay confirms the effect played. If it doesn't, the hold lets go, and the money never moved.
+
+07  This is our stage, a stand-in streamer that's always live on CKB testnet. Scan the code to join.
+
+08  Your first tap makes a passkey, and the passkey is the wallet. No sign-up, no seed phrase. First taps are on the house.
+
+09  Now we break it on purpose. The overlay never confirms, so the hold is released. Not charged, nothing stuck.
+
+10  Meanwhile, the operator's treasury opens a Fiber channel on chain. Only the viewer's passkey can spend from it.
+
+11  A paid tap is the streamer's price plus five percent for the hub, and every one gets a receipt.
+
+12  Crowd goals run on the same holds. Pledges wait while the bar fills.
+
+13  Reach it, and the effect fires before anyone is charged. Miss it, and every pledge is released.
+
+14  The streamer's node signs the result, the hub signs its count, and anyone can check both, no wallet needed.
+
+15  When you're done, withdraw. The channel closes, and what's left comes back to your address.
+
+16  Streamers deploy their own node from a template, then run the show from the studio.
+
+17  Prices, approvals, goals, the OBS overlay and a chat bot for Twitch, YouTube and Kick. Every payment settles to their own node.
+
+18  It also runs on real money. On December seventeenth, a phone paid our own node in mainnet CKB, goals and all.
+
+19  The hub's status page is public: every channel, every close, and the watchtower that guards them.
+
+20  Across fifty nodes on three continents, the median tap reached the screen in two-thirds of a second. None was charged without firing.
+
+21  Crowdcue. Pay for the moment, not the promise. Come tap something on the stage.

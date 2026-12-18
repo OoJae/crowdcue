@@ -1,0 +1,201 @@
+{
+  "startedAt": "2026-12-18T13:49:30.387Z",
+  "chain": "testnet",
+  "relay": "https://crowdcue.up.railway.app",
+  "streamer": "demo",
+  "checks": [
+    {
+      "name": "the streamer's overlay is connected and the stream is on air",
+      "ok": true
+    },
+    {
+      "name": "the pay page shows the streamer's effects, live, with at least one free for a new viewer",
+      "ok": true,
+      "detail": [
+        {
+          "id": "wave",
+          "free": true
+        },
+        {
+          "id": "hat",
+          "free": true
+        },
+        {
+          "id": "blush",
+          "free": true
+        },
+        {
+          "id": "spin",
+          "free": true
+        },
+        {
+          "id": "headbang",
+          "free": true
+        },
+        {
+          "id": "tomato",
+          "free": true
+        },
+        {
+          "id": "confetti",
+          "free": true
+        },
+        {
+          "id": "shake",
+          "free": true
+        },
+        {
+          "id": "boss",
+          "free": true
+        },
+        {
+          "id": "cheer",
+          "free": true
+        }
+      ]
+    },
+    {
+      "name": "the first tap fired, free",
+      "ok": true,
+      "detail": {
+        "phase": "fired",
+        "effectId": "wave",
+        "sponsored": true
+      }
+    },
+    {
+      "name": "the wallet's keys came from the passkey",
+      "ok": true,
+      "detail": {
+        "source": "passkey"
+      }
+    },
+    {
+      "name": "the stage ran the effect and acked it, so the tap was charged only because it fired",
+      "ok": true,
+      "detail": {
+        "id": "0x34b97306211de8492c46c1740b184522ad4438b1532dd957e9e0d605b4dcecfe",
+        "effectId": "wave",
+        "name": "Wave",
+        "emoji": "👋",
+        "at": 1797601778187,
+        "outcome": "fired"
+      }
+    },
+    {
+      "name": "the treasury funded the viewer's channel, which holds the funding less the 100 CKB deposit",
+      "ok": true,
+      "detail": {
+        "balance": "5000000000"
+      }
+    },
+    {
+      "name": "the viewer set a limit",
+      "ok": true,
+      "detail": {
+        "limit": "500000000",
+        "spent": "0"
+      }
+    },
+    {
+      "name": "every free tap fired",
+      "ok": true,
+      "detail": {
+        "freeFired": 5
+      }
+    },
+    {
+      "name": "a paid tap fired, charged from the viewer's own channel",
+      "ok": true,
+      "detail": {
+        "phase": "fired",
+        "effectId": "wave",
+        "sponsored": false
+      }
+    },
+    {
+      "name": "the channel paid for it",
+      "ok": true,
+      "detail": {
+        "effect": "wave",
+        "before": "5000000000",
+        "after": "4989500000",
+        "charged": "10500000",
+        "freeTapsFired": 5
+      }
+    },
+    {
+      "name": "the balance and the deposit reached the address given",
+      "ok": true,
+      "detail": {
+        "channelLeft": "4989500000",
+        "arrived": "14989499462"
+      }
+    }
+  ],
+  "timings": {
+    "pageToEffectsMs": 1676,
+    "firstTapToFiredMs": 32103,
+    "pageToFirstFireMs": 33992,
+    "fundedOpenMs": 139364,
+    "pageToFundedWalletMs": 175087,
+    "paidTapToFiredMs": 1450,
+    "withdrawClosedMs": 1121,
+    "withdrawOnChainMs": 23344
+  },
+  "effects": [
+    {
+      "id": "wave",
+      "free": true
+    },
+    {
+      "id": "hat",
+      "free": true
+    },
+    {
+      "id": "blush",
+      "free": true
+    },
+    {
+      "id": "spin",
+      "free": true
+    },
+    {
+      "id": "headbang",
+      "free": true
+    },
+    {
+      "id": "tomato",
+      "free": true
+    },
+    {
+      "id": "confetti",
+      "free": true
+    },
+    {
+      "id": "shake",
+      "free": true
+    },
+    {
+      "id": "boss",
+      "free": true
+    },
+    {
+      "id": "cheer",
+      "free": true
+    }
+  ],
+  "paidTap": {
+    "effect": "wave",
+    "before": "5000000000",
+    "after": "4989500000",
+    "charged": "10500000",
+    "freeTapsFired": 5
+  },
+  "withdrawal": {
+    "channelLeft": "4989500000",
+    "arrived": "14989499462"
+  },
+  "durationMs": 215380,
+  "pass": true
+}

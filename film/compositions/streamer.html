@@ -1,0 +1,211 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+      overflow: hidden;
+    }
+    #sm-tcam,
+    #sm-scam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #sm-tpl {
+      left: 160px;
+      top: 108px;
+      width: 1600px;
+      height: 864px;
+    }
+    #sm-tpl > img {
+      width: 1858px;
+      left: -129px;
+      top: -155px;
+    }
+    #sm-press {
+      position: absolute;
+      left: 1350px;
+      top: 295px;
+      width: 358px;
+      height: 54px;
+      border-radius: 8px;
+      background: #fff;
+      opacity: 0;
+    }
+    #sm-cursor {
+      left: 1493px;
+      top: 314px;
+    }
+    #sm-studio {
+      left: 160px;
+      top: 108px;
+      width: 1600px;
+      height: 864px;
+      background: var(--blackout);
+    }
+    #sm-page {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 4099px;
+      transform-origin: 0 0;
+    }
+    #sm-page > img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 4099px;
+    }
+    #sm-mark {
+      position: absolute;
+      left: 469px;
+      top: 300px;
+      width: 92px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--go);
+      transform-origin: 0 50%;
+    }
+    #sm-chip {
+      position: absolute;
+      left: 184px;
+      top: 880px;
+      color: var(--spot);
+      background: rgba(11, 10, 16, 0.86);
+      box-shadow: 0 0 0 1px var(--rule);
+      padding: 12px 18px;
+      border-radius: 12px;
+    }
+    #sm-chat {
+      left: 560px;
+      top: 193px;
+      width: 800px;
+      height: 694px;
+      background: var(--house);
+    }
+    .sm-strip {
+      position: absolute;
+      left: 0;
+      width: 800px;
+      overflow: hidden;
+    }
+    .sm-strip > img {
+      position: absolute;
+      left: 0;
+      width: 800px;
+      height: auto;
+    }
+    #sm-c0 { top: 0; height: 180px; }
+    #sm-c0 > img { top: 0; }
+    #sm-c1 { top: 186px; height: 156px; }
+    #sm-c1 > img { top: -186px; }
+    #sm-c2 { top: 354px; height: 158px; }
+    #sm-c2 > img { top: -354px; }
+    #sm-c3 { top: 528px; height: 158px; }
+    #sm-c3 > img { top: -528px; }
+  </style>
+  <div id="root" data-composition-id="streamer" data-width="1920" data-height="1080">
+    <!-- 16: "Streamers deploy their own node from a template, then run the show from the studio." -->
+    <div id="sm-tcam">
+      <div id="sm-tpl" class="card clip" data-start="0" data-duration="3.4" data-track-index="2">
+        <img src="assets/stills/template.png" alt="The crowdcue-streamer template on Railway" />
+      </div>
+      <div id="sm-press" class="clip" data-start="0" data-duration="3.4" data-track-index="3"></div>
+      <svg id="sm-cursor" class="cursor clip" data-start="0" data-duration="3.4" data-track-index="4" viewBox="0 0 32 32"><path d="M5 3 L5 26 L11 20.5 L15 29 L19 27.2 L15.2 19 L23 19 Z" fill="#fff" stroke="#0b0a10" stroke-width="2" stroke-linejoin="round" /></svg>
+    </div>
+
+    <!-- 17: "Prices, approvals, goals, the OBS overlay and a chat bot for Twitch, YouTube and Kick. Every payment settles to their own node." -->
+    <div id="sm-scam">
+      <div id="sm-studio" class="card clip" data-start="2.9" data-duration="11.1" data-track-index="2">
+        <div id="sm-page">
+          <img src="assets/stills/studio-live.png" alt="The streamer's studio" />
+          <div id="sm-mark"></div>
+        </div>
+      </div>
+    </div>
+    <div id="sm-chip" class="cue-label clip" data-start="3.6" data-duration="10.4" data-track-index="5">Studio</div>
+    <div id="sm-chat" class="card clip" data-start="7.7" data-duration="3.1" data-track-index="4">
+      <div id="sm-c0" class="sm-strip"><img src="assets/stills/chat-studio-listening.png" alt="" /></div>
+      <div id="sm-c1" class="sm-strip"><img src="assets/stills/chat-studio-listening.png" alt="" /></div>
+      <div id="sm-c2" class="sm-strip"><img src="assets/stills/chat-studio-listening.png" alt="" /></div>
+      <div id="sm-c3" class="sm-strip"><img src="assets/stills/chat-studio-listening.png" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // 16: the template page, Deploy Now, a zoom through the node into its studio.
+      // 17: a tour of the studio, one move per thing named; the chat bot's three platforms light in turn.
+      const T = { click: 1.9, through: 2.5, studio: 2.9, prices: 5.3, approvals: 5.8, goals: 6.46, obs: 6.91, chat: 7.7, twitch: 8.88, youtube: 9.38, kick: 10.04, node: 10.8 };
+      const tl = gsap.timeline({ paused: true });
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      // The studio page: centre the page's own CSS point (cx, cy) in the card at scale s.
+      const pg = (cx, cy, s) => ({ x: 800 - cx * 1.25 * s, y: 432 - cy * 1.25 * s, scale: s });
+
+      // 16a. Deploy Now.
+      tl.set("#sm-tcam", { opacity: 1, filter: "blur(0px)" }, 0);
+      tl.fromTo("#sm-tpl", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 0);
+      tl.fromTo("#sm-tcam", at(960, 540, 1), { ...at(1100, 470, 1.08), duration: 2.4, ease: "power1.inOut" }, 0);
+      tl.fromTo("#sm-cursor", { x: -330, y: 420, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.3, ease: "power3.inOut" }, 0.45);
+      tl.to("#sm-cursor", { scale: 0.86, duration: 0.12, ease: "power2.out", transformOrigin: "20% 15%" }, T.click - 0.06);
+      tl.to("#sm-cursor", { scale: 1, duration: 0.16, ease: "power2.out" }, T.click + 0.06);
+      tl.fromTo("#sm-press", { opacity: 0 }, { opacity: 0.22, duration: 0.08, ease: "power2.out" }, T.click);
+      tl.to("#sm-press", { opacity: 0, duration: 0.35, ease: "power2.out" }, T.click + 0.1);
+      tl.to("#sm-cursor", { opacity: 0, duration: 0.2, ease: "power2.in" }, T.through - 0.15);
+      // 16b. Through the node: into the template's "streamer · Just deployed" tile.
+      tl.to("#sm-tcam", { ...at(751, 760, 5), filter: "blur(12px)", duration: 0.75, ease: "power2.in" }, T.through);
+      tl.to("#sm-tcam", { opacity: 0, duration: 0.3, ease: "power2.in" }, T.through + 0.5);
+      tl.set("#sm-scam", { opacity: 0 }, 0);
+      tl.fromTo("#sm-scam", { opacity: 0, scale: 1.25, transformOrigin: "50% 50%", filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, T.studio + 0.05);
+      tl.fromTo("#sm-chip", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 3.6);
+      // The studio's top: a slow drift while "run the show" is said.
+      tl.fromTo("#sm-page", pg(640, 345, 1), { ...pg(600, 330, 1.06), duration: T.prices - T.studio - 0.05, ease: "power1.inOut" }, T.studio);
+
+      // 17. One move per thing named, the chip naming it.
+      const chip = (t, text) => {
+        tl.to("#sm-chip", { opacity: 0, duration: 0.08, ease: "none" }, t - 0.08);
+        tl.set("#sm-chip", { textContent: text }, t);
+        tl.to("#sm-chip", { opacity: 1, duration: 0.15, ease: "power2.out" }, t);
+      };
+      tl.set("#sm-chip", { textContent: "Studio" }, 0);
+      // A list said fast is cut fast: one framed shot per word, each with a small drift.
+      const shot = (t, end, a, b) => {
+        tl.set("#sm-page", a, t);
+        tl.fromTo("#sm-page", a, { ...b, duration: end - t, ease: "none" }, t);
+      };
+      shot(T.prices, T.approvals, pg(1020, 1290, 1.5), pg(1020, 1280, 1.56));
+      chip(T.prices, "Prices");
+      shot(T.approvals, T.goals, pg(440, 368, 1.7), pg(440, 362, 1.76));
+      chip(T.approvals, "Approvals");
+      shot(T.goals, T.obs, pg(440, 600, 1.7), pg(440, 594, 1.76));
+      chip(T.goals, "Goals");
+      shot(T.obs, T.chat + 0.4, pg(1020, 920, 1.7), pg(1020, 914, 1.76));
+      chip(T.obs, "OBS overlay · VTube Studio");
+      // The chat bot: the page steps back, the card comes forward, each platform as it's named.
+      tl.to("#sm-studio", { opacity: 0.3, duration: 0.4, ease: "power2.inOut" }, T.chat);
+      chip(T.chat, "Chat bot");
+      tl.set(["#sm-c0", "#sm-c1", "#sm-c2", "#sm-c3"], { opacity: 0 }, 0);
+      tl.fromTo("#sm-chat", { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, T.chat);
+      tl.fromTo("#sm-c0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, T.chat + 0.1);
+      tl.fromTo("#sm-c1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, T.twitch);
+      tl.fromTo("#sm-c2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, T.youtube);
+      tl.fromTo("#sm-c3", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, T.kick);
+      tl.to("#sm-chat", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, T.node - 0.3);
+      // Every payment settles to their own node: in on "to your node".
+      tl.to("#sm-studio", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, T.node - 0.2);
+      tl.set("#sm-page", pg(495, 203, 1.8), T.node - 0.3);
+      tl.fromTo("#sm-page", pg(495, 203, 1.8), { ...pg(470, 210, 1.9), duration: 3.0, ease: "power1.inOut" }, T.node);
+      chip(T.node, "Settles to the streamer's node");
+      tl.set("#sm-mark", { scaleX: 0 }, 0);
+      tl.to("#sm-mark", { scaleX: 1, duration: 0.55, ease: "power3.out" }, T.node + 0.9);
+      tl.to(["#sm-scam", "#sm-chip"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 13.7);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["streamer"] = tl;
+    })();
+  </script>
+</template>

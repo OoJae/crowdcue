@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Fraunces";
+        font-style: normal;
+        font-weight: 100 900;
+        src: url("assets/fonts/fraunces-latin-soft-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Fraunces";
+        font-style: italic;
+        font-weight: 100 900;
+        src: url("assets/fonts/fraunces-latin-soft-italic.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Instrument Sans";
+        font-style: normal;
+        font-weight: 400 700;
+        src: url("assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Martian Mono";
+        font-style: normal;
+        font-weight: 100 800;
+        src: url("assets/fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+      }
+      :root {
+        --blackout: #0b0a10;
+        --house: #14121c;
+        --rule: #2a2639;
+        --spot: #f3f1fa;
+        --haze: #a39db8;
+        --go: #c6ff3a;
+        --go-ink: #131a00;
+        --standby: #9b8cff;
+        --release: #ffb648;
+        --display: "Fraunces", Georgia, serif;
+        --body: "Instrument Sans", Arial, sans-serif;
+        --mono: "Martian Mono", Menlo, monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--blackout);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--blackout);
+        color: var(--spot);
+        font-family: var(--body);
+      }
+      #ground {
+        position: absolute;
+        inset: 0;
+        background: var(--blackout);
+      }
+
+      /* ---- Shared parts every scene uses ------------------------------------------------- */
+      .title {
+        font-family: var(--display);
+        font-variation-settings: "SOFT" 100;
+        font-weight: 780;
+        font-size: 88px;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        color: var(--spot);
+      }
+      .quiet {
+        font-family: var(--body);
+        font-weight: 500;
+        font-size: 34px;
+        line-height: 1.25;
+        color: var(--haze);
+      }
+      .cue-label {
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 28px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--haze);
+      }
+      .w {
+        display: inline-block;
+        will-change: transform, opacity, filter;
+      }
+      .go-word { color: var(--go); }
+      .standby-word { color: var(--standby); }
+      .release-word { color: var(--release); }
+
+      /* The state wash: one soft light in the colour of the money's state. */
+      .wash {
+        position: absolute;
+        inset: -10%;
+        opacity: 0;
+        pointer-events: none;
+        background: radial-gradient(ellipse 38% 34% at var(--wx, 50%) var(--wy, 50%), var(--wc) 0%, transparent 72%);
+      }
+      .wash.standby { --wc: rgba(155, 140, 255, 0.34); }
+      .wash.go { --wc: rgba(198, 255, 58, 0.26); }
+      .wash.release { --wc: rgba(255, 182, 72, 0.3); }
+
+      /* The phone: a built device holding a capture of the live pay page. */
+      .phone {
+        position: absolute;
+        width: 470px;
+        height: 968px;
+        border-radius: 78px;
+        background: linear-gradient(150deg, #34303d 0%, #1a1820 22%, #141218 70%, #2a2632 100%);
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.55),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.1),
+          inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.22);
+      }
+      .phone-screen {
+        position: absolute;
+        inset: 14px;
+        border-radius: 64px;
+        overflow: hidden;
+        background: var(--blackout);
+      }
+      .phone-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 56px;
+        background: var(--blackout);
+        z-index: 3;
+      }
+      .phone-time {
+        position: absolute;
+        left: 46px;
+        top: 18px;
+        font: 600 19px/1 var(--body);
+        color: var(--spot);
+        z-index: 4;
+      }
+      .phone-island {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        width: 126px;
+        height: 36px;
+        margin-left: -63px;
+        border-radius: 20px;
+        background: #000;
+        z-index: 5;
+      }
+      .phone-view {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 56px;
+        bottom: 0;
+        overflow: hidden;
+      }
+      .phone-view > img,
+      .phone-view > video,
+      .phone-view .shot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+      }
+
+      /* A browser card for desktop pages: no fake chrome, a hairline rim. */
+      .card {
+        position: absolute;
+        overflow: hidden;
+        border-radius: 22px;
+        background: var(--house);
+        box-shadow:
+          0 0 0 1px var(--rule),
+          0 40px 90px rgba(0, 0, 0, 0.5);
+      }
+      .card > img,
+      .card > video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+      }
+
+      /* The cursor: a large white arrow with a dark outline. */
+      .cursor {
+        position: absolute;
+        width: 46px;
+        height: 46px;
+        z-index: 50;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="146.7"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="ground" class="clip" data-start="0" data-duration="146.7" data-track-index="0"></div>
+
+      <div id="cold" data-composition-id="cold" data-composition-src="compositions/cold.html" data-start="0" data-duration="8.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="problem" data-composition-id="problem" data-composition-src="compositions/problem.html" data-start="8.1" data-duration="12.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="idea" data-composition-id="idea" data-composition-src="compositions/idea.html" data-start="20.5" data-duration="16.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="stage" data-composition-id="stage" data-composition-src="compositions/stage.html" data-start="37.3" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="fail" data-composition-id="fail" data-composition-src="compositions/fail.html" data-start="52.3" data-duration="7.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="channel" data-composition-id="channel" data-composition-src="compositions/channel.html" data-start="59.7" data-duration="14.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="goals" data-composition-id="goals" data-composition-src="compositions/goals.html" data-start="74" data-duration="19" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="withdraw" data-composition-id="withdraw" data-composition-src="compositions/withdraw.html" data-start="93" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="streamer" data-composition-id="streamer" data-composition-src="compositions/streamer.html" data-start="99.5" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="mainnet" data-composition-id="mainnet" data-composition-src="compositions/mainnet.html" data-start="113.5" data-duration="8.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="proof" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="122.1" data-duration="16.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="138.7" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- Voiceover (Clipchamp export), one clip per line; each clip trims its line out of vo.m4a. -->
+      <audio id="vo01" class="clip" src="assets/audio/vo.m4a" data-start="0.3" data-duration="3.43" data-media-start="0" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo02" class="clip" src="assets/audio/vo.m4a" data-start="4.64" data-duration="2.44" data-media-start="3.69" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo03" class="clip" src="assets/audio/vo.m4a" data-start="8.44" data-duration="3.64" data-media-start="6.49" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo04" class="clip" src="assets/audio/vo.m4a" data-start="12.54" data-duration="6.74" data-media-start="10.38" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo05" class="clip" src="assets/audio/vo.m4a" data-start="20.84" data-duration="6.89" data-media-start="17.35" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo06a" class="clip" src="assets/audio/vo.m4a" data-start="28.04" data-duration="3.95" data-media-start="24.51" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo06b" class="clip" src="assets/audio/vo.m4a" data-start="33.04" data-duration="3.26" data-media-start="28.72" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo07" class="clip" src="assets/audio/vo.m4a" data-start="37.54" data-duration="6.18" data-media-start="32.25" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo08" class="clip" src="assets/audio/vo.m4a" data-start="44.24" data-duration="7.43" data-media-start="38.67" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo09" class="clip" src="assets/audio/vo.m4a" data-start="52.54" data-duration="6.82" data-media-start="46.36" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo10" class="clip" src="assets/audio/vo.m4a" data-start="59.94" data-duration="6.26" data-media-start="53.45" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo11" class="clip" src="assets/audio/vo.m4a" data-start="67.24" data-duration="5.57" data-media-start="60.05" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo12" class="clip" src="assets/audio/vo.m4a" data-start="74.24" data-duration="4.29" data-media-start="65.86" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo13a" class="clip" src="assets/audio/vo.m4a" data-start="78.84" data-duration="3.49" data-media-start="70.39" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo13b" class="clip" src="assets/audio/vo.m4a" data-start="82.84" data-duration="2.35" data-media-start="74.14" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo14" class="clip" src="assets/audio/vo.m4a" data-start="85.94" data-duration="6.32" data-media-start="76.75" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo15" class="clip" src="assets/audio/vo.m4a" data-start="93.34" data-duration="4.97" data-media-start="83.32" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo16" class="clip" src="assets/audio/vo.m4a" data-start="99.74" data-duration="4.53" data-media-start="88.55" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo17" class="clip" src="assets/audio/vo.m4a" data-start="104.74" data-duration="7.69" data-media-start="93.34" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo18" class="clip" src="assets/audio/vo.m4a" data-start="113.74" data-duration="6.81" data-media-start="101.31" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo19" class="clip" src="assets/audio/vo.m4a" data-start="122.34" data-duration="5.57" data-media-start="108.4" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo20a" class="clip" src="assets/audio/vo.m4a" data-start="128.34" data-duration="5.38" data-media-start="114.21" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+      <audio id="vo20b" class="clip" src="assets/audio/vo.m4a" data-start="135.04" data-duration="1.84" data-media-start="119.85" data-fade-in="0.03" data-fade-out="0.08" data-track-index="20"></audio>
+      <audio id="vo21" class="clip" src="assets/audio/vo.m4a" data-start="139.14" data-duration="5.17" data-media-start="121.93" data-fade-in="0.03" data-fade-out="0.08" data-track-index="21"></audio>
+
+      <!-- Sound: a tap gets a soft click, a fired effect a pop; a released one gets nothing. -->
+      <audio id="sx-tap1" class="clip" src="assets/sfx/click-soft.mp3" data-start="1.25" data-duration="0.37" data-volume="0.45" data-track-index="22"></audio> <!-- cold: the Spin tap -->
+      <audio id="sx-fire1" class="clip" src="assets/sfx/pop.mp3" data-start="6.42" data-duration="0.72" data-volume="0.3" data-track-index="22"></audio> <!-- cold: Confetti fired -->
+      <audio id="sx-go1" class="clip" src="assets/sfx/pop.mp3" data-start="31.78" data-duration="0.72" data-volume="0.3" data-track-index="22"></audio> <!-- idea: GO -->
+      <audio id="sx-zoom1" class="clip" src="assets/sfx/whoosh.mp3" data-start="42.35" data-duration="0.57" data-volume="0.3" data-track-index="22"></audio> <!-- stage: through the QR -->
+      <audio id="sx-tap2" class="clip" src="assets/sfx/click-soft.mp3" data-start="44.88" data-duration="0.37" data-volume="0.45" data-track-index="22"></audio> <!-- stage: first tap -->
+      <audio id="sx-fire2" class="clip" src="assets/sfx/pop.mp3" data-start="46.78" data-duration="0.72" data-volume="0.3" data-track-index="22"></audio> <!-- stage: Wave fired -->
+      <audio id="sx-click1" class="clip" src="assets/sfx/click.mp3" data-start="53.76" data-duration="0.37" data-volume="0.5" data-track-index="22"></audio> <!-- fail: Refuse the next hotkey -->
+      <audio id="sx-tap3" class="clip" src="assets/sfx/click-soft.mp3" data-start="55.35" data-duration="0.37" data-volume="0.45" data-track-index="22"></audio> <!-- fail: the Spin tap -->
+      <audio id="sx-tap4" class="clip" src="assets/sfx/click-soft.mp3" data-start="67.88" data-duration="0.37" data-volume="0.45" data-track-index="22"></audio> <!-- channel: the Confetti tap -->
+      <audio id="sx-fire3" class="clip" src="assets/sfx/pop.mp3" data-start="69.58" data-duration="0.72" data-volume="0.3" data-track-index="22"></audio> <!-- channel: Confetti fired -->
+      <audio id="sx-tap5" class="clip" src="assets/sfx/click-soft.mp3" data-start="76.08" data-duration="0.37" data-volume="0.45" data-track-index="22"></audio> <!-- goals: the 2 CKB pledge -->
+      <audio id="sx-boss" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="80.18" data-duration="2.1" data-volume="0.32" data-track-index="22"></audio> <!-- goals: Boss mode fires -->
+      <audio id="sx-tap6" class="clip" src="assets/sfx/click-soft.mp3" data-start="93.98" data-duration="0.37" data-volume="0.45" data-track-index="22"></audio> <!-- withdraw: Withdraw -->
+      <audio id="sx-click2" class="clip" src="assets/sfx/click.mp3" data-start="101.38" data-duration="0.37" data-volume="0.5" data-track-index="22"></audio> <!-- streamer: Deploy Now -->
+      <audio id="sx-zoom2" class="clip" src="assets/sfx/whoosh.mp3" data-start="101.98" data-duration="0.57" data-volume="0.35" data-track-index="22"></audio> <!-- streamer: through the node -->
+      <audio id="sx-rise" class="clip" data-fade-in="0.6" src="assets/sfx/riser.mp3" data-start="138.15" data-duration="3" data-media-start="0.8" data-volume="0.18" data-track-index="22"></audio> <!-- end: into the mark -->
+      <audio id="sx-chime" class="clip" src="assets/sfx/chime.mp3" data-start="140.83" data-duration="2.5" data-volume="0.4" data-track-index="23"></audio> <!-- end: the core lights -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

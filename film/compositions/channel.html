@@ -1,0 +1,267 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+      overflow: hidden;
+    }
+    #ch-pcam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #ch-phone {
+      left: 250px;
+      top: 56px;
+    }
+    #ch-phone .phone-view > img.shift {
+      top: -80px;
+    }
+    #ch-mark {
+      position: absolute;
+      left: 593px;
+      top: 770px;
+      width: 90px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--go);
+      transform-origin: 0 50%;
+    }
+    #ch-ripple {
+      position: absolute;
+      left: 1377px;
+      top: 557px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid rgba(243, 241, 250, 0.7);
+      opacity: 0;
+    }
+    #ch-right {
+      position: absolute;
+      left: 900px;
+      top: 0;
+      width: 860px;
+      height: 1080px;
+    }
+    #ch-l1 {
+      position: absolute;
+      left: 0;
+      top: 300px;
+    }
+    #ch-t1,
+    #ch-t2 {
+      position: absolute;
+      left: 0;
+      top: 352px;
+      width: 860px;
+    }
+    #ch-tag {
+      position: absolute;
+      left: 0;
+      top: 470px;
+    }
+    #ch-x {
+      left: 0;
+      top: 560px;
+      width: 860px;
+      height: 362px;
+    }
+    #ch-x > img {
+      width: 2117px;
+      left: -169px;
+      top: -153px;
+    }
+    #ch-x::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 78%, #fff 100%);
+    }
+    #ch-ws,
+    #ch-wg {
+      --wx: 79%;
+      --wy: 52%;
+    }
+    #ch-card {
+      left: 110px;
+      top: 150px;
+      width: 1100px;
+      height: 619px;
+    }
+    #ch-card video {
+      width: 1100px;
+      height: 619px;
+    }
+    #ch-eq {
+      position: absolute;
+      left: 110px;
+      top: 824px;
+      width: 1100px;
+      height: 150px;
+    }
+    .ch-term {
+      position: absolute;
+      top: 0;
+    }
+    .ch-term .cue-label {
+      display: block;
+      margin-bottom: 14px;
+    }
+    .ch-num {
+      font-family: var(--display);
+      font-variation-settings: "SOFT" 100;
+      font-weight: 780;
+      font-size: 76px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--spot);
+      white-space: nowrap;
+    }
+    .ch-unit {
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: 30px;
+      letter-spacing: 0.04em;
+      color: var(--haze);
+      margin-left: 10px;
+    }
+    #ch-e1 { left: 0; }
+    #ch-e2 { left: 430px; }
+    #ch-e3 { left: 810px; }
+    #ch-e3 .ch-num { color: var(--standby); }
+    #ch-held,
+    #ch-paid {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #ch-held { color: var(--standby); }
+    #ch-paid { color: var(--go); }
+  </style>
+  <div id="root" data-composition-id="channel" data-width="1920" data-height="1080">
+    <!-- 10: "Meanwhile, the operator's treasury opens a Fiber channel on chain. Only the viewer's passkey can spend from it." -->
+    <div id="ch-ws" class="wash standby clip" data-start="6.8" data-duration="7.5" data-track-index="0"></div>
+    <div id="ch-wg" class="wash go clip" data-start="6.8" data-duration="7.5" data-track-index="0"></div>
+
+    <div id="ch-right">
+      <div id="ch-l1" class="cue-label clip" data-start="0" data-duration="6.8" data-track-index="3">Fiber channel · Opening</div>
+      <div id="ch-t1" class="title clip" data-start="0" data-duration="3.4" data-track-index="3">Opening <span class="w">on chain.</span></div>
+      <div id="ch-t2" class="title clip" data-start="3.3" data-duration="3.5" data-track-index="3">Open, <span class="go-word">on chain.</span></div>
+      <div id="ch-tag" class="cue-label clip" data-start="0" data-duration="3.4" data-track-index="3">Time-lapse · 10×</div>
+      <div id="ch-x" class="card clip" data-start="3.3" data-duration="3.5" data-track-index="2">
+        <img src="assets/stills/fund-tx.png" alt="The channel's funding transaction on the CKB testnet explorer" />
+      </div>
+    </div>
+
+    <!-- 11: "A paid tap is the streamer's price plus five percent for the hub, and every one gets a receipt." -->
+    <div id="ch-card" class="card">
+      <video id="ch-v5" class="clip" src="assets/footage/stage.mp4" data-start="6.8" data-duration="7.5" data-media-start="142.2" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="ch-eq">
+      <div id="ch-e1" class="ch-term clip" data-start="6.8" data-duration="7.5" data-track-index="3">
+        <span class="cue-label">Streamer's price</span>
+        <span class="ch-num">0.15</span>
+      </div>
+      <div id="ch-e2" class="ch-term clip" data-start="6.8" data-duration="7.5" data-track-index="3">
+        <span class="cue-label">Hub · 5%</span>
+        <span class="ch-num">+0.0075</span>
+      </div>
+      <div id="ch-e3" class="ch-term clip" data-start="6.8" data-duration="7.5" data-track-index="3">
+        <span class="cue-label" style="position: relative; height: 34px">
+          <span id="ch-held">Held</span>
+          <span id="ch-paid">Paid</span>
+        </span>
+        <span class="ch-num">0.1575<span class="ch-unit">CKB</span></span>
+      </div>
+    </div>
+
+    <div id="ch-pcam">
+      <div id="ch-phone" class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="phone-time" data-layout-ignore>12:22</div>
+          <div class="phone-view">
+            <video id="ch-v1" class="clip" src="assets/footage/phone.mp4" data-start="0" data-duration="2.3" data-media-start="37.0" data-playback-rate="10" data-track-index="2" muted playsinline></video>
+            <video id="ch-v2" class="clip" src="assets/footage/phone.mp4" data-start="2.3" data-duration="1.0" data-media-start="119.1" data-playback-rate="10" data-track-index="2" muted playsinline></video>
+            <img id="ch-s1" class="clip" src="assets/stills/phone-wallet50.png" data-start="3.3" data-duration="1" data-track-index="2" alt="Wallet ready: 50 CKB" />
+            <img id="ch-s2" class="clip" src="assets/stills/phone-keys.png" data-start="4.3" data-duration="2.5" data-track-index="2" alt="Keys and addresses: opens with your passkey" />
+            <video id="ch-v3" class="clip" src="assets/footage/phone.mp4" data-start="6.8" data-duration="3.7" data-media-start="142.2" data-track-index="2" muted playsinline></video>
+            <video id="ch-v4" class="clip" src="assets/footage/phone.mp4" data-start="10.5" data-duration="1.2" data-media-start="145.9" data-playback-rate="2.5" data-track-index="2" muted playsinline></video>
+            <img id="ch-s3" class="clip shift" src="assets/stills/phone-paid-taps.png" data-start="11.7" data-duration="2.6" data-track-index="2" alt="Your taps: each paid tap with its receipt" />
+          </div>
+        </div>
+        <div class="phone-island"></div>
+      </div>
+      <div id="ch-mark" class="clip" data-start="4.3" data-duration="2.5" data-track-index="4"></div>
+      <div id="ch-ripple" class="clip" data-start="8.18" data-duration="0.6" data-track-index="4"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // 10: the wallet's setup as a time-lapse, the channel's funding transaction, then the passkey.
+      // 11: phone and stage share a clock, media = scene + 135.4: Confetti held at 8.4, bursts
+      //     on stage at 9.9, the phone says Fired at 10.2, the receipts list from 11.7.
+      const T = { funded: 3.3, passkey: 4.3, slide: 6.3, two: 6.8, tap: 8.2, price: 8.3, hub: 9.25, fired: 9.95, receipt: 11.7 };
+      const tl = gsap.timeline({ paused: true });
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+
+      // 10a. Opening: the phone ticks through its checklist at 10×.
+      tl.fromTo("#ch-phone", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#ch-l1", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.25);
+      tl.fromTo("#ch-t1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.35);
+      tl.fromTo("#ch-tag", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.6);
+      tl.fromTo("#ch-t1 .w", { opacity: 0.45 }, { opacity: 1, duration: 2.2, ease: "none" }, 0.6);
+      tl.to(["#ch-t1", "#ch-tag"], { opacity: 0, duration: 0.25, ease: "power2.in" }, T.funded - 0.2);
+
+      // 10b. Open: the wallet reads 50 CKB and the funding transaction rises in.
+      tl.set("#ch-l1", { textContent: "Fiber channel · Opening" }, 0);
+      tl.set("#ch-l1", { textContent: "Fiber channel · Open · Block 23,427,662" }, T.funded);
+      tl.fromTo("#ch-t2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, T.funded + 0.05);
+      tl.fromTo("#ch-x", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, T.funded + 0.25);
+      tl.fromTo("#ch-x > img", { scale: 1, transformOrigin: "30% 10%" }, { scale: 1.06, duration: 1.6, ease: "none" }, T.funded + 0.25);
+
+      // 10c. Only the passkey spends it: push into "Opens with · Your passkey".
+      tl.to("#ch-right", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, T.passkey + 0.3);
+      tl.fromTo("#ch-pcam", at(960, 540, 1), { ...at(560, 700, 1.55), duration: 1.0, ease: "power2.inOut" }, T.passkey);
+      tl.fromTo("#ch-mark", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, T.passkey + 1.0);
+
+      // 11a. Two up: back out, the phone slides right, the stage arrives on the left.
+      tl.to("#ch-mark", { opacity: 0, duration: 0.2, ease: "power2.in" }, T.slide - 0.2);
+      tl.to("#ch-pcam", { ...at(960, 540, 1), duration: 0.9, ease: "power3.inOut" }, T.slide);
+      tl.fromTo("#ch-phone", { x: 0 }, { x: 1040, duration: 0.9, ease: "power3.inOut" }, T.slide);
+      tl.set(["#ch-card", "#ch-eq"], { opacity: 0 }, 0);
+      tl.set("#ch-eq", { opacity: 1 }, T.two);
+      tl.fromTo("#ch-card", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.9, ease: "expo.out" }, T.two);
+
+      // 11b. The tap: a touch on Confetti, held in violet.
+      tl.fromTo("#ch-ripple", { opacity: 0.8, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.55, ease: "power2.out" }, T.tap);
+      tl.fromTo("#ch-ws", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, T.tap + 0.15);
+      // The price, as it's said: the streamer's, then the hub's five percent, then what's held.
+      tl.set(["#ch-e1", "#ch-e2", "#ch-e3"], { opacity: 0 }, 0);
+      tl.fromTo("#ch-e1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, T.price);
+      tl.fromTo("#ch-e2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, T.hub);
+      tl.fromTo("#ch-e3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, T.hub + 0.2);
+      tl.set("#ch-paid", { opacity: 0 }, 0);
+
+      // 11c. Fired on stage, so it's paid: violet gives way to GO.
+      tl.to("#ch-ws", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, T.fired);
+      tl.fromTo("#ch-wg", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, T.fired);
+      tl.to("#ch-held", { opacity: 0, duration: 0.2, ease: "power2.in" }, T.fired + 0.2);
+      tl.to("#ch-paid", { opacity: 1, duration: 0.3, ease: "power2.out" }, T.fired + 0.3);
+      tl.to("#ch-e3 .ch-num", { color: "#c6ff3a", duration: 0.35, ease: "power2.out" }, T.fired + 0.3);
+      tl.fromTo("#ch-e3 .ch-num", { scale: 1, transformOrigin: "0% 60%" }, { scale: 1.06, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, T.fired + 0.3);
+
+      // 11d. Every one gets a receipt: push into the phone's list, the rest steps back.
+      tl.to("#ch-wg", { opacity: 0, duration: 0.8, ease: "power2.inOut" }, T.receipt - 0.4);
+      tl.to(["#ch-card", "#ch-eq"], { opacity: 0.3, duration: 0.7, ease: "power2.inOut" }, T.receipt);
+      tl.fromTo("#ch-pcam", at(960, 540, 1), { ...at(1500, 860, 1.5), duration: 0.9, ease: "power2.inOut" }, T.receipt);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["channel"] = tl;
+    })();
+  </script>
+</template>

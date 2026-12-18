@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+      overflow: hidden;
+    }
+    #wd-pcam,
+    #wd-xcam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #wd-phone {
+      left: 725px;
+      top: 56px;
+    }
+    #wd-ripple {
+      position: absolute;
+      left: 981px;
+      top: 558px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid rgba(243, 241, 250, 0.7);
+      opacity: 0;
+    }
+    #wd-x {
+      left: 210px;
+      top: 150px;
+      width: 1500px;
+      height: 878px;
+    }
+    #wd-x > img {
+      width: 1742px;
+      left: -121px;
+      top: -126px;
+    }
+    .wd-mark {
+      position: absolute;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--go);
+      transform-origin: 0 50%;
+    }
+    #wd-m1 { left: 325px; top: 952px; width: 349px; }
+    #wd-m2 { left: 1405px; top: 952px; width: 166px; }
+    #wd-lab {
+      position: absolute;
+      left: 210px;
+      top: 84px;
+      color: var(--spot);
+      background: rgba(11, 10, 16, 0.82);
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    #wd-lab2 {
+      position: absolute;
+      left: 210px;
+      top: 84px;
+      color: var(--spot);
+      background: rgba(11, 10, 16, 0.82);
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+  </style>
+  <div id="root" data-composition-id="withdraw" data-width="1920" data-height="1080">
+    <!-- 15: "When you're done, withdraw. The channel closes, and what's left comes back to your address." -->
+    <div id="wd-pcam">
+      <div id="wd-phone" class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="phone-time" data-layout-ignore>12:29</div>
+          <div class="phone-view">
+            <video id="wd-v1" class="clip" src="assets/footage/phone.mp4" data-start="0" data-duration="2.6" data-media-start="258.9" data-track-index="2" muted playsinline></video>
+          </div>
+        </div>
+        <div class="phone-island"></div>
+      </div>
+      <div id="wd-ripple" class="clip" data-start="0.98" data-duration="0.6" data-track-index="4"></div>
+    </div>
+
+    <div id="wd-xcam">
+      <div id="wd-x" class="card clip" data-start="1.8" data-duration="4.7" data-track-index="2">
+        <img src="assets/stills/close-tx.png" alt="The channel's closing transaction on the CKB testnet explorer" />
+      </div>
+      <div id="wd-m1" class="wd-mark clip" data-start="1.8" data-duration="4.7" data-track-index="4"></div>
+      <div id="wd-m2" class="wd-mark clip" data-start="1.8" data-duration="4.7" data-track-index="4"></div>
+    </div>
+    <div id="wd-lab" class="cue-label clip" data-start="1.8" data-duration="1.9" data-track-index="3">Channel closed · Block 23,427,686</div>
+    <div id="wd-lab2" class="cue-label clip" data-start="3.6" data-duration="2.9" data-track-index="3">Output 0 · <span class="go-word">Your address</span></div>
+  </div>
+  <script>
+    (function () {
+      // media = scene + 258.9: Withdraw is pressed at 1.0 (on "withdraw"); the channel closes from 1.8.
+      // The closing transaction: output 0 pays the viewer's own address (…wgz7w409).
+      const T = { tap: 1.0, close: 1.8, pan: 3.3, mark: 4.2 };
+      const tl = gsap.timeline({ paused: true });
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+
+      // The phone: a slow push toward Withdraw, the press.
+      tl.set("#wd-pcam", { opacity: 1 }, 0);
+      tl.fromTo("#wd-pcam", at(960, 540, 1), { ...at(1000, 580, 1.12), duration: T.close, ease: "power1.inOut" }, 0);
+      tl.fromTo("#wd-ripple", { opacity: 0.8, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.55, ease: "power2.out" }, T.tap);
+      tl.to("#wd-pcam", { y: "+=90", opacity: 0, duration: 0.6, ease: "power2.in" }, T.close);
+
+      // The channel closes on chain: the closing transaction rises in, then down to its first output.
+      tl.set("#wd-xcam", { opacity: 1 }, 0);
+      tl.fromTo("#wd-x", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, T.close + 0.15);
+      tl.fromTo("#wd-lab", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, T.close + 0.2);
+      tl.to("#wd-lab", { opacity: 0, duration: 0.2, ease: "power2.in" }, T.pan + 0.2);
+      tl.fromTo("#wd-xcam", at(960, 540, 1), { ...at(950, 880, 1.2), duration: 1.1, ease: "power3.inOut" }, T.pan);
+      tl.fromTo("#wd-lab2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, T.pan + 0.5);
+      tl.set(["#wd-m1", "#wd-m2"], { scaleX: 0 }, 0);
+      tl.to("#wd-m1", { scaleX: 1, duration: 0.6, ease: "power3.out" }, T.mark);
+      tl.to("#wd-m2", { scaleX: 1, duration: 0.45, ease: "power3.out" }, T.mark + 0.35);
+      tl.to(["#wd-xcam", "#wd-lab2"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["withdraw"] = tl;
+    })();
+  </script>
+</template>

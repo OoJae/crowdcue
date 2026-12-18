@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+      overflow: hidden;
+    }
+    #id-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #id-cam video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .id-label {
+      position: absolute;
+      left: 140px;
+      top: 112px;
+    }
+    .id-title {
+      position: absolute;
+      left: 136px;
+      top: 162px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="idea" data-width="1920" data-height="1080">
+    <div id="id-cam">
+      <!-- The site's own 3D cue key, scrolled through its five beats on a fixed clock. -->
+      <video id="id-v1" class="clip" src="assets/footage/scene.mp4" data-start="0" data-duration="9.9" data-media-start="3.1" data-track-index="1" muted playsinline></video>
+      <video id="id-v2" class="clip" src="assets/footage/scene.mp4" data-start="9.9" data-duration="3.1" data-media-start="14.4" data-track-index="1" muted playsinline></video>
+      <video id="id-v3" class="clip" src="assets/footage/scene.mp4" data-start="13" data-duration="3.8" data-media-start="18.4" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- 05: "Crowdcue makes each tap a hold invoice on Fiber Network, locked at every hop between the viewer and the streamer's own node." -->
+    <div id="id-l1" class="cue-label id-label clip" data-start="0.9" data-duration="2.9" data-track-index="2"><span class="standby-word">LX 01 · Standby</span></div>
+    <div id="id-l2" class="cue-label id-label clip" data-start="3.8" data-duration="5.1" data-track-index="2"><span class="standby-word">LX 02 · Standby</span></div>
+    <h2 id="id-t1" class="title id-title clip" data-start="3.9" data-duration="4.8" data-track-index="2"><span class="w">Held</span> <span class="w">at</span> <span class="w">every</span> <span class="w">hop.</span></h2>
+
+    <!-- 06: "It settles only once the stream's overlay confirms the effect played. If it doesn't, the hold lets go, and the money never moved." -->
+    <div id="id-l3" class="cue-label id-label clip" data-start="8.9" data-duration="2.3" data-track-index="2">LX 03 · On stream</div>
+    <div id="id-l4" class="cue-label id-label clip" data-start="11.2" data-duration="1.85" data-track-index="2"><span class="go-word">LX 04 · Go</span></div>
+    <h2 id="id-t2" class="title id-title clip" data-start="11.3" data-duration="1.7" data-track-index="2"><span class="w">Fired,</span> <span class="w">so</span> <span class="w">it's</span> <span class="w go-word">paid.</span></h2>
+    <div id="id-l5" class="cue-label id-label clip" data-start="13.1" data-duration="3.7" data-track-index="2"><span class="release-word">LX 05 · Release</span></div>
+    <h2 id="id-t3" class="title id-title clip" data-start="13.2" data-duration="3.6" data-track-index="2"><span class="w">Not</span> <span class="w">fired?</span> <span class="w release-word">Not</span> <span class="w release-word">charged.</span></h2>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      // Open close on the key while it sits alone; follow it left as the path opens, then drift in.
+      // Footage clock: media = scene + 3.1 until 9.9, then two cuts. The key moves left at 1.2–2.2,
+      // turns violet at 2.9, locks at 5.9–7.9, bursts on the monitor at 8.9; GO at 11.3; amber at 13.5.
+      tl.fromTo("#id-cam", at(1480, 500, 1.35), { ...at(1450, 505, 1.4), duration: 1.1, ease: "none" }, 0);
+      tl.to("#id-cam", { ...at(1080, 520, 1.0), duration: 1.4, ease: "power2.inOut" }, 1.1);
+      tl.to("#id-cam", { ...at(1180, 540, 1.14), duration: 7.4, ease: "power1.inOut" }, 2.5);
+      tl.to("#id-cam", { ...at(1190, 530, 1.18), duration: 6.9, ease: "power1.inOut" }, 9.9);
+
+      // Each cue label arrives on its beat with the line blurring in; titles per word.
+      const lineIn = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, t);
+      const wordsIn = (sel, t) => tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.07 }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, t);
+      lineIn("#id-l1", 0.9);
+      lineIn("#id-l2", 3.8);
+      wordsIn("#id-t1", 3.9);
+      out(["#id-t1", "#id-l2"], 8.55);
+      lineIn("#id-l3", 8.9);
+      lineIn("#id-l4", 11.2);
+      wordsIn("#id-t2", 11.3);
+      out("#id-t2", 12.85);
+      lineIn("#id-l5", 13.1);
+      wordsIn("#id-t3", 13.2);
+      // Dip before the stage.
+      tl.to("#id-cam", { opacity: 0.6, duration: 0.1, ease: "none" }, 16.55);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["idea"] = tl;
+    })();
+  </script>
+</template>

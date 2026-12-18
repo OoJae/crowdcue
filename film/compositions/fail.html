@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+      overflow: hidden;
+    }
+    #fl-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #fl-cam > video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #fl-cursor {
+      left: 1290px;
+      top: 720px;
+    }
+    #fl-ws, #fl-wr {
+      --wx: 79%;
+      --wy: 60%;
+    }
+    #fl-card {
+      left: 110px;
+      top: 231px;
+      width: 1100px;
+      height: 619px;
+    }
+    #fl-card video {
+      width: 1100px;
+      height: 619px;
+    }
+    #fl-pcam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #fl-phone {
+      left: 1290px;
+      top: 56px;
+    }
+  </style>
+  <div id="root" data-composition-id="fail" data-width="1920" data-height="1080">
+    <!-- 09: "Now we break it on purpose. The overlay never confirms, so the hold is released. Not charged, nothing stuck." -->
+    <div id="fl-cam">
+      <video id="fl-v1" class="clip" src="assets/footage/stage.mp4" data-start="0" data-duration="1.9" data-media-start="10.7" data-track-index="1" muted playsinline></video>
+      <svg id="fl-cursor" class="cursor" viewBox="0 0 32 32"><path d="M5 3 L5 26 L11 20.5 L15 29 L19 27.2 L15.2 19 L23 19 Z" fill="#fff" stroke="#0b0a10" stroke-width="2" stroke-linejoin="round" /></svg>
+    </div>
+
+    <div id="fl-ws" class="wash standby clip" data-start="1.9" data-duration="5.5" data-track-index="0"></div>
+    <div id="fl-wr" class="wash release clip" data-start="1.9" data-duration="5.5" data-track-index="0"></div>
+    <div id="fl-card" class="card">
+      <video id="fl-v2" class="clip" src="assets/footage/stage.mp4" data-start="1.9" data-duration="5.5" data-media-start="12.5" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="fl-pcam">
+      <div id="fl-phone" class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="phone-time" data-layout-ignore>12:20</div>
+          <div class="phone-view">
+            <video id="fl-v3" class="clip" src="assets/footage/phone.mp4" data-start="1.9" data-duration="5.5" data-media-start="12.5" data-track-index="2" muted playsinline></video>
+          </div>
+        </div>
+        <div class="phone-island"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // The stage: media = scene + 10.7, the refuse click at 1.5. Two up: media = scene + 10.6,
+      // the Spin tap at 3.1, released at 4.4 (on "released").
+      const T = { click: 1.5, two: 1.9, tap: 3.1, released: 4.4 };
+      const tl = gsap.timeline({ paused: true });
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+
+      // The stage: the cursor goes to "Refuse the next hotkey" and presses it.
+      tl.set("#fl-cam", { opacity: 1 }, 0);
+      tl.fromTo("#fl-cam", at(960, 540, 1), { ...at(1380, 800, 1.32), duration: T.two, ease: "power2.inOut" }, 0);
+      tl.fromTo("#fl-cursor", { x: 0, y: 0 }, { x: 300, y: 250, duration: 1.25, ease: "power3.inOut" }, 0.1);
+      tl.to("#fl-cursor", { scale: 0.86, duration: 0.12, ease: "power2.out", transformOrigin: "20% 15%" }, T.click - 0.06);
+      tl.to("#fl-cursor", { scale: 1, duration: 0.16, ease: "power2.out" }, T.click + 0.06);
+      tl.set("#fl-cam", { opacity: 0 }, T.two);
+
+      // Two up: the phone taps Spin; it's held (violet), nothing confirms, it's released (amber).
+      tl.set(["#fl-card", "#fl-pcam"], { opacity: 0 }, 0);
+      tl.set(["#fl-card", "#fl-pcam"], { opacity: 1 }, T.two);
+      tl.fromTo("#fl-ws", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, T.tap);
+      tl.to("#fl-ws", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, T.released);
+      tl.fromTo("#fl-wr", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, T.released);
+      tl.fromTo("#fl-pcam", at(960, 540, 1), { ...at(1610, 770, 1.5), duration: 0.8, ease: "power2.inOut" }, T.tap + 0.2);
+      tl.to("#fl-card", { opacity: 0.35, duration: 0.6, ease: "power2.inOut" }, T.tap + 0.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["fail"] = tl;
+    })();
+  </script>
+</template>

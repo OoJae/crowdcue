@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+    }
+    #pr-a {
+      position: absolute;
+      left: 160px;
+      top: 300px;
+      width: 1600px;
+      font-size: 168px;
+      line-height: 0.92;
+    }
+    #pr-k {
+      position: absolute;
+      left: 166px;
+      top: 214px;
+    }
+    #pr-b {
+      position: absolute;
+      left: 160px;
+      top: 340px;
+      width: 1600px;
+    }
+    #pr-k .kw {
+      display: inline-block;
+    }
+    .pr-row {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+    }
+    .pr-who {
+      font-size: 168px;
+      color: var(--haze);
+    }
+    .pr-slot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 168px;
+      white-space: nowrap;
+    }
+    #pr-b .pr-row + .pr-row {
+      margin-top: 10px;
+    }
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1920" data-height="1080">
+    <!-- 03: "Tipping a streamer runs on trust. You pay first, and hope." -->
+    <div id="pr-k" class="cue-label clip" data-start="0" data-duration="4.5" data-track-index="2"><span class="kw">Tipping</span> <span class="kw">runs</span> <span class="kw">on</span> <span class="kw">trust</span></div>
+    <h2 id="pr-a" class="title clip" data-start="0" data-duration="4.5" data-track-index="1">
+      <span class="w">Paid</span> <span class="w">before</span><br /><span class="w">it</span> <span class="w">happens.</span>
+    </h2>
+
+    <!-- 04: "Bits take a cut and stay on one platform. Tips get charged back. A goal that falls short keeps the money anyway." -->
+    <div id="pr-b" class="clip" data-start="4.45" data-duration="7.95" data-track-index="1">
+      <div class="pr-row"><span class="title pr-who" id="pr-who">Bits</span></div>
+      <div class="pr-row" data-layout-allow-overlap>
+        <span class="title pr-slot" id="pr-s1">take a cut.</span>
+        <span class="title pr-slot" id="pr-s2">bounce back.</span>
+        <span class="title pr-slot" id="pr-s3">kept anyway.</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Cue times in this scene's seconds; re-timed to the recorded voice.
+      const T = { payFirst: 2.6, b: 4.45, tips: 7.15, goal: 8.85, out: 11.9 };
+      const tl = gsap.timeline({ paused: true });
+      // The kicker is written word by word under "Tipping a streamer runs on trust."
+      const kw = gsap.utils.toArray("#pr-k .kw");
+      [0.42, 1.33, 1.58, 1.74].forEach((t, i) => {
+        tl.fromTo(kw[i], { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, t);
+      });
+      tl.to("#pr-k", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, T.b - 0.4);
+      const words = gsap.utils.toArray("#pr-a .w");
+      // Per word, blur 6 → 0 with no travel: a line written in the dark.
+      tl.fromTo(words, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.12 }, T.payFirst - 0.4);
+      tl.to("#pr-a", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, T.b - 0.4);
+
+      // The subject changes word; its verb rolls like a slot, three times.
+      tl.fromTo("#pr-who", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, T.b + 0.05);
+      tl.fromTo("#pr-s1", { yPercent: 125 }, { yPercent: 0, duration: 0.55, ease: "expo.out" }, T.b + 0.25);
+      tl.set("#pr-s2", { yPercent: 125 }, 0);
+      tl.set("#pr-s3", { yPercent: 125 }, 0);
+      tl.to("#pr-s1", { yPercent: -125, duration: 0.32, ease: "power3.in" }, T.tips - 0.1);
+      tl.to("#pr-who", { opacity: 0, duration: 0.12 }, T.tips - 0.1);
+      tl.set("#pr-who", { textContent: "Tips" }, T.tips + 0.05);
+      tl.to("#pr-who", { opacity: 1, duration: 0.2 }, T.tips + 0.05);
+      tl.to("#pr-s2", { yPercent: 0, duration: 0.55, ease: "expo.out" }, T.tips + 0.12);
+      tl.to("#pr-s2", { yPercent: -125, duration: 0.32, ease: "power3.in" }, T.goal - 0.1);
+      tl.to("#pr-who", { opacity: 0, duration: 0.12 }, T.goal - 0.1);
+      tl.set("#pr-who", { textContent: "Missed goals" }, T.goal + 0.05);
+      tl.to("#pr-who", { opacity: 1, duration: 0.2 }, T.goal + 0.05);
+      tl.to("#pr-s3", { yPercent: 0, duration: 0.55, ease: "expo.out" }, T.goal + 0.12);
+      // A slow push under the whole list, so the last line never sits dead.
+      tl.fromTo("#pr-b", { scale: 1, transformOrigin: "30% 50%" }, { scale: 1.04, duration: T.out - T.b, ease: "none" }, T.b);
+      // Leave on a dip: the frame darkens, then the cut.
+      tl.to("#pr-b", { opacity: 0.55, duration: 0.1, ease: "none" }, T.out + 0.25);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["problem"] = tl;
+    })();
+  </script>
+</template>

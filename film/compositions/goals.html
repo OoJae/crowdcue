@@ -1,0 +1,222 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+      overflow: hidden;
+    }
+    #gl-cam,
+    #gl-scam,
+    #gl-pcam2,
+    #gl-fcam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #gl-ws { --wx: 79%; --wy: 52%; }
+    #gl-wg { --wx: 50%; --wy: 50%; }
+    #gl-wr { --wx: 37%; --wy: 68%; }
+    #gl-card {
+      left: 110px;
+      top: 231px;
+      width: 1100px;
+      height: 619px;
+    }
+    #gl-card video {
+      width: 1100px;
+      height: 619px;
+    }
+    #gl-phone,
+    #gl-phone2 {
+      left: 1290px;
+      top: 56px;
+    }
+    #gl-ripple {
+      position: absolute;
+      left: 1480px;
+      top: 523px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid rgba(243, 241, 250, 0.7);
+      opacity: 0;
+    }
+    #gl-scam > video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #gl-cap {
+      position: absolute;
+      left: 110px;
+      top: 112px;
+      color: var(--spot);
+      background: rgba(11, 10, 16, 0.78);
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    #gl-pf {
+      left: 210px;
+      top: 150px;
+      width: 1500px;
+      height: 777px;
+      background: #110f15;
+    }
+    .gl-strip {
+      position: absolute;
+      left: 0;
+      width: 1500px;
+      overflow: hidden;
+    }
+    .gl-strip > img {
+      position: absolute;
+      left: -214px;
+      width: 1929px;
+      height: auto;
+    }
+    #gl-p0 { top: 3px; height: 142px; }
+    #gl-p0 > img { top: -83px; }
+    #gl-p1 { top: 174px; height: 131px; }
+    #gl-p1 > img { top: -254px; }
+    #gl-p2 { top: 317px; height: 91px; }
+    #gl-p2 > img { top: -397px; }
+    #gl-p3 { top: 419px; height: 91px; }
+    #gl-p3 > img { top: -499px; }
+    #gl-p4 { top: 522px; height: 63px; }
+    #gl-p4 > img { top: -602px; }
+    #gl-p5 { top: 597px; height: 63px; }
+    #gl-p5 > img { top: -677px; }
+    #gl-p6 { top: 672px; height: 91px; }
+    #gl-p6 > img { top: -752px; }
+    #gl-lab {
+      position: absolute;
+      left: 210px;
+      top: 92px;
+    }
+  </style>
+  <div id="root" data-composition-id="goals" data-width="1920" data-height="1080">
+    <!-- 12: "Crowd goals run on the same holds. Pledges wait while the bar fills." -->
+    <!-- 13: "Reach it, and the effect fires before anyone is charged. Miss it, and every pledge is released." -->
+    <div id="gl-ws" class="wash standby clip" data-start="0" data-duration="8.85" data-track-index="0"></div>
+    <div id="gl-wg" class="wash go clip" data-start="4.9" data-duration="3.95" data-track-index="0"></div>
+    <div id="gl-cam">
+      <div id="gl-card" class="card">
+        <video id="gl-v1" class="clip" src="assets/footage/stage.mp4" data-start="0" data-duration="4.9" data-media-start="243.1" data-track-index="1" muted playsinline></video>
+        <video id="gl-v2" class="clip" src="assets/footage/stage.mp4" data-start="4.9" data-duration="3.95" data-media-start="250.6" data-track-index="1" muted playsinline></video>
+      </div>
+      <div id="gl-phone" class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="phone-time" data-layout-ignore>12:28</div>
+          <div class="phone-view">
+            <video id="gl-v3" class="clip" src="assets/footage/phone.mp4" data-start="0" data-duration="4.9" data-media-start="243.1" data-track-index="2" muted playsinline></video>
+            <video id="gl-v4" class="clip" src="assets/footage/phone.mp4" data-start="4.9" data-duration="3.95" data-media-start="250.6" data-track-index="2" muted playsinline></video>
+          </div>
+        </div>
+        <div class="phone-island"></div>
+      </div>
+      <div id="gl-ripple" class="clip" data-start="2.08" data-duration="0.6" data-track-index="4"></div>
+    </div>
+
+    <!-- The miss: an earlier goal in its last seconds, short of its target. -->
+    <div id="gl-wr" class="wash release clip" data-start="8.85" data-duration="3.05" data-track-index="0"></div>
+    <div id="gl-scam">
+      <video id="gl-v5" class="clip" src="assets/footage/stage-run1.mp4" data-start="8.85" data-duration="3.05" data-media-start="509.95" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="gl-cap" class="cue-label clip" data-start="8.85" data-duration="1.35" data-track-index="3">Another goal</div>
+    <div id="gl-pcam2">
+      <div id="gl-phone2" class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="phone-time" data-layout-ignore>12:31</div>
+          <div class="phone-view">
+            <img id="gl-s1" class="clip" src="assets/stills/phone-miss-released.png" data-start="10.6" data-duration="1.3" data-track-index="2" alt="Released, not charged: it didn't reach its target in time" />
+          </div>
+        </div>
+        <div class="phone-island"></div>
+      </div>
+    </div>
+
+    <!-- 14: "The streamer's node signs the result, the hub signs its count, and anyone can check both, no wallet needed." -->
+    <div id="gl-lab" class="cue-label clip" data-start="11.9" data-duration="7.1" data-track-index="3">Goal record · A public link · <span class="go-word">No wallet</span></div>
+    <div id="gl-fcam">
+      <div id="gl-pf" class="card clip" data-start="11.9" data-duration="7.1" data-track-index="2">
+        <div id="gl-p0" class="gl-strip"><img src="assets/stills/proof-goal.png" alt="" /></div>
+        <div id="gl-p1" class="gl-strip"><img src="assets/stills/proof-goal.png" alt="" /></div>
+        <div id="gl-p2" class="gl-strip"><img src="assets/stills/proof-goal.png" alt="" /></div>
+        <div id="gl-p3" class="gl-strip"><img src="assets/stills/proof-goal.png" alt="" /></div>
+        <div id="gl-p4" class="gl-strip"><img src="assets/stills/proof-goal.png" alt="" /></div>
+        <div id="gl-p5" class="gl-strip"><img src="assets/stills/proof-goal.png" alt="" /></div>
+        <div id="gl-p6" class="gl-strip"><img src="assets/stills/proof-goal.png" alt="" /></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // 12–13a: one clock, media = scene + 243.1 until 4.9, then scene + 245.7 (waiting cut).
+      //   The 2 CKB pledge at 2.1, held at 2.7, the stage's bar full at 3.9, Boss mode fires at 6.2,
+      //   the phone says Charged 2.1 CKB at 6.3 (shown from 7.0, "before anyone is charged").
+      // 13b: run 1's last goal, media = scene + 501.1: the bar turns amber at 10.3 (511.4).
+      // 14: the goal's public record, its checks revealed as they're named.
+      const T = { tap: 2.1, held: 2.6, full: 3.9, stageIn: 5.4, fired: 6.2, phoneIn: 7.0, miss: 8.85, released: 10.3, phone2: 10.6, proof: 11.9, c1: 12.3, c2: 14.1, c3: 14.8, box: 15.6, wallet: 17.1, push: 16.0 };
+      const tl = gsap.timeline({ paused: true });
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+
+      // 12. Two up again: the pledge, held in violet while the bar fills.
+      tl.set("#gl-cam", { opacity: 1 }, 0);
+      tl.fromTo("#gl-card", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 0);
+      tl.fromTo("#gl-phone", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 0.1);
+      tl.fromTo("#gl-ripple", { opacity: 0.8, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.55, ease: "power2.out" }, T.tap);
+      tl.fromTo("#gl-ws", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, T.held);
+      // A slow drift toward the stage's goal bar as it fills.
+      tl.fromTo("#gl-cam", at(960, 540, 1), { ...at(820, 600, 1.08), duration: T.stageIn - T.held, ease: "power1.inOut" }, T.held);
+
+      // 13a. Reach it: in on the stage as Boss mode fires, then across to the phone's charge.
+      tl.to("#gl-cam", { ...at(540, 480, 1.55), duration: 0.8, ease: "power2.inOut" }, T.stageIn);
+      tl.to("#gl-phone", { opacity: 0.25, duration: 0.5, ease: "power2.inOut" }, T.stageIn);
+      tl.to("#gl-ws", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, T.fired - 0.1);
+      tl.fromTo("#gl-wg", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, T.fired);
+      tl.to("#gl-phone", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, T.phoneIn);
+      tl.to("#gl-card", { opacity: 0.3, duration: 0.6, ease: "power2.inOut" }, T.phoneIn);
+      tl.to("#gl-cam", { ...at(1525, 440, 1.6), duration: 0.9, ease: "power3.inOut" }, T.phoneIn);
+      tl.to("#gl-wg", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, T.miss - 0.5);
+      tl.set("#gl-cam", { opacity: 0 }, T.miss);
+
+      // 13b. Miss it: the earlier goal's last seconds, close on its bar; it lets go in amber.
+      tl.set(["#gl-scam", "#gl-pcam2"], { opacity: 0 }, 0);
+      tl.set("#gl-scam", { opacity: 1 }, T.miss);
+      tl.fromTo("#gl-scam", at(703, 700, 1.32), { ...at(703, 713, 1.42), duration: T.proof - T.miss, ease: "none" }, T.miss);
+      tl.fromTo("#gl-cap", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, T.miss + 0.15);
+      tl.to("#gl-cap", { opacity: 0, duration: 0.25, ease: "power2.in" }, T.released - 0.1);
+      tl.fromTo("#gl-wr", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, T.released);
+      tl.to("#gl-scam", { opacity: 0.35, duration: 0.5, ease: "power2.inOut" }, T.phone2);
+      tl.set("#gl-pcam2", { opacity: 1 }, T.phone2);
+      tl.fromTo("#gl-pcam2", { ...at(1525, 520, 1.3), y: 540 - 520 * 1.3 + 220, opacity: 0 }, { ...at(1525, 520, 1.3), opacity: 1, duration: 0.7, ease: "expo.out" }, T.phone2);
+      tl.to(["#gl-scam", "#gl-pcam2", "#gl-wr"], { opacity: 0, duration: 0.25, ease: "power2.in" }, T.proof - 0.25);
+
+      // 14. The record: each check appears as the voice names who signed it.
+      tl.set("#gl-fcam", { opacity: 1 }, 0);
+      tl.set(["#gl-p0", "#gl-p1", "#gl-p2", "#gl-p3", "#gl-p4", "#gl-p5", "#gl-p6"], { opacity: 0 }, 0);
+      tl.fromTo("#gl-fcam", at(960, 560, 1.02), { ...at(960, 540, 1), duration: T.push - T.proof, ease: "power2.out" }, T.proof);
+      tl.fromTo("#gl-lab", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, T.proof + 0.2);
+      tl.fromTo("#gl-lab .go-word", { opacity: 0.35 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, T.wallet);
+      tl.fromTo("#gl-p0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, T.proof + 0.1);
+      tl.fromTo("#gl-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, T.c1);
+      tl.fromTo("#gl-p3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, T.c2);
+      tl.fromTo("#gl-p4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, T.c3);
+      tl.fromTo("#gl-p5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, T.c3 + 0.3);
+      tl.fromTo("#gl-p6", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, T.c3 + 0.6);
+      tl.fromTo("#gl-p1", { opacity: 0, scale: 0.98, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, T.box);
+      // Anyone can check it: in on "This record holds up · Checked just now, in this browser."
+      tl.to("#gl-fcam", { ...at(800, 420, 1.3), duration: 1.4, ease: "power2.inOut" }, T.push);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["goals"] = tl;
+    })();
+  </script>
+</template>

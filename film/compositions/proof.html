@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--blackout);
+    }
+    #pf-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 8565px;
+      transform-origin: 0 0;
+    }
+    #pf-cam img {
+      width: 1920px;
+      height: auto;
+      display: block;
+    }
+    #pf-label {
+      position: absolute;
+      left: 160px;
+      top: 210px;
+    }
+    #pf-label .pl {
+      display: inline-block;
+      white-space: pre;
+    }
+    .pf-num {
+      position: absolute;
+      left: 150px;
+      top: 300px;
+      font-size: 300px;
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+    }
+    .pf-unit {
+      font-size: 150px;
+      color: var(--haze);
+      letter-spacing: -0.01em;
+    }
+    .pf-cap {
+      position: absolute;
+      left: 160px;
+      top: 620px;
+      width: 1300px;
+    }
+    .pf-cap b {
+      color: var(--spot);
+      font-weight: 600;
+    }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <!-- 19: "The hub's status page is public: every channel, every close, and the watchtower that guards them." -->
+    <div id="pf-page" class="clip" data-start="0" data-duration="6.3" data-track-index="1">
+      <div id="pf-cam"><img src="assets/stills/status-full.png" alt="The hosted hub's live status page" /></div>
+    </div>
+
+    <!-- 20: "Across fifty nodes on three continents, the median tap reached the screen in two-thirds of a second. None was charged without firing." -->
+    <div id="pf-label" class="cue-label clip" data-start="6.3" data-duration="10.3" data-track-index="2"><span class="pl">50 viewer nodes</span><span class="pl"> · California</span><span class="pl"> · Amsterdam</span><span class="pl"> · Singapore</span></div>
+    <div id="pf-n1" class="title pf-num clip" data-start="6.3" data-duration="10.3" data-track-index="2"><span id="pf-n1v">0</span><span class="pf-unit"> ms</span></div>
+    <p id="pf-c1" class="quiet pf-cap clip" data-start="6.3" data-duration="10.3" data-track-index="2"><b>Median, tap to on screen,</b> across 1,129 taps</p>
+    <div id="pf-n2" class="title pf-num clip" data-start="6.3" data-duration="10.3" data-track-index="2"><span id="pf-n2v">0</span></div>
+    <p id="pf-c2" class="quiet pf-cap clip" data-start="6.3" data-duration="10.3" data-track-index="2"><b>Load-test taps.</b> Every one fired and charged once, or wasn't charged.</p>
+  </div>
+  <script>
+    (function () {
+      const T = { channel: 2.4, close: 3.2, tower: 4.1, out: 6.05, nodes: 6.4, n1: 9.8, n2: 13.3 };
+      const tl = gsap.timeline({ paused: true });
+      // Focus a point of the page (film px of the image) at the frame's centre, at scale s.
+      const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+      tl.set("#pf-cam", at(960, 540, 1), 0);
+      tl.fromTo("#pf-page", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0);
+      tl.to("#pf-cam", { ...at(960, 470, 1.18), duration: 0.8, ease: "power2.inOut" }, T.channel - 0.3);
+      tl.to("#pf-cam", { ...at(900, 1080, 1.22), duration: 0.8, ease: "power2.inOut" }, T.close - 0.3);
+      tl.to("#pf-cam", { ...at(669, 1060, 1.75), duration: 0.8, ease: "power2.inOut" }, T.tower - 0.3);
+      tl.to("#pf-page", { opacity: 0.6, duration: 0.1, ease: "none" }, T.out);
+
+      // The numbers: one at a time, counted up, then still.
+      // The label is written on its words: "fifty nodes" then "three continents".
+      const pl = gsap.utils.toArray("#pf-label .pl");
+      [6.62, 7.4, 7.56, 7.72].forEach((t, i) => {
+        tl.fromTo(pl[i], { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, t);
+      });
+      tl.set(["#pf-n1", "#pf-c1", "#pf-n2", "#pf-c2"], { opacity: 0 }, 0);
+      const n1 = { v: 0 };
+      tl.set("#pf-n1", { opacity: 1 }, T.n1 - 1.2);
+      tl.fromTo(n1, { v: 0 }, { v: 666, duration: 1.3, ease: "power3.out", onUpdate: () => { document.querySelector("#pf-n1v").textContent = String(Math.round(n1.v)); } }, T.n1 - 1.2);
+      tl.fromTo("#pf-c1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3 }, T.n1 - 0.2);
+      tl.to(["#pf-n1", "#pf-c1"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, T.n2 - 1.5);
+      const n2 = { v: 0 };
+      tl.set("#pf-n2", { opacity: 1, filter: "blur(0px)" }, T.n2 - 1.3);
+      tl.fromTo(n2, { v: 0 }, { v: 16257, duration: 1.3, ease: "power3.out", onUpdate: () => { document.querySelector("#pf-n2v").textContent = Math.round(n2.v).toLocaleString("en-US"); } }, T.n2 - 1.3);
+      tl.fromTo("#pf-c2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3 }, T.n2 - 0.2);
+      tl.to(["#pf-n2", "#pf-c2", "#pf-label"], { opacity: 0, duration: 0.2, ease: "power3.in" }, 16.3);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["proof"] = tl;
+    })();
+  </script>
+</template>

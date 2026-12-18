@@ -1,0 +1,14 @@
+node_modules/
+assets/footage/
+assets/audio/
+captures/
+renders/
+snapshots/
+*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+*.m4a
+.hyperframes/
+.transcode-cache/

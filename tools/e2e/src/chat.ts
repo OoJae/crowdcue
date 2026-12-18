@@ -26,7 +26,9 @@ import { ROOT, type Stack, devKeys, startStack, until } from "./stack.ts";
 
 const headed = process.argv.includes("--headed");
 const verbose = process.argv.includes("--verbose");
-const OUT = join(ROOT, "docs/m5");
+// CROWDCUE_SHOT_DIR and CROWDCUE_SHOT_SCALE: sharper screenshots elsewhere, e.g. for the demo film.
+const OUT = process.env.CROWDCUE_SHOT_DIR ?? join(ROOT, "docs/m5");
+const SHOT_SCALE = Number(process.env.CROWDCUE_SHOT_SCALE ?? 1);
 mkdirSync(OUT, { recursive: true });
 const viewerKey = devKeys().browser1?.privateKey;
 if (!viewerKey) {
@@ -67,7 +69,7 @@ const streamerInfo = async () => (await (await fetch(`${s.relay.url}/api/s/${s.s
 try {
   // ---- 1. The streamer connects the bot ---------------------------------------------------------
   step("1. The streamer signs the chat bot in to Twitch from the studio");
-  const studio = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
+  const studio = await browser.newPage({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: SHOT_SCALE });
   await studio.goto(`${s.agent.url}/studio/`);
   await until("the studio", () => studio.evaluate(() => !!(window as any).studio?.state?.hello), 20_000, 50);
   await studio.evaluate((code) => (window as any).studio.signInWithCode(code), s.overlayToken);
@@ -140,7 +142,7 @@ try {
 
   // ---- 2. A viewer links their chat name --------------------------------------------------------
   step("2. A viewer gets a claim code on the pay page and types it in chat");
-  const pay = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const pay = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: SHOT_SCALE });
   pay.on("pageerror", (e) => check(`the pay page threw no error (${e.message.slice(0, 80)})`, false));
   await pay.goto(`${s.payUrl()}#ckbKey=${viewerKey}`);
   const chatName = () => pay.evaluate(() => (window as any).crowdcue?.state?.chatName ?? null) as Promise<{ state: string; command?: string; name?: string; error?: string } | null>;
