@@ -398,7 +398,9 @@ function renderGoal() {
   if (g.phase !== "ended") delete box.dataset.key;
   if (g.phase === "open") {
     $("goalLeft").textContent = left(g.endsAt - Date.now());
-    $("goalNote").textContent = `${held}. Pledge on the pay page: charged only if it's reached.`;
+    // Test bots, when they run, are named as such: they are the operator's wallets, never viewers.
+    const bots = state.bots ? ` 🤖 Up to ${state.bots.count} test bots pledge to about ${Math.round(state.bots.fillTo * 100)}% of it, so your pledge can finish it. They're the operator's test wallets, not viewers.` : "";
+    $("goalNote").textContent = `${held}. Pledge on the pay page: charged only if it's reached.${bots}`;
   } else if (g.phase === "closing") {
     $("goalLeft").textContent = "deciding…";
     $("goalNote").textContent = held;

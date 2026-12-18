@@ -543,6 +543,9 @@ try {
     check("the wallet paid both pledges plus 5%, to the shannon", (await balance(pay)) === before - owed, { before, after: await balance(pay), owed });
     await until("the overlay to say it was reached", async () => (await overlayStatus()).includes("Reached! Wave fired"), 10_000);
     check("the overlay says it was reached and the reward fired", true);
+    const overlayProof = await overlay.locator("#goals .goal-proof").first().getAttribute("data-url").catch(() => null);
+    const overlayQr = await overlay.locator("#goals .goal-proof svg").first().getAttribute("aria-label").catch(() => null);
+    check("the ended goal's card on the overlay has a code for its proof page", !!overlayProof && overlayProof.endsWith(`/goal/${GOAL_ID}`) && overlayQr === `QR code for ${overlayProof}`, { overlayProof, overlayQr });
     await shot(overlay, "overlay-goal-reached");
     await until("the page to check the goal's signed record", async () => (await goal(GOAL_ID).locator("[data-check]").count()) === 1, 20_000);
     const record = await goal(GOAL_ID).locator("[data-check]").innerText();
@@ -551,6 +554,9 @@ try {
     // "The record" opens the goal's public proof page, with this wallet's pledges named after the # (never sent to a server).
     const proofHref = await goal(GOAL_ID).locator('[data-link="proof"]').first().getAttribute("href");
     check("the record links to the goal's proof page, naming this wallet's pledges after the #", !!proofHref && proofHref.includes(`/goal/${GOAL_ID}#mine=0x`), proofHref);
+    // The same page: locally the relay names itself "localhost" and the pay page "127.0.0.1", so compare the port and path.
+    const samePage = (x: string | null, y: string | null) => !!x && !!y && new URL(x).port === new URL(y).port && new URL(x).pathname === new URL(y).pathname;
+    check("the overlay's code opens the same proof page as the viewer's link", samePage(overlayProof, proofHref), { overlayProof, proofHref });
     // Opened where there is no wallet, as anyone would: the proof page checks the record in the browser.
     const proof = await streamerCtx.newPage();
     await proof.goto(proofHref!);

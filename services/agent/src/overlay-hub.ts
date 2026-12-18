@@ -22,7 +22,7 @@ export function sameSecret(a: string, b: string): boolean {
  */
 export class OverlayHub implements OverlayPort {
   private readonly wss = new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 });
-  private active: { ws: WebSocket; onAir: boolean | null; vts: VtsStatus | null; obs: ObsStatus | null; speech: SpeechStatus | null; music: MusicStatus | null; game: GameStatus | null; streamerbot: StreamerbotStatus | null; lastSeen: number; inObs: boolean } | null = null;
+  private active: { ws: WebSocket; onAir: boolean | null; vts: VtsStatus | null; obs: ObsStatus | null; speech: SpeechStatus | null; music: MusicStatus | null; game: GameStatus | null; streamerbot: StreamerbotStatus | null; lastSeen: number; inObs: boolean; hidden: boolean } | null = null;
   private readonly timer: ReturnType<typeof setInterval>;
   private payUrl: string | null;
 
@@ -93,7 +93,7 @@ export class OverlayHub implements OverlayPort {
         authed = true;
         clearTimeout(helloTimer);
         const old = this.active;
-        this.active = { ws, onAir: null, vts: null, obs: null, speech: null, music: null, game: null, streamerbot: null, lastSeen: Date.now(), inObs: msg.inObs };
+        this.active = { ws, onAir: null, vts: null, obs: null, speech: null, music: null, game: null, streamerbot: null, lastSeen: Date.now(), inObs: msg.inObs, hidden: false };
         if (old) {
           this.send(old.ws, { type: "replaced" });
           old.ws.close(4000, "replaced");
@@ -108,6 +108,8 @@ export class OverlayHub implements OverlayPort {
       switch (msg.type) {
         case "status":
           this.active.onAir = msg.onAir;
+          // In OBS a source off air is said by onAir; hidden is only for a page in a browser.
+          this.active.hidden = !this.active.inObs && msg.hidden === true;
           this.active.vts = msg.vts;
           this.active.obs = msg.obs ?? null;
           this.active.speech = msg.speech ?? null;
@@ -159,7 +161,7 @@ export class OverlayHub implements OverlayPort {
 
   state(): OverlayState {
     const a = this.active;
-    return a ? { connected: true, onAir: a.onAir, vts: a.vts, obs: a.obs, speech: a.speech, music: a.music, game: a.game, streamerbot: a.streamerbot } : { connected: false, onAir: null, vts: null, obs: null, speech: null, music: null, game: null, streamerbot: null };
+    return a ? { connected: true, onAir: a.onAir, hidden: a.hidden, vts: a.vts, obs: a.obs, speech: a.speech, music: a.music, game: a.game, streamerbot: a.streamerbot } : { connected: false, onAir: null, vts: null, obs: null, speech: null, music: null, game: null, streamerbot: null };
   }
 
   fire(msg: FireMessage): boolean {

@@ -45,6 +45,13 @@ const REDIAL_MS = 5000;
 export const HUB_UNREACHABLE = "Your wallet couldn't reach the hub. Nothing was spent. Check your connection and try again.";
 export const STILL_CONFIRMING = "The network is taking longer than usual to confirm your channel. Nothing is lost: press “Open my wallet” to keep waiting for the same channel.";
 export const OPEN_FAILED = "The hub couldn't start your channel just now. Nothing was spent. Try again in a moment.";
+/** An open from the wallet's own CKB whose funding transaction was never agreed (a wallet left with too little change, say). */
+export const OPEN_STALLED = "Your channel didn't get started: after three minutes your wallet and the hub still hadn't agreed its funding transaction, so it was called off. Nothing left your wallet. Try again; if your wallet is nearly empty, bring a little less.";
+
+/** How long an open from the wallet's own CKB may sit with nobody signing before it is called off. */
+export const UNSIGNED_STALL_MS = 3 * 60_000;
+/** How long `open_channel` itself may take to answer. */
+const OPEN_CALL_MS = 2 * 60_000;
 
 type Timing = { sleep: (ms: number) => Promise<void>; now: () => number };
 
@@ -128,6 +135,8 @@ export async function openHubChannel(
     timeoutMs?: number;
     /** For reaching the hub, which takes a second when it works. */
     connectTimeoutMs?: number;
+    /** For `open_channel` to answer, in real time. */
+    openCallMs?: number;
     sleep?: (ms: number) => Promise<void>;
     now?: () => number;
   },
@@ -152,16 +161,31 @@ export async function openHubChannel(
   if (before.state === "ready") return before.channels[0]!;
   if (before.state === "none") {
     step("opening");
-    await oncePeerReady(() => rpc.openChannel({ pubkey: hub.pubkey, funding_amount: toHex(opts.fundingAmount), public: false, ...(opts.udt ? { funding_udt_type_script: opts.udt } : {}) }), { sleep, now });
+    // A node that never answers would leave the page on "Opening your channel" for ever.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    await Promise.race([
+      oncePeerReady(() => rpc.openChannel({ pubkey: hub.pubkey, funding_amount: toHex(opts.fundingAmount), public: false, ...(opts.udt ? { funding_udt_type_script: opts.udt } : {}) }), { sleep, now }),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(OPEN_FAILED)), opts.openCallMs ?? OPEN_CALL_MS);
+      }),
+    ]).finally(() => clearTimeout(timer));
   }
 
   step("waiting");
   let lastRegistered = now();
+  const waitingSince = now();
   for (;;) {
     const ch = await hubChannel(rpc, hub.pubkey, asset);
     if (ch.state === "ready") {
       step("ready");
       return ch.channels[0]!;
+    }
+    // Nobody has signed a funding transaction after minutes: it isn't coming. Before this, such an
+    // open sat at "opening" until the deadline, then said the network was slow (a wallet of 300 CKB
+    // opening 299, which leaves no change cell, 17 Dec 2026). Calling it off loses nothing.
+    if (ch.state === "opening" && now() - waitingSince > UNSIGNED_STALL_MS && ch.channels.every((c) => !c.is_acceptor && UNSIGNED.has(c.state.state_name))) {
+      await dropUnsignedOpens(rpc, hub.pubkey, { now });
+      throw new Error(OPEN_STALLED);
     }
     if (now() > deadline) throw new Error(STILL_CONFIRMING);
     // Keep the registration fresh while the hub's accept loop gets to us.

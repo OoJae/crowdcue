@@ -1,7 +1,7 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
-import { AgentToRelay, type ChatPlatform, type GoalRecord, PROTOCOL_VERSION, type RelayToAgent, parseMessage } from "@crowdcue/protocol";
+import { AgentToRelay, type ChatPlatform, type CkbPrice, type GoalRecord, PROTOCOL_VERSION, type RelayToAgent, parseMessage } from "@crowdcue/protocol";
 import { type WebSocket, WebSocketServer } from "ws";
 import { tokenHash } from "./invites.js";
 import type { Logger } from "./log.js";
@@ -41,6 +41,8 @@ export class AgentGate {
       onAttach?: (slug: string) => void;
       /** The key the relay signs goal counts with, for the agent's welcome. */
       countKey?: string;
+      /** The operator's price of 1 CKB in dollars, for the studio's "≈" figures. */
+      ckbPrice?: CkbPrice;
       /** A goal's time is up: count its pledges on H's side. */
       onGoalClose?: (slug: string, goalId: string) => void;
       /** S's signed record of a goal. */
@@ -92,7 +94,7 @@ export class AgentGate {
         this.d.sessions.get(slug)!.attach(msg, (m) => this.send(ws, m));
         const hubP2pAddress = this.d.hubP2pAddress();
         const payUrl = this.d.payUrl?.(slug);
-        this.send(ws, { type: "welcome", v: PROTOCOL_VERSION, hubPubkey: this.d.hubPubkey(), ...(hubP2pAddress ? { hubP2pAddress } : {}), boot: this.boot, ...(payUrl ? { payUrl } : {}), ...(this.d.countKey ? { countKey: this.d.countKey } : {}) });
+        this.send(ws, { type: "welcome", v: PROTOCOL_VERSION, hubPubkey: this.d.hubPubkey(), ...(hubP2pAddress ? { hubP2pAddress } : {}), boot: this.boot, ...(payUrl ? { payUrl } : {}), ...(this.d.countKey ? { countKey: this.d.countKey } : {}), ...(this.d.ckbPrice ? { ckbPrice: this.d.ckbPrice } : {}) });
         this.d.log.info("agent connected", { slug, nodePubkey: msg.nodePubkey, effects: msg.effects.length, replaced: !!old });
         this.d.onAttach?.(slug);
         return;

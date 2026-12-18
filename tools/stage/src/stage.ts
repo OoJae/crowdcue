@@ -47,6 +47,8 @@ export interface StageState {
   refuseNext: { until: number } | null;
   /** When the stage starts goals itself: the wait after one ends before the next starts, for the page's countdown. */
   goalGapMs: number | null;
+  /** Test bots pledge to each goal, to this share of its target (tools/loadgen stage-bots.ts): the page says so. */
+  bots: { count: number; fillTo: number } | null;
 }
 
 export interface Pose {
@@ -82,6 +84,8 @@ export interface StageOptions {
    */
   reclaimMs?: number;
   now?: () => number;
+  /** Test bots pledge to each goal (see StageState.bots). */
+  bots?: { count: number; fillTo: number };
 }
 
 const KEEP_TAPS = 30;
@@ -113,6 +117,7 @@ export class Stage {
       streamer: null,
       payUrl: o.payUrl ?? null,
       goalGapMs: o.goalGapMs ?? null,
+      bots: o.bots ?? null,
       units: { symbol: "CKB", decimals: 8 },
       effects: [],
       avatar: { hat: false, blush: false, expressions: [], tint: null, look: null },

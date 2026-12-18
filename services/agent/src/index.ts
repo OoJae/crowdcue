@@ -415,6 +415,8 @@ export async function startAgent(
       at: now,
       streamer: { slug: config.slug, name: config.name },
       unit,
+      /** The hub's price of 1 CKB in dollars, when it gives one: the studio's "≈" figures. */
+      ckbPrice: relay.ckbPrice,
       overlay: hub.state(),
       relay: { connected: relay.connected },
       hub: hubLink ? hubLink.state : null,

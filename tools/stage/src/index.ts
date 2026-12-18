@@ -7,6 +7,8 @@
  *   CROWDCUE_DOCK_KEY        optional: its OBS dock key, to start a goal whenever none is open
  *   CROWDCUE_GOAL_GAP_MIN    minutes between one goal ending and the next starting (default 1)
  *   CROWDCUE_PAY_URL         optional: the pay page, if the node doesn't say
+ *   CROWDCUE_STAGE_BOTS      optional: how many test bots pledge to each goal (tools/loadgen stage-bots.ts), for the page to say so
+ *   CROWDCUE_STAGE_BOTS_FILL the share of the target they fill (default 0.6)
  *   PORT                     default 8080
  */
 import { existsSync } from "node:fs";
@@ -30,7 +32,7 @@ const log = (msg: string, fields?: Record<string, unknown>) => console.log(JSON.
 const agentUrl = need("CROWDCUE_AGENT_URL").replace(/\/$/, "");
 // A judge who arrives between goals sees "next goal in m:ss", so the wait is kept short.
 const gapMs = Number(process.env.CROWDCUE_GOAL_GAP_MIN ?? 1) * 60_000;
-const stage = new Stage({ agentUrl, overlayToken: need("CROWDCUE_OVERLAY_TOKEN"), ...(process.env.CROWDCUE_PAY_URL ? { payUrl: process.env.CROWDCUE_PAY_URL } : {}), ...(process.env.CROWDCUE_DOCK_KEY ? { goalGapMs: gapMs } : {}) });
+const stage = new Stage({ agentUrl, overlayToken: need("CROWDCUE_OVERLAY_TOKEN"), ...(process.env.CROWDCUE_PAY_URL ? { payUrl: process.env.CROWDCUE_PAY_URL } : {}), ...(process.env.CROWDCUE_DOCK_KEY ? { goalGapMs: gapMs } : {}), ...(Number(process.env.CROWDCUE_STAGE_BOTS) > 0 ? { bots: { count: Number(process.env.CROWDCUE_STAGE_BOTS), fillTo: Number(process.env.CROWDCUE_STAGE_BOTS_FILL ?? 0.6) } } : {}) });
 let was = "";
 stage.on((e) => {
   // Only real changes: while the node is down the overlay retries every few seconds.

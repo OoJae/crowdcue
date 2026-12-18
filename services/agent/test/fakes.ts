@@ -127,6 +127,7 @@ export type Fire = FireMessage & { id: Hex };
 export class FakeOverlay implements OverlayPort {
   connected = true;
   onAir: boolean | null = true;
+  hidden = false;
   vts: VtsStatus | null = { state: "ready", modelLoaded: true };
   obs: ObsStatus | null = null;
   speech: SpeechStatus | null = null;
@@ -138,7 +139,7 @@ export class FakeOverlay implements OverlayPort {
   onFire: (m: Fire) => void = () => undefined;
 
   state(): OverlayState {
-    return { connected: this.connected, onAir: this.onAir, vts: this.vts, obs: this.obs, speech: this.speech, music: this.music, game: this.game, streamerbot: this.streamerbot };
+    return { connected: this.connected, onAir: this.onAir, hidden: this.hidden, vts: this.vts, obs: this.obs, speech: this.speech, music: this.music, game: this.game, streamerbot: this.streamerbot };
   }
   fire(m: FireMessage): boolean {
     if (!this.connected) return false;

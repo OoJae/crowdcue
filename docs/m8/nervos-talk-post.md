@@ -18,7 +18,8 @@ It's a stand-in streamer that is always live. Scan the code, make a passkey, and
 
 **What's real and what isn't**
 
-- **Real:** the Fiber nodes, channels, payments, holds and goal records, on CKB testnet. None of it is real money.
+- **Real:** the Fiber nodes, channels, payments, holds and goal records. The stage runs on CKB testnet with test money.
+- **Real CKB, on mainnet:** on 17 Dec I paid my own streamer node from my own iPhone, with capped amounts. A tap fired and was charged, a message I skipped wasn't charged, a goal was reached and charged, and a goal missed and was released. Each goal has a public proof page that checks my node's signed record against the hub's count, for example https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj
 - **Stand-ins:** the stage's VTube Studio and OBS speak their real APIs.
 - **Not tried yet:** no outside streamer has used it yet, and that's what I'm looking for next.
 
@@ -37,6 +38,6 @@ The hub's live status page shows its channels and every run: https://hub-product
 - https://github.com/nervosnetwork/fiber/issues/1880
 - https://github.com/nervosnetwork/fiber/issues/1881
 - https://github.com/nervosnetwork/fiber/issues/1882
-- https://github.com/nervosnetwork/fiber/issues/1883
+- https://github.com/nervosnetwork/fiber/issues/1883 (fixed the same day in PR #1884)
 
 **If you stream**, especially as a VTuber with VTube Studio, and would try it on a stream, I'd love to hear from you here.

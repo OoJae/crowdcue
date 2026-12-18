@@ -36,6 +36,8 @@ export class RelayLink {
   payUrl: string | null = null;
   /** The key the relay signs H's goal counts with. */
   countKey: string | null = null;
+  /** The hub operator's price of 1 CKB in dollars, from the relay's welcome: the studio shows "≈" figures with it. */
+  ckbPrice: { usd: number; at: number } | null = null;
   private boot: string | null = null;
   private readonly claims = new Map<string, { resolve: (r: ClaimResult | null) => void; timer: ReturnType<typeof setTimeout> }>();
   private readonly replies = new Map<string, { resolve: (sent: boolean) => void; timer: ReturnType<typeof setTimeout> }>();
@@ -163,6 +165,7 @@ export class RelayLink {
           this.hubP2pAddress = msg.hubP2pAddress ?? null;
           this.payUrl = msg.payUrl ?? null;
           this.countKey = msg.countKey ?? null;
+          this.ckbPrice = msg.ckbPrice ?? null;
           this.d.log.info("relay link up", { hubPubkey: msg.hubPubkey });
           for (const o of this.outcomes.splice(0)) ws.send(JSON.stringify(o));
           {

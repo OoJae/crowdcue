@@ -341,6 +341,16 @@ describe("the link to the agent", () => {
     await until(() => s.agent.statuses().at(-1)!.onAir === true);
   });
 
+  it("says when its page is hidden, and when it is shown again", async () => {
+    const s = await setup({ onAir: null });
+    await s.ready();
+    expect(s.agent.statuses().at(-1)!.hidden).toBeUndefined();
+    s.core.setHidden(true);
+    await until(() => s.agent.statuses().at(-1)!.hidden === true);
+    s.core.setHidden(false);
+    await until(() => s.agent.statuses().at(-1)!.hidden === undefined);
+  });
+
   it("reconnects after the agent drops and sends its status again", async () => {
     const s = await setup();
     await s.ready();

@@ -63,7 +63,7 @@ async function start(hub: { address?: string }) {
       const m = JSON.parse(String(d)) as { type: string };
       if (m.type !== "hello") return;
       hellos.push(m);
-      ws.send(JSON.stringify({ type: "welcome", v: PROTOCOL_VERSION, hubPubkey: HUB, hubP2pAddress: ANNOUNCED, boot: "b1" } satisfies RelayToAgent));
+      ws.send(JSON.stringify({ type: "welcome", v: PROTOCOL_VERSION, hubPubkey: HUB, hubP2pAddress: ANNOUNCED, boot: "b1", ckbPrice: PRICE } satisfies RelayToAgent));
     });
   });
   const toAgent = (m: RelayToAgent) => sockets.forEach((ws) => ws.send(JSON.stringify(m)));
@@ -87,6 +87,8 @@ async function start(hub: { address?: string }) {
   cleanup.push(() => rmSync(dir, { recursive: true, force: true }), () => agent.abort());
   return { node, agent, hellos, toAgent };
 }
+
+const PRICE = { usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) };
 
 describe("dialling the hub", () => {
   it("uses the address the relay names", async () => {
@@ -112,6 +114,8 @@ describe("the start-up grant", () => {
       (await fetch(`${agent.url}${path}`, { method: init.method ?? "GET", headers: { origin: ORIGIN, "content-type": "application/json", ...(init.token ? { authorization: `Bearer ${init.token}` } : {}) }, ...(init.body ? { body: JSON.stringify(init.body) } : {}) })).json() as Promise<any>;
     const owner = (await call("/studio/api/session", { method: "POST", body: { setupCode: "overlay-token-123456" } })).token as string;
     expect((await call("/studio/api/live", { token: owner })).wallet).toMatchObject({ address: addressOf(OWN, "testnet"), grant: null });
+    // The hub's CKB price, from the relay's welcome, for the studio's "≈" figures.
+    expect((await call("/studio/api/live", { token: owner })).ckbPrice).toEqual(PRICE);
     const txHash = `0x${"77".repeat(32)}`;
     toAgent({ type: "grant", amount: "27000000000", txHash, state: "sent" });
     await until(() => false, 200).catch(() => undefined);

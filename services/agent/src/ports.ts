@@ -14,6 +14,8 @@ export interface OverlayState {
   connected: boolean;
   /** From the overlay's `window.obsstudio`; null when unknown or outside OBS. */
   onAir: boolean | null;
+  /** Outside OBS: the overlay's page is hidden (a background tab), so it can't play effects. */
+  hidden?: boolean;
   /** Null until the overlay has reported. */
   vts: VtsStatus | null;
   /** Null until the overlay has reported it; an overlay reports it only when an effect uses OBS. */

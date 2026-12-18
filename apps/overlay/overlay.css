@@ -403,6 +403,35 @@ body {
   color: rgba(255, 255, 255, 0.78);
   font-variant-numeric: tabular-nums;
 }
+/* An ended goal's code for its public record. */
+.goal-proof {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--scale));
+  margin-top: calc(10px * var(--scale));
+}
+.goal-proof svg {
+  flex: none;
+  display: block;
+  width: calc(84px * var(--scale));
+  height: calc(84px * var(--scale));
+  border-radius: calc(6px * var(--scale));
+}
+.goal-proof-words {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2px * var(--scale));
+}
+.goal-proof-call {
+  font-weight: 800;
+  font-size: calc(16px * var(--scale));
+  color: var(--accent);
+}
+.goal-proof-what {
+  font-weight: 600;
+  font-size: calc(13px * var(--scale));
+  color: rgba(255, 255, 255, 0.78);
+}
 .goal[data-urgent="true"] .goal-status {
   color: var(--accent);
 }

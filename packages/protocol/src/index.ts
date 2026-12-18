@@ -830,6 +830,11 @@ export const OverlayToAgent = z.discriminatedUnion("type", [
     streamerbot: StreamerbotStatus.optional(),
     /** From `window.obsstudio`: is the browser source in the live scene? `null` outside OBS. */
     onAir: z.boolean().nullable(),
+    /**
+     * Outside OBS: the page is hidden (a background tab, a minimized window). Browsers stop
+     * animating hidden pages, so its effects can't play or confirm: the agent pauses taps as off air.
+     */
+    hidden: z.boolean().optional(),
   }),
   /** The effect fired. */
   z.object({ type: z.literal("ack"), id: Hash, tookMs: z.number().nonnegative().optional() }),
@@ -1023,6 +1028,10 @@ export const AgentToRelay = z.discriminatedUnion("type", [
 ]);
 export type AgentToRelay = z.infer<typeof AgentToRelay>;
 
+/** A price of 1 CKB in US dollars, as of a moment. */
+export const CkbPrice = z.object({ usd: z.number().positive().finite(), at: EpochMs });
+export type CkbPrice = z.infer<typeof CkbPrice>;
+
 export const RelayToAgent = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("welcome"),
@@ -1036,6 +1045,8 @@ export const RelayToAgent = z.discriminatedUnion("type", [
     payUrl: z.string().url().max(300).optional(),
     /** The key the relay signs H's goal counts with. */
     countKey: CompressedKey.optional(),
+    /** The hub operator's price of 1 CKB in dollars (HubInfo.ckbPrice), for the studio's "≈" figures. Display only. */
+    ckbPrice: CkbPrice.optional(),
   }),
   /** The pool for this effect is running low; send `count` more. */
   z.object({ type: z.literal("need"), effectId: EffectId, count: z.number().int().min(1).max(100) }),
@@ -1082,10 +1093,6 @@ export const RealMoneyCaps = z.object({
   perStreamerPerDay: Amount,
 });
 export type RealMoneyCaps = z.infer<typeof RealMoneyCaps>;
-
-/** A price of 1 CKB in US dollars, as of a moment. */
-export const CkbPrice = z.object({ usd: z.number().positive().finite(), at: EpochMs });
-export type CkbPrice = z.infer<typeof CkbPrice>;
 
 export const HubInfo = z.object({
   pubkey: NodePubkey,

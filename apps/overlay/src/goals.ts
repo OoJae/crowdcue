@@ -6,8 +6,25 @@ export interface Units {
   decimals: number;
 }
 
-/** An ended goal stays on screen this long, so chat sees how it ended. */
-export const SHOW_ENDED_MS = 15_000;
+/** An ended goal stays on screen this long, so chat sees how it ended and has time to scan its record's code. */
+export const SHOW_ENDED_MS = 30_000;
+
+/**
+ * An ended goal's public proof page (`/s/<slug>/goal/<id>` on the hub), from the streamer's pay
+ * page URL. Null when the pay URL isn't a hub's `/s/<slug>` page (an operator's own short link,
+ * say), since then there is no way to know where the proof page is.
+ */
+export function proofUrl(payUrl: string | null, goalId: string): string | null {
+  if (!payUrl) return null;
+  let u: URL;
+  try {
+    u = new URL(payUrl);
+  } catch {
+    return null;
+  }
+  if ((u.protocol !== "https:" && u.protocol !== "http:") || u.search || u.hash || !/^\/s\/[^/]+\/?$/.test(u.pathname)) return null;
+  return `${u.origin}${u.pathname.replace(/\/$/, "")}/goal/${encodeURIComponent(goalId)}`;
+}
 /** At most this many goals on screen at once; the newest get the space. */
 export const MAX_SHOWN = 2;
 

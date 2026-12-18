@@ -1,7 +1,7 @@
 /** The studio's live panels. Each draws part of `state.live` and calls the session for actions. */
 import type { GoalSpec, GoalView } from "@crowdcue/protocol";
 import { useEffect, useState } from "preact/hooks";
-import { PAUSED_FOR_STREAMER, RELEASE_FOR_STREAMER, type Unit, ago, amount, figure, money, parseAmount, shortHash, signOf, wait } from "../format.js";
+import { PAUSED_FOR_STREAMER, RELEASE_FOR_STREAMER, type Unit, ago, amount, approxUsd, figure, money, parseAmount, priceText, shortHash, signOf, wait } from "../format.js";
 import { useCopied, useNow } from "../hooks.js";
 import type { Live, LiveTap, StudioSession, StudioState, TestView } from "../session.js";
 
@@ -17,15 +17,28 @@ const Big = ({ v, unit }: { v: bigint | string; unit: Unit }) =>
     </>
   );
 
+/** An amount in approximate dollars at the hub's price, with the price and its date on hover; nothing without a price. */
+const Usd = ({ v, live, tag }: { v: bigint | string; live: Live | null | undefined; tag: string }) => {
+  const text = live ? approxUsd(v, live.unit, live.ckbPrice) : null;
+  if (!text || !live?.ckbPrice) return null;
+  return (
+    <span class="usd" data-usd={tag} title={`At ${priceText(live.ckbPrice)}, set by the hub. Display only: what you take is exact CKB.`}>
+      {text}
+    </span>
+  );
+};
+
 /** A viewer's name, or nothing while stream-safe hides it. */
 const who = (s: StudioState, viewer?: string) => (s.streamSafe ? "a viewer" : (viewer ?? "a viewer"));
 
 export function StatusPill({ live }: { live: Live }) {
   const paused = live.status.paused;
+  // Off air because the overlay's page is hidden in a browser, not because of OBS.
+  const why = paused === "off_air" && live.overlay.hidden ? "The overlay's page is hidden: show it, or put it in OBS" : paused ? PAUSED_FOR_STREAMER[paused] : undefined;
   return (
-    <span class={`pill ${paused ? "paused" : "live"}`} data-status={paused ?? "taking"} title={paused ? PAUSED_FOR_STREAMER[paused] : undefined}>
+    <span class={`pill ${paused ? "paused" : "live"}`} data-status={paused ?? "taking"} title={why}>
       <span class="pill-dot" aria-hidden="true" />
-      {paused === "ended" ? "Stream ended" : paused ? `Paused · ${PAUSED_FOR_STREAMER[paused]}` : "Taking effects"}
+      {paused === "ended" ? "Stream ended" : paused ? `Paused · ${why}` : "Taking effects"}
     </span>
   );
 }
@@ -42,6 +55,7 @@ export function Tiles({ live }: { live: Live }) {
         <span class="tile-value">
           <Big v={live.day.earned} unit={live.unit} />
         </span>
+        <Usd v={live.day.earned} live={live} tag="day" />
         <span class="tile-label">to your node · 24 h</span>
       </div>
       <div class="tile" data-tile="released">
@@ -371,7 +385,7 @@ export function checks(live: Live): Check[] {
     ok: ready.length > 0 || (ended ? null : false),
     text: ready.length ? `ready · ${money(received, live.unit)} received on it${ready.length > 1 ? ` (${ready.length} channels)` : ""} · ${ready.reduce((a, c) => a + c.inFlight, 0)} in flight` : closing ? "closing: your cash-out is going on chain" : ended ? "none: the hub opens a fresh one when you go live" : live.hub?.opening ? "opening…" : sending ? "none yet: your node accepts it once the hub's grant is on chain" : short ? "none yet: your node needs CKB to accept it (see Node wallet)" : "none yet: the hub opens one once your node is connected",
   });
-  out.push({ name: "Overlay", ok: o.connected, text: !o.connected ? "not connected: add its URL to OBS as a Browser source" : o.onAir === true ? "connected · on air" : o.onAir === false ? "connected · off air" : "connected · not in OBS (counts as on air)" });
+  out.push({ name: "Overlay", ok: o.connected && !o.hidden, text: !o.connected ? "not connected: add its URL to OBS as a Browser source" : o.hidden ? "connected, but its page is hidden (a background tab or a minimized window). Browsers stop playing hidden pages, so taps are paused until you show it: put it in OBS, or keep its window in view" : o.onAir === true ? "connected · on air" : o.onAir === false ? "connected · off air" : "connected · not in OBS (counts as on air)" });
   if (o.connected) {
     const v = o.vts;
     out.push({ name: "VTube Studio", ok: v ? v.state === "ready" && v.modelLoaded !== false : null, text: !v ? "unknown" : v.state === "ready" ? `ready${v.modelName ? ` · ${v.modelName}` : ""}${v.modelLoaded === false ? " · no model loaded" : ""}` : v.state === "unauthenticated" ? "waiting: click Allow in VTube Studio" : v.state });
@@ -616,7 +630,7 @@ export function Stream({ s, session }: P) {
         <div>
           <dt>to your node</dt>
           <dd data-stream-stat="earned">
-            <Big v={st.earned} unit={live.unit} />
+            <Big v={st.earned} unit={live.unit} /> <Usd v={st.earned} live={live} tag="stream" />
           </dd>
         </div>
         <div>
@@ -711,7 +725,8 @@ function CashOut({ s, session }: P) {
           }}
         >
           <p>
-            Your channels from the hub hold <b data-cashout-amount>{sum}</b>: what you've taken since you last cashed out. Cashing out closes {c.open.channels === 1 ? "it" : `all ${c.open.channels}`} with the hub's agreement and puts it on chain, with the CKB your node put in to accept {c.open.channels === 1 ? "it" : "each one"}.
+            Your channels from the hub hold <b data-cashout-amount>{sum}</b>
+            {s.live && approxUsd(c.open.amount, c.unit, s.live.ckbPrice) ? <> (<Usd v={c.open.amount} live={s.live} tag="cashout" />)</> : null}: what you've taken since you last cashed out. Cashing out closes {c.open.channels === 1 ? "it" : `all ${c.open.channels}`} with the hub's agreement and puts it on chain, with the CKB your node put in to accept {c.open.channels === 1 ? "it" : "each one"}.
           </p>
           <label class="choice">
             <input type="radio" name="cashout-where" checked={where === "own"} onChange={() => setWhere("own")} data-input="cashout-own" />

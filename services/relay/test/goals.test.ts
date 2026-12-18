@@ -74,6 +74,20 @@ async function grantNext(a: TestAgent, hash: string) {
 
 const hashOf = (n: number) => `0x${n.toString(16).padStart(64, "0")}`;
 
+describe("the agent's welcome", () => {
+  it("carries the operator's CKB price when there is one, for the studio's dollar figures", async () => {
+    const price = { usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) };
+    const { agent } = await boot({ ckbPrice: price });
+    const a = await agent();
+    expect(a.of("welcome")[0]!.ckbPrice).toEqual(price);
+  });
+  it("has no price when the operator set none", async () => {
+    const { agent } = await boot();
+    const a = await agent();
+    expect(a.of("welcome")[0]!.ckbPrice).toBeUndefined();
+  });
+});
+
 describe("pledges", () => {
   it("go from a viewer's request to H's signed count and S's signed record, in the public log", async () => {
     const { get, post, agent, hub, relay } = await boot();

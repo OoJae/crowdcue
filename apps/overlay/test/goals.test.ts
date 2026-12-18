@@ -1,6 +1,6 @@
 import type { GoalView } from "@crowdcue/protocol";
 import { describe, expect, it } from "vitest";
-import { GoalBoard, MAX_SHOWN, SHOW_ENDED_MS, formatAmount, formatLeft, goalCard } from "../src/goals.js";
+import { GoalBoard, MAX_SHOWN, SHOW_ENDED_MS, formatAmount, formatLeft, goalCard, proofUrl } from "../src/goals.js";
 
 const CKB = { symbol: "CKB", decimals: 8 };
 const T0 = 1_800_000_000_000;
@@ -157,5 +157,20 @@ describe("which goals are on screen", () => {
     board.upsert(goal({ id: "first", startedAt: T0 + 1, phase: "ended", result: "hit" }), 2);
     expect(board.shown(3).map((g) => g.id)).toEqual(["second", "first"]);
     expect(board.ticking()).toBe(true);
+  });
+});
+
+describe("an ended goal's proof page", () => {
+  it("is the goal's page under the streamer's pay page on the hub", () => {
+    expect(proofUrl("https://hub.example/s/oojae", "gmxs1c1sj")).toBe("https://hub.example/s/oojae/goal/gmxs1c1sj");
+    expect(proofUrl("https://hub.example/s/oojae/", "g 1")).toBe("https://hub.example/s/oojae/goal/g%201");
+    expect(proofUrl("http://127.0.0.1:8080/s/demo", "g1")).toBe("http://127.0.0.1:8080/s/demo/goal/g1");
+  });
+  it("is unknown when the pay URL isn't a hub's streamer page", () => {
+    expect(proofUrl(null, "g1")).toBeNull();
+    expect(proofUrl("https://short.example/oojae", "g1")).toBeNull();
+    expect(proofUrl("https://hub.example/s/oojae?ref=qr", "g1")).toBeNull();
+    expect(proofUrl("https://hub.example/s/oojae/goal/g0", "g1")).toBeNull();
+    expect(proofUrl("not a url", "g1")).toBeNull();
   });
 });

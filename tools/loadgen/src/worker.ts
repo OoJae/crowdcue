@@ -15,7 +15,13 @@
  *   POST /clock                  each agent's clock minus this one's, from its /health: {urls}
  *   POST /close                  close every channel to the hub, cooperatively
  *   POST /sweep                  send each viewer wallet's CKB to {toArgs}
+ *   POST /crowd                  test bots on the stage: the first {bots} viewers pledge to {slug}'s open goals, to {fillTo} of the target
+ *   GET  /crowd                  what the bots have done; DELETE /crowd stops them
  *   GET  /jobs/:id               a long call's state and result
+ *
+ * With CROWD_RELAY_URL and CROWD_SLUG set, the worker starts the bots by itself when it boots (the
+ * nodes' keys and channels are kept on the volume): CROWD_BOTS (default 3), CROWD_FILL (0.6),
+ * CROWD_EVERY_S (40). Their wallets are funded and their channels opened once, by stage-bots.ts.
  *
  * Long calls answer {job} at once; the coordinator polls /jobs/:id. Keys made for the nodes are kept
  * in $DATA_DIR/keys.json, so their wallets can be swept back after the run.
@@ -33,6 +39,7 @@ import { type HeadlessOverlay, headlessOverlay, settledBalance } from "../../e2e
 import { type CrowdViewer, Driver } from "./crowd.ts";
 import { type FleetNode, startFleet } from "./fleet.ts";
 import { type Chain, balanceOf, clientFor } from "./fund.ts";
+import { type CrowdLoop, runStageCrowd } from "./stage-crowd.ts";
 import { arrivals, rng } from "./stats.ts";
 
 const env = process.env;
@@ -249,6 +256,72 @@ const body = (req: IncomingMessage) =>
     req.on("error", reject);
   });
 
+// ---- Test bots on the stage -----------------------------------------------------------------------
+let crowd: CrowdLoop | null = null;
+const logLine = (msg: string, fields?: Record<string, unknown>) => console.log(JSON.stringify({ t: new Date().toISOString(), msg, ...fields }));
+
+function startCrowd(o: { slug: string; bots?: number; fillTo?: number; everyMs?: number }) {
+  if (!relay || !viewers.length) throw new Error("call /setup first");
+  const r = relay;
+  const bots = Math.min(viewers.length, Math.max(1, o.bots ?? 3));
+  const fillTo = Math.min(0.9, Math.max(0.1, o.fillTo ?? 0.6));
+  crowd?.stop();
+  crowd = runStageCrowd({
+    slug: o.slug,
+    rules: { bots, fillTo, minLeftMs: 45_000 },
+    everyMs: Math.max(10_000, o.everyMs ?? 40_000),
+    goals: async () => (await r.goals(o.slug)).goals,
+    // Done once the pledge is held: Viewer.pledge itself follows it until the goal ends, minutes later.
+    pledge: async (bot, goal, amount) => {
+      const v = viewers[bot]!.viewer;
+      const { info } = await v.streamer(o.slug);
+      await new Promise<void>((resolve, reject) => {
+        let done = false;
+        const finish = (err?: Error) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          if (err) reject(err);
+          else resolve();
+        };
+        const ended = (p: { phase: string; why?: unknown }) => new Error(`pledge ${p.phase}${p.why ? `: ${JSON.stringify(p.why)}` : ""}`);
+        const timer = setTimeout(() => finish(new Error("not held within 60 s")), 60_000);
+        void v
+          .pledge(info, goal, goal.options[0]!.id, amount, (p) => {
+            if (p.phase === "held" || p.phase === "fired") finish();
+            else if (p.phase === "not_charged") finish(ended(p));
+          })
+          .then(
+            (p) => finish(p.phase === "not_charged" ? ended(p) : undefined),
+            (e: unknown) => finish(e instanceof Error ? e : new Error(String(e))),
+          );
+      });
+    },
+    log: logLine,
+  });
+  logLine("bots started", { slug: o.slug, bots, fillTo });
+  return crowd.status();
+}
+
+/** Starts the bots by itself on boot, from CROWD_* (their channels are already open on the volume). */
+async function autoCrowd() {
+  const relayUrl = env.CROWD_RELAY_URL;
+  const slug = env.CROWD_SLUG;
+  if (!relayUrl || !slug) return;
+  const bots = Number(env.CROWD_BOTS ?? 3);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const info = await new RelayClient(relayUrl, { timeoutMs: 20_000 }).streamer(slug);
+      await setup({ count: bots, relayUrl, hub: info.hub, slugs: [slug], epoch: Date.now() });
+      startCrowd({ slug, bots, fillTo: Number(env.CROWD_FILL ?? 0.6), everyMs: Number(env.CROWD_EVERY_S ?? 40) * 1000 });
+      return;
+    } catch (e) {
+      logLine("bots not started yet", { attempt, error: e instanceof Error ? e.message : String(e) });
+      await sleep(Math.min(300_000, 15_000 * (attempt + 1)));
+    }
+  }
+}
+
 const server = createServer(async (req, res) => {
   const path = (req.url ?? "/").split("?")[0]!;
   try {
@@ -261,6 +334,11 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "GET" && path === "/overlays") return reply(res, 200, overlayView());
     if (req.method === "GET" && path === "/balances") return reply(res, 202, { job: job(balances) });
+    if (req.method === "GET" && path === "/crowd") return reply(res, 200, crowd ? crowd.status() : { running: false });
+    if (req.method === "DELETE" && path === "/crowd") {
+      crowd?.stop();
+      return reply(res, 200, crowd ? crowd.status() : { running: false });
+    }
     if (req.method !== "POST") return reply(res, 404, { error: "not_found" });
     const b = await body(req);
     if (path === "/setup") return reply(res, 202, { job: job(() => setup(b)) });
@@ -270,16 +348,19 @@ const server = createServer(async (req, res) => {
     if (path === "/phase") return reply(res, 202, { job: job(() => phase(b)) });
     if (path === "/close") return reply(res, 202, { job: job(close) });
     if (path === "/sweep") return reply(res, 202, { job: job(() => sweep(b)) });
+    if (path === "/crowd") return reply(res, 200, startCrowd(b));
     return reply(res, 404, { error: "not_found" });
   } catch (e) {
     return reply(res, 500, { error: "internal", message: e instanceof Error ? e.message : String(e) });
   }
 });
 server.listen(PORT, "0.0.0.0", () => console.log(`loadgen worker (${REGION}) listening on ${PORT}`));
+void autoCrowd();
 
 for (const signal of ["SIGTERM", "SIGINT"] as const)
   process.on(signal, () => {
     server.close();
+    crowd?.stop();
     for (const o of overlays.values()) o.overlay.stop();
     void Promise.all(nodes.map((n) => n.stop().catch(() => undefined))).then(() => process.exit(0));
   });

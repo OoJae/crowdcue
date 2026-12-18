@@ -32,6 +32,34 @@ export function figure(value: bigint | string, unit: Unit): string {
   return `${negative ? "−" : ""}${sign}${whole}${cents ? `.${frac.padEnd(cents, "0")}` : ""}`;
 }
 
+/** The hub's price of 1 CKB in dollars, and when it was taken. */
+export interface CkbPrice {
+  usd: number;
+  at: number;
+}
+
+/** Dollars for a sentence: "$1.20" from a dollar up, cents below it ("2.5¢", "0.031¢"), to two significant figures. */
+export function dollars(usd: number): string {
+  if (usd >= 0.995) return `$${usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const c = usd * 100;
+  if (c <= 0) return "0¢";
+  if (c < 0.001) return "under 0.001¢";
+  return `${Number(c.toPrecision(2))}¢`;
+}
+
+/** A CKB amount in approximate dollars at the hub's price: "≈ 1¢". Null for any other unit, or with no price. Display only. */
+export function approxUsd(value: bigint | string, unit: Unit, price: CkbPrice | null | undefined): string | null {
+  if (!price || unit.symbol !== "CKB" || unit.decimals !== 8) return null;
+  const v = typeof value === "string" ? BigInt(value) : value;
+  return `≈ ${dollars((Number(v) / 1e8) * price.usd)}`;
+}
+
+/** The price as a sentence names it: "1 CKB ≈ $0.00124 on 17 Dec". */
+export function priceText(price: CkbPrice): string {
+  const day = new Date(price.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  return `1 CKB ≈ $${Number(price.usd.toPrecision(3))} on ${day}`;
+}
+
 /** An amount with its unit: "$0.10", "0.1 CKB". */
 export const money = (value: bigint | string, unit: Unit): string => (signOf(unit) ? figure(value, unit) : `${amount(value, unit.decimals)} ${unit.symbol}`);
 

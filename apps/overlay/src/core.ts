@@ -48,6 +48,8 @@ export class OverlayCore {
   private welcomed = false;
   private replaced = false;
   private onAir: boolean | null;
+  /** Outside OBS, whether the page is hidden (a background tab): it can't play effects then. */
+  private hidden = false;
   private lastStatus = "";
   /** The agent's clock minus this one, from its pings: goal deadlines are in the agent's time. */
   private skewMs = 0;
@@ -136,6 +138,12 @@ export class OverlayCore {
     this.pushStatus();
   }
 
+  /** The page was hidden or shown (outside OBS: a background tab, a minimized window). */
+  setHidden(hidden: boolean): void {
+    this.hidden = hidden;
+    this.pushStatus();
+  }
+
   /** VTube Studio's state changed. */
   vtsChanged(): void {
     this.pushStatus();
@@ -184,6 +192,7 @@ export class OverlayCore {
       ...(this.usesGame ? { game: this.d.game?.status() ?? { state: "disconnected" as const } } : {}),
       ...(this.usesStreamerbot ? { streamerbot: this.d.streamerbot?.status() ?? { state: "disconnected" as const } } : {}),
       onAir: this.onAir,
+      ...(this.hidden ? { hidden: true } : {}),
     };
     const key = JSON.stringify(msg);
     if (!force && key === this.lastStatus) return;

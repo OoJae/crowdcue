@@ -399,6 +399,21 @@ input[type="radio"] {
   color: var(--muted);
   font-size: 12.5px;
 }
+/* "≈ $" beside a CKB figure: quieter than the figure, which is the exact amount. */
+.usd {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.stream-stats dd .usd {
+  font-size: 12px;
+  display: block;
+}
+.cashout .usd {
+  font-size: inherit;
+}
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;

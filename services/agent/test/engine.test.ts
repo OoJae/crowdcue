@@ -139,6 +139,7 @@ describe("checks before firing", () => {
   it.each([
     ["no overlay", (o: FakeOverlay): void => void (o.connected = false), "no_overlay"],
     ["overlay off air", (o: FakeOverlay): void => void (o.onAir = false), "off_air"],
+    ["overlay in a hidden browser tab", (o: FakeOverlay): void => void ((o.onAir = null), (o.hidden = true)), "off_air"],
     ["VTube Studio disconnected", (o: FakeOverlay): void => void (o.vts = { state: "disconnected" }), "vts_offline"],
     ["VTube Studio not yet reported", (o: FakeOverlay): void => void (o.vts = null), "vts_offline"],
     ["VTube Studio not allowed", (o: FakeOverlay): void => void (o.vts = { state: "unauthenticated" }), "vts_unauthenticated"],
@@ -257,6 +258,12 @@ describe("checks before firing", () => {
     expect(s.engine.status().paused).toBe("vts_unavailable");
     s.overlay.onAir = false;
     expect(s.engine.status().paused).toBe("off_air");
+    s.overlay.onAir = null;
+    s.overlay.vts = { state: "ready", modelLoaded: true };
+    s.overlay.hidden = true;
+    expect(s.engine.status().paused).toBe("off_air");
+    s.overlay.hidden = false;
+    expect(s.engine.status().paused).toBeNull();
     s.overlay.connected = false;
     expect(s.engine.status().paused).toBe("no_overlay");
   });

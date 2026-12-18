@@ -16,6 +16,8 @@ The stage keeps a refundable goal open: "Boss mode for everyone", 2 CKB in 5 min
 - If the goal is reached, Boss mode fires, and only then is every pledge charged.
 - If it falls short, every pledge is released and nobody pays.
 
+Three test bots pledge to each stage goal, up to about 60% of its target, so once they have, a pledge of 1 CKB from you finishes it. They are my own test wallets on the testnet, and the stage says so. They only ever pay the stage's demo streamer, which the pilot report counts as mine, so they are never counted as viewers.
+
 When the goal ends, the page checks the streamer node's signed record of every pledge against the hub's own signed count and against what your wallet saw. The stage then links to that goal's **proof page**, which anyone can open without a wallet. For example: https://hub-production-eded20a3.up.railway.app/s/demo/goal/gmxri5x80 (a goal that was reached). It runs the same five checks in your browser and lists every pledge. If you pledged, your own pledges are marked. A new goal starts a minute after one ends, and the stage counts down to it.
 
 ## 3. Look at the evidence (1 minute)

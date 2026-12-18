@@ -233,7 +233,7 @@ export class Engine {
     let paused: PauseReason | null = null;
     if (this.draining) paused = this.streamEnded && !this.busy() ? "ended" : "draining";
     else if (!o.connected) paused = "no_overlay";
-    else if (this.limits.requireOnAir && o.onAir === false) paused = "off_air";
+    else if (this.limits.requireOnAir && (o.onAir === false || o.hidden === true)) paused = "off_air";
     else if (unavailable.length === this.effects.size) {
       // Nothing can run: say which app is the reason, when it is one app.
       const apps = new Set(blocked.map((b) => b.why!.split("_")[0]));
@@ -248,7 +248,7 @@ export class Engine {
     if (!effect) return "effect_removed";
     const o = this.d.overlay.state();
     if (!o.connected) return "no_overlay";
-    if (this.limits.requireOnAir && o.onAir === false) return "off_air";
+    if (this.limits.requireOnAir && (o.onAir === false || o.hidden === true)) return "off_air";
     const app = this.appBlock(effect);
     if (app) return app;
     if (queued) return null;

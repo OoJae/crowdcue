@@ -316,6 +316,7 @@ export async function startRelay(config: RelayConfig, opts: { hub?: HubPort; log
       if (key && store.pinOutcomeKey(slug, key) !== key) log.warn("a streamer's agent announced a different outcome key than the first one; its goal outcomes won't be published", { slug });
     },
     countKey: countKey.publicKey,
+    ...(config.ckbPrice ? { ckbPrice: config.ckbPrice } : {}),
     onGoalClose: (slug, goalId) => void countGoal(slug, goalId),
     onClaim: (slug, claim) => links.redeem(slug, claim.code, claim.platform, claim.chatter, claim.name),
     onKick: (slug, msg, reply) => {

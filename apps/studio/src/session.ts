@@ -12,6 +12,11 @@ export interface Unit {
   decimals: number;
 }
 
+export interface CkbPrice {
+  usd: number;
+  at: number;
+}
+
 export interface Hello {
   slug: string;
   name: string;
@@ -86,7 +91,9 @@ export interface Live {
   at: number;
   streamer: { slug: string; name: string };
   unit: Unit;
-  overlay: { connected: boolean; onAir: boolean | null; vts: VtsStatus | null; obs: ObsStatus | null; speech: SpeechStatus | null; music: MusicStatus | null; game: GameStatus | null; streamerbot?: StreamerbotStatus | null };
+  /** The hub's price of 1 CKB in dollars and when it was taken, for "≈" figures. Absent from older agents. */
+  ckbPrice?: CkbPrice | null;
+  overlay: { connected: boolean; onAir: boolean | null; hidden?: boolean; vts: VtsStatus | null; obs: ObsStatus | null; speech: SpeechStatus | null; music: MusicStatus | null; game: GameStatus | null; streamerbot?: StreamerbotStatus | null };
   relay: { connected: boolean };
   hub: { connected: boolean; ready: number; opening: number; accepted: number } | null;
   channels: Array<{ state: string; received: string; inFlight: number }>;

@@ -20,6 +20,8 @@
  *                                                      corner away from the alerts)
  *   &caption=bottom|top|off                            where a viewer's message is shown while it is read
  *                                                      out (default bottom). Off still reads it aloud.
+ *   &proof=off                                         no QR code on an ended goal's card (by default it links
+ *                                                      to the goal's public proof page while the card is shown)
  *
  * In OBS, leave "Shutdown source when not visible" off: the overlay must stay connected to answer
  * for effects, and the agent pauses taps by itself while the source is off air.
@@ -27,7 +29,7 @@
 import type { Effect, FireMessage, GoalView } from "@crowdcue/protocol";
 import { type Connection, OverlayCore } from "./core.js";
 import { GameClient } from "./game.js";
-import { GoalBoard, type GoalCardModel, type Units, goalCard } from "./goals.js";
+import { GoalBoard, type GoalCardModel, type Units, goalCard, proofUrl } from "./goals.js";
 import { ObsClient } from "./obs.js";
 import { qrCode, shortLink } from "./qr.js";
 import { type AudioLike, WebPlayer } from "./music.js";
@@ -53,6 +55,7 @@ const qrPos = params.get("qr") ?? (pos === "bottom-right" ? "bottom-left" : "bot
 const qrSize = Math.min(600, Math.max(80, Number(params.get("qrSize") ?? 150) || 150));
 const goalsPos = params.get("goals") ?? (pos === "top-left" ? "top-right" : "top-left");
 const captionPos = params.get("caption") ?? "bottom";
+const proofOn = params.get("proof") !== "off";
 
 interface ObsStudio {
   pluginVersion?: string;
@@ -171,19 +174,16 @@ function renderHint(): void {
 const SVG = "http://www.w3.org/2000/svg";
 let payUrl: string | null = null;
 
-function renderCue(): void {
-  if (!payUrl || qrPos === "off") {
-    cue.hidden = true;
-    return;
-  }
-  const code = qrCode(payUrl);
+/** A QR code for `url` as an SVG, black on white with a quiet zone. */
+function qrSvg(url: string): SVGSVGElement {
+  const code = qrCode(url);
   const quiet = 2; // modules of white border; cameras need some
   const side = code.size + quiet * 2;
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", `0 0 ${side} ${side}`);
   svg.setAttribute("shape-rendering", "crispEdges");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `QR code for ${payUrl}`);
+  svg.setAttribute("aria-label", `QR code for ${url}`);
   const bg = document.createElementNS(SVG, "rect");
   bg.setAttribute("width", String(side));
   bg.setAttribute("height", String(side));
@@ -192,6 +192,15 @@ function renderCue(): void {
   dark.setAttribute("d", code.path(quiet));
   dark.setAttribute("fill", "#111");
   svg.append(bg, dark);
+  return svg;
+}
+
+function renderCue(): void {
+  if (!payUrl || qrPos === "off") {
+    cue.hidden = true;
+    return;
+  }
+  const svg = qrSvg(payUrl);
 
   const call = document.createElement("div");
   call.className = "cue-call";
@@ -312,6 +321,19 @@ function fillCard(card: HTMLElement, m: GoalCardModel): void {
     row.append(el("div", "goal-row-label"), bar, el("div", "goal-row-amount"));
     rows.append(row);
   }
+  // Ended: a code for the goal's public record, so anyone watching can check how it ended.
+  const proof = m.state === "hit" || m.state === "missed" || m.state === "cancelled" ? goalProof(m.id) : null;
+  const shown = card.querySelector<HTMLElement>(".goal-proof");
+  if (!proof) shown?.remove();
+  else if (shown?.dataset.url !== proof) {
+    const box = el("div", "goal-proof");
+    box.dataset.url = proof;
+    const words = el("div", "goal-proof-words");
+    words.append(el("div", "goal-proof-call", "Scan to check it"), el("div", "goal-proof-what", "the signed record of every pledge"));
+    box.append(qrSvg(proof), words);
+    if (shown) shown.replaceWith(box);
+    else card.append(box);
+  }
   m.rows.forEach((r, i) => {
     const row = rows.children[i] as HTMLElement;
     row.classList.toggle("leading", r.leading);
@@ -322,6 +344,8 @@ function fillCard(card: HTMLElement, m: GoalCardModel): void {
     (row.querySelector(".goal-fill") as HTMLElement).style.setProperty("--fill", r.fill.toFixed(4));
   });
 }
+
+const goalProof = (id: string): string | null => (proofOn ? proofUrl(payUrl, id) : null);
 
 function renderGoals(): void {
   if (goalsPos === "off") return;
@@ -503,6 +527,7 @@ const core = new OverlayCore({
       if (info.payUrl && info.payUrl !== payUrl) {
         payUrl = info.payUrl;
         renderCue();
+        renderGoals();
       }
       if (info.units) units = info.units;
     },
@@ -512,6 +537,15 @@ const core = new OverlayCore({
     nowPlaying: showNowPlaying,
   },
 });
+
+// Outside OBS, a hidden page (a background tab, a minimized window) can't play effects: browsers stop
+// animating it, so nothing it fires would confirm. Say so, and the agent pauses taps until it is shown.
+// (On 17 Dec 2026 a goal's reward timed out three times from a background tab.)
+if (!inObs) {
+  const visibility = () => core.setHidden(document.visibilityState === "hidden");
+  document.addEventListener("visibilitychange", visibility);
+  visibility();
+}
 
 // OBS tells the page when its source enters or leaves the program scene.
 window.addEventListener("obsSourceActiveChanged", (ev) => {
@@ -536,5 +570,5 @@ sbClient.start();
   player,
   game: gameClient,
   streamerbot: sbClient,
-  state: () => ({ connection, onAir, payUrl, vts: vtsClient.status(), obs: obsClient.status(), speech: speech.status(), music: player.status(), game: gameClient.status(), streamerbot: sbClient.status(), caption: captionRoot.hidden ? null : (captionRoot.querySelector(".caption-text")?.textContent ?? null), playing: playingRoot.hidden ? null : (playingRoot.querySelector(".playing-title")?.textContent ?? null), counters: core.counters, goals: board.shown(Date.now()).map((g) => goalCard(g, core.agentNow(), units)) }),
+  state: () => ({ connection, onAir, payUrl, vts: vtsClient.status(), obs: obsClient.status(), speech: speech.status(), music: player.status(), game: gameClient.status(), streamerbot: sbClient.status(), caption: captionRoot.hidden ? null : (captionRoot.querySelector(".caption-text")?.textContent ?? null), playing: playingRoot.hidden ? null : (playingRoot.querySelector(".playing-title")?.textContent ?? null), counters: core.counters, goals: board.shown(Date.now()).map((g) => ({ ...goalCard(g, core.agentNow(), units), proof: cards.get(g.id)?.el.querySelector<HTMLElement>(".goal-proof")?.dataset.url ?? null })) }),
 };

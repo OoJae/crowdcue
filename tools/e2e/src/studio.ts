@@ -56,7 +56,9 @@ const freePort = () =>
       srv.close(() => resolve(port));
     });
   });
-const s: Stack = await startStack({ verbose, agentPort: await freePort() });
+/** The hub's CKB price, for the studio's "≈" figures. */
+const PRICE = { usd: 0.00124, at: Date.UTC(2026, 11, 17, 14) };
+const s: Stack = await startStack({ verbose, agentPort: await freePort(), ckbPrice: PRICE });
 const { V, H } = s;
 const relay = new RelayClient(s.relay.url);
 const viewer = new Viewer({ rpc: V.rpc, relay, store: memoryStore() });
@@ -197,6 +199,9 @@ try {
   const afterWave = (await st(page))!.live!;
   check("the tap shows as fired and charged, and the 24 h count went up", afterWave.fired === fired0 + 1, { fired0, fired: afterWave.fired });
   check("the earnings tile counts its price", BigInt(afterWave.earned) >= BigInt(info.effects.find((e) => e.id === "wave")!.price), afterWave.earned);
+  const dayUsd = page.locator('[data-usd="day"]');
+  const dayUsdSays = { text: (await dayUsd.count()) ? await dayUsd.innerText() : null, title: (await dayUsd.count()) ? await dayUsd.getAttribute("title") : null };
+  check("under it, about how many dollars that is, at the hub's dated price", /^≈ (\$[\d,]+\.\d\d|[\d.]+¢|under 0\.001¢)$/.test(dayUsdSays.text ?? "") && (dayUsdSays.title ?? "").includes("1 CKB ≈ $0.00124 on 17 Dec"), dayUsdSays);
 
   await page.click('[data-action="new-goal"]');
   await page.fill('[data-input="goal-title"]', "Studio hat rain");
@@ -465,6 +470,8 @@ try {
   const cash = await until("the cash-out panel", async () => ((await st(page))?.cashout?.open.channels ? (await st(page))!.cashout! : null), 15_000, 100);
   const takings = BigInt(cash.open.amount);
   const channelsToClose = cash.open.channels;
+  const cashUsd = await until("the cash-out's dollars", async () => ((await page.locator('[data-usd="cashout"]').count()) ? await page.locator('[data-usd="cashout"]').innerText() : null), 10_000, 100).catch(() => null);
+  check("the cash-out says about how many dollars the channels hold", !!cashUsd && cashUsd.startsWith("≈ "), cashUsd);
   const own = (await s.S.rpc.nodeInfo()).default_funding_lock_script;
   check("the cash-out offers the node's own address", cash.ownAddress === addressOf(own as never, "dev"), cash.ownAddress);
   await shot(page, "studio-stream-ended");
