@@ -1,6 +1,6 @@
 # Benchmarks
 
-How fast a tap goes from a viewer's press to the effect on stream, how many taps one hub and five streamers carry, and what broke along the way. Every number here comes from a JSON file in [m6/](m6/), which holds every tap's timings. The charts in [m6/charts/](m6/charts/) are drawn from those files by `pnpm charts`. The hosted hub's [status page](https://hub-production-eded20a3.up.railway.app/status) shows the same runs and publishes the files themselves, under [/evidence/data/](https://hub-production-eded20a3.up.railway.app/evidence/summary.json).
+How fast a tap goes from a viewer's press to the effect on stream, how many taps one hub and five streamers carry, and what broke along the way. Every number here comes from a JSON file in [m6/](m6/), which holds every tap's timings. The charts in [m6/charts/](m6/charts/) are drawn from those files by `pnpm charts`. The hosted hub's [status page](https://crowdcue.up.railway.app/status) shows the same runs and publishes the files themselves, under [/evidence/data/](https://crowdcue.up.railway.app/evidence/summary.json).
 
 These are synthetic load runs: scripted viewers and a stand-in VTube Studio, all on test money ([live-vs-mocked.md](live-vs-mocked.md)). They measure the payment path, the hub and the streamers' nodes, not how real viewers behave.
 

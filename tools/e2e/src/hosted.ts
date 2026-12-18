@@ -13,7 +13,7 @@
  *   4. the viewer withdraws to the treasury's own address, so the test CKB goes back to the pool.
  *
  * Variables (defaults: the hosted hub and S0):
- *   CROWDCUE_HOSTED_URL      the relay, e.g. https://hub-production-eded20a3.up.railway.app
+ *   CROWDCUE_HOSTED_URL      the relay, e.g. https://crowdcue.up.railway.app
  *   CROWDCUE_HOSTED_SLUG     the streamer's slug (oojae)
  *   CROWDCUE_STREAMER_URL    the streamer's node, where its overlay and /health are served
  *   CROWDCUE_OVERLAY_TOKEN   the streamer's overlay token; read from .testnet/s0.env when unset
@@ -33,7 +33,7 @@ const OUT = join(ROOT, "docs/m6");
 const RECORD = process.env.CROWDCUE_HOSTED_RECORD ?? "hosted";
 if (!/^[a-z0-9-]+$/.test(RECORD)) throw new Error("CROWDCUE_HOSTED_RECORD: a-z, 0-9 and -");
 const SHOTS = join(OUT, RECORD);
-const HUB = (process.env.CROWDCUE_HOSTED_URL ?? "https://hub-production-eded20a3.up.railway.app").replace(/\/$/, "");
+const HUB = (process.env.CROWDCUE_HOSTED_URL ?? "https://crowdcue.up.railway.app").replace(/\/$/, "");
 const SLUG = process.env.CROWDCUE_HOSTED_SLUG ?? "oojae";
 const STREAMER = (process.env.CROWDCUE_STREAMER_URL ?? "https://fnn-production-b723404e.up.railway.app").replace(/\/$/, "");
 const STAGE = process.env.CROWDCUE_STAGE_URL?.replace(/\/$/, "") ?? null;

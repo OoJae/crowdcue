@@ -65,18 +65,18 @@ OoJae: solo founder. Builds Crowdcue and streams as a VTuber on Twitch, YouTube 
 
 ## Hosted product interface
 
-- **The stage**, a stand-in streamer that is always live: https://stage-production-c713218c.up.railway.app. Scan the code, tap, and watch the effect fire. A button makes the next effect fail, so you see "not charged". A refundable crowd goal is always open.
-- **Status**, the hosted hub's own node read live: https://hub-production-eded20a3.up.railway.app/status.
-- **The demo video**, 70 s with captions, recorded on the stage: https://stage-production-c713218c.up.railway.app/demo.
-- **A proof page for every goal** that anyone can open, without a wallet: https://hub-production-eded20a3.up.railway.app/s/demo/goal/gmxri5x80. It checks the streamer node's signed record against the hub's signed count, in the browser.
-- **Real CKB on mainnet**, 17 Dec: my own streamer node, paid from my own iPhone under the real-money caps. A tap fired and charged, a message I skipped and wasn't charged for, a goal reached and charged (https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj), a goal missed and released (https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1104g). Records and explorer links: [mainnet-proof.md](mainnet-proof.md).
+- **The stage**, a stand-in streamer that is always live: https://crowdcue-stage.up.railway.app. Scan the code, tap, and watch the effect fire. A button makes the next effect fail, so you see "not charged". A refundable crowd goal is always open.
+- **Status**, the hosted hub's own node read live: https://crowdcue.up.railway.app/status.
+- **The demo video**, 70 s with captions, recorded on the stage: https://crowdcue-stage.up.railway.app/demo.
+- **A proof page for every goal** that anyone can open, without a wallet: https://crowdcue.up.railway.app/s/demo/goal/gmxri5x80. It checks the streamer node's signed record against the hub's signed count, in the browser.
+- **Real CKB on mainnet**, 17 Dec: my own streamer node, paid from my own iPhone under the real-money caps. A tap fired and charged, a message I skipped and wasn't charged for, a goal reached and charged (https://crowdcue-mainnet.up.railway.app/s/oojae/goal/gmxs1c1sj), a goal missed and released (https://crowdcue-mainnet.up.railway.app/s/oojae/goal/gmxs1104g). Records and explorer links: [mainnet-proof.md](mainnet-proof.md).
 - **A five-minute guide** for judges: [judges.md](../judges.md). `pnpm verify` checks every number in it against the records in `docs/`.
 
 The stage and its hub run on CKB testnet with test CKB; the mainnet hub runs with real CKB under caps. A new streamer can deploy their own node from the Railway template (https://railway.com/deploy/MxXpWD) or the public image `ghcr.io/oojae/crowdcue-streamer`.
 
 ## Video demonstration
 
-https://stage-production-c713218c.up.railway.app/demo: 70 s with captions, recorded on the hosted stage. It shows a free tap, a tap that didn't fire and wasn't charged, a funded wallet, a paid tap and a goal reaching its target.
+https://crowdcue-stage.up.railway.app/demo: 70 s with captions, recorded on the hosted stage. It shows a free tap, a tap that didn't fire and wasn't charged, a funded wallet, a paid tap and a goal reaching its target.
 
 ## Technical breakdown, and how it uses Fiber
 
@@ -99,7 +99,7 @@ https://stage-production-c713218c.up.railway.app/demo: 70 s with captions, recor
 
 | What | Result |
 |---|---|
-| Unit tests | 1,052 |
+| Unit tests | 1,053 |
 | End-to-end runs | effects, onboarding, goals, the studio, chat bots, the container image, dollars, devices: [README](../../README.md#tests) |
 | Failure drills | seven, in [m4](../m4/): a hidden page, the agent killed with money held, a hub restart, a cut link, a wiped browser, the watchtower down, an overload |
 | Load | 50 viewer nodes in three regions through the hosted hub. At 2 taps a second for nine and a half minutes (1,129 taps), a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps ([benchmarks](../benchmarks.md)) |

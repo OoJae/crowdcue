@@ -17,10 +17,10 @@ import { chromium, type Page } from "playwright";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const OUT = resolve(process.argv[2] ?? join(ROOT, ".video"));
-const HUB = (process.env.CROWDCUE_HOSTED_URL ?? "https://hub-production-eded20a3.up.railway.app").replace(/\/$/, "");
+const HUB = (process.env.CROWDCUE_HOSTED_URL ?? "https://crowdcue.up.railway.app").replace(/\/$/, "");
 const SLUG = process.env.CROWDCUE_HOSTED_SLUG ?? "demo";
 const STREAMER = (process.env.CROWDCUE_STREAMER_URL ?? "https://streamer-production-8f3d64b3.up.railway.app").replace(/\/$/, "");
-const STAGE = (process.env.CROWDCUE_STAGE_URL ?? "https://stage-production-c713218c.up.railway.app").replace(/\/$/, "");
+const STAGE = (process.env.CROWDCUE_STAGE_URL ?? "https://crowdcue-stage.up.railway.app").replace(/\/$/, "");
 
 function dockKey(): string {
   if (process.env.CROWDCUE_DOCK_KEY) return process.env.CROWDCUE_DOCK_KEY;

@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { verifyStatement } from "@crowdcue/keys";
-import { type ApiError, type GoalHistoryEntry, type GoalLog, type GoalRecord, type GoalView, type HubCount, type PledgeGrant, type PledgeReleaseReason, type PledgeStatus, type RelayToAgent, GoalLog as GoalLogSchema, canonicalJson } from "@crowdcue/protocol";
+import { type ApiError, type GoalHistoryEntry, type GoalLog, type GoalRecord, type GoalView, HubCount, type PledgeGrant, type PledgeReleaseReason, type PledgeStatus, type RelayToAgent, GoalLog as GoalLogSchema, canonicalJson } from "@crowdcue/protocol";
 import type { SpendCaps } from "./caps.js";
 import type { Logger } from "./log.js";
 
@@ -54,6 +54,8 @@ export class GoalDesk {
   private readonly counts = new Map<string, { count: HubCount; signature: string }>();
   private readonly logs = new Map<string, GoalLog>();
   private readonly file: string | null;
+  /** H's counts, written as they are made: a restart between H's count and S's record would lose one otherwise. */
+  private readonly countsFile: string | null;
   readonly counters = { requested: 0, granted: 0, refused: 0, timedOut: 0, counts: 0, outcomes: 0, badOutcomes: 0 };
 
   constructor(
@@ -83,6 +85,21 @@ export class GoalDesk {
         }
       }
       while (this.logs.size > MAX_LOGS) this.logs.delete(this.logs.keys().next().value as string);
+    }
+    this.countsFile = d.dir ? join(d.dir, `counts-${d.slug}.jsonl`) : null;
+    if (this.countsFile && existsSync(this.countsFile)) {
+      for (const line of readFileSync(this.countsFile, "utf8").split("\n")) {
+        if (!line) continue;
+        try {
+          const { count, signature } = JSON.parse(line) as { count: unknown; signature: unknown };
+          if (typeof signature !== "string") continue;
+          const c = HubCount.parse(count);
+          this.counts.set(c.goalId, { count: c, signature });
+        } catch {
+          // a torn last line
+        }
+      }
+      while (this.counts.size > MAX_LOGS) this.counts.delete(this.counts.keys().next().value as string);
     }
   }
 
@@ -121,6 +138,11 @@ export class GoalDesk {
   /** H's count for a goal, made by the relay when the agent said the goal closed. */
   onCount(count: HubCount, signature: string): void {
     this.counts.set(count.goalId, { count, signature });
+    while (this.counts.size > MAX_LOGS) this.counts.delete(this.counts.keys().next().value as string);
+    if (this.countsFile) {
+      mkdirSync(this.d.dir!, { recursive: true });
+      appendFileSync(this.countsFile, `${JSON.stringify({ count, signature })}\n`);
+    }
     this.counters.counts++;
   }
 

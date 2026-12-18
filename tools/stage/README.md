@@ -2,7 +2,7 @@
 
 A stand-in streamer that is live all the time, so anyone can try Crowdcue without waiting for a stream. It is a web page with a cartoon avatar, Cue, and a scene around it. The page is connected to a real streamer node as its overlay: when a viewer pays for an effect, the node tells the stage, the stage runs the effect, and only then is the payment settled.
 
-Hosted at https://stage-production-c713218c.up.railway.app, on the demo node (deployed from the [Railway template](../../infra/streamer/README.md)) and the hosted hub, on CKB testnet.
+Hosted at https://crowdcue-stage.up.railway.app, on the demo node (deployed from the [Railway template](../../infra/streamer/README.md)) and the hosted hub, on CKB testnet.
 
 ## What is real and what is a stand-in
 

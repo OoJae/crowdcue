@@ -51,7 +51,7 @@ const opt = (n: string, dflt: string) => {
 };
 const num = (n: string, dflt: number) => Number(opt(n, String(dflt)));
 
-const HUB_URL = opt("hub", "https://hub-production-eded20a3.up.railway.app");
+const HUB_URL = opt("hub", "https://crowdcue.up.railway.app");
 const WORKERS = opt("workers", "wan-us,wan-eu,wan-asia").split(",");
 const PER_WORKER = Object.fromEntries(opt("per-worker", "wan-us=17,wan-eu=16,wan-asia=17").split(",").map((kv) => [kv.split("=")[0]!, Number(kv.split("=")[1])]));
 const STREAMERS = opt("streamers", "load-1,load-2,load-3,load-4,load-5").split(",");

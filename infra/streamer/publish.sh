@@ -12,7 +12,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 VER=${1:?usage: publish.sh <version>}
 IMAGE=${IMAGE:-ghcr.io/oojae/crowdcue-streamer}
-URL=${IMAGE_URL:-https://hub-production-eded20a3.up.railway.app/status}
+URL=${IMAGE_URL:-https://crowdcue.up.railway.app/status}
 DESC="Crowdcue streamer node: fnn 0.10.1 and the cue agent, the OBS overlay and the studio, in one container. CKB testnet."
 NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 out=$(mktemp -d)

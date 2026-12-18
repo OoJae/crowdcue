@@ -35,10 +35,10 @@ const OUT = join(ROOT, "docs/m6");
 const RECORD = process.env.CROWDCUE_HOSTED_RECORD ?? "hosted-goal";
 if (!/^[a-z0-9-]+$/.test(RECORD)) throw new Error("CROWDCUE_HOSTED_RECORD: a-z, 0-9 and -");
 const SHOTS = join(OUT, RECORD);
-const HUB = (process.env.CROWDCUE_HOSTED_URL ?? "https://hub-production-eded20a3.up.railway.app").replace(/\/$/, "");
+const HUB = (process.env.CROWDCUE_HOSTED_URL ?? "https://crowdcue.up.railway.app").replace(/\/$/, "");
 const SLUG = process.env.CROWDCUE_HOSTED_SLUG ?? "demo";
 const STREAMER = (process.env.CROWDCUE_STREAMER_URL ?? "https://streamer-production-8f3d64b3.up.railway.app").replace(/\/$/, "");
-const STAGE = (process.env.CROWDCUE_STAGE_URL ?? "https://stage-production-c713218c.up.railway.app").replace(/\/$/, "");
+const STAGE = (process.env.CROWDCUE_STAGE_URL ?? "https://crowdcue-stage.up.railway.app").replace(/\/$/, "");
 const CKB = 100_000_000n;
 const TESTNET_RPC = "https://testnet.ckbapp.dev/";
 /** What H takes for forwarding: 5%, rounded up. */

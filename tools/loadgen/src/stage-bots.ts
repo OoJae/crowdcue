@@ -27,7 +27,7 @@ const opt = (k: string, d: string) => {
 const flag = (k: string) => args.includes(`--${k}`);
 
 const CKB = 100_000_000n;
-const RELAY = opt("relay", "https://hub-production-eded20a3.up.railway.app");
+const RELAY = opt("relay", "https://crowdcue.up.railway.app");
 const SLUG = opt("slug", "demo");
 const BOTS = Number(opt("bots", "3"));
 const FILL = Number(opt("fill", "0.6"));

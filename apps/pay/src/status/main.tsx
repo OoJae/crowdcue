@@ -599,7 +599,7 @@ const STAGE_SHOTS: Record<string, string> = {
 };
 
 function StageRun({ r }: { r: StageRecord }) {
-  const url = r.url ?? "https://stage-production-c713218c.up.railway.app";
+  const url = r.url ?? "https://crowdcue-stage.up.railway.app";
   const v = r.viewer;
   const g = r.goal;
   const keyOf = (src: string) => src.replace(/^.*\//, "").replace(/\.png$/, "");

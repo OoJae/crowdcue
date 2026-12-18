@@ -14,6 +14,8 @@ Railway project `crowdcue-mainnet` (61ba63ed-ad51-4a44-ad71-47f7883e6998), envir
 | `watchtower` (W and the watch proxy) | europe-west4 | https://watchtower-production-fabbc9ac.up.railway.app | `/health` |
 | `streamer` (your node and cue agent, slug `oojae`, image 0.1.3) | us-east4 | https://streamer-production-859ef69a.up.railway.app | `/health` |
 
+The hub also answers at https://crowdcue-mainnet.up.railway.app, the address the site and docs link to. Its pay links, QR codes and this runbook keep the address above, because a passkey wallet belongs to the address it was made on: the wallet on your phone is at the address above.
+
 **Checked on 17 December 2026, before any funding:**
 - **Hub:** `/api/health` shows `realMoney` with the caps. There is no treasury and no free taps.
 - **Pay page:** opens with "This is real money", the four caps, and an adults-only box ("not in Indonesia, Nigeria or the Philippines"). It must be ticked before any effect can be tapped.

@@ -127,7 +127,7 @@ No streamer or viewer outside the project has used Crowdcue yet, so there is no 
 - Load. 50 viewer nodes in three regions (California, Amsterdam, Singapore) paid five streamer nodes through the hosted hub. On 17 December, at 2 taps a second for nine and a half minutes, 1,129 taps all fired. A tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps (an earlier five-minute run: 695 ms and 1.4 s).
 - Money. Across 16,257 load-test taps in eight runs, every tap was either fired and charged once, or not charged. No effect was charged without firing.
 - Failure drills. Seven failures caused on purpose: a hidden page, the streamer's agent killed with money held, a hub restart, a cut link, a wiped browser, the watchtower down, an overload. In each one, nothing was charged that didn't fire, and nothing was left held.
-- Tests. 1,052 unit tests, and end-to-end runs for every flow, including the pay page in a real browser with a passkey. The browser run now passes 113 of 113 checks and the onboarding run 51 of 51 on a local chain (records in docs/m1 and docs/m2). Both also passed on the public CKB testnet on 17 December.
+- Tests. 1,053 unit tests, and end-to-end runs for every flow, including the pay page in a real browser with a passkey. The browser run now passes 113 of 113 checks and the onboarding run 51 of 51 on a local chain (records in docs/m1 and docs/m2). Both also passed on the public CKB testnet on 17 December.
 
 ### 11. User experience, onboarding and go-to-market
 
@@ -263,7 +263,7 @@ Crowdcue lets live-stream viewers pay per tap for effects on stream, and charges
 
 ### 2. Demo video
 
-https://stage-production-c713218c.up.railway.app/demo
+https://crowdcue-stage.up.railway.app/demo
 
 70 seconds, silent with captions, recorded on 17 Dec on the hosted testnet stage with a phone browser that had never seen Crowdcue. It shows:
 - free first taps;
@@ -279,14 +279,14 @@ Long waits are cut, and the captions say how long they took. The withdrawal isn'
 
 Everything runs on CKB testnet with test money. A phone or a desktop browser is enough.
 
-1. Open the stage: https://stage-production-c713218c.up.railway.app. It's a stand-in streamer that is always live: a cartoon avatar wired to a real streamer node as its overlay.
+1. Open the stage: https://crowdcue-stage.up.railway.app. It's a stand-in streamer that is always live: a cartoon avatar wired to a real streamer node as its overlay.
 2. Scan its QR code or press its link. The pay page opens. Your first tap makes a passkey.
 3. Tap Wave. The first taps are free. The avatar waves on the stage, and your page says "Fired" with a receipt.
 4. On the stage, press the button that makes the next effect fail, then tap again. Your page says "Didn't fire, not charged".
 5. Within about two minutes the treasury opens your wallet's channel to the hub. After that you pay from your own channel. Withdraw closes it to your address. The treasury funds up to 5 new wallets per network address a day; past that the page says it can't set up more wallets, and the free taps still work.
 6. Pledge to the stage's goal ("Boss mode for everyone"). If it's reached, boss mode fires and pledges are charged. If not, they're released.
 
-Status page, read live from the hub's own node, with every load run and failure drill: https://hub-production-eded20a3.up.railway.app/status
+Status page, read live from the hub's own node, with every load run and failure drill: https://crowdcue.up.railway.app/status
 
 Code: github.com/OoJae/crowdcue (private; we'll add judges on request). Start with docs/judges.md, then the README, which runs from a fresh checkout.
 

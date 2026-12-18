@@ -83,7 +83,7 @@ await shot(card(`<div style="font-size:84px;font-weight:700">Crowdcue</div>
   <div style="font-size:44px;margin-top:24px;line-height:1.3">Viewers pay per tap for effects on stream,<br>and are charged only if the effect fired.</div>
   <div style="font-size:30px;margin-top:48px;color:#9ca3af;line-height:1.5">Each tap is a Fiber hold invoice from the streamer's own node, settled only after the overlay confirms.<br>Recorded ${new Date(JSON.parse(readFileSync(join(DIR, "events.json"), "utf8")).recordedAt).toISOString().slice(0, 10)} on CKB testnet, with test money. Nothing below is sped up; long waits are cut and say so.</div>`), join(work, "title.png"));
 await shot(card(`<div style="font-size:56px;font-weight:700">Try it</div>
-  <div style="font-size:38px;margin-top:28px;line-height:1.6">stage-production-c713218c.up.railway.app<br><span style="color:#9ca3af">Status, read live from the hub's node:</span> hub-production-eded20a3.up.railway.app/status</div>
+  <div style="font-size:38px;margin-top:28px;line-height:1.6">crowdcue-stage.up.railway.app<br><span style="color:#9ca3af">Status, read live from the hub's node:</span> crowdcue.up.railway.app/status</div>
   <div style="font-size:30px;margin-top:48px;color:#9ca3af;line-height:1.5">Stand-ins: the stage's VTube Studio and OBS speak their real APIs.<br>Real: the Fiber nodes, channels, payments, holds and goal records, on CKB testnet.<br>Not tried yet: a pilot streamer, and a real stream on Twitch, YouTube and Kick.</div>${
     dropped("withdraw")
       ? `<div style="font-size:30px;margin-top:36px;color:#9ca3af;line-height:1.5">Not shown: Withdraw. The wallet and the hub sign a cooperative close, and what's left goes back<br>to the viewer's own address on chain, about 15–20 s on testnet.</div>`

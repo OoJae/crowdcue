@@ -20,9 +20,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = new Set(process.argv.slice(2));
-const HUB = process.env.CROWDCUE_HUB_URL ?? "https://hub-production-eded20a3.up.railway.app";
-const STAGE = process.env.CROWDCUE_STAGE_URL ?? "https://stage-production-c713218c.up.railway.app";
-const MAINNET_HUB = process.env.CROWDCUE_MAINNET_HUB_URL ?? "https://hub-production-4d8ee646.up.railway.app";
+const HUB = process.env.CROWDCUE_HUB_URL ?? "https://crowdcue.up.railway.app";
+const STAGE = process.env.CROWDCUE_STAGE_URL ?? "https://crowdcue-stage.up.railway.app";
+const MAINNET_HUB = process.env.CROWDCUE_MAINNET_HUB_URL ?? "https://crowdcue-mainnet.up.railway.app";
 /** The goals of the real-CKB run (docs/m8/mainnet-proof.md): id, mode, result, whether the reward fired (null: none was due). */
 const MAINNET_GOALS = [
   ["gmxs1c1sj", "refundable", "hit", true, "reached, Hype fired, the pledge charged"],
