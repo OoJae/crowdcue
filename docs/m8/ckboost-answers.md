@@ -123,11 +123,11 @@ Free taps don't count towards the return rate, because they spend my money, not 
 No streamer or viewer outside the project has used Crowdcue yet, so there is no traction to report. What has been tested is the product, on CKB testnet with test money:
 
 - Hosted. The hub, a watchtower, a demo streamer node and an always-on stage run on Railway. Anyone can open the stage, make a passkey, tap, and see "Fired" or "Didn't fire, not charged".
-- A new streamer. A node deployed from the Railway template, the way a new streamer gets one, was given its start-up grant and its hub channel, and a new viewer's taps on it fired and were paid. Checked on 16 December with image 0.1.0, and again on 17 December with image 0.1.1, the current one (that run's viewer step was repeated after my own network dropped, and passed 11 of 11).
+- A new streamer. A node deployed from the Railway template, the way a new streamer gets one, was given its start-up grant and its hub channel, and a new viewer's taps on it fired and were paid. Checked on 16 December with image 0.1.0, and again on 17 December with image 0.1.1 (that run's viewer step was repeated after my own network dropped, and passed 11 of 11). The template now deploys image 0.1.2, which the demo and mainnet streamer nodes also run.
 - Load. 50 viewer nodes in three regions (California, Amsterdam, Singapore) paid five streamer nodes through the hosted hub. On 17 December, at 2 taps a second for nine and a half minutes, 1,129 taps all fired. A tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps (an earlier five-minute run: 695 ms and 1.4 s).
 - Money. Across 16,257 load-test taps in eight runs, every tap was either fired and charged once, or not charged. No effect was charged without firing.
 - Failure drills. Seven failures caused on purpose: a hidden page, the streamer's agent killed with money held, a hub restart, a cut link, a wiped browser, the watchtower down, an overload. In each one, nothing was charged that didn't fire, and nothing was left held.
-- Tests. 1,050 unit tests, and end-to-end runs for every flow, including the pay page in a real browser with a passkey. On 17 December the browser run passed 99 of 99 checks and the onboarding run 49 of 49 on the public CKB testnet.
+- Tests. 1,050 unit tests, and end-to-end runs for every flow, including the pay page in a real browser with a passkey. The browser run now passes 113 of 113 checks and the onboarding run 51 of 51 on a local chain (records in docs/m1 and docs/m2). Both also passed on the public CKB testnet on 17 December.
 
 ### 11. User experience, onboarding and go-to-market
 
@@ -174,8 +174,8 @@ Why Fiber: many small payments a minute, from many viewers to one streamer, each
 
 One tap:
 1. The viewer's wallet is a Fiber node running in the browser (fiber-js 0.10.1). Its keys come from their passkey.
-2. The hub's relay hands the viewer a hold invoice that the streamer's node issued for that effect, with a route hint to the streamer.
-3. The wallet checks who the invoice pays, then pays it through the hub. The payment is locked at every hop.
+2. The hub's relay hands the viewer a hold invoice that the streamer's node issued for that effect.
+3. The wallet checks who the invoice pays, then pays it with the hub as a trampoline node, so the hub picks its own channel to the streamer. The payment is locked at every hop.
 4. The streamer's node sees the payment held and tells the OBS overlay to fire. The overlay runs the effect in VTube Studio or OBS and confirms.
 5. Only then does the streamer's node settle the invoice. If the effect fails, isn't confirmed within 10 seconds, or the overlay is off air, the node cancels it, the payment unwinds, and the viewer's page says "Didn't fire, not charged".
 

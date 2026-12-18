@@ -58,7 +58,7 @@ Caddy gets a certificate and proxies to the node. The studio is then at `https:/
 
 ### On Railway
 
-**From the template:** [railway.com/deploy/MxXpWD](https://railway.com/deploy/MxXpWD). It asks for the invite's three values (slug, display name and relay token) and deploys one service from the public image `ghcr.io/oojae/crowdcue-streamer:0.1.1` (amd64 and arm64), with:
+**From the template:** [railway.com/deploy/MxXpWD](https://railway.com/deploy/MxXpWD). It asks for the invite's three values (slug, display name and relay token) and deploys one service from the public image `ghcr.io/oojae/crowdcue-streamer:0.1.2` (amd64 and arm64), with:
 
 - a volume at `/data` and a public domain on port 8788;
 - the seed, the key password and both tokens generated fresh for each deploy;
@@ -71,7 +71,7 @@ After the first deploy, copy `CROWDCUE_SEED` and `FIBER_SECRET_KEY_PASSWORD` fro
 
 | Setting | Value |
 |---|---|
-| Source | The image `ghcr.io/oojae/crowdcue-streamer:0.1.1`, or this repo with root directory `/` |
+| Source | The image `ghcr.io/oojae/crowdcue-streamer:0.1.2`, or this repo with root directory `/` |
 | Builder | From the repo only: `dockerfilePath` `infra/streamer/Dockerfile`. Set it explicitly: spike 15 saw a redeploy fall back to Railpack. |
 | Volume | Mounted at `/data` |
 | Variables | The table above, with `PORT` set to 8788. In a template, generate the secrets: `${{secret(64, "0123456789abcdef")}}` for the seed, and `${{secret(48, "0123456789abcdef")}}` for the two tokens and the password. Set them in the template's editor. A project variable with `${{secret(…)}}` is turned into a fixed value when it is saved, and a template made from that project would give every streamer the same seed. |

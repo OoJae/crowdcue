@@ -5,7 +5,7 @@ Hi all. I'm OoJae. I stream as a VTuber, and for the Show Me the Use Case hackat
 **Try it** (CKB testnet, test money, a phone or a desktop browser):
 https://stage-production-c713218c.up.railway.app
 
-It's a stand-in streamer that is always live. Scan the code, make a passkey, and tap Wave. Then press the stage's "make the next effect fail" button and tap again: your page says "Didn't fire, not charged". There's also a refundable crowd goal open. If it's reached, boss mode fires and every pledge is charged. If it misses, every pledge is released.
+It's a stand-in streamer that is always live. Scan the code, make a passkey, and tap Wave. Then press the stage's "make the next effect fail" button and tap again: your page says "Didn't fire, not charged". There's also a refundable crowd goal open. If it's reached, boss mode fires and every pledge is charged. If it misses, every pledge is released. Three test wallets of mine pledge part of the way, so your pledge can finish it.
 
 **How it uses Fiber**
 
