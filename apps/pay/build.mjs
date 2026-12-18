@@ -1,9 +1,12 @@
 /**
  * Builds the pay page into dist/:
  *   index.html                      never cached for long (the relay sends no-cache)
- *   privacy.html                    the privacy policy, served at /privacy
  *   status.html                     the public status page, served at /status (src/status/)
  *   proof.html                      a goal's public proof page, served at /s/<slug>/goal/<id> (src/proof/)
+ *   home.html, how.html,            the site: the hub's home at /, and /how, /streamers, /brand, /privacy
+ *   streamers.html, brand.html,     (site/ for the markup, src/site/ for the script and styles, @crowdcue/brand
+ *   privacy.html                    for the kit)
+ *   brand/                          the brand kit's marks, wordmark, favicon and social card (packages/brand/assets)
  *   llms.txt                        a plain-text guide for AI tools, served at /llms.txt (llmstxt.org)
  *   evidence/                       the load runs and drills the status page shows (evidence.mjs)
  *   assets/<name>-<HASH>.js|css     content-hashed, cached for a year
@@ -12,7 +15,7 @@
  * separate chunk loaded after the page is on screen. `--compress` writes .br and .gz copies, which
  * the relay sends instead when the browser accepts them.
  */
-import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
@@ -26,7 +29,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "assets"), { recursive: true });
 
 const result = await build({
-  entryPoints: { pay: join(here, "src/main.tsx"), status: join(here, "src/status/main.tsx"), proof: join(here, "src/proof/main.tsx") },
+  entryPoints: { pay: join(here, "src/main.tsx"), status: join(here, "src/status/main.tsx"), proof: join(here, "src/proof/main.tsx"), site: join(here, "src/site/main.ts") },
   bundle: true,
   splitting: true,
   format: "esm",
@@ -41,6 +44,9 @@ const result = await build({
   chunkNames: "[name]-[hash]",
   assetNames: "[name]-[hash]",
   metafile: true,
+  loader: { ".woff2": "file" },
+  // The site's stylesheet points at the brand kit's files by their served path (copied below).
+  external: ["/brand/*"],
   logLevel: "warning",
   define: { "process.env.NODE_ENV": '"production"' },
 });
@@ -58,8 +64,21 @@ function page(template, source, target) {
 page("index.html", "src/main.tsx", "index.html");
 page("status.html", "src/status/main.tsx", "status.html");
 page("proof.html", "src/proof/main.tsx", "proof.html");
-// The privacy policy: a static page, served at /privacy.
-writeFileSync(join(out, "privacy.html"), readFileSync(join(here, "privacy.html")));
+
+// The site: each page's template with the shared head, header and footer put in, its own nav item
+// marked, and the display face preloaded so the headline doesn't swap fonts after first paint.
+const part = (name) => readFileSync(join(here, "site", `_${name}.html`), "utf8").trimEnd();
+const display = readdirSync(join(out, "assets")).find((f) => /^fraunces-latin-soft-normal-[A-Z0-9]+\.woff2$/.test(f));
+const preload = display ? `<link rel="preload" href="/assets/${display}" as="font" type="font/woff2" crossorigin />` : "";
+for (const name of ["home", "how", "streamers", "brand", "privacy"]) {
+  const template = join("site", `${name}.html`);
+  if (!existsSync(join(here, template))) continue;
+  page(template, "src/site/main.ts", `${name}.html`);
+  const target = join(out, `${name}.html`);
+  const header = part("header").replace(`data-nav="${name}"`, `data-nav="${name}" aria-current="page"`);
+  writeFileSync(target, readFileSync(target, "utf8").replace("<!--HEAD-->", part("head").replace("<!--PRELOAD-->", preload)).replace("<!--HEADER-->", header).replace("<!--FOOTER-->", part("footer")));
+}
+cpSync(join(here, "../../packages/brand/assets"), join(out, "brand"), { recursive: true });
 // A plain-text guide for AI tools a judge might use, served at /llms.txt. pnpm verify checks its numbers.
 writeFileSync(join(out, "llms.txt"), readFileSync(join(here, "llms.txt")));
 const evidence = buildEvidence(join(here, "../../docs"), join(out, "evidence"));
@@ -67,7 +86,7 @@ console.log(evidence ? `  evidence/  ${evidence.runs.length} load runs, ${eviden
 
 if (compress) {
   const files = (dir) => (statSync(dir, { throwIfNoEntry: false })?.isDirectory() ? readdirSync(dir, { recursive: true }).map((f) => join(dir, String(f))) : []);
-  for (const file of [...files(join(out, "assets")), ...files(join(out, "evidence"))]) {
+  for (const file of [...files(join(out, "assets")), ...files(join(out, "evidence")), ...files(join(out, "brand"))]) {
     if (!/\.(js|css|json|svg)$/.test(file)) continue;
     const data = readFileSync(file);
     if (data.length < 1024) continue;

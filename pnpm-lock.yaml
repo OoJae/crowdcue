@@ -10,6 +10,9 @@ importers:
 
   apps/overlay:
     dependencies:
+      '@crowdcue/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
       '@crowdcue/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
@@ -53,6 +56,9 @@ importers:
 
   apps/pay:
     dependencies:
+      '@crowdcue/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
       '@crowdcue/fiber-rpc':
         specifier: workspace:*
         version: link:../../packages/fiber-rpc
@@ -74,9 +80,15 @@ importers:
       '@noble/hashes':
         specifier: ^2.0.0
         version: 2.5.0
+      lenis:
+        specifier: ^1.3.31
+        version: 1.3.31
       preact:
         specifier: ^10.26.0
         version: 10.29.8
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
     devDependencies:
       '@crowdcue/ckb':
         specifier: workspace:*
@@ -84,6 +96,9 @@ importers:
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.8
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
       bech32:
         specifier: ^2.0.0
         version: 2.0.0
@@ -99,6 +114,9 @@ importers:
 
   apps/studio:
     dependencies:
+      '@crowdcue/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
       '@crowdcue/keys':
         specifier: workspace:*
         version: link:../../packages/keys
@@ -121,6 +139,18 @@ importers:
       vitest:
         specifier: ^3.2.0
         version: 3.2.7(@types/node@22.20.8)(tsx@4.23.15)(yaml@2.9.1)
+
+  packages/brand:
+    dependencies:
+      '@fontsource-variable/fraunces':
+        specifier: ^5.2.0
+        version: 5.3.2
+      '@fontsource-variable/instrument-sans':
+        specifier: ^5.2.0
+        version: 5.3.1
+      '@fontsource-variable/martian-mono':
+        specifier: ^5.2.0
+        version: 5.3.1
 
   packages/ckb:
     dependencies:
@@ -655,6 +685,9 @@ packages:
   '@ckb-ccc/core@1.25.0':
     resolution: {integrity: sha512-pimIcXZHV0su4jNtaVhNJ1N2kDkPm4fezf/iyG2PHYM7lUcx+pW47ej76ujH6dY1iwryzED3b0xtjKjgcQIavA==}
 
+  '@dimforge/rapier3d-compat@0.12.0':
+    resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
+
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
     engines: {node: '>=18'}
@@ -810,6 +843,15 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/fraunces@5.3.2':
+    resolution: {integrity: sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ==}
+
+  '@fontsource-variable/instrument-sans@5.3.1':
+    resolution: {integrity: sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==}
+
+  '@fontsource-variable/martian-mono@5.3.1':
+    resolution: {integrity: sha512-9SNMM0/LeboU5IAey0nbKeiM6jkdEsC3vFb9SURbWggcotSB26lvtLIPDKS8V5a43epWabJZalZCUVhjvYsaqA==}
 
   '@joyid/ckb@1.1.4':
     resolution: {integrity: sha512-8WqcfFd/kfttuaIf2/XsRcmQkEwYLUnZc9UZRcGSVX6GkwzpOLVY5S6Hq+fDXY82lQo9upJGjjudrtcPKYPx3g==}
@@ -995,6 +1037,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@tweenjs/tween.js@23.1.3':
+    resolution: {integrity: sha512-vJmvvwFxYuGnF2axRtPYocag6Clbb5YS7kLL+SO/TeVFzHqDIWrNKYtcsPMibjDx9O+bu+psAy9NKfWklassUA==}
+
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
@@ -1012,6 +1057,15 @@ packages:
 
   '@types/pngjs@6.0.5':
     resolution: {integrity: sha512-0k5eKfrA83JOZPppLtS2C7OUtyNAl2wKNxfyYl9Q5g9lPkgBl/9hNyAu6HuEH2J4XmIv2znEpkDd0SaZVxW6iQ==}
+
+  '@types/stats.js@0.17.4':
+    resolution: {integrity: sha512-jIBvWWShCvlBqBNIZt0KAshWpvSjhkwkEu4ZUcASoAvhmrgAUI2t1dXrjSL4xXVLB4FznPrIsX3nKXFl/Dt4vA==}
+
+  '@types/three@0.187.0':
+    resolution: {integrity: sha512-v+vKNarUtk4n2QRZ4+CN5ygMM0ARUjXjIQl0R/unMUfmStFeVqGbgqarbrpoGTXRZoulSH16ePrVJVxPJEbMUA==}
+
+  '@types/webxr@0.5.24':
+    resolution: {integrity: sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==}
 
   '@types/ws@8.18.2':
     resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
@@ -1141,6 +1195,9 @@ packages:
       picomatch:
         optional: true
 
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
+
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -1169,11 +1226,28 @@ packages:
   jsqr@1.4.0:
     resolution: {integrity: sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==}
 
+  lenis@1.3.31:
+    resolution: {integrity: sha512-tQ16oRM2xO2WfOVmXy/eWgPX/f44ew3qUg6TQsgegBz0KCxvTZzAQSVUFP2/M1J550JzsQ6zdHwSBJiQ8M66VQ==}
+    peerDependencies:
+      '@nuxt/kit': '>=3.0.0'
+      react: '>=17.0.0'
+      vue: '>=3.0.0'
+    peerDependenciesMeta:
+      '@nuxt/kit':
+        optional: true
+      react:
+        optional: true
+      vue:
+        optional: true
+
   loupe@3.2.1:
     resolution: {integrity: sha512-CdzqowRJCeLU72bHvWqwRBBlLcMEtIvGrlvef74kMnV2AolS9Y8xUv1I0U/MNAWMhBlKIoyuEgoJ0t/bbwHbLQ==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
+
+  meshoptimizer@1.1.1:
+    resolution: {integrity: sha512-oRFNWJRDA/WTrVj7NWvqa5HqE1t9MYDj2VaWirQCzCCrAd2GHrqR/sQezCxiWATPNlKTcRaPRHPJwIRoPBAp5g==}
 
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
@@ -1274,6 +1348,9 @@ packages:
 
   strip-literal@3.1.0:
     resolution: {integrity: sha512-8r3mkIM/2+PpjHoOtiAW8Rg3jJLHaV7xPwG+YRGrv6FP0wwk/toTpATxWYOW0BKdWwl82VT2tFYi5DlROa0Mxg==}
+
+  three@0.187.0:
+    resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
 
   tinybench@2.9.0:
     resolution: {integrity: sha512-0+DUvqWMValLmha6lr4kD8iAMK1HzV0/aKnCtWb9v9641TnP/MFb7Pc2bxoxQjTXAErryXVgUOfv2YqNllqGeg==}
@@ -1475,6 +1552,8 @@ snapshots:
       - utf-8-validate
       - zod
 
+  '@dimforge/rapier3d-compat@0.12.0': {}
+
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
 
@@ -1552,6 +1631,12 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/fraunces@5.3.2': {}
+
+  '@fontsource-variable/instrument-sans@5.3.1': {}
+
+  '@fontsource-variable/martian-mono@5.3.1': {}
 
   '@joyid/ckb@1.1.4(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
@@ -1683,6 +1768,8 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.70.2':
     optional: true
 
+  '@tweenjs/tween.js@23.1.3': {}
+
   '@types/chai@5.2.3':
     dependencies:
       '@types/deep-eql': 4.0.2
@@ -1703,6 +1790,19 @@ snapshots:
   '@types/pngjs@6.0.5':
     dependencies:
       '@types/node': 22.20.8
+
+  '@types/stats.js@0.17.4': {}
+
+  '@types/three@0.187.0':
+    dependencies:
+      '@dimforge/rapier3d-compat': 0.12.0
+      '@tweenjs/tween.js': 23.1.3
+      '@types/stats.js': 0.17.4
+      '@types/webxr': 0.5.24
+      fflate: 0.8.4
+      meshoptimizer: 1.1.1
+
+  '@types/webxr@0.5.24': {}
 
   '@types/ws@8.18.2':
     dependencies:
@@ -1869,6 +1969,8 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
+  fflate@0.8.4: {}
+
   fsevents@2.3.3:
     optional: true
 
@@ -1895,11 +1997,15 @@ snapshots:
 
   jsqr@1.4.0: {}
 
+  lenis@1.3.31: {}
+
   loupe@3.2.1: {}
 
   magic-string@0.30.21:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  meshoptimizer@1.1.1: {}
 
   minimalistic-assert@1.0.1: {}
 
@@ -1999,6 +2105,8 @@ snapshots:
   strip-literal@3.1.0:
     dependencies:
       js-tokens: 9.0.1
+
+  three@0.187.0: {}
 
   tinybench@2.9.0: {}
 

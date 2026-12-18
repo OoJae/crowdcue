@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" class="site">
+  <head>
+<!--HEAD-->
+    <title>For streamers · Crowdcue</title>
+    <meta name="description" content="Your own Fiber node, one OBS browser source, and effects your viewers pay for only when they fire. Twitch, YouTube and Kick." />
+    <meta property="og:title" content="Crowdcue for streamers" />
+    <meta property="og:description" content="Your own Fiber node, one OBS browser source, and effects your viewers pay for only when they fire." />
+    <!--STYLES-->
+  </head>
+  <body class="grain" data-page="streamers">
+<!--HEADER-->
+    <main id="main">
+      <section class="page-hero wrap" aria-labelledby="page-title">
+        <p class="label">For streamers</p>
+        <h1 id="page-title" class="display">Your node. Your <em>money</em>.</h1>
+        <p class="lede">Viewers tap effects on your stream and pay over Fiber, straight to a node only you hold the keys to. They're charged only when your stream shows the effect, so a failed effect never becomes a refund request.</p>
+        <div class="actions">
+          <a class="btn btn-go" href="https://railway.com/deploy/MxXpWD">Deploy your node</a>
+          <a class="btn btn-quiet" href="/#try">See it on the stage</a>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="setup-title">
+        <div class="band-head">
+          <p class="label">Set up</p>
+          <h2 id="setup-title" class="display-3" data-split>Four steps, about five minutes.</h2>
+        </div>
+        <div class="band-body">
+          <ol class="steps">
+            <li data-reveal><strong>Get an invite.</strong> <span>The hub's operator gives you a slug, a relay token and the hub's node key. During the pilot, invites go out by request.</span></li>
+            <li data-reveal><strong>Deploy your node.</strong> <span>One Railway template, or Docker Compose on your own PC. It asks for the invite's three values and makes its own secrets. The hub sends a start-up grant, then opens its channel to you, with nobody touching the node.</span></li>
+            <li data-reveal><strong>Sign in to your studio.</strong> <span>Your node serves it at /studio/. The first sign-in takes its setup code and makes a passkey. After that the passkey alone signs you in.</span></li>
+            <li data-reveal><strong>Add the overlay to OBS.</strong> <span>One browser source. Allow it in VTube Studio when asked. Press Test on any effect to see it fire with no payment.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="effects-title">
+        <div class="band-head">
+          <p class="label">Effects</p>
+          <h2 id="effects-title" class="display-3" data-split>Whatever your setup can play.</h2>
+        </div>
+        <div class="band-body">
+          <ul class="ticks">
+            <li data-reveal>VTube Studio: hotkeys, expressions, thrown items, presets, and moves of your model on top of your tracking.</li>
+            <li data-reveal>OBS: filters, scenes and sources, switched on and back off again.</li>
+            <li data-reveal>Messages read aloud or captioned, and song requests from your own music folder, with your approval when you want it.</li>
+            <li data-reveal>Your game's actions, through Crowdcue Game Link. Streamer.bot actions, and through them VNyan, Warudo, sounds and lights.</li>
+            <li data-reveal>Crowd goals and votes, started from the studio. Pledges are charged only if the goal is reached.</li>
+          </ul>
+          <p>Edit prices, cooldowns and limits per viewer live in the studio. New prices reach every viewer's page at once, and nobody pays a price their page didn't show.</p>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="studio-title">
+        <div class="band-head">
+          <p class="label">The studio</p>
+          <h2 id="studio-title" class="display-3" data-split>Your stream's money, on one page.</h2>
+        </div>
+        <div class="band-body">
+          <ul class="ticks">
+            <li data-reveal>Every tap as it lands: charged, or not charged and why.</li>
+            <li data-reveal>Approve or skip messages and song requests. Start a goal or a vote, decide it early or call it off.</li>
+            <li data-reveal>The last 24 hours' takings, and whether the hub's channel, the overlay, VTube Studio and OBS are connected.</li>
+            <li data-reveal>A fired log to download: one row per charged tap, with its time and payment hash, to line up with your VOD.</li>
+            <li data-reveal>Stream-safe mode hides viewers' names and blurs their messages, and a dock link puts it inside OBS.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="chat-title">
+        <div class="band-head">
+          <p class="label">Every platform</p>
+          <h2 id="chat-title" class="display-3" data-split>Twitch, YouTube and Kick.</h2>
+        </div>
+        <div class="band-body">
+          <p>Connect the chat bot from the studio. In chat, <code>!cue</code> gets your pay page's link, and the overlay can show a QR code on stream. A viewer can link their chat name, so their taps show under it instead of "a viewer".</p>
+          <p>Simulcasting? One setting shows only names linked from Twitch on stream, as Twitch's terms ask.</p>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="cost-title">
+        <div class="band-head">
+          <p class="label">Costs</p>
+          <h2 id="cost-title" class="display-3" data-split>You keep the whole price.</h2>
+        </div>
+        <div class="band-body">
+          <ul class="ticks">
+            <li data-reveal>The hub adds 5% on top of each price, paid by the viewer and shown on their page before they tap.</li>
+            <li data-reveal>A start-up grant from the operator's treasury, sent once, gets your new node's wallet going.</li>
+            <li data-reveal>Hosting is yours: Railway, a server, or the PC you stream from.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band wrap faq" aria-labelledby="faq-title">
+        <div class="band-head">
+          <p class="label">Questions</p>
+          <h2 id="faq-title" class="display-3">Before you go live</h2>
+        </div>
+        <div class="band-body">
+          <details>
+            <summary>Who holds the money?</summary>
+            <p>You do. Taps are paid to your own Fiber node, whose keys are encrypted on its own volume with a password only you have. End stream and cash out to your node's wallet from the studio.</p>
+          </details>
+          <details>
+            <summary>What if an effect fails mid-stream?</summary>
+            <p>The viewer isn't charged. VTube Studio's queue being full, a hotkey on cooldown, no model loaded, the overlay off air or in a hidden tab: each one releases the tap and tells the viewer why.</p>
+          </details>
+          <details>
+            <summary>Do I need to install anything?</summary>
+            <p>No app on your PC. The overlay is an OBS browser source and the studio is a web page. The node runs in one container, on Railway or under Docker.</p>
+          </details>
+          <details>
+            <summary>Is it real money?</summary>
+            <p>The hosted hub runs on the CKB testnet, with test CKB that has no value. The same software has carried real CKB on mainnet, under caps the operator sets.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta-band wrap" aria-labelledby="cta-title">
+        <p class="label">Ready</p>
+        <h2 id="cta-title" class="display-2" data-split>Put a cue light on your stream.</h2>
+        <div class="actions">
+          <a class="btn btn-go" href="https://railway.com/deploy/MxXpWD">Deploy your node</a>
+          <a class="btn btn-quiet" href="/how">How it works</a>
+        </div>
+      </section>
+    </main>
+<!--FOOTER-->
+    <!--SCRIPTS-->
+  </body>
+</html>

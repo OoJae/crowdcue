@@ -1,25 +1,6 @@
-/* Crowdcue pay page. One dark theme: it sits next to a stream. No outside fonts or images (the page is cross-origin isolated). */
-:root {
-  --bg: #0b0a10;
-  --bg-glow: #1b1530;
-  --surface: #14121c;
-  --raised: #1c1927;
-  --line: #2a2639;
-  --line-strong: #3a3550;
-  --text: #f3f1fa;
-  --muted: #a39db8;
-  --faint: #6f6988;
-  --cue: #c6ff3a; /* fired, go */
-  --cue-ink: #131a00;
-  --hold: #9b8cff; /* money held, effect on its way */
-  --miss: #ffb648; /* not fired, not charged: a reassurance, not an error */
-  --bad: #ff6b6b;
-  --radius: 18px;
-  --radius-s: 10px;
-  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: dark;
-}
+/* Crowdcue pay page. One dark theme: it sits next to a stream. Its tokens, fonts and motion come from
+   @crowdcue/brand ("Cue light"); the fonts are bundled, since the page is cross-origin isolated. */
+@import "@crowdcue/brand/brand.css";
 
 * {
   box-sizing: border-box;
@@ -1451,4 +1432,92 @@ input[type="range"] {
 }
 .elsewhere-row[data-state="coming"] {
   border-color: rgba(198, 255, 58, 0.28);
+}
+
+/* ---- Brand: "Cue light" ---------------------------------------------------------------------
+   The showbill serif for names, headings and the big numbers; the mono for labels; lime only for
+   GO and the main action. Markup and class names are unchanged. */
+body {
+  background:
+    radial-gradient(900px 500px at 12% -10%, var(--bg-glow), transparent 60%),
+    radial-gradient(700px 420px at 100% 0%, rgb(198 255 58 / 0.05), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wordmark,
+.streamer h1,
+.lonely h1,
+.lonely h2,
+.modal h2,
+.landing h2,
+.balance,
+.countdown,
+.card-price {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: var(--display-weight);
+}
+.wordmark {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.streamer h1,
+.lonely h1 {
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.balance {
+  font-size: 40px;
+  letter-spacing: -0.025em;
+}
+.card-price {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.balance small,
+.card-price small {
+  font-family: var(--font-body);
+  font-variation-settings: normal;
+}
+.countdown {
+  font-size: 26px;
+}
+.panel h2,
+.sheet h2,
+.tagline {
+  font: 500 11px / 1.35 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.tagline {
+  color: var(--faint);
+}
+/* A wallet problem's heading is a sentence the viewer has to read, not a label. */
+.wallet-problem h2 {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: var(--display-weight);
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--text);
+}
+.avatar {
+  background: var(--cue);
+  color: var(--cue-ink);
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
 }

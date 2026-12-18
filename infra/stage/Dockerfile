@@ -13,6 +13,7 @@ RUN pnpm install --frozen-lockfile --filter "@crowdcue/stage..." --filter "@crow
 RUN pnpm --filter "@crowdcue/stage^..." build
 RUN mkdir -p /out/app/public \
  && cp tools/stage/public/index.html /out/app/public/ \
+ && cp -r tools/stage/public/brand /out/app/public/brand \
  && if [ -f tools/stage/public/demo.mp4 ]; then cp tools/stage/public/demo.mp4 /out/app/public/; fi \
  && pnpm --filter @crowdcue/overlay exec esbuild ../../tools/stage/src/index.ts \
       --bundle --platform=node --target=node22 --format=esm --legal-comments=none \

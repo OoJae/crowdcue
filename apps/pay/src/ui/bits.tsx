@@ -4,9 +4,11 @@ import { useCopied } from "./hooks.js";
 export function Wordmark() {
   return (
     <span class="wordmark" aria-label="Crowdcue">
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-        <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".35" />
-        <circle cx="10" cy="10" r="4.5" fill="currentColor" />
+      {/* The Crowdcue mark: a cue lamp under its hood (packages/brand/assets/mark.svg). */}
+      <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true">
+        <path d="M7.6 23.6A27 27 0 0 1 56.4 23.6" fill="none" stroke="#F3F1FA" stroke-width="6" stroke-linecap="round" />
+        <circle cx="32" cy="35" r="19" fill="none" stroke="#F3F1FA" stroke-width="5" />
+        <circle cx="32" cy="35" r="11.5" fill="#C6FF3A" />
       </svg>
       crowdcue
     </span>

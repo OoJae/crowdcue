@@ -869,15 +869,17 @@ export async function startRelay(config: RelayConfig, opts: { hub?: HubPort; log
       return;
     }
     if (req.method === "GET" && config.payDir) {
-      // The pay page is one page; /s/<slug> is a route inside it. /privacy, /status and each goal's
-      // proof page (/s/<slug>/goal/<id>) are pages of their own.
+      // The site's pages: home at /, and /how, /streamers, /brand. The pay page is one page; /s/<slug>
+      // is a route inside it. /privacy, /status and each goal's proof page (/s/<slug>/goal/<id>) are
+      // pages of their own. A build without the site serves the pay page's own landing at /.
+      if (path === "/" && serveStatic(config.payDir, "/home.html", res, PAY_PAGE_HEADERS, req.headers["accept-encoding"])) return;
       const file =
         path === "/" || /^\/s\/[a-z0-9-]+\/?$/.test(path)
           ? "/index.html"
           : /^\/s\/[a-z0-9-]+\/goal\/[a-z0-9][a-z0-9_-]{0,31}\/?$/.test(path)
             ? "/proof.html"
-            : path === "/privacy" || path === "/status"
-              ? `${path}.html`
+            : /^\/(privacy|status|how|streamers|brand)\/?$/.test(path)
+              ? `${path.replace(/\/$/, "")}.html`
               : path;
       if (serveStatic(config.payDir, file, res, PAY_PAGE_HEADERS, req.headers["accept-encoding"])) return;
     }

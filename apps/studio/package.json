@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@crowdcue/brand": "workspace:*",
     "@crowdcue/keys": "workspace:*",
     "@crowdcue/protocol": "workspace:*",
     "preact": "^10.26.0"

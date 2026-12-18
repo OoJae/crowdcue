@@ -26,6 +26,7 @@ const result = await build({
   entryNames: "[name]-[hash]",
   assetNames: "[name]-[hash]",
   metafile: true,
+  loader: { ".woff2": "file" },
   logLevel: "warning",
   define: { "process.env.NODE_ENV": '"production"' },
 });

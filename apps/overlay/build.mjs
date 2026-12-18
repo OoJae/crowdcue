@@ -17,5 +17,15 @@ await build({
   outfile: join(out, "overlay.js"),
   logLevel: "warning",
 });
-for (const f of ["index.html", "overlay.css"]) copyFileSync(join(here, f), join(out, f));
+// The stylesheet is bundled too, for the brand's tokens and fonts; the fonts sit beside it.
+await build({
+  entryPoints: [join(here, "overlay.css")],
+  bundle: true,
+  minify: true,
+  outfile: join(out, "overlay.css"),
+  loader: { ".woff2": "file" },
+  assetNames: "[name]-[hash]",
+  logLevel: "warning",
+});
+copyFileSync(join(here, "index.html"), join(out, "index.html"));
 console.log(`overlay built to ${out}`);

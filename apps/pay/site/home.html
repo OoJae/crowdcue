@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="site">
+  <head>
+<!--HEAD-->
+    <title>Crowdcue · Pay only for what happens on stream</title>
+    <meta name="description" content="Tap an effect on a live stream and pay over Fiber, only if it fires. A crowd goal that falls short releases every pledge." />
+    <meta property="og:title" content="Crowdcue · Pay only for what happens on stream" />
+    <meta property="og:description" content="Tap an effect on a live stream and pay over Fiber, only if it fires." />
+    <!--STYLES-->
+  </head>
+  <body class="grain" data-page="home">
+<!--HEADER-->
+    <div class="stage" aria-hidden="true">
+      <div class="wash wash-go"></div>
+      <div class="wash wash-standby"></div>
+      <div class="wash wash-release"></div>
+      <img class="stage-poster" src="/brand/mark.svg" alt="" width="520" height="520" />
+      <canvas class="stage-canvas"></canvas>
+    </div>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="label hero-label">Stream effects, paid over Fiber</p>
+          <h1 id="hero-title" class="display">
+            <span class="ln"><span>Pay only for what</span></span>
+            <span class="ln"><span><em>happens</em> on stream.</span></span>
+          </h1>
+          <p class="lede hero-lede">Tap an effect on a stream you're watching. Your CKB is held until the stream shows it. If it doesn't fire, you aren't charged.</p>
+          <div class="actions hero-actions">
+            <a class="btn btn-go" href="#try" data-stage-link>Try it on the stage</a>
+            <a class="btn btn-quiet" href="#scene">Follow one tap</a>
+          </div>
+        </div>
+        <button class="key-hit" type="button" aria-label="Press the cue key"></button>
+        <p class="label hero-hint" aria-hidden="true">Scroll, or press the key</p>
+      </section>
+
+      <section class="scene" id="scene" aria-labelledby="scene-title">
+        <div class="scene-sticky">
+          <div class="wrap scene-inner">
+            <h2 id="scene-title" class="label scene-title">One tap, start to finish</h2>
+            <ol class="cues">
+              <li class="cue" data-state="standby">
+                <p class="label cue-label"><span class="cue-no">LX 01</span> Standby</p>
+                <h3 class="cue-title">You tap. Your CKB is held.</h3>
+                <p>The pay page pays a hold invoice from the streamer's own node. Nothing is charged yet: the money stays locked in your own channel.</p>
+              </li>
+              <li class="cue" data-state="standby">
+                <p class="label cue-label"><span class="cue-no">LX 02</span> Standby</p>
+                <h3 class="cue-title">It's locked at every hop.</h3>
+                <p>The payment travels through the hub to the streamer's node. Each hop holds it, and none of them can take it.</p>
+              </li>
+              <li class="cue" data-state="standby">
+                <p class="label cue-label"><span class="cue-no">LX 03</span> On stream</p>
+                <h3 class="cue-title">The stream plays it.</h3>
+                <p>The OBS overlay runs the effect in VTube Studio or OBS, then tells the streamer's node that it fired.</p>
+              </li>
+              <li class="cue" data-state="go">
+                <p class="label cue-label"><span class="cue-no">LX 04</span> Go</p>
+                <h3 class="cue-title">It fired, so it's paid.</h3>
+                <p>Only now does the streamer's node settle the invoice. The hold turns into a payment, hop by hop, back to your receipt.</p>
+              </li>
+              <li class="cue" data-state="release">
+                <p class="label cue-label"><span class="cue-no">LX 05</span> Release</p>
+                <h3 class="cue-title">Didn't fire? You aren't charged.</h3>
+                <p>If the effect fails, isn't confirmed within 10 seconds, or the overlay is off air, the node cancels the invoice and the hold unwinds back to you.</p>
+              </li>
+            </ol>
+            <ol class="cue-rail" aria-hidden="true">
+              <li data-state="standby"></li>
+              <li data-state="standby"></li>
+              <li data-state="standby"></li>
+              <li data-state="go"></li>
+              <li data-state="release"></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="goals wrap" aria-labelledby="goals-title">
+        <div class="goals-copy">
+          <p class="label">Crowd goals</p>
+          <h2 id="goals-title" class="display-2" data-split>Pledge together. Pay only if the crowd gets there.</h2>
+          <p>A streamer opens a goal, like "Hat rain: 3 CKB in 2 minutes". Each pledge is held in the viewer's own channel. If the crowd reaches it, the effect fires and every pledge is charged. If it falls short, every pledge is released.</p>
+          <p>The streamer's node signs the outcome and the hub signs its own count, so anyone can check a goal afterwards. <a class="inline" href="https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj">Check a real goal on CKB mainnet</a>.</p>
+        </div>
+        <figure class="meter" data-reveal>
+          <figcaption class="label">Example · Hat rain · refundable</figcaption>
+          <p class="meter-figure"><span class="meter-num">2.4</span><span class="meter-of">of 3 CKB</span></p>
+          <div class="meter-bar" role="img" aria-label="2.4 of 3 CKB pledged"><span></span></div>
+          <p class="label meter-foot"><span>6 pledges held</span><span>0:41 left</span></p>
+        </figure>
+      </section>
+
+      <section class="numbers wrap" aria-labelledby="numbers-title">
+        <h2 id="numbers-title" class="label">Measured, not promised</h2>
+        <dl class="stats">
+          <div class="stat" data-reveal>
+            <dt>From tap to on screen, median</dt>
+            <dd><span class="stat-num">666</span><span class="stat-unit">ms</span></dd>
+            <p>50 viewer nodes in three regions paid five streamers through the hosted hub: 1,129 taps.</p>
+          </div>
+          <div class="stat" data-reveal>
+            <dt>Load-test taps</dt>
+            <dd><span class="stat-num">16,257</span></dd>
+            <p>Every one either fired and was charged once, or wasn't charged.</p>
+          </div>
+          <div class="stat" data-reveal>
+            <dt>Failures caused on purpose</dt>
+            <dd><span class="stat-num">7</span><span class="stat-unit">drills</span></dd>
+            <p>A hub restart, a killed agent, a wiped browser and more. Nothing was charged that didn't fire.</p>
+          </div>
+        </dl>
+        <p class="numbers-more"><a class="inline" href="/status">See every run on the status page</a></p>
+      </section>
+
+      <section class="teaser wrap" aria-labelledby="teaser-title">
+        <p class="label">For streamers</p>
+        <h2 id="teaser-title" class="display-2" data-split>Your node, your money, every platform.</h2>
+        <ul class="teaser-list">
+          <li data-reveal><strong>Your own Fiber node.</strong> Deploy it from a one-click template. Taps settle straight to it.</li>
+          <li data-reveal><strong>One browser source.</strong> Add the overlay to OBS and allow it in VTube Studio. Nothing to install.</li>
+          <li data-reveal><strong>Twitch, YouTube and Kick.</strong> One QR code on stream, and a chat bot that answers !cue.</li>
+        </ul>
+        <a class="btn btn-quiet" href="/streamers">Set up your stream</a>
+      </section>
+
+      <section class="try wrap" id="try" aria-labelledby="try-title">
+        <p class="label">Try it now</p>
+        <h2 id="try-title" class="display-2" data-split>Watch the stage. Tap from your phone.</h2>
+        <p class="try-copy" data-stage-copy>The stage is a stand-in streamer that is always live. Open it on one screen, open its pay page on your phone, and tap an effect. It runs on CKB testnet with test money, held until the effect fires.</p>
+        <div class="actions" data-stage-actions>
+          <a class="btn btn-go" href="https://stage-production-c713218c.up.railway.app" data-stage-link>Open the stage</a>
+          <a class="btn btn-quiet" href="/s/demo" data-stage-pay>Open its pay page</a>
+        </div>
+        <h3 class="label try-list-title">Streamers on this hub</h3>
+        <ul class="streamer-list" data-list="streamers">
+          <li class="streamer-empty">Loading…</li>
+        </ul>
+      </section>
+    </main>
+<!--FOOTER-->
+    <!--SCRIPTS-->
+  </body>
+</html>

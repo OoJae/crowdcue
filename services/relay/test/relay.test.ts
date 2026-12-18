@@ -503,6 +503,27 @@ describe("browsers", () => {
     expect(raw).toBe(404);
   });
 
+  it("serves the site's home at / when the build has one, and its pages at /how, /streamers and /brand", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "crowdcue-pay-"));
+    writeFileSync(join(dir, "index.html"), "<!doctype html><title>pay</title>");
+    writeFileSync(join(dir, "home.html"), "<!doctype html><title>home</title>");
+    for (const page of ["how", "streamers", "brand", "status", "privacy"]) writeFileSync(join(dir, `${page}.html`), `<!doctype html><title>${page}</title>`);
+    const { get } = await boot({ payDir: dir });
+    const home = await get("/");
+    expect(await home.text()).toContain("<title>home</title>");
+    expect(home.headers.get("cross-origin-embedder-policy")).toBe("require-corp");
+    expect(home.headers.get("content-security-policy")).toContain("default-src 'self'");
+    for (const page of ["how", "streamers", "brand", "status", "privacy"]) {
+      for (const path of [`/${page}`, `/${page}/`]) {
+        const res = await get(path);
+        expect(res.status).toBe(200);
+        expect(await res.text()).toContain(`<title>${page}</title>`);
+      }
+    }
+    expect(await (await get("/s/demo")).text()).toContain("<title>pay</title>");
+    expect((await get("/howto")).status).toBe(404);
+  });
+
   it("keeps content-hashed files cached, revalidates the rest, and sends a compressed copy when there is one", async () => {
     const dir = mkdtempSync(join(tmpdir(), "crowdcue-pay-"));
     mkdirSync(join(dir, "assets"));

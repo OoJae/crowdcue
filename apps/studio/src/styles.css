@@ -1,25 +1,6 @@
-/* Crowdcue Studio. The pay page's dark theme and tokens; no outside fonts or images. */
-:root {
-  --bg: #0b0a10;
-  --bg-glow: #1b1530;
-  --surface: #14121c;
-  --raised: #1c1927;
-  --line: #2a2639;
-  --line-strong: #3a3550;
-  --text: #f3f1fa;
-  --muted: #a39db8;
-  --faint: #6f6988;
-  --cue: #c6ff3a; /* fired, go */
-  --cue-ink: #131a00;
-  --hold: #9b8cff; /* held, on its way */
-  --miss: #ffb648; /* not fired, not charged */
-  --bad: #ff6b6b;
-  --radius: 18px;
-  --radius-s: 10px;
-  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: dark;
-}
+/* Crowdcue Studio. Tokens, fonts and motion from @crowdcue/brand ("Cue light"), bundled beside the
+   page so the agent serves them at /studio/ by relative paths. */
+@import "@crowdcue/brand/brand.css";
 
 * {
   box-sizing: border-box;
@@ -1096,4 +1077,71 @@ ol.steps {
   padding-left: 1.25rem;
   display: grid;
   gap: 0.25rem;
+}
+
+/* ---- Brand: "Cue light" ---------------------------------------------------------------------
+   The showbill serif for names and the big numbers, the mono for labels, the mark beside the
+   studio's name. Markup and class names are unchanged. */
+body {
+  background:
+    radial-gradient(900px 500px at 12% -10%, var(--bg-glow), transparent 60%),
+    radial-gradient(700px 420px at 100% 0%, rgb(198 255 58 / 0.05), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.gate-card h1,
+.who h1,
+.editor-head h2,
+.tile-value,
+.stream-stats dd {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: var(--display-weight);
+}
+.who h1 {
+  font-size: 30px;
+  line-height: 1.05;
+}
+.gate-card h1 {
+  font-size: 28px;
+  line-height: 1.08;
+}
+.tile-value {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+.tile-value small {
+  font-family: var(--font-body);
+  font-variation-settings: normal;
+}
+.brand,
+.panel h2 {
+  font: 500 11px / 1.35 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.brand {
+  color: var(--muted);
+  gap: 9px;
+}
+.panel h2 {
+  color: var(--muted);
+}
+.brand .dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M7.6 23.6A27 27 0 0 1 56.4 23.6' fill='none' stroke='%23F3F1FA' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='35' r='19' fill='none' stroke='%23F3F1FA' stroke-width='5'/%3E%3Ccircle cx='32' cy='35' r='11.5' fill='%23C6FF3A'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.chat-code {
+  font-family: var(--font-mono);
+}
+/* Martian Mono runs wider than a system mono: long addresses and links get a smaller size so they
+   don't stack into a tall column or show only half a link. */
+input.mono:not([type="checkbox"]):not([type="radio"]) {
+  font-size: 12.5px;
+}
+.check-address code {
+  font-size: 11px;
+  letter-spacing: -0.02em;
 }

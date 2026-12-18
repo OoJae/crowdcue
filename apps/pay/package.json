@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@crowdcue/brand": "workspace:*",
     "@crowdcue/fiber-rpc": "workspace:*",
     "@crowdcue/keys": "workspace:*",
     "@crowdcue/protocol": "workspace:*",
@@ -18,11 +19,14 @@
     "@nervosnetwork/fiber-js": "0.10.1",
     "@noble/curves": "^2.0.0",
     "@noble/hashes": "^2.0.0",
-    "preact": "^10.26.0"
+    "lenis": "^1.3.31",
+    "preact": "^10.26.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@crowdcue/ckb": "workspace:*",
     "@types/node": "^22.0.0",
+    "@types/three": "^0.187.0",
     "bech32": "^2.0.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.9.0",

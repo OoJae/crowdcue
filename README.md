@@ -15,7 +15,7 @@ pay page --HTTP--> relay <--WS-- cue agent <--WS-- overlay --> VTube Studio
 
 **Real CKB?** On 17 Dec 2026 I paid my own streamer node on CKB mainnet from my own iPhone, under the real-money caps: a tap fired and charged, a message I skipped and wasn't charged for, a goal reached and charged, a goal missed and released. The records, explorer links and proof pages are in [docs/m8/mainnet-proof.md](docs/m8/mainnet-proof.md).
 
-**Checking our numbers?** `pnpm verify` checks every figure quoted in this README and the judges' guide against the records in [docs/](docs/), then runs all 1,050 unit tests. `pnpm verify --live` also checks the hosted hub, the stage, the newest goal's signed record, and the mainnet goals' records. For AI tools, the hub serves a plain-text guide with the live links and the read-only API at [/llms.txt](https://hub-production-eded20a3.up.railway.app/llms.txt).
+**Checking our numbers?** `pnpm verify` checks every figure quoted in this README and the judges' guide against the records in [docs/](docs/), then runs all 1,052 unit tests. `pnpm verify --live` also checks the hosted hub, the stage, the newest goal's signed record, and the mainnet goals' records. For AI tools, the hub serves a plain-text guide with the live links and the read-only API at [/llms.txt](https://hub-production-eded20a3.up.railway.app/llms.txt).
 
 ## What works today
 
@@ -244,7 +244,7 @@ The keys of these test nodes are in `.testnet/keys.json`, which git ignores. `pn
 
 ```sh
 pnpm verify            # every figure in this README and docs/judges.md against its record in docs/, then the unit tests; --no-tests, --live
-pnpm test              # 1050 unit tests
+pnpm test              # 1052 unit tests
 pnpm typecheck
 pnpm --filter @crowdcue/e2e exec playwright install chromium-headless-shell   # once; on Linux add --with-deps (it uses sudo for the browser's system libraries)
 pnpm e2e:demo          # 16 checks: runs `pnpm demo` and does what the steps above describe, in a browser with a passkey: a free tap fires, `fail` leaves the next tap not charged, the wallet is funded, a paid tap fires, `status`, `quit`

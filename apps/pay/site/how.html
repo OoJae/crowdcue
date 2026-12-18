@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="site">
+  <head>
+<!--HEAD-->
+    <title>How it works · Crowdcue</title>
+    <meta name="description" content="Each tap is a Fiber hold invoice from the streamer's own node, settled only after the stream confirms the effect fired." />
+    <meta property="og:title" content="How Crowdcue works" />
+    <meta property="og:description" content="Each tap is held over Fiber until the stream confirms the effect fired. Otherwise it's released." />
+    <!--STYLES-->
+  </head>
+  <body class="grain" data-page="how">
+<!--HEADER-->
+    <main id="main">
+      <section class="page-hero wrap" aria-labelledby="page-title">
+        <p class="label">How it works</p>
+        <h1 id="page-title" class="display">Charged only when it <em>happens</em>.</h1>
+        <p class="lede">Every tap is a payment over Fiber, CKB's payment-channel network. It is held at every hop until the stream confirms the effect ran. Then it is settled. If the effect doesn't run, it is released and you keep your money.</p>
+      </section>
+
+      <section class="band wrap" aria-labelledby="tap-title">
+        <div class="band-head">
+          <p class="label">One tap</p>
+          <h2 id="tap-title" class="display-3" data-split>From your phone to the stream and back.</h2>
+        </div>
+        <div class="band-body">
+          <ol class="steps">
+            <li data-reveal><strong>You tap an effect.</strong> <span>The pay page asks the streamer's own node for a hold invoice and pays it from the wallet in your browser. Nothing is charged yet.</span></li>
+            <li data-reveal><strong>It's held at every hop.</strong> <span>The payment names the hub as its trampoline node, and the hub forwards it over its own channel to the streamer's node. Each hop holds it. None of them can take it.</span></li>
+            <li data-reveal><strong>The stream plays it.</strong> <span>The streamer's OBS overlay runs the effect in VTube Studio or OBS, then tells their node that it fired.</span></li>
+            <li data-reveal><strong>Settled, or released.</strong> <span>Only then does the node settle the invoice, hop by hop back to you. If the effect failed, wasn't confirmed within 10 seconds, or the overlay was off air, the node cancels it and the hold unwinds.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="states-title">
+        <div class="band-head">
+          <p class="label">Three lights</p>
+          <h2 id="states-title" class="display-3" data-split>Every tap ends one of two ways.</h2>
+        </div>
+        <div class="band-body">
+          <p>Theatres cue a scene with a light: standby, then go. Crowdcue's pages use the same three colours for your money, everywhere you see it.</p>
+          <div class="states">
+            <div class="state-card" data-state="standby" data-reveal>
+              <img src="/brand/mark-standby.svg" alt="" width="48" height="48" />
+              <p class="label">Standby</p>
+              <h3>Held</h3>
+              <p>Locked in your own channel while the stream runs the effect.</p>
+            </div>
+            <div class="state-card" data-state="go" data-reveal>
+              <img src="/brand/mark.svg" alt="" width="48" height="48" />
+              <p class="label">Go</p>
+              <h3>Fired, then paid</h3>
+              <p>The stream confirmed it, so the streamer's node settled it. Your receipt says when.</p>
+            </div>
+            <div class="state-card" data-state="release" data-reveal>
+              <img src="/brand/mark-release.svg" alt="" width="48" height="48" />
+              <p class="label">Release</p>
+              <h3>Not fired, not charged</h3>
+              <p>The hold was cancelled. Your page says why, and how soon it was released.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="goals-title">
+        <div class="band-head">
+          <p class="label">Crowd goals</p>
+          <h2 id="goals-title" class="display-3" data-split>All pledges paid, or none.</h2>
+        </div>
+        <div class="band-body">
+          <p>A streamer opens a goal, like "Boss mode for everyone: 2 CKB in 5 minutes". Each pledge is a hold invoice, held in the viewer's own channel until time's up.</p>
+          <ul class="ticks">
+            <li data-reveal>Reached: the effect fires, and only then is every pledge charged.</li>
+            <li data-reveal>Short: every pledge is released, and nobody pays.</li>
+            <li data-reveal>Afterwards the streamer's node signs every pledge and the hub signs its own count. A goal's proof page checks both in your browser, with no wallet needed.</li>
+          </ul>
+          <p><a class="inline" href="https://hub-production-4d8ee646.up.railway.app/s/oojae/goal/gmxs1c1sj">Open a goal reached with real CKB on mainnet</a></p>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="wallet-title">
+        <div class="band-head">
+          <p class="label">Your wallet</p>
+          <h2 id="wallet-title" class="display-3" data-split>A passkey, not a seed phrase.</h2>
+        </div>
+        <div class="band-body">
+          <p>The wallet is a Fiber node running in the pay page (fiber-js). Its keys come from a passkey, so the same passkey opens the same wallet on any device it syncs to. There's no sign-up.</p>
+          <ul class="ticks">
+            <li data-reveal>Your first taps are free. The hub pays for them, and only for the ones that fire.</li>
+            <li data-reveal>Meanwhile the operator's treasury opens your channel to the hub. It signs only its own inputs, and the channel closes to your own address.</li>
+            <li data-reveal>Withdraw closes the channel and sends the balance to your wallet's address. If the channel is ever force-closed, a watchtower recovers the balance and returns it to you.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="money-title">
+        <div class="band-head">
+          <p class="label">Who holds what</p>
+          <h2 id="money-title" class="display-3" data-split>Nobody in the middle can take it.</h2>
+        </div>
+        <div class="band-body">
+          <ul class="ticks">
+            <li data-reveal>The streamer runs their own Fiber node and holds its keys. Every tap is paid to it.</li>
+            <li data-reveal>The streamer gets the whole price. The hub adds 5% on top, fixed when its channel to the streamer opens, and shows it before you tap.</li>
+            <li data-reveal>The hub forwards payments it can't settle: only the streamer's node has the secret that settles a tap, and it uses it only after the effect fired.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band wrap" aria-labelledby="real-title">
+        <div class="band-head">
+          <p class="label">Live and stand-in</p>
+          <h2 id="real-title" class="display-3" data-split>What's real today.</h2>
+        </div>
+        <div class="band-body">
+          <ul class="ticks">
+            <li data-reveal>Every payment is a real Fiber payment between unmodified nodes: fnn 0.10.1, and fiber-js 0.10.1 in the browser.</li>
+            <li data-reveal>The hosted hub, relay and watchtower run on the CKB testnet, where CKB has no value. 50 viewer nodes in three regions have paid through it.</li>
+            <li data-reveal>On 17 December the founder paid their own streamer node real CKB on mainnet from a phone: a tap fired and charged, a message skipped and not charged, a goal reached and a goal missed.</li>
+          </ul>
+          <ul class="ticks is-standin">
+            <li data-reveal>The always-on stage drives stand-ins that speak VTube Studio's and OBS's public APIs. The overlay is the same code a streamer runs.</li>
+            <li data-reveal>Twitch, YouTube and Kick chat are tested against stand-ins that speak their APIs.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-band wrap" aria-labelledby="cta-title">
+        <p class="label">See it run</p>
+        <h2 id="cta-title" class="display-2" data-split>Tap one effect and watch it land.</h2>
+        <div class="actions">
+          <a class="btn btn-go" href="/#try">Try it on the stage</a>
+          <a class="btn btn-quiet" href="/status">Status and evidence</a>
+        </div>
+      </section>
+    </main>
+<!--FOOTER-->
+    <!--SCRIPTS-->
+  </body>
+</html>

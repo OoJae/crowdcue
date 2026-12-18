@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-12-17T21:31:50.793Z",
-  "setupMs": 124,
-  "testFireMs": 0,
+  "startedAt": "2026-12-18T09:54:39.865Z",
+  "setupMs": 154,
+  "testFireMs": 1,
   "cashout": {
     "channels": 1,
-    "takings": "515000000",
-    "onChain": "10514999462",
-    "ms": 4096
+    "takings": "95000000",
+    "onChain": "10094999462",
+    "ms": 3594
   },
-  "reopenMs": 9535,
-  "finishedAt": "2026-12-17T21:32:25.706Z",
+  "reopenMs": 12036,
+  "finishedAt": "2026-12-18T09:55:21.347Z",
   "checks": [
     {
       "name": "the streamer takes taps",
@@ -22,7 +22,7 @@
     {
       "name": "the studio can't be framed, and sends no referrer",
       "ok": true,
-      "detail": "{\"connection\":\"keep-alive\",\"date\":\"Thu, 17 Dec 2026 21:31:51 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\",\"cache-control\":\"no-cache\",\"content-type\":\"text/html; charset=utf-8\",\"referrer-policy\":\"no-referrer\",\"x-frame-options\":\"DENY\"}"
+      "detail": "{\"connection\":\"keep-alive\",\"date\":\"Fri, 18 Dec 2026 09:54:40 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\",\"cache-control\":\"no-cache\",\"content-type\":\"text/html; charset=utf-8\",\"referrer-policy\":\"no-referrer\",\"x-frame-options\":\"DENY\"}"
     },
     {
       "name": "a new studio asks to be set up, with passkeys on (localhost is a domain name)",
@@ -45,12 +45,12 @@
     {
       "name": "the passkey is listed under this device's name",
       "ok": true,
-      "detail": "[{\"publicKey\":\"0x03e2a9481ea2f14b975efaae84b289ca9f91e3ecbda14fe6a6c9c7e571d8d11eb2\",\"label\":\"Test Mac\",\"addedAt\":1797543111359}]"
+      "detail": "[{\"publicKey\":\"0x035b038a4f5b7d42aeff2f6f32c362f8898da07c57d38c89e444cd5b603e45cbda\",\"label\":\"Test Mac\",\"addedAt\":1797587681013}]"
     },
     {
       "name": "relay, hub channel, overlay and VTube Studio show connected",
       "ok": true,
-      "detail": "[[\"Relay\",\"ok\",\"connected: viewers can reach you\"],[\"Node wallet\",\"unknown\",\"balance unknown · your node's address:\"],[\"Hub channel\",\"ok\",\"ready · 4.3 CKB received on it · 0 in flight\"],[\"Overlay\",\"ok\",\"connected · on air\"],[\"VTube Studio\",\"ok\",\"ready · Mock Model\"],[\"OBS\",\"ok\",\"ready · live scene “Main”\"],[\"Voice\",\"ok\",\"ready · 1 voice\"],[\"Music\",\"ok\",\"ready\"],[\"Game\",\"ok\",\"Slime Garden · 4 actions on offer\"]]"
+      "detail": "[[\"Relay\",\"ok\",\"connected: viewers can reach you\"],[\"Node wallet\",\"unknown\",\"balance unknown · your node's address:\"],[\"Hub channel\",\"ok\",\"ready · 0.1 CKB received on it · 0 in flight\"],[\"Overlay\",\"ok\",\"connected · on air\"],[\"VTube Studio\",\"ok\",\"ready · Mock Model\"],[\"OBS\",\"ok\",\"ready · live scene “Main”\"],[\"Voice\",\"ok\",\"ready · 1 voice\"],[\"Music\",\"ok\",\"ready\"],[\"Game\",\"ok\",\"Slime Garden · 4 actions on offer\"]]"
     },
     {
       "name": "the status pill says it takes effects",
@@ -94,7 +94,7 @@
     {
       "name": "viewers see it: the relay lists it with its target and reward",
       "ok": true,
-      "detail": "{\"id\":\"gmxs2rav4\",\"kind\":\"goal\",\"title\":\"Studio hat rain\",\"mode\":\"refundable\",\"target\":\"50000000\",\"options\":[{\"id\":\"go\",\"label\":\"Studio hat rain\",\"total\":\"0\",\"pledges\":0}],\"startedAt\":1797543113152,\"endsAt\":1797543293152,\"minPledge\":\"5000000\",\"maxPledge\":\"200000000\",\"suggested\":[\"10000000\",\"25000000\",\"50000000\",\"100000000\"],\"reward\":{\"effectId\":\"wave\",\"name\":\"Wave\"},\"phase\":\"open\"}"
+      "detail": "{\"id\":\"gmxstal2a\",\"kind\":\"goal\",\"title\":\"Studio hat rain\",\"mode\":\"refundable\",\"target\":\"50000000\",\"options\":[{\"id\":\"go\",\"label\":\"Studio hat rain\",\"total\":\"0\",\"pledges\":0}],\"startedAt\":1797587682850,\"endsAt\":1797587862850,\"minPledge\":\"5000000\",\"maxPledge\":\"200000000\",\"suggested\":[\"10000000\",\"25000000\",\"50000000\",\"100000000\"],\"reward\":{\"effectId\":\"wave\",\"name\":\"Wave\"},\"phase\":\"open\"}"
     },
     {
       "name": "the message waits under To approve, from an unnamed viewer",
@@ -107,7 +107,7 @@
     {
       "name": "the taps list says it waits for the streamer",
       "ok": true,
-      "detail": "Shout-out\na viewer\n“Hello from the studio test”\nWaiting for you to approve\njust now · 0x49d5…2cc2"
+      "detail": "Shout-out\na viewer\n“Hello from the studio test”\nWaiting for you to approve\njust now · 0x8be5…115d"
     },
     {
       "name": "approved in the studio: read on stream and charged",
@@ -138,7 +138,7 @@
     {
       "name": "the dock link is the studio's address with its key after #",
       "ok": true,
-      "detail": "http://localhost:64526/studio/#dock=dock.WO2MdgyFz_K_OK4x.1.1LqSbPPaGX-RsmZvpovtlGQo"
+      "detail": "http://localhost:63563/studio/#dock=dock.uPYsDLV_RaJjbcIL.1.8c71Ea-Jg0mhMBN1o0PJzRmu"
     },
     {
       "name": "the dock link signs in alone, as the dock",
@@ -147,7 +147,7 @@
     {
       "name": "the key leaves the dock's address bar",
       "ok": true,
-      "detail": "http://localhost:64526/studio/"
+      "detail": "http://localhost:63563/studio/"
     },
     {
       "name": "the dock has no device controls",
@@ -177,7 +177,7 @@
     {
       "name": "Test in the dock fires the effect on stream, with nothing charged",
       "ok": true,
-      "detail": "{\"test\":{\"state\":\"done\",\"at\":1797543119334,\"result\":{\"ok\":true,\"ms\":1}},\"triggered\":[\"Wave\"]}"
+      "detail": "{\"test\":{\"state\":\"done\",\"at\":1797587689064,\"result\":{\"ok\":true,\"ms\":0}},\"triggered\":[\"Wave\"]}"
     },
     {
       "name": "a new dock link stops the old one",
@@ -186,12 +186,12 @@
     {
       "name": "Test fires the effect on the overlay, which triggers the model's hotkey",
       "ok": true,
-      "detail": "{\"state\":\"done\",\"at\":1797543119500,\"result\":{\"ok\":true,\"ms\":0}}"
+      "detail": "{\"state\":\"done\",\"at\":1797587690715,\"result\":{\"ok\":true,\"ms\":1}}"
     },
     {
       "name": "the studio says it fired, and how fast",
       "ok": true,
-      "detail": "Fired on the overlay in 0 ms · just now"
+      "detail": "Fired on the overlay in 1 ms · just now"
     },
     {
       "name": "a test is no tap: nothing charged, nothing in the taps list",
@@ -276,12 +276,12 @@
     {
       "name": "the fired log downloads as CSV, one row per charged tap",
       "ok": true,
-      "detail": "[\"fired_at,effect_id,effect,price,unit,payment_hash,viewer\",\"2026-12-17T21:31:51.635Z,wave,Wave,0.1,CKB,0xaf943818602f436c5d0012f853d0b81ec93b55f74b12572a54566b1bf45e8d23,\",\"2026-12-17T21:31:54.778Z,shout,Shout-out,0.2,CKB,0x49d56b24c46882db5377bd26297741559ad52ece989a932fab4d2f5785c02cc2,\",\"2026-12-17T21:31:58.044Z,shout,Shout-out,0.2,CKB,0x0814c485008d6d4e500846014e669afb6e07c109b6ad8c45335f97870d98937d,\"]"
+      "detail": "[\"fired_at,effect_id,effect,price,unit,payment_hash,viewer\",\"2026-12-18T09:54:41.365Z,wave,Wave,0.1,CKB,0x970d5affc263fd9d5b77f8d47a03d5871fc7e4e309cbe3f5ae9fdd55bc959e1f,\",\"2026-12-18T09:54:44.528Z,shout,Shout-out,0.2,CKB,0x8be5f89cbdb0a0f8338c4c851e7c217766d7f6454ecf2273ed6c9b0cd7e8115d,\",\"2026-12-18T09:54:47.778Z,shout,Shout-out,0.2,CKB,0xa2ed40debf8120ff27d4ea7e97136c8617716a3dfb44a4b543d995d1ab3bcb0e,\"]"
     },
     {
       "name": "a tap after a price change is logged at the price it was paid",
       "ok": true,
-      "detail": "2026-12-17T21:32:00.164Z,wave,Wave,0.3,CKB,0x85c155e4a172879c2e25a63ea41866691dd3287c0c312140ca615e357d93670e,"
+      "detail": "2026-12-18T09:54:51.461Z,wave,Wave,0.3,CKB,0x0b8bf9cff6faa7be85c02e99c873e57c15a1f2fe52759866b9083db5c66239d9,"
     },
     {
       "name": "a skipped message isn't in it",
@@ -304,12 +304,12 @@
     {
       "name": "the second passkey signs in; only it is left",
       "ok": true,
-      "detail": "[{\"publicKey\":\"0x023692f2d7426820640bae35fb70ac97292a5d8618c5995cff6d44d2174c6cbe47\",\"label\":\"Second key\",\"addedAt\":1797543121345}]"
+      "detail": "[{\"publicKey\":\"0x035984996f90586a3d75d020571132cb6ff81c74be383e52e50e8644b7cda0a8c6\",\"label\":\"Second key\",\"addedAt\":1797587693897}]"
     },
     {
       "name": "End stream waits for an open goal: the button is off, and says which goal",
       "ok": true,
-      "detail": "This stream\n\nLive since 10:31 PM · 10s\n\nfired and charged\n5\nto your node\n0.85 CKB\n≈ 0.11¢\ndidn't fire, not charged\n1\nviewers who paid\n1\nEnd stream\n\nClose or call off “Last goal” first, so its pledges are charged or released."
+      "detail": "THIS STREAM\n\nLive since 10:54 AM · 14s\n\nfired and charged\n5\nto your node\n0.85 CKB\n≈ 0.11¢\ndidn't fire, not charged\n1\nviewers who paid\n1\nEnd stream\n\nClose or call off “Last goal” first, so its pledges are charged or released."
     },
     {
       "name": "and the agent refuses it too",
@@ -340,7 +340,7 @@
     {
       "name": "this stream's summary counts what it charged",
       "ok": true,
-      "detail": "{\"phase\":\"ended\",\"startedAt\":1797543110836,\"endedAt\":1797543123118,\"fired\":5,\"notCharged\":2,\"earned\":\"85000000\",\"viewers\":1}"
+      "detail": "{\"phase\":\"ended\",\"startedAt\":1797587679950,\"endedAt\":1797587695699,\"fired\":5,\"notCharged\":1,\"earned\":\"85000000\",\"viewers\":1}"
     },
     {
       "name": "no new goal can start until Go live",
@@ -354,7 +354,7 @@
     {
       "name": "named for the streamer and the day",
       "ok": true,
-      "detail": "crowdcue-demo-2026-12-17.csv"
+      "detail": "crowdcue-demo-2026-12-18.csv"
     },
     {
       "name": "after a restart the stream is still ended, for the studio and for viewers",
@@ -368,7 +368,7 @@
     {
       "name": "the cash-out says about how many dollars the channels hold",
       "ok": true,
-      "detail": "≈ 0.64¢"
+      "detail": "≈ 0.12¢"
     },
     {
       "name": "the cash-out offers the node's own address",
@@ -383,12 +383,12 @@
     {
       "name": "cash-out closes every channel from the hub, to the address given",
       "ok": true,
-      "detail": "{\"at\":1797543123553,\"to\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqt3vk3qsg7658pjzcxxzh5j9fpdjr9jc7cru23gy\",\"own\":false,\"channels\":[{\"id\":\"0x2ed8256ff88b93d82dec539f9010c824dea9b4098661294f98efdd8e928a80cd\",\"amount\":\"515000000\",\"state\":\"closing\",\"tx\":null,\"link\":null}]}"
+      "detail": "{\"at\":1797587696250,\"to\":\"ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqt6z03t9tlrefl9kxxv6uax8mst4ppe4esq0uqut\",\"own\":false,\"channels\":[{\"id\":\"0x4939c487c427671e9bedf32eff21d902f9d875bd78040b3cc8f8d06332707748\",\"amount\":\"95000000\",\"state\":\"closing\",\"tx\":null,\"link\":null}]}"
     },
     {
       "name": "on chain: the takings plus the CKB the node put in to accept each channel, less a fee under 0.01 CKB",
       "ok": true,
-      "detail": "{\"onChain\":\"10514999462\",\"takings\":\"515000000\",\"reserve\":\"10000000000\"}"
+      "detail": "{\"onChain\":\"10094999462\",\"takings\":\"95000000\",\"reserve\":\"10000000000\"}"
     },
     {
       "name": "the studio shows each close on chain with its transaction",
@@ -401,7 +401,7 @@
     {
       "name": "after Go live the hub opens a fresh channel and a tap fires",
       "ok": true,
-      "detail": "{\"phase\":\"fired\",\"reopenMs\":9535}"
+      "detail": "{\"phase\":\"fired\",\"reopenMs\":12036}"
     },
     {
       "name": "the new stream counts it",

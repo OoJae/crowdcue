@@ -83,6 +83,19 @@ describe("the stage", () => {
     expect(JSON.stringify(stage.state.effects)).not.toContain("target");
   });
 
+  it("serves the brand's fonts and marks from /brand/, and nothing else from there", async () => {
+    const mark = await fetch(`${base}/brand/mark.svg`);
+    expect(mark.status).toBe(200);
+    expect(mark.headers.get("content-type")).toBe("image/svg+xml");
+    expect(await mark.text()).toContain("<svg");
+    const font = await fetch(`${base}/brand/fraunces-latin-soft-normal.woff2`);
+    expect(font.status).toBe(200);
+    expect(font.headers.get("content-type")).toBe("font/woff2");
+    expect((await fetch(`${base}/brand/index.html`)).status).toBe(404);
+    expect((await fetch(`${base}/brand/..%2Findex.html`)).status).toBe(404);
+    expect((await fetch(`${base}/brand/nope.svg`)).status).toBe(404);
+  });
+
   it("fires a hotkey tap, acks it and records it as fired", async () => {
     const id = fire("wave");
     expect((await answerTo(id)).type).toBe("ack");

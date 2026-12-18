@@ -7,8 +7,10 @@
  *   GET  /qr.svg      a QR code of the pay page
  *   GET  /health      always 200, with whether the overlay is connected
  *   GET  /demo        the demo video's page, and GET /demo.mp4 the video (with ranges, and HEAD), when the image has one
+ *   GET  /brand/<f>   the brand's fonts and marks (public/brand, copied from packages/brand by scripts/sync-brand.mjs)
  */
-import { createReadStream, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { type IncomingMessage, type Server, type ServerResponse, createServer } from "node:http";
 import qrcode from "qrcode-generator";
 import type { Stage, StageEvent } from "./stage.ts";
@@ -20,6 +22,8 @@ export interface ServerOptions {
   demoPath?: string;
   port: number;
   host?: string;
+  /** The brand's fonts and marks; defaults to public/brand beside the page. */
+  brandDir?: string;
   /** At most this many open feeds. */
   maxFeeds?: number;
   /** At most one refusal armed per this many ms, whoever asks. */
@@ -118,6 +122,15 @@ export function startServer(o: ServerOptions): Promise<Server> {
       res.writeHead(206, { "content-type": "video/mp4", "content-length": end - start + 1, "content-range": `bytes ${start}-${end}/${size}`, "accept-ranges": "bytes", "cache-control": "public, max-age=300", ...SECURITY });
       if (req.method === "HEAD") return res.end();
       return void createReadStream(o.demoPath, { start, end }).pipe(res);
+    }
+    const brand = /^\/brand\/([a-z0-9-]+\.(woff2|svg|png))$/.exec(path ?? "");
+    if ((req.method === "GET" || req.method === "HEAD") && brand) {
+      const file = join(o.brandDir ?? join(dirname(o.pagePath), "brand"), brand[1]!);
+      if (!existsSync(file)) return json(res, 404, { error: "not_found" });
+      const type = brand[2] === "woff2" ? "font/woff2" : brand[2] === "svg" ? "image/svg+xml" : "image/png";
+      res.writeHead(200, { "content-type": type, "content-length": statSync(file).size, "cache-control": "public, max-age=86400", ...SECURITY });
+      if (req.method === "HEAD") return res.end();
+      return void createReadStream(file).pipe(res);
     }
     if (req.method === "GET" && path === "/health") return json(res, 200, { ok: true, overlay: o.stage.state.connection, streamer: o.stage.state.streamer?.slug ?? null });
     json(res, 404, { error: "not_found" });

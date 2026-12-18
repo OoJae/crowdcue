@@ -5,16 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crowdcue stage</title>
 <meta name="description" content="Tap an effect on your phone and watch it fire here. Paid over Fiber on CKB testnet, and charged only if it fires.">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/brand/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Crowdcue's brand ("Cue light", packages/brand): the same tokens and fonts as the pay page and the site.
+   The fonts and the mark are served from /brand/ (public/brand, copied by scripts/sync-brand.mjs). */
+@font-face { font-family: "Fraunces Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("/brand/fraunces-latin-soft-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans Variable"; font-style: normal; font-display: swap; font-weight: 400 700; src: url("/brand/instrument-sans-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Martian Mono Variable"; font-style: normal; font-display: swap; font-weight: 100 800; src: url("/brand/martian-mono-latin-wght-normal.woff2") format("woff2"); }
 :root {
   --bg: #0b0a10; --bg-glow: #1b1530; --surface: #14121c; --raised: #1c1927;
   --line: #2a2639; --line-strong: #3a3550;
   --text: #f3f1fa; --muted: #a39db8; --faint: #6f6988;
   --cue: #c6ff3a; --cue-ink: #131a00; --hold: #9b8cff; --miss: #ffb648;
   --radius: 18px; --radius-s: 10px;
-  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Martian Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --display: "Fraunces Variable", Georgia, serif;
 }
+h1, h2, .brand { font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 780; letter-spacing: -0.01em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand img { width: 26px; height: 26px; }
 * { box-sizing: border-box; margin: 0; }
 html { color-scheme: dark; }
 body {
@@ -27,8 +38,8 @@ header {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   max-width: 1240px; margin: 0 auto; padding: 18px 20px 6px;
 }
-.brand { font-weight: 800; letter-spacing: -0.01em; font-size: 18px; color: var(--text); text-decoration: none; }
-.brand span { color: var(--faint); font-weight: 600; }
+.brand { font-size: 20px; color: var(--text); text-decoration: none; }
+.brand span { color: var(--faint); font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; margin-left: 2px; }
 .live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
 .live.on .dot { background: var(--cue); box-shadow: 0 0 0 4px rgba(198, 255, 58, 0.15); }
@@ -196,7 +207,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 20px 28px; color: var(--f
 </head>
 <body>
 <header>
-  <a class="brand" href="#">Crowdcue <span>stage</span></a>
+  <a class="brand" href="#"><img src="/brand/mark.svg" alt="" width="26" height="26">crowdcue <span>stage</span></a>
   <div class="live" id="live"><span class="dot"></span><span id="liveText">Connecting…</span></div>
 </header>
 <main>

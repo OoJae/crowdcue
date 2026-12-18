@@ -158,6 +158,13 @@ if (args.has("--live")) {
     ok("hub answers", h.status === 200, HUB);
     ok("hub's treasury has no problem", h.body?.treasury ? h.body.treasury.problem === null : true, h.body?.treasury ? `free slots ${h.body.treasury.slots?.free ?? "?"}` : "no treasury on this hub");
     ok("the demo streamer is online", JSON.stringify(h.body ?? {}).includes('"demo":{"online":true'), demo ? JSON.stringify(demo).slice(0, 60) : "");
+    // The site: the home page at /, its brand kit, and the stage page with the brand's fonts.
+    const home = await fetch(`${HUB}/`, { signal: AbortSignal.timeout(15_000) });
+    const homeHtml = await home.text();
+    // GET, like a link preview fetching the share image: the hub serves its pages and files on GET only.
+    const og = await fetch(`${HUB}/brand/og.png`, { signal: AbortSignal.timeout(15_000) });
+    await og.arrayBuffer();
+    ok("hub serves the site", home.status === 200 && homeHtml.includes('data-page="home"') && og.status === 200 && (og.headers.get("content-type") ?? "").includes("image/png"), `${HUB}/ · /brand/og.png ${og.status}`);
     const s = await get(`${STAGE}/api/state`);
     ok("stage is live", s.status === 200 && s.body?.connection === "live", `${STAGE} · ${s.body?.connection}`);
     const v = await fetch(`${STAGE}/demo.mp4`, { headers: { range: "bytes=0-1023" }, signal: AbortSignal.timeout(15_000) });

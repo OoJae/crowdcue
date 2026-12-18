@@ -1,24 +1,24 @@
 {
-  "startedAt": "2026-12-17T21:29:46.202Z",
+  "startedAt": "2026-12-18T09:48:43.466Z",
   "chain": "devnet",
-  "effectsVisibleMs": 92,
-  "walletStartedMs": 618,
-  "channelOpenMs": 9182,
-  "tapToFiredMs": 144,
+  "effectsVisibleMs": 128,
+  "walletStartedMs": 1014,
+  "channelOpenMs": 9214,
+  "tapToFiredMs": 233,
   "quickTaps": {
     "fired": 5,
     "refused": 0
   },
   "goal": {
-    "pledgeToHeldMs": 84,
-    "closeToChargedMs": 178
+    "pledgeToHeldMs": 107,
+    "closeToChargedMs": 234
   },
-  "protectionBackMs": 4255,
-  "tabMoveMs": 1006,
-  "tabBackMs": 895,
-  "returningViewerReadyMs": 425,
-  "withdrawMs": 133,
-  "withdrawOnChainMs": 30070,
+  "protectionBackMs": 4469,
+  "tabMoveMs": 1425,
+  "tabBackMs": 1243,
+  "returningViewerReadyMs": 748,
+  "withdrawMs": 141,
+  "withdrawOnChainMs": 30078,
   "session": {
     "opened": "20000000000",
     "returned": "29779499462"
@@ -89,7 +89,7 @@
     {
       "name": "the wallet shows what its address holds on the chain",
       "ok": true,
-      "detail": "{\"l1\":\"10020188944242\"}"
+      "detail": "{\"l1\":\"10019747942134\"}"
     },
     {
       "name": "after 40 s of reading the page, the wallet is still connected to the hub",
@@ -124,7 +124,7 @@
     {
       "name": "the wallet registered its channel with the watchtower W, through the watch proxy",
       "ok": true,
-      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":3,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":32}"
+      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":3,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":34}"
     },
     {
       "name": "the card and the list say Fired",
@@ -155,12 +155,12 @@
     {
       "name": "the receipt says the streamer got the whole price, and what it came to in dollars",
       "ok": true,
-      "detail": "To the streamer\n0.1 CKB (the whole price)\nHub fee\n0.005 CKB\nIn dollars\n≈ 0.013¢\nPayment\n0x912b6f3f…5b74c96c\nCOPY\nReceipt\n0x8b703c1c…c30bfdfd\nCOPY\n\nChecked in this browser: the receipt hashes to the payment (SHA-256). Only a payment the streamer's node accepted reveals it."
+      "detail": "To the streamer\n0.1 CKB (the whole price)\nHub fee\n0.005 CKB\nIn dollars\n≈ 0.013¢\nPayment\n0xf2889b08…4c7ff8ec\nCOPY\nReceipt\n0xbcd5c063…b19a79b2\nCOPY\n\nChecked in this browser: the receipt hashes to the payment (SHA-256). Only a payment the streamer's node accepted reveals it."
     },
     {
       "name": "the tap ended not charged, with the reason",
       "ok": true,
-      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"why\":{\"kind\":\"released\",\"reason\":\"vts_queue_full\"},\"hash\":\"0x7feff7ff553e7109bf4107177410f9862e39eb5d5ed39d12d2769d73be95dac4\",\"attempts\":1,\"goalId\":null}"
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"wave\",\"why\":{\"kind\":\"released\",\"reason\":\"vts_queue_full\"},\"hash\":\"0x759fe6c348a51faaca900fb2ee097c825c74c082fc08e14ddd8ae756c6e9c880\",\"attempts\":1,\"goalId\":null}"
     },
     {
       "name": "the page says \"Didn't fire, not charged\" and why",
@@ -185,7 +185,7 @@
     {
       "name": "an effect on cooldown counts down and can't be tapped",
       "ok": true,
-      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\n≈ 0.031¢\nReady in 2s\nFired"
+      "detail": "🎩\nHat\nPut a hat on\n0.25 CKB\n≈ 0.031¢\nReady in 3s\nFired"
     },
     {
       "name": "an effect the avatar has no hotkey for is shown as unavailable",
@@ -207,7 +207,7 @@
     {
       "name": "each tap ended fired or not charged",
       "ok": true,
-      "detail": "[{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0xdd5cc0225cb07080b4db4d82771f865b8286c1c5e2741d3db6a98c00e3da6a44\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"cheer\",\"why\":null,\"hash\":\"0x1ff8a8ee67575ef9da016be351baef1700ba4683c163092e465fc241a6efa765\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"spin\",\"why\":null,\"hash\":\"0xfdb50d7ab3bbb4137e80a0f78082a893009611a460039cbcc08094d1640826aa\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"blush\",\"why\":null,\"hash\":\"0x1867cf0ff18f31b6dee4073593b0a9cb52f60fec994b4cf5279b7f49ddcf2b73\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0xb5b06f0855b2ad767e32d8af54e9614f9821f7b59205932f87a4bb29d944225c\",\"attempts\":1,\"goalId\":null}]"
+      "detail": "[{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0x93b54ba38c42bfb0932d0d07305f683cb6a9b09e486725a17a19f899092878e7\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"cheer\",\"why\":null,\"hash\":\"0xcac11843aa89df4900e7bbbbd7cebafce3735141eb20e31b1dae0bcdd9a88677\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"spin\",\"why\":null,\"hash\":\"0x1ccbb480850a0936de81658b57d61e7092ab85e46f9127e604ef3575f2e7a60e\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"blush\",\"why\":null,\"hash\":\"0x328800513762bd151e2faf73c8a12292cabd0fa96d5a286a359733c9518b2ce5\",\"attempts\":1,\"goalId\":null},{\"phase\":\"fired\",\"effectId\":\"wave\",\"why\":null,\"hash\":\"0xc1a0701e667f3ed69e589d582bd5b7c170378006362e8b2c0884f6a3b52e7346\",\"attempts\":1,\"goalId\":null}]"
     },
     {
       "name": "the wallet paid for exactly the taps that fired",
@@ -285,7 +285,7 @@
     {
       "name": "the list scrolls fully into view, Request included",
       "ok": true,
-      "detail": "{\"top\":553,\"bottom\":860,\"height\":860,\"scrollY\":1338}"
+      "detail": "{\"top\":554,\"bottom\":860,\"height\":860,\"scrollY\":1350}"
     },
     {
       "name": "picked: the song is marked, and Request shows the price with the hub's fee",
@@ -299,7 +299,7 @@
     {
       "name": "the overlay page fetched the song from the agent, with its token, and is playing it",
       "ok": true,
-      "detail": "[{\"url\":\"http://127.0.0.1:63425/overlay/music/song/night-drive?token=…\",\"status\":206}]"
+      "detail": "[{\"url\":\"http://127.0.0.1:59656/overlay/music/song/night-drive?token=…\",\"status\":206}]"
     },
     {
       "name": "the activity list names the song and says it played on stream",
@@ -336,7 +336,7 @@
     {
       "name": "an open goal is listed above any that have ended",
       "ok": true,
-      "detail": "[\"hatrain-mxs2okwq:open\",\"nextgame-mxs2dew0:ended\",\"hatrain-mxs2dew0:ended\"]"
+      "detail": "[\"hatrain-mxst2vre:open\",\"nextgame-mxssy1am:ended\",\"hatrain-mxssy1am:ended\"]"
     },
     {
       "name": "the pay page shows the goal and what it's for",
@@ -356,7 +356,7 @@
     {
       "name": "within 1.5 s the goal's total on the page counts the pledge",
       "ok": true,
-      "detail": "{\"ms\":262}"
+      "detail": "{\"ms\":261}"
     },
     {
       "name": "the overlay's goal bar shows 0.1 of 0.3",
@@ -394,7 +394,7 @@
     {
       "name": "the ended goal's card on the overlay has a code for its proof page",
       "ok": true,
-      "detail": "{\"overlayProof\":\"http://localhost:8797/s/demo/goal/hatrain-mxs2okwq\",\"overlayQr\":\"QR code for http://localhost:8797/s/demo/goal/hatrain-mxs2okwq\"}"
+      "detail": "{\"overlayProof\":\"http://localhost:8797/s/demo/goal/hatrain-mxst2vre\",\"overlayQr\":\"QR code for http://localhost:8797/s/demo/goal/hatrain-mxst2vre\"}"
     },
     {
       "name": "the page checked the signed record: S signed it, H's count matches, both pledges are in it",
@@ -404,12 +404,12 @@
     {
       "name": "the record links to the goal's proof page, naming this wallet's pledges after the #",
       "ok": true,
-      "detail": "http://127.0.0.1:8797/s/demo/goal/hatrain-mxs2okwq#mine=0x412369cefe6eb0efb3eeaf73c620e31ace765a3770fddf510c55f284b8b764da,0xe7c670f4089cde99c4c7b7d41529e3943c21014caa5606105a99b143e046cc02"
+      "detail": "http://127.0.0.1:8797/s/demo/goal/hatrain-mxst2vre#mine=0x0cf2d761e0242ba8f0b981f6d8be9cf0f71ba3df0b57c0454c7711b6769657a5,0x69df7a55857bde598892e9effdc9d63d48df2759f985a0b2ea782a7b74a46bef"
     },
     {
       "name": "the overlay's code opens the same proof page as the viewer's link",
       "ok": true,
-      "detail": "{\"overlayProof\":\"http://localhost:8797/s/demo/goal/hatrain-mxs2okwq\",\"proofHref\":\"http://127.0.0.1:8797/s/demo/goal/hatrain-mxs2okwq#mine=0x412369cefe6eb0efb3eeaf73c620e31ace765a3770fddf510c55f284b8b764da,0xe7c670f4089cde99c4c7b7d41529e3943c21014caa5606105a99b143e046cc02\"}"
+      "detail": "{\"overlayProof\":\"http://localhost:8797/s/demo/goal/hatrain-mxst2vre\",\"proofHref\":\"http://127.0.0.1:8797/s/demo/goal/hatrain-mxst2vre#mine=0x0cf2d761e0242ba8f0b981f6d8be9cf0f71ba3df0b57c0454c7711b6769657a5,0x69df7a55857bde598892e9effdc9d63d48df2759f985a0b2ea782a7b74a46bef\"}"
     },
     {
       "name": "the proof page, without a wallet, finds the record holds: all five checks pass and both pledges are marked as this wallet's",
@@ -436,7 +436,7 @@
     {
       "name": "the pledge was released because no option reached the minimum",
       "ok": true,
-      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"nextgame-mxs2okwq\",\"why\":{\"kind\":\"pledge_released\",\"reason\":\"missed\"},\"hash\":\"0xbbe8ab4a557317b5d5fe17a1e50f179712aeeb3c7319accd231ae11ae02e3c79\",\"attempts\":1,\"goalId\":\"nextgame-mxs2okwq\"}"
+      "detail": "{\"phase\":\"not_charged\",\"effectId\":\"nextgame-mxst2vre\",\"why\":{\"kind\":\"pledge_released\",\"reason\":\"missed\"},\"hash\":\"0xfa29b1ecd8bdb6c8f5c39f9f477c444141d7681d3c14d16be1288dac3754fc7f\",\"attempts\":1,\"goalId\":\"nextgame-mxst2vre\"}"
     },
     {
       "name": "the page says \"Released, not charged\" and why",
@@ -475,12 +475,12 @@
     {
       "name": "when it is back, the page restarts its node on a new socket, and taps resume",
       "ok": true,
-      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":8,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":32,\"ms\":4255}"
+      "detail": "{\"upstream\":\"up\",\"queued\":0,\"forwarded\":8,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":34,\"ms\":4469}"
     },
     {
       "name": "and W hears about the channel's new state again",
       "ok": true,
-      "detail": "{\"before\":119,\"after\":{\"upstream\":\"up\",\"queued\":0,\"forwarded\":12,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":32}}"
+      "detail": "{\"before\":117,\"after\":{\"upstream\":\"up\",\"queued\":0,\"forwarded\":14,\"refused\":0,\"viewers\":1,\"sockets\":1,\"channels\":34}}"
     },
     {
       "name": "a second tab doesn't start a second wallet on the same data",
@@ -499,7 +499,7 @@
     {
       "name": "one click moves the wallet to the second tab, with the same balance",
       "ok": true,
-      "detail": "{\"kept\":\"19795250000\",\"there\":\"19795250000\",\"ms\":1006}"
+      "detail": "{\"kept\":\"19795250000\",\"there\":\"19795250000\",\"ms\":1425}"
     },
     {
       "name": "the first tab says where the wallet went and offers it back",
@@ -513,7 +513,7 @@
     {
       "name": "and one click brings it back, with the balance the second tab left",
       "ok": true,
-      "detail": "{\"left\":\"19784750000\",\"back\":\"19784750000\",\"ms\":895}"
+      "detail": "{\"left\":\"19784750000\",\"back\":\"19784750000\",\"ms\":1243}"
     },
     {
       "name": "after a reload the wallet is back with the same balance",
@@ -527,12 +527,12 @@
     {
       "name": "the receipts from before the reload are still in this browser",
       "ok": true,
-      "detail": "Receipts and details\nClose\nRECEIPTS\n\n16 fired taps kept in this browser. Each row has the payment hash and its receipt, which anyone can check.\n\nDownload CSV\nDownload JSON\nHOW A TAP IS PAID\n\nYou\n→\nCro"
+      "detail": "RECEIPTS AND DETAILS\nClose\nRECEIPTS\n\n16 fired taps kept in this browser. Each row has the payment hash and its receipt, which anyone can check.\n\nDownload CSV\nDownload JSON\nHOW A TAP IS PAID\n\nYou\n→\nCro"
     },
     {
       "name": "the details show the channel and the transaction that opened it, how long a payment can stay locked, and who holds the money",
       "ok": true,
-      "detail": "YOUR CHANNEL WITH THE HUB\nChannel\n0x5e920069…3c377252\nCOPY\nOpened by\n0x7ac0f538…c2e4382f\nCOPY\nYours in it\n197.8475 CKB\nLocked in taps and pledges\n0.0525 CKB\n\nA tap's payment is settled or released within seconds: as soon as the overlay says whether the effect fired, or after 10 seconds without an answer. A pledge stays locked until its goal ends. If the streamer's node stopped answering altogether"
+      "detail": "YOUR CHANNEL WITH THE HUB\nChannel\n0x9d6a7da7…4c10a802\nCOPY\nOpened by\n0x753bc9fd…cf198085\nCOPY\nYours in it\n197.8475 CKB\nLocked in taps and pledges\n0.0525 CKB\n\nA tap's payment is settled or released within seconds: as soon as the overlay says whether the effect fired, or after 10 seconds without an answer. A pledge stays locked until its goal ends. If the streamer's node stopped answering altogether"
     },
     {
       "name": "nothing runs off the side",
@@ -560,5 +560,5 @@
     }
   ],
   "pass": true,
-  "durationMs": 123537
+  "durationMs": 127601
 }

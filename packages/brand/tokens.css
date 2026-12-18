@@ -1,0 +1,73 @@
+/*
+ * Crowdcue brand tokens: "Cue light".
+ *
+ * A stage manager's cue light goes on for STANDBY, then GO. A Crowdcue payment works the same way:
+ * held while the effect is on its way, charged once it fires, released if it doesn't. So the colours
+ * are the states. GO lime is the one brand accent. Standby violet and release amber appear only as
+ * payment state, never as decoration.
+ */
+:root {
+  /* Colour */
+  --blackout: #0b0a10; /* the theatre between cues: page background */
+  --house: #14121c; /* surfaces and cards */
+  --house-raised: #1c1927;
+  --rule: #2a2639;
+  --rule-strong: #3a3550;
+  --spot: #f3f1fa; /* ink */
+  --haze: #a39db8; /* secondary ink, 7.6:1 on blackout */
+  --dim: #6f6988; /* tertiary, large text and rules only */
+  --go: #c6ff3a; /* fired, primary action, the mark's lit core */
+  --go-ink: #131a00; /* text on lime */
+  --standby: #9b8cff; /* held: money locked, effect on its way */
+  --release: #ffb648; /* not fired, not charged: a reassurance, not an error */
+  --fault: #ff6b6b; /* something broke */
+
+  /* Type: a soft showbill serif for display, a clean sans for reading, a mono for cue labels and amounts */
+  --font-display: "Fraunces Variable", "Fraunces fallback", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans Variable", "Instrument Sans fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Martian Mono Variable", "Martian Mono fallback", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --display-axes: "SOFT" 100;
+  --display-weight: 780;
+
+  --step-hero: clamp(2.9rem, min(6vw, 11vh), 8.5rem);
+  --step-h2: clamp(2rem, 4.4vw, 4.25rem);
+  --step-h3: clamp(1.3rem, 2vw, 1.75rem);
+  --step-lede: clamp(1.1rem, 1.5vw, 1.4rem);
+  --step-body: clamp(1rem, 1.05vw, 1.15rem);
+  --step-small: 0.875rem;
+  --step-label: 0.72rem;
+
+  /* Shape */
+  --radius: 18px;
+  --radius-s: 10px;
+  --radius-pill: 999px;
+
+  /* Motion: one expressive out-curve for arrivals, a gentle in-out for state toggles */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 0.25s;
+  --dur-reveal: 0.8s;
+  --dur-scene: 1.2s;
+
+  --focus-ring: 0 0 0 2px var(--blackout), 0 0 0 4px var(--go);
+
+  /* The names the pay page, studio, overlay and stage already use, kept so their CSS reads the brand. */
+  --bg: var(--blackout);
+  --bg-glow: #1b1530;
+  --surface: var(--house);
+  --raised: var(--house-raised);
+  --line: var(--rule);
+  --line-strong: var(--rule-strong);
+  --text: var(--spot);
+  --muted: var(--haze);
+  --faint: var(--dim);
+  --cue: var(--go);
+  --cue-ink: var(--go-ink);
+  --hold: var(--standby);
+  --miss: var(--release);
+  --bad: var(--fault);
+  --font: var(--font-body);
+  --mono: var(--font-mono);
+
+  color-scheme: dark;
+}

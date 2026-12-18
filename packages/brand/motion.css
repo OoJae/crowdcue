@@ -1,0 +1,42 @@
+/*
+ * Shared motion and focus. Buttons press like a cue key: down 2px, then back on the out-curve.
+ * Only transform and opacity move. Reduced motion turns every transition and animation off.
+ */
+:where(button, [role="button"], .btn):not(:disabled) {
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-io),
+    border-color var(--dur-micro) var(--ease-io),
+    color var(--dur-micro) var(--ease-io);
+}
+:where(button, [role="button"], .btn):not(:disabled):active {
+  transform: translateY(2px) scale(0.985);
+  transition-duration: 0.06s;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--go);
+  outline-offset: 2px;
+}
+
+/* A film grain over everything: 4%, static. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

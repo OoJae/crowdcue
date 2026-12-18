@@ -4,8 +4,16 @@
 .home {
   text-decoration: none;
 }
+main h1,
+.tile-value,
+.verdict-head {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: var(--display-weight);
+}
 main h1 {
-  font-size: clamp(26px, 4vw, 34px);
+  font-size: clamp(30px, 4.4vw, 44px);
+  line-height: 1.04;
   letter-spacing: -0.02em;
   margin-bottom: 8px;
 }

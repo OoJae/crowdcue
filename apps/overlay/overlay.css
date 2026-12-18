@@ -1,10 +1,15 @@
-/* The page is transparent: OBS composites it over the scene. */
+/* The page is transparent: OBS composites it over the scene. Colours and fonts are Crowdcue's
+   ("Cue light", @crowdcue/brand): lime when an effect fires, violet while pledges are held, amber
+   when a goal falls short and they're released. */
+@import "@crowdcue/brand/tokens.css";
+@import "@crowdcue/brand/fonts.css";
+
 :root {
   --scale: 1;
   --ink: #fff;
-  --card: rgba(18, 16, 28, 0.82);
+  --card: rgba(14, 12, 22, 0.84);
   --edge: rgba(255, 255, 255, 0.14);
-  --accent: #ffd166;
+  --accent: var(--go);
   color-scheme: dark;
 }
 * {
@@ -16,7 +21,7 @@ body {
   height: 100%;
   background: transparent;
   overflow: hidden;
-  font-family: "Inter", "SF Pro Rounded", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   color: var(--ink);
 }
 
@@ -82,8 +87,8 @@ body {
   border-radius: 50%;
   font-size: calc(36px * var(--scale));
   line-height: 1;
-  background: radial-gradient(circle at 30% 25%, #fff3c4, var(--accent) 55%, #f4845f);
-  box-shadow: 0 0 0 calc(4px * var(--scale)) rgba(255, 209, 102, 0.22);
+  background: radial-gradient(circle at 30% 25%, #f6ffd9, var(--accent) 55%, #7fb800);
+  box-shadow: 0 0 0 calc(4px * var(--scale)) rgba(198, 255, 58, 0.24);
   animation: wobble 900ms ease-in-out 200ms both;
 }
 .alert-title {
@@ -175,13 +180,13 @@ body {
   vertical-align: 2px;
 }
 .hint-row.ok::before {
-  color: #5ee6a8;
+  color: var(--go);
 }
 .hint-row.wait::before {
-  color: var(--accent);
+  color: var(--standby);
 }
 .hint-row.bad::before {
-  color: #ff6b6b;
+  color: var(--fault);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -297,7 +302,7 @@ body {
   display: none;
 }
 .goal {
-  --bar: var(--accent);
+  --bar: var(--standby);
   padding: calc(14px * var(--scale)) calc(18px * var(--scale));
   border-radius: calc(18px * var(--scale));
   background: var(--card);
@@ -375,18 +380,19 @@ body {
   inset: 0 auto 0 0;
   width: calc(var(--fill, 0) * 100%);
   border-radius: inherit;
-  background: linear-gradient(90deg, #f4845f, var(--bar));
-  box-shadow: 0 0 calc(12px * var(--scale)) rgba(255, 209, 102, 0.45);
+  background: linear-gradient(90deg, #6d5cf0, var(--bar));
+  box-shadow: 0 0 calc(12px * var(--scale)) rgba(155, 140, 255, 0.45);
   transition: width 600ms cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 .goal-row.leading .goal-row-label {
   color: var(--accent);
 }
 .goal-row.picked .goal-fill {
-  background: linear-gradient(90deg, #2ec4b6, #5ee6a8);
+  background: linear-gradient(90deg, #8fd400, var(--go));
+  box-shadow: 0 0 calc(12px * var(--scale)) rgba(198, 255, 58, 0.45);
 }
 .goal-row.picked .goal-row-label {
-  color: #5ee6a8;
+  color: var(--go);
 }
 .goal[data-state="missed"] .goal-fill,
 .goal[data-state="cancelled"] .goal-fill,
@@ -395,7 +401,11 @@ body {
   box-shadow: none;
 }
 .goal[data-kind="goal"][data-state="hit"] .goal-fill {
-  background: linear-gradient(90deg, #2ec4b6, #5ee6a8);
+  background: linear-gradient(90deg, #8fd400, var(--go));
+  box-shadow: 0 0 calc(12px * var(--scale)) rgba(198, 255, 58, 0.5);
+}
+.goal[data-kind="goal"][data-state="missed"] .goal-fill {
+  background: rgba(255, 182, 72, 0.55);
 }
 .goal-status {
   font-size: calc(15px * var(--scale));
@@ -436,7 +446,10 @@ body {
   color: var(--accent);
 }
 .goal[data-state="hit"] .goal-status {
-  color: #5ee6a8;
+  color: var(--go);
+}
+.goal[data-state="missed"] .goal-status {
+  color: var(--release);
 }
 .goal.celebrate {
   animation: cheer 900ms ease-out both;
@@ -570,4 +583,20 @@ body {
   font-size: calc(13px * var(--scale));
   font-weight: 600;
   color: rgba(255, 255, 255, 0.7);
+}
+
+/* The showbill serif for the lines viewers read from across the room. */
+.alert-title,
+.goal-title,
+.cue-call,
+.goal-proof-call {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: var(--display-weight);
+}
+.goal-amount,
+.goal-row-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }

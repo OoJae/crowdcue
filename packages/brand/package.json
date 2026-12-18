@@ -1,0 +1,23 @@
+{
+  "name": "@crowdcue/brand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Crowdcue's brand: tokens, fonts, motion rules and the mark. Imported as CSS by the pay page, the site, the studio, the overlay and the stage.",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts.css",
+    "./motion.css": "./motion.css",
+    "./brand.css": "./brand.css",
+    "./assets/*": "./assets/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "scripts": {
+    "wordmark": "python3 scripts/wordmark.py",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/instrument-sans": "^5.2.0",
+    "@fontsource-variable/martian-mono": "^5.2.0"
+  }
+}

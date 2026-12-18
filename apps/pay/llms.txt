@@ -34,7 +34,7 @@ Payment path: the viewer's browser node (fiber-js, keys from a passkey) pays the
 
 - Fifty viewer nodes in three regions, through the hosted hub, at 2 taps a second for nine and a half minutes (1,129 taps): a tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps.
 - Seven failures caused on purpose (failure drills). In each one, every tap and pledge ended fired and charged once, or not charged, and nothing was left held.
-- 1,050 unit tests. `pnpm verify` checks every figure quoted in the README and the judges' guide against the records in the repository, then runs them all.
+- 1,052 unit tests. `pnpm verify` checks every figure quoted in the README and the judges' guide against the records in the repository, then runs them all.
 
 ## Fiber features used
 

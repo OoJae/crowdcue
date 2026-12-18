@@ -12,7 +12,7 @@ Railway project `crowdcue-mainnet` (61ba63ed-ad51-4a44-ad71-47f7883e6998), envir
 |---|---|---|---|
 | `hub` (H and the relay) | us-east4 | https://hub-production-4d8ee646.up.railway.app | `/api/health` |
 | `watchtower` (W and the watch proxy) | europe-west4 | https://watchtower-production-fabbc9ac.up.railway.app | `/health` |
-| `streamer` (your node and cue agent, slug `oojae`, image 0.1.2) | us-east4 | https://streamer-production-859ef69a.up.railway.app | `/health` |
+| `streamer` (your node and cue agent, slug `oojae`, image 0.1.3) | us-east4 | https://streamer-production-859ef69a.up.railway.app | `/health` |
 
 **Checked on 17 December 2026, before any funding:**
 - **Hub:** `/api/health` shows `realMoney` with the caps. There is no treasury and no free taps.
