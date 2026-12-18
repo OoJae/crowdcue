@@ -34,8 +34,11 @@ const SHOW_ENDED_MS = 10 * 60_000;
 const KEEP_PLEDGES_MS = 60 * 60_000;
 /** No pledge is handed out with less than this left before its goal ends. */
 const MIN_LEFT_MS = 3000;
-/** Logs kept in memory per streamer (all of them stay in the file). */
-const MAX_LOGS = 200;
+/**
+ * Logs kept in memory per streamer (all of them stay in the file): more than the day of records an
+ * agent sends again when it reconnects, at one goal every few minutes.
+ */
+const MAX_LOGS = 1000;
 
 /** The hub's fee on `amount`, rounded up (the same rule as for taps). */
 const fee = (amount: bigint, millionths: number) => (amount * BigInt(millionths) + 999_999n) / 1_000_000n;
@@ -53,6 +56,8 @@ export class GoalDesk {
   private readonly waiters = new Map<string, (answer: RelayToAgentAnswer) => void>();
   private readonly counts = new Map<string, { count: HubCount; signature: string }>();
   private readonly logs = new Map<string, GoalLog>();
+  /** The signature of every record in the file, by goal, including those no longer kept in memory. */
+  private readonly stored = new Map<string, string>();
   private readonly file: string | null;
   /** H's counts, written as they are made: a restart between H's count and S's record would lose one otherwise. */
   private readonly countsFile: string | null;
@@ -71,6 +76,8 @@ export class GoalDesk {
       /** Real-money caps: each pledge is held against them until its goal ends (settled: spent; released: given back). */
       caps?: () => SpendCaps | null;
       now?: () => number;
+      /** Logs kept in memory (tests). */
+      keepLogs?: number;
     },
   ) {
     this.file = d.dir ? join(d.dir, `goals-${d.slug}.jsonl`) : null;
@@ -79,12 +86,17 @@ export class GoalDesk {
         if (!line) continue;
         try {
           const log = GoalLogSchema.parse(JSON.parse(line));
-          this.logs.set(log.record.goal.id, log);
+          const id = log.record.goal.id;
+          const before = this.logs.get(id);
+          // A record sent again after a restart was once written without H's count (see onOutcome):
+          // the line with the count stands.
+          if (!(before && before.signature === log.signature && before.count && !log.count)) this.logs.set(id, log);
+          this.stored.set(id, log.signature);
         } catch {
           // a torn last line
         }
       }
-      while (this.logs.size > MAX_LOGS) this.logs.delete(this.logs.keys().next().value as string);
+      while (this.logs.size > this.keep) this.logs.delete(this.logs.keys().next().value as string);
     }
     this.countsFile = d.dir ? join(d.dir, `counts-${d.slug}.jsonl`) : null;
     if (this.countsFile && existsSync(this.countsFile)) {
@@ -99,8 +111,12 @@ export class GoalDesk {
           // a torn last line
         }
       }
-      while (this.counts.size > MAX_LOGS) this.counts.delete(this.counts.keys().next().value as string);
+      while (this.counts.size > this.keep) this.counts.delete(this.counts.keys().next().value as string);
     }
+  }
+
+  private get keep(): number {
+    return this.d.keepLogs ?? MAX_LOGS;
   }
 
   private now(): number {
@@ -138,7 +154,7 @@ export class GoalDesk {
   /** H's count for a goal, made by the relay when the agent said the goal closed. */
   onCount(count: HubCount, signature: string): void {
     this.counts.set(count.goalId, { count, signature });
-    while (this.counts.size > MAX_LOGS) this.counts.delete(this.counts.keys().next().value as string);
+    while (this.counts.size > this.keep) this.counts.delete(this.counts.keys().next().value as string);
     if (this.countsFile) {
       mkdirSync(this.d.dir!, { recursive: true });
       appendFileSync(this.countsFile, `${JSON.stringify({ count, signature })}\n`);
@@ -157,11 +173,16 @@ export class GoalDesk {
       return null;
     }
     const known = this.logs.get(record.goal.id);
-    if (known && known.signature === signature) return known; // sent again after a reconnect
     const count = this.counts.get(record.goal.id);
+    // Sent again after a reconnect: an agent sends the last day's records each time, oldest first.
+    if (known && known.signature === signature && (known.count || !count)) return known;
+    // Older than the logs kept in memory and already in the file. Storing it again would push out the
+    // next-oldest log, which the agent sends next, and so on through the whole batch.
+    if (!known && this.stored.get(record.goal.id) === signature) return null;
     const log: GoalLog = { record, signature, outcomeKey, ...(count ? { count: count.count, countSignature: count.signature, countKey } : {}) };
     this.logs.set(record.goal.id, log);
-    while (this.logs.size > MAX_LOGS) this.logs.delete(this.logs.keys().next().value as string);
+    this.stored.set(record.goal.id, signature);
+    while (this.logs.size > this.keep) this.logs.delete(this.logs.keys().next().value as string);
     if (this.file) {
       mkdirSync(this.d.dir!, { recursive: true });
       appendFileSync(this.file, `${JSON.stringify(log)}\n`);

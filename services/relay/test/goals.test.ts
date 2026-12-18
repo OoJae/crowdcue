@@ -325,6 +325,32 @@ describe("the public log", () => {
     expect(GoalLog.parse(await (await second.get("/api/s/demo/goals/hats/log")).json()).record.result).toBe("missed");
   });
 
+  it("keeps a counted log as it was when the agent sends its record again after a restart", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "relay-goals-"));
+    dirs.push(dir);
+    const first = await boot({ dataDir: dir });
+    const a = await first.agent();
+    a.send({ type: "goal", goal: view() });
+    await until(() => first.relay.sessions.get("demo")!.goals!.list().length === 1);
+    a.send({ type: "goal_close", goalId: "hats" });
+    const counted = await a.next("goal_count");
+    const signed: GoalRecord = { ...record(), hubCount: { count: counted.count.count, total: counted.count.total, digest: statementDigest(canonicalJson(counted.count)) } };
+    const signature = signStatement(S_KEY.secretKey, "goal outcome", canonicalJson(signed));
+    a.send({ type: "goal_outcome", record: signed, signature });
+    await until(() => first.relay.sessions.get("demo")!.goals!.log("hats") !== null);
+    expect(first.relay.sessions.get("demo")!.goals!.log("hats")!.count).toEqual(counted.count);
+    for (const x of agents.splice(0)) await x.close();
+    await relay!.close();
+
+    const second = await boot({ dataDir: dir });
+    expect(second.relay.sessions.get("demo")!.goals!.log("hats")?.count).toEqual(counted.count);
+    const b = await second.agent();
+    b.send({ type: "goal_outcome", record: signed, signature });
+    await new Promise((r) => setTimeout(r, 200));
+    const log = GoalLog.parse(await (await second.get("/api/s/demo/goals/hats/log")).json());
+    expect(log.count).toEqual(counted.count);
+  });
+
   it("keeps H's count across a restart that comes between the count and S's record", async () => {
     const dir = mkdtempSync(join(tmpdir(), "relay-goals-"));
     dirs.push(dir);

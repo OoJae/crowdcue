@@ -127,7 +127,7 @@ No streamer or viewer outside the project has used Crowdcue yet, so there is no 
 - Load. 50 viewer nodes in three regions (California, Amsterdam, Singapore) paid five streamer nodes through the hosted hub. On 17 December, at 2 taps a second for nine and a half minutes, 1,129 taps all fired. A tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps (an earlier five-minute run: 695 ms and 1.4 s).
 - Money. Across 16,257 load-test taps in eight runs, every tap was either fired and charged once, or not charged. No effect was charged without firing.
 - Failure drills. Seven failures caused on purpose: a hidden page, the streamer's agent killed with money held, a hub restart, a cut link, a wiped browser, the watchtower down, an overload. In each one, nothing was charged that didn't fire, and nothing was left held.
-- Tests. 1,053 unit tests, and end-to-end runs for every flow, including the pay page in a real browser with a passkey. The browser run now passes 113 of 113 checks and the onboarding run 51 of 51 on a local chain (records in docs/m1 and docs/m2). Both also passed on the public CKB testnet on 17 December.
+- Tests. 1,056 unit tests, and end-to-end runs for every flow, including the pay page in a real browser with a passkey. The browser run now passes 113 of 113 checks and the onboarding run 51 of 51 on a local chain (records in docs/m1 and docs/m2). Both also passed on the public CKB testnet on 17 December.
 
 ### 11. User experience, onboarding and go-to-market
 
