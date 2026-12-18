@@ -7,7 +7,7 @@ Payment path: the viewer's browser node (fiber-js, keys from a passkey) pays the
 ## Try it
 
 - [The stage](https://crowdcue-stage.up.railway.app): a stand-in streamer that is always live, a cartoon avatar driven by a real streamer node. Scan its QR code or press its link to open the pay page. The first taps are free.
-- [Demo video, 70 s](https://crowdcue-stage.up.railway.app/demo): the same walk-through, recorded on the stage.
+- [Demo video, 2 min 27 s](https://youtu.be/DcVB0SRkyQk): narrated, recorded on the stage and the hosted hub. A [70 s silent cut](https://crowdcue-stage.up.railway.app/demo) of the walk-through is also on the stage.
 - [Pay page for the stage's streamer](https://crowdcue.up.railway.app/s/demo)
 
 ## Check it

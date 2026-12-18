@@ -1,6 +1,6 @@
 # For judges: Crowdcue in five minutes
 
-Crowdcue lets a live stream's viewers pay per tap for on-stream effects over Fiber. **A viewer is charged only if the effect actually fired.** Everything below runs on the CKB testnet with test money. A 70-second recording of this walk-through is at https://crowdcue-stage.up.railway.app/demo.
+Crowdcue lets a live stream's viewers pay per tap for on-stream effects over Fiber. **A viewer is charged only if the effect actually fired.** Everything below runs on the CKB testnet with test money. A narrated demo film (2 min 27 s) is at https://youtu.be/DcVB0SRkyQk, and a 70-second silent recording of this walk-through is at https://crowdcue-stage.up.railway.app/demo.
 
 ## 1. Tap an effect (2 minutes, a phone or a desktop browser)
 

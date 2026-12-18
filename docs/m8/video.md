@@ -1,6 +1,6 @@
 # Demo video: a shot list you can record today (about 3 minutes)
 
-**A recorded cut is already up:** https://crowdcue-stage.up.railway.app/demo (70 s, silent, captions). The stage serves `tools/stage/public/demo.mp4` when the file is there at build time; it is kept out of git. It was made with two scripts:
+**The narrated film is up:** https://youtu.be/DcVB0SRkyQk (2 min 27 s), built in HyperFrames from captures of the hosted URLs; its project is in `film/`. **A silent cut is also up:** https://crowdcue-stage.up.railway.app/demo (70 s, captions). The stage serves `tools/stage/public/demo.mp4` when the file is there at build time; it is kept out of git. It was made with two scripts:
 - `pnpm --filter @crowdcue/e2e record-demo` runs a fresh phone browser through the hosted stage and records both screens;
 - `pnpm --filter @crowdcue/e2e exec tsx src/cut-demo.ts <footage dir> <out.mp4>` cuts them side by side with captions. An `edits.json` in the footage folder trims a take.
 

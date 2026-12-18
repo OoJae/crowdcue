@@ -18,7 +18,7 @@
   - one bass hit on Boss mode;
   - a riser and a chime into the end card.
 - **No music in the render.** The founder adds a stock music bed in Clipchamp, at about 12–15% volume, under the voice.
-- **Real screens throughout:** the live testnet hub, the stage, the CKB explorer, the Railway template and the studio, all captured on the hosted URLs on 18 Dec. Mainnet frames come from the founder's phone recording of 17 Dec.
+- **Real screens throughout:** the live testnet hub, the stage, the CKB explorer and the Railway template, all captured on the hosted URLs on 18 Dec. The studio stills come from the local studio test run. Mainnet frames come from the founder's phone recording of 17 Dec.
   - Nothing is mocked except the 3D key, which is the site's own 3D scene.
 
 ## What was measured

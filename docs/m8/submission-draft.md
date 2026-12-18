@@ -67,7 +67,7 @@ OoJae: solo founder. Builds Crowdcue and streams as a VTuber on Twitch, YouTube 
 
 - **The stage**, a stand-in streamer that is always live: https://crowdcue-stage.up.railway.app. Scan the code, tap, and watch the effect fire. A button makes the next effect fail, so you see "not charged". A refundable crowd goal is always open.
 - **Status**, the hosted hub's own node read live: https://crowdcue.up.railway.app/status.
-- **The demo video**, 70 s with captions, recorded on the stage: https://crowdcue-stage.up.railway.app/demo.
+- **The demo video**, 2 min 27 s, narrated: https://youtu.be/DcVB0SRkyQk. A 70 s silent cut with captions is also on the stage: https://crowdcue-stage.up.railway.app/demo.
 - **A proof page for every goal** that anyone can open, without a wallet: https://crowdcue.up.railway.app/s/demo/goal/gmxri5x80. It checks the streamer node's signed record against the hub's signed count, in the browser.
 - **Real CKB on mainnet**, 17 Dec: my own streamer node, paid from my own iPhone under the real-money caps. A tap fired and charged, a message I skipped and wasn't charged for, a goal reached and charged (https://crowdcue-mainnet.up.railway.app/s/oojae/goal/gmxs1c1sj), a goal missed and released (https://crowdcue-mainnet.up.railway.app/s/oojae/goal/gmxs1104g). Records and explorer links: [mainnet-proof.md](mainnet-proof.md).
 - **A five-minute guide** for judges: [judges.md](../judges.md). `pnpm verify` checks every number in it against the records in `docs/`.
@@ -76,7 +76,9 @@ The stage and its hub run on CKB testnet with test CKB; the mainnet hub runs wit
 
 ## Video demonstration
 
-https://crowdcue-stage.up.railway.app/demo: 70 s with captions, recorded on the hosted stage. It shows a free tap, a tap that didn't fire and wasn't charged, a funded wallet, a paid tap and a goal reaching its target.
+https://youtu.be/DcVB0SRkyQk: 2 min 27 s, narrated, recorded on 18 Dec on the hosted testnet hub and stage with a new phone browser. It shows a tap that didn't fire and wasn't charged, a tap that fired and was paid, how the hold works hop by hop, the viewer's channel opening on chain, a goal reached and one missed with its proof page, a withdrawal, the Railway template and the studio (from a local test run), the 17 Dec mainnet run and the measured numbers.
+
+A 70 s silent cut with captions, from 17 Dec, is also at https://crowdcue-stage.up.railway.app/demo.
 
 ## Technical breakdown, and how it uses Fiber
 

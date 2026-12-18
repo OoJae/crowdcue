@@ -11,6 +11,8 @@ pay page --HTTP--> relay <--WS-- cue agent <--WS-- overlay --> VTube Studio
         \______ payment: viewer -> hub -> streamer's node ______/
 ```
 
+**Demo video:** [2 min 27 s, narrated](https://youtu.be/DcVB0SRkyQk). A tap that didn't fire and cost nothing, then one that fired and was paid, on the hosted stage; then the channel, a goal and its proof, a withdrawal, the streamer's side and the mainnet run.
+
 **Judging?** [docs/judges.md](docs/judges.md) has a five-minute path: tap an effect on the always-on stage, see one not charged, pledge to a goal, and where the evidence is.
 
 **Real CKB?** On 17 Dec 2026 I paid my own streamer node on CKB mainnet from my own iPhone, under the real-money caps: a tap fired and charged, a message I skipped and wasn't charged for, a goal reached and charged, a goal missed and released. The records, explorer links and proof pages are in [docs/m8/mainnet-proof.md](docs/m8/mainnet-proof.md).

@@ -122,8 +122,8 @@ Free taps don't count towards the return rate, because they spend my money, not 
 
 No streamer or viewer outside the project has used Crowdcue yet, so there is no traction to report. What has been tested is the product, on CKB testnet with test money:
 
-- Hosted. The hub, a watchtower, a demo streamer node and an always-on stage run on Railway. Anyone can open the stage, make a passkey, tap, and see "Fired" or "Didn't fire, not charged".
-- A new streamer. A node deployed from the Railway template, the way a new streamer gets one, was given its start-up grant and its hub channel, and a new viewer's taps on it fired and were paid. Checked on 16 December with image 0.1.0, and again on 17 December with image 0.1.1 (that run's viewer step was repeated after my own network dropped, and passed 11 of 11). The template now deploys image 0.1.2, which the demo and mainnet streamer nodes also run.
+- Hosted. The hub, a watchtower, a demo streamer node and an always-on stage run on Railway. Anyone can open the stage, make a passkey, tap, and see "Fired" or "Didn't fire, not charged". On 18 December a new viewer's run through the stage, on its short address, passed 11 of 11 again.
+- A new streamer. A node deployed from the Railway template, the way a new streamer gets one, was given its start-up grant and its hub channel, and a new viewer's taps on it fired and were paid. Checked on 16 December with image 0.1.0, and again on 17 December with image 0.1.1 (that run's viewer step was repeated after my own network dropped, and passed 11 of 11). The template now deploys image 0.1.3, which the demo and mainnet streamer nodes also run.
 - Load. 50 viewer nodes in three regions (California, Amsterdam, Singapore) paid five streamer nodes through the hosted hub. On 17 December, at 2 taps a second for nine and a half minutes, 1,129 taps all fired. A tap was on screen in 666 ms at the median and within 1.33 s for 95% of taps (an earlier five-minute run: 695 ms and 1.4 s).
 - Money. Across 16,257 load-test taps in eight runs, every tap was either fired and charged once, or not charged. No effect was charged without firing.
 - Failure drills. Seven failures caused on purpose: a hidden page, the streamer's agent killed with money held, a hub restart, a cut link, a wiped browser, the watchtower down, an overload. In each one, nothing was charged that didn't fire, and nothing was left held.
@@ -214,7 +214,7 @@ Mocked or not tried yet:
 - VTube Studio and OBS on the stage and in the automated tests are stand-ins that speak their real APIs.
 - The chat bots are tested against stand-ins of the three platforms' APIs.
 - Prices in dollars use a test token the project mints, on a local chain only. Hosted prices are in test CKB.
-- Not tried yet: a real stream with OBS and VTube Studio, passkeys on real phones, and pilot streamers.
+- Not tried yet: a real stream with OBS and VTube Studio, passkeys on phones other than my own iPhone, and pilot streamers.
 
 Next:
 1. The pilot, and a real stream on all three platforms.
@@ -263,17 +263,24 @@ Crowdcue lets live-stream viewers pay per tap for effects on stream, and charges
 
 ### 2. Demo video
 
-https://crowdcue-stage.up.railway.app/demo
+https://youtu.be/DcVB0SRkyQk
 
-70 seconds, silent with captions, recorded on 17 Dec on the hosted testnet stage with a phone browser that had never seen Crowdcue. It shows:
-- free first taps;
-- a hotkey VTube Studio refuses, which isn't charged;
-- the viewer's channel opening on chain;
-- a paid tap;
-- the channel details;
-- a refundable goal reached, with the pledge charged only then.
+2 minutes 27 seconds, narrated. Recorded on 18 Dec on the hosted testnet hub and stage, with a phone browser that had never seen Crowdcue. It shows:
+- a tap that didn't fire and cost nothing, then one that fired and was paid;
+- how a hold invoice is locked at each hop and settled only after the overlay confirms;
+- the stage, a passkey wallet and the free first taps;
+- a failure on purpose: released, not charged;
+- the viewer's channel opening on chain, and a paid tap with its price;
+- a refundable goal reached, a goal missed, and the goal's public proof page;
+- a withdrawal, with the channel closing on chain;
+- the streamer's side: the Railway template and the studio;
+- the 17 Dec mainnet run, the status page and the measured numbers.
 
-Long waits are cut, and the captions say how long they took. The withdrawal isn't in the footage; the closing card describes it.
+Where Fiber is used: every tap and pledge is a hold invoice from the streamer's node through the hub, the treasury opens the viewer's Fiber channel on chain, and withdrawing closes it.
+
+Mocked: the stage is a stand-in streamer, a cartoon avatar whose VTube Studio and OBS speak their real APIs; its payments are real Fiber payments on testnet. The studio shots come from a local test run, where the chat platforms are stand-ins. The 3D key that shows the hops is an animation from the site. Long waits are compressed. The mainnet phone screens are from my iPhone on 17 Dec.
+
+A 70-second silent cut with captions, from 17 Dec, is also on the stage: https://crowdcue-stage.up.railway.app/demo
 
 ### 3. Hosted demo (or interface) and testing instructions
 
@@ -309,6 +316,6 @@ All of it runs on CKB testnet. A streamer can:
 
 Mocked: the stage's VTube Studio and OBS are stand-ins that speak their real APIs; the chat platforms are stand-ins in the automated tests; prices in dollars use a test token on a local chain. No pilot streamer has used it yet.
 
-Also live on mainnet since 17 Dec: a hub, watchtower and my own streamer node, with real-money caps (300 CKB per channel, 20 CKB per effect, 60 CKB per viewer a day). I paid it from my own iPhone with real CKB: a tap fired and charged, a tap refused and not charged, a goal reached and charged, a goal missed and released. Each goal has a public proof page (docs/m8/mainnet-proof.md).
+Also live on mainnet since 17 Dec: a hub, watchtower and my own streamer node, with real-money caps (300 CKB per channel, 20 CKB per effect, 60 CKB per viewer a day). I paid it from my own iPhone with real CKB: a tap fired and charged, a tap refused and not charged, a goal reached and charged, a goal missed and released. Each goal has a public proof page: https://github.com/OoJae/crowdcue/blob/main/docs/m8/mainnet-proof.md
 
-Next: run the pilot with 5–6 streamers and count it against the targets above, stream with it on all three platforms myself, test passkeys on more phones, and open the capped mainnet stream to real viewers.
+Next: run the pilot with 5–6 streamers and count it against the targets in Quest 2, stream with it on all three platforms myself, test passkeys on more phones, and open the capped mainnet stream to real viewers.
